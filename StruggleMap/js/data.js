@@ -3,6 +3,516 @@
 
 const STRIKE_DATA = [
     {
+    id: 9150,
+    actionId: "darwin-port-mua",
+    title: "Darwin Port Threatens Strikebreakers as Industrial Action Set to Begin",
+    union: "MUA / AMOU",
+    industry: "Ports",
+    type: "update",
+    startDate: "2026-11-04",
+    endDate: "",
+    workers: null,
+    state: "NT",
+    adddate: "2026-11-30",
+    description: "In a joint release on 4 November, the MUA and the Australian Maritime Officers Union said Darwin Port had threatened to bring in strikebreakers ahead of protected industrial action due to begin on 7 November, which they called union-busting. They also criticised the CEO for attending the Melbourne Cup while the agreement remained unresolved. The unions are seeking 5% annual pay rises over four years, a $5,000 sign-on payment, better superannuation and backpay, which the port has refused since workers voted down its proposed agreement.",
+    locations: [
+        { city: "Darwin", state: "NT", lat: PORT.Darwin[0], lng: PORT.Darwin[1], name: "Darwin Port" }
+    ],
+    sources: [
+        { name: "MUA – Darwin Port's CEO headed to the races while threatening workers with union-busting strikebreakers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Darwin_Port's_CEO_headed_to_the_races_while_threatening_workers_with_union-busting_strikebreakers.aspx" }
+    ],
+    tags: ["labour union", "ports", "MUA", "AMOU", "strikebreakers", "Darwin"]
+},
+    {
+    id: 9149,
+    actionId: "dp-world-melbourne-hsr",
+    title: "DP World Sacks Elected Safety Rep at Melbourne Terminal",
+    union: "MUA",
+    industry: "Ports",
+    type: "other",
+    startDate: "2026-11-23",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-11-30",
+    description: "DP World sacked Adrian Zammit, an elected Health and Safety Representative who chaired the safety committee at its Port of Melbourne container terminal. The MUA says the dismissal is retaliation for his safety work: he had reported hazards including a straddle carrier radio fault that sent incorrect vehicle IDs, forklifts working near live cranes, and emergency rescue arrangements after a worker's death. The union is demanding his immediate reinstatement and an independent investigation into whether the sacking was unlawful adverse action. No industrial action in response had been reported.",
+    locations: [
+        { city: "West Melbourne", state: "VIC", lat: -37.8110, lng: 144.9160, name: "DP World Melbourne container terminal" }
+    ],
+    sources: [
+        { name: "MUA – DP World sacks workplace safety rep for standing up for workers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/dp-world-sacks-workplace-safety-rep.aspx" }
+    ],
+    tags: ["labour union", "ports", "MUA", "DP World", "health and safety", "victimisation"]
+},
+    {
+    id: 9148,
+    actionId: "tas-public-sector-nurses",
+    title: "Tasmanian Public Sector Nurses Reject Offer and Escalate to Stage Two Bans",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "action",
+    startDate: "2026-11-10",
+    endDate: "",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-11-30",
+    description: "HACSU nurse members in the Tasmanian public sector rejected the government's pay offer in a ballot that closed on 10 November, with HACSU reporting that not a single member voted for it. The union said the offer fell short of other Tasmanian public sector outcomes and of what nurses received in Victoria and NSW, and ignored parking, an occupational violence allowance and double time on Sundays. With no new offer or bargaining meeting since, nurses began stage two industrial bans on Friday 20 November. Their claims include a 21% pay rise over three years, an occupational violence allowance for mental health nurses and double time for Sunday shifts.",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Royal Hobart Hospital (statewide public sector nurses)" }
+    ],
+    sources: [
+        { name: "HACSU – HACSU nurse members reject government's offer", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/nursing-archive/hacsu_nurse_members_reject_governments_offer.aspx" },
+        { name: "HACSU – HACSU nurses escalate work bans as government fails to return to bargaining table", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx" }
+    ],
+    tags: ["labour union", "healthcare", "HACSU", "nurses", "Tasmania", "work bans"]
+},
+    {
+    id: 9147,
+    actionId: "wellington-clinics-hacsu",
+    title: "Hobart Specialist Clinic Nurses Stop Work and March on Health Secretary",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-11-10",
+    endDate: "2026-11-10",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-11-30",
+    description: "Nurses at the Medical Specialist Clinics in Royal Hobart Hospital's Wellington Clinics held a one-hour stoppage on 10 November and marched to the Health Secretary's office. About half of the clinics' nursing workforce, covering gastroenterology, respiratory, diabetes, neurology, renal and infectious diseases, is at risk because management will not guarantee their fixed-term contracts will be renewed. Nurses demanded a meeting with the Health Secretary and a straight answer on job security.",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Wellington Clinics, Royal Hobart Hospital" }
+    ],
+    sources: [
+        { name: "HACSU – Nurses stop work and march on Health Secretary's office as jobs remain under threat", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/nurses_stop_work_and_march_on_health_secretarys_office.aspx" }
+    ],
+    tags: ["labour union", "healthcare", "HACSU", "nurses", "job security", "fixed-term contracts"]
+},
+    {
+    id: 9146,
+    actionId: "corumbene-hacsu",
+    title: "Corumbene Aged Care Workers Escalate with One-Hour Walk-Off",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-10-28",
+    endDate: "2026-10-28",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-11-30",
+    description: "Carers, cleaners and general staff at Corumbene aged care in New Norfolk walked off the job for one hour from 1:30pm on 28 October, escalating their dispute over unequal leave. Nurses at the facility get 14 weeks of paid parental leave and 20 days of personal leave, while general staff get six weeks paid only after they return to work and 13 days of personal leave. HACSU says management's offer would still leave them weeks behind, and members are also seeking better wages, higher shift penalties and cultural leave.",
+    locations: [
+        { city: "New Norfolk", state: "TAS", lat: -42.7820, lng: 147.0600, name: "Corumbene aged care, New Norfolk" }
+    ],
+    sources: [
+        { name: "HACSU – Corumbene workers escalate industrial action over leave inequality", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/corumbene_workers_escalate_industrial_action_over_leave_inequality.aspx" }
+    ],
+    tags: ["labour union", "healthcare", "aged care", "HACSU", "parental leave", "Tasmania"]
+},
+    {
+    id: 9145,
+    actionId: "corumbene-hacsu",
+    title: "Corumbene Workers Hold One of Tasmania's First Aged Care Strikes",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "strike",
+    startDate: "2026-10-16",
+    endDate: "2026-10-16",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-11-30",
+    description: "Carers, cleaners and general staff at Corumbene aged care walked off the job on Friday 16 October, among the first aged care workers in Tasmania to take strike action. They are demanding management return to bargaining with an offer that ends the gap in leave entitlements between nurses and general staff: nurses receive 14 weeks of paid parental leave and 20 days of personal leave, while general staff get six weeks, paid only after returning to work, and 13 days.",
+    locations: [
+        { city: "New Norfolk", state: "TAS", lat: -42.7820, lng: 147.0600, name: "Corumbene aged care, New Norfolk" }
+    ],
+    sources: [
+        { name: "HACSU – Historic strike by Corumbene workers over unfair leave entitlements", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/historic_strike_by_corumbene_workers_over_unfair_leave_entitlements.aspx" }
+    ],
+    tags: ["labour union", "healthcare", "aged care", "HACSU", "parental leave", "Tasmania"]
+},
+    {
+    id: 9144,
+    actionId: "palm-beach-ferries-mua",
+    title: "Palm Beach Ferries Crew Strike, Halting Pittwater Services",
+    union: "MUA",
+    industry: "Maritime",
+    type: "strike",
+    startDate: "2026-11-26",
+    endDate: "",
+    workers: 18,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "The 18 crew who run Palm Beach Ferries' three vessels escalated to strike action from 7:30am on Thursday 26 November, stopping all ferry services on the Pittwater, with a rally and press conference at Palm Beach Wharf. Earlier low-level action had not produced an outcome. Crew are paid about 30% less than Sydney Harbour ferry workers, and Central Coast commuters pay almost $5,000 a year more. The MUA wants the service brought into public ownership or the Opal Card extended to the Ettalong and Basin route.",
+    locations: [
+        { city: "Palm Beach", state: "NSW", lat: SYD.PalmBeach[0], lng: SYD.PalmBeach[1], name: "Palm Beach Wharf" }
+    ],
+    sources: [
+        { name: "MUA – Workers on Palm Beach Ferries take strike action", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx" }
+    ],
+    tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership"]
+},
+    {
+    id: 9143,
+    actionId: "ieu-nsw-preschools-2026",
+    title: "IEU Rallies Win Reprieve for NSW Community Preschools",
+    union: "IEU NSW/ACT",
+    industry: "Education",
+    type: "protest",
+    startDate: "2026-10-28",
+    endDate: "2026-11-16",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "IEU NSW/ACT members, preschool staff and families held a series of rallies outside the offices of state Labor MPs against planned funding cuts to community preschools, including Cessnock and Lismore on 29 October, western Sydney, Nowra on 6 November and Queanbeyan on 13 November. At the same time, IEU preschool members pressed their case for fair pay at the Fair Work Commission. On 16 November, after three weeks of rallies, the IEU said the NSW Government had announced that community preschools would not face funding cuts over the next two years, giving around 700 preschools a lifeline.",
+    locations: [
+        { city: "Cessnock", state: "NSW", lat: -32.8340, lng: 151.3560, name: "Office of Clayton Barr MP, Cessnock" },
+        { city: "Lismore", state: "NSW", lat: -28.8130, lng: 153.2770, name: "Lismore rally" },
+        { city: "Nowra", state: "NSW", lat: -34.8800, lng: 150.6000, name: "Office of Liza Butler MP, Nowra" },
+        { city: "Queanbeyan", state: "NSW", lat: -35.3530, lng: 149.2320, name: "Office of Steve Whan MP, Queanbeyan" }
+    ],
+    sources: [
+        { name: "IEU NSW/ACT (Bluesky) – Rallies in Cessnock and Lismore", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u" },
+        { name: "IEU NSW/ACT (Bluesky) – Rally underway in Nowra", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3mzlwjjpxvs2d" },
+        { name: "IEU NSW/ACT (Bluesky) – Queanbeyan rally and Fair Work Commission case", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3n25nz7547s2j" },
+        { name: "IEU NSW/ACT (Bluesky) – NSW Government announces no funding cuts for community preschools", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3n2ftykkfei2n" }
+    ],
+    tags: ["labour union", "education", "IEU", "early childhood", "preschools", "rally", "win"]
+},
+    {
+    id: 9142,
+    actionId: "fed-uni-nteu",
+    title: "Federation University Staff Strike for 24 Hours",
+    union: "NTEU",
+    industry: "Education",
+    type: "strike",
+    startDate: "2026-11-09",
+    endDate: "2026-11-09",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-11-30",
+    description: "NTEU members at Federation University walked off the job for 24 hours on Monday 9 November, with rallies at the Ballarat and Gippsland campuses, after eight months of enterprise bargaining with little progress. Staff are seeking a better pay offer, job security, fair workloads and a say in decisions about the university. The strike followed a snap meeting where arts and criminal justice staff were told most arts subjects would be cut, which management later called a 'miscommunication'. Staff said they would hold three more stoppages the following week, disrupting the release of student results.",
+    locations: [
+        { city: "Ballarat", state: "VIC", lat: -37.6290, lng: 143.8890, name: "Federation University Mt Helen campus, Ballarat" },
+        { city: "Churchill", state: "VIC", lat: -38.3110, lng: 146.4220, name: "Federation University Gippsland campus" }
+    ],
+    sources: [
+        { name: "ABC News – Federation University staff take industrial action as management walks back arts cuts", url: "https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274" },
+        { name: "NTEU Victoria (Bluesky) – Fed Uni staff taking strike action for 24 hours on 9 November", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzjvcnefbc2t" },
+        { name: "NTEU Victoria (Bluesky) – Staff at Federation University on strike today", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzth22iies2a" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "Federation University", "regional"]
+},
+    {
+    id: 9141,
+    actionId: "brisbane-unis-nteu-2026",
+    title: "UQ NTEU Members Vote to Strike on 5 November",
+    union: "NTEU",
+    industry: "Education",
+    type: "planned",
+    startDate: "2026-11-05",
+    endDate: "2026-11-05",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-11-30",
+    description: "NTEU National Assistant Secretary Lachlan Clohesy reported on 22 October that University of Queensland members had voted to strike on 5 November, while QUT members were holding an all-staff meeting on 27 October in their campaign for fair salaries and healthy workloads. Whether the UQ strike went ahead has not yet been confirmed.",
+    locations: [
+        { city: "St Lucia", state: "QLD", lat: -27.4975, lng: 153.0137, name: "University of Queensland" }
+    ],
+    sources: [
+        { name: "Lachlan Clohesy, NTEU National Assistant Secretary (Bluesky)", url: "https://bsky.app/profile/lachlanclohesy.bsky.social/post/3mygxldxnlc2m" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "UQ"]
+},
+    {
+    id: 9140,
+    actionId: "nteu-wa-merger-2026",
+    title: "NTEU WA Backs Snap Rally Against University Merger",
+    union: "NTEU WA",
+    industry: "Education",
+    type: "protest",
+    startDate: "2026-10-21",
+    endDate: "2026-10-21",
+    workers: null,
+    state: "WA",
+    adddate: "2026-11-30",
+    description: "NTEU WA urged members across all WA branches to join a snap rally outside State Parliament at 1pm on Wednesday 21 October against a proposed university merger.",
+    locations: [
+        { city: "Perth", state: "WA", lat: -31.9510, lng: 115.8456, name: "Parliament House, Perth" }
+    ],
+    sources: [
+        { name: "NTEU WA (Bluesky) – Snap rally against the proposed university merger", url: "https://bsky.app/profile/nteuwa.bsky.social/post/3my6xze4ft22s" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "merger", "rally"]
+},
+    {
+    id: 9139,
+    actionId: "etu-qld-contractors-ballot",
+    title: "ETU Members at Stowe, Fredon and Other Queensland Electrical Contractors to Vote on Industrial Action",
+    union: "ETU",
+    industry: "Construction",
+    type: "ballot",
+    startDate: "2026-11-25",
+    endDate: "2026-12-09",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-11-30",
+    description: "The Fair Work Commission made protected action ballot orders on 25 November for ETU members employed by electrical contractors Stowe Australia, Fredon Industries, Klenner Murphy Electrical and Perigon, four of the 11 employers covered by a single interest employer authorisation in Queensland. Voting closes on 9 December. The employers argued the union was not genuinely trying to reach agreement, pointing to its coarse language and its push to settle before the Queensland Construction Productivity Code 2026 took effect on 17 November. Commissioner Spencer rejected the argument, finding the union wanted to reach agreement faster, not to avoid one.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Brisbane (FWC hearing; worksites across QLD not named in decision)" }
+    ],
+    sources: [
+        { name: "On Notice – Stowe and Fredon fail to stop ETU industrial action ballot", url: "https://onnotice.com.au/news/stowe-and-fredon-fail-to-stop-etu-industrial-action-ballot/" }
+    ],
+    tags: ["labour union", "construction", "ETU", "ballot", "Stowe", "Fredon", "electrical"]
+},
+    {
+    id: 9138,
+    actionId: "artc-rtbu-asu",
+    title: "Fair Work Commission Suspends ARTC Rail Action Hours Before Week-Long Strike",
+    union: "RTBU / ASU",
+    industry: "Transport",
+    type: "update",
+    startDate: "2026-11-26",
+    endDate: "",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "RTBU and ASU members at the Australian Rail Track Corporation had notified a week of protected action from 27 November to 3 December, including a ban on issuing work-on-track authorities and alternating 24-hour bans on working coal and general freight trains. The action was expected to cancel regional and interstate NSW TrainLink services. ARTC applied to the Fair Work Commission under s.424 and, after a hearing on the evening of Thursday 26 November, all action was suspended, reportedly for three months. NSW RTBU Secretary Toby Warnes said the union would comply but members were furious, and warned of more significant action once the order lifts.",
+    locations: [
+        { city: "Newcastle", state: "NSW", lat: -32.9283, lng: 151.7817, name: "ARTC Hunter Valley coal network" },
+        { city: "Sydney", state: "NSW", lat: -33.8832, lng: 151.2070, name: "ARTC NSW interstate network (regional and interstate passenger services)" }
+    ],
+    sources: [
+        { name: "ARTC – Statement on protected industrial action (26 November 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" },
+        { name: "ABC News – NSW regional and interstate trains disrupted after Fair Work Commission delays decision", url: "https://abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948" },
+        { name: "HCAMag – NSW rail enterprise bargaining dispute ends as Fair Work steps in", url: "https://hcamag.com/au/news/general/nsw-rail-enterprise-bargaining-dispute-ends-as-fair-work-steps-in/599049" },
+        { name: "Railway Supply – Fair Work Commission pauses ARTC union action in NSW for three months", url: "https://railway.supply/fair-work-commission-pauses-artc-union-action-in-nsw-for-three-months" }
+    ],
+    tags: ["labour union", "transport", "rail", "RTBU", "ASU", "ARTC", "FWC", "suspension"]
+},
+    {
+    id: 9137,
+    actionId: "phi-gascoyne-awu-alaea",
+    title: "PHI Gascoyne Engineering and Ramp Staff to Vote on Industrial Action",
+    union: "AWU / ALAEA",
+    industry: "Aviation",
+    type: "ballot",
+    startDate: "2026-11-25",
+    endDate: "2026-12-10",
+    workers: null,
+    state: "WA",
+    adddate: "2026-11-30",
+    description: "The AWU and the Australian Licensed Aircraft Engineers' Association jointly secured a protected action ballot order for engineering and ramp staff covered by the PHI International Australia Gascoyne Engineering and Ramp Staff Enterprise Agreement 2022. PHI effectively did not object. Voting closes on 10 December. Deputy President Hampton found exceptional circumstances justifying five working days' notice for some of the proposed actions.",
+    locations: [
+        { city: "Exmouth", state: "WA", lat: -22.2356, lng: 114.0886, name: "Learmonth Airport, Exmouth (assumed Gascoyne base; not named in FWC decision)" }
+    ],
+    sources: [
+        { name: "On Notice – PHI Gascoyne staff to vote on industrial action", url: "https://onnotice.com.au/news/phi-gascoyne-staff-to-vote-on-industrial-action/" }
+    ],
+    tags: ["labour union", "aviation", "AWU", "ALAEA", "ballot", "PHI", "helicopters", "offshore"]
+},
+    {
+    id: 9136,
+    actionId: "act-support-services-hsu",
+    title: "ACT Public Sector Support Services Staff to Vote on HSU Industrial Action",
+    union: "HSU",
+    industry: "Healthcare",
+    type: "ballot",
+    startDate: "2026-11-18",
+    endDate: "2026-12-09",
+    workers: null,
+    state: "ACT",
+    adddate: "2026-11-30",
+    description: "HSU members covered by the ACT Public Sector Support Services Enterprise Agreement 2023-2026 will vote on protected industrial action after Deputy President Hampton made a ballot order on 18 November. The ACT Government did not object to the amended application. Voting closes on 9 December. By agreement, two of the proposed actions will not be taken in the ICU or in any way that affects patient movements to and from theatre, and extra notice will apply to them.",
+    locations: [
+        { city: "Canberra", state: "ACT", lat: -35.3456, lng: 149.0990, name: "Canberra Hospital (support services across ACT public sector)" }
+    ],
+    sources: [
+        { name: "On Notice – ACT support workers to vote on HSU action, ICU carved out", url: "https://onnotice.com.au/news/act-support-workers-to-vote-on-hsu-action-icu-carved-out/" }
+    ],
+    tags: ["labour union", "healthcare", "HSU", "ACT", "ballot", "public sector", "support services"]
+},
+    {
+    id: 9135,
+    actionId: "nt-health-anmf",
+    title: "NT Health Nurses and Midwives to Vote on Industrial Action",
+    union: "ANMF NT",
+    industry: "Healthcare",
+    type: "ballot",
+    startDate: "2026-11-16",
+    endDate: "2026-12-06",
+    workers: null,
+    state: "NT",
+    adddate: "2026-11-30",
+    description: "ANMF members employed by the NT Department of Health will vote on protected industrial action, with voting closing on 6 December. The NT Government initially objected and sought seven working days' notice for all action; after an urgent listing on 16 November the parties reached a consent position. Deputy President Grayson set seven working days' notice for one form of action, five days for four others and the standard three days for the rest.",
+    locations: [
+        { city: "Darwin", state: "NT", lat: -12.3549, lng: 130.8828, name: "Royal Darwin Hospital (NT Health facilities territory-wide)" }
+    ],
+    sources: [
+        { name: "On Notice – NT Health to get up to seven days' notice of ANMF action", url: "https://onnotice.com.au/news/nt-health-to-get-up-to-seven-days-notice-of-anmf-action/" }
+    ],
+    tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "NT", "ballot"]
+},
+    {
+    id: 9134,
+    actionId: "artc-rtbu-asu",
+    title: "ARTC Rail Workers Take Industrial Action, Disrupting NSW TrainLink",
+    union: "RTBU / ASU",
+    industry: "Transport",
+    type: "action",
+    startDate: "2026-11-12",
+    endDate: "2026-11-15",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "Protected industrial action by RTBU and ASU members on the Australian Rail Track Corporation network in NSW affected NSW TrainLink regional services from Thursday 12 to Sunday 15 November, with some trains replaced by coaches, some cancelled for all or part of their journey, and new bookings suspended on affected services. The action is part of a months-long dispute over a new enterprise agreement.",
+    locations: [
+        { city: "Newcastle", state: "NSW", lat: -32.9283, lng: 151.7817, name: "ARTC Hunter Valley network" },
+        { city: "Sydney", state: "NSW", lat: -33.8832, lng: 151.2070, name: "ARTC NSW interstate network" }
+    ],
+    sources: [
+        { name: "Transport for NSW – Industrial action may affect some NSW TrainLink services", url: "https://transportnsw.info/news/2026/lndustrial-action-may-affect-some-nsw-trainlink-services" }
+    ],
+    tags: ["labour union", "transport", "rail", "RTBU", "ASU", "ARTC", "NSW TrainLink"]
+},
+    {
+    id: 9133,
+    actionId: "sydney-buses-rtbu-nov-2026",
+    title: "Sydney Bus Drivers in Three Regions Begin Work Bans",
+    union: "RTBU",
+    industry: "Transport",
+    type: "action",
+    startDate: "2026-11-04",
+    endDate: "",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "From Wednesday 4 November, RTBU bus drivers in Sydney's Eastern Suburbs, Northern Beaches, lower North Shore and inner north-west began work bans that included refusing to operate certain vehicles, causing some delays and cancellations. The action covers Region 7 (Busways), Region 8 (Keolis Downer Northern Beaches) and Region 9 (Transdev John Holland). Two one-hour stoppages planned for the morning and evening peaks on Friday 13 November were called off, and further action from 16 November was flagged that could affect real-time travel information.",
+    locations: [
+        { city: "Ryde", state: "NSW", lat: -33.8150, lng: 151.1050, name: "Region 7 – Busways (Epping, Ryde, Lane Cove, North Sydney)" },
+        { city: "Brookvale", state: "NSW", lat: -33.7640, lng: 151.2700, name: "Region 8 – Keolis Downer Northern Beaches" },
+        { city: "Bondi Junction", state: "NSW", lat: -33.8915, lng: 151.2475, name: "Region 9 – Transdev John Holland (Eastern Suburbs)" }
+    ],
+    sources: [
+        { name: "Transport for NSW – Bus industrial action may impact your travel across parts of Sydney", url: "https://transportnsw.info/news/2026/bus-industrial-action-may-impact-your-travel-across-parts-of-sydney" },
+        { name: "Transport for NSW – Industrial action affecting bus services in Sydney", url: "https://transportnsw.info/news/2026/industrial-action-affecting-bus-services-in-sydney" },
+        { name: "Transport for NSW – Bus industrial action disruption map (Regions 7, 8, 9)", url: "https://transportnsw.info/document/9051/Bus-industrial-action-Disruption-Map-Regions-7-8-9-Combined.pdf" }
+    ],
+    tags: ["labour union", "transport", "buses", "RTBU", "Busways", "Keolis Downer", "Transdev", "work bans"]
+},
+    {
+    id: 9132,
+    actionId: "melbourne-councils-asu",
+    title: "Eight Melbourne Councils' Workers Revise Pay Claim at Mass Meeting",
+    union: "ASU",
+    industry: "Local Government",
+    type: "update",
+    startDate: "2026-11-04",
+    endDate: "2026-11-04",
+    workers: 1000,
+    state: "VIC",
+    adddate: "2026-11-30",
+    description: "More than 1,000 ASU members from Darebin, Greater Dandenong, Hobsons Bay, Hume, Maribyrnong, Melbourne, Merri-bek and Yarra councils met on 4 November to decide the next steps in their multi-employer bargaining campaign. The councils' offer is a 2.75% rise from January 2027, which workers had already rejected. Members voted to move from their 10/4/4/4 claim to 7% in 2025 and 2026 followed by 4% in 2027 and 2028, with Merri-bek members voting against the change. No new strike dates were set; the union plans to seek an extension of the multi-employer bargaining authorisation at the Fair Work Commission.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: -37.8136, lng: 144.9631, name: "Melbourne (mass meeting venue not stated)" }
+    ],
+    sources: [
+        { name: "WSWS – Australia: Union pressures council workers to lower wage demand", url: "https://www.wsws.org/en/articles/2026/11/12/uwli-n12.html" }
+    ],
+    tags: ["labour union", "local government", "ASU", "multi-employer bargaining", "councils", "mass meeting"]
+},
+    {
+    id: 9131,
+    actionId: "certis-twu",
+    title: "Sydney Airport Security Screeners Strike in Two Four-Hour Blocks",
+    union: "TWU",
+    industry: "Aviation",
+    type: "strike",
+    startDate: "2026-10-16",
+    endDate: "2026-10-16",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-11-30",
+    description: "On 14 October the TWU announced that hundreds of Certis security screeners in Sydney Airport's domestic and international terminals would strike on Friday 16 October from 6am to 10am and from 5pm to 9pm, twice the length of the September walkouts. Workers want more full-time jobs, fairer rostering and no cuts to part-time hours. Crisis talks were set for 15 October, but the TWU confirmed on the morning of 16 October that the strike was going ahead. Earlier, up to 50 Certis work safety officers, who close the airfield before the overnight curfew, struck from 10pm to 1am through to 1 October.",
+    locations: [
+        { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng: SYD["Airport"][1], name: "Sydney Airport" }
+    ],
+    sources: [
+        { name: "TWU – Security workers take further strike action at Sydney Airport for job security", url: "https://www.twu.com.au/press/security-workers-take-further-strike-action-at-sydney-airport-for-job-security/" },
+        { name: "AeroCorner – Sydney Airport security screeners will strike again on Friday, in two four-hour blocks", url: "https://aerocorner.com/news/sydney-airport-security-strike-friday-october-16/" },
+        { name: "CAPA – TWU confirms Oct-2026 strike action for Certis security staff at Sydney Kingsford Smith Airport", url: "https://centreforaviation.com/news/twu-confirms-oct-2026-strike-action-for-certis-security-staff-at-sydney-kingsford-smith-airport-1375714" }
+    ],
+    tags: ["labour union", "aviation", "TWU", "certis", "security", "rostering"]
+},
+    {
+    id: 9130,
+    actionId: "brisbane-unis-nteu-2026",
+    title: "Staff at UQ, QUT and Griffith Hold Joint Half-Day Stoppage",
+    union: "NTEU",
+    industry: "Education",
+    type: "stoppage",
+    startDate: "2026-10-08",
+    endDate: "2026-10-08",
+    workers: 500,
+    state: "QLD",
+    adddate: "2026-11-30",
+    description: "About 500 NTEU members from the University of Queensland, Queensland University of Technology and Griffith University held a joint half-day stoppage and rally in Brisbane on Thursday 8 October. Their previous three-year agreements have expired and bargaining has dragged on for months alongside earlier isolated actions at each campus. UQ has offered 12% over four years, and university managements have applied to the Fair Work Commission to shut down industrial action.",
+    locations: [
+        { city: "St Lucia", state: "QLD", lat: -27.4975, lng: 153.0137, name: "University of Queensland" },
+        { city: "Brisbane", state: "QLD", lat: -27.4772, lng: 153.0280, name: "QUT Gardens Point" },
+        { city: "Nathan", state: "QLD", lat: -27.5533, lng: 153.0530, name: "Griffith University" }
+    ],
+    sources: [
+        { name: "WSWS – Staff at 3 Brisbane universities hold joint stoppage but union limits demands", url: "https://www.wsws.org/en/articles/2026/10/12/mqrx-o12.html" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "UQ", "QUT", "Griffith"]
+},
+    {
+    id: 9129,
+    actionId: "vic-health-oct1-2026",
+    title: "Victorian Public Hospital Doctors and Allied Health Workers Strike on Same Day",
+    union: "ASMOF / VAHPA",
+    industry: "Healthcare",
+    type: "strike",
+    startDate: "2026-10-01",
+    endDate: "2026-10-01",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-11-30",
+    description: "Thousands of Victorian public sector doctors and allied health professionals walked off the job on Thursday 1 October. Allied health workers in VAHPA held their third 24-hour statewide strike of the year with a rally from 11:30am, while ASMOF doctors held a statewide stoppage from 1:30pm to 5:30pm and rallied outside Parliament House, with emergency departments excluded and staffing kept at weekend levels. Doctors had received no offer despite their agreement expiring in February, and are calling for action on fatigue and patient safety. The day after the stoppage, ASMOF put an interim offer to doctors, which they rejected.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: -37.8111, lng: 144.9734, name: "Parliament House, Melbourne" }
+    ],
+    sources: [
+        { name: "Medianet – Striking doctors call on Carroll Government to urgently address fatigue, protect patient safety", url: "https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/" },
+        { name: "WSWS – Striking health workers speak out against Victorian Labor government's real wage cuts", url: "https://www.wsws.org/en/articles/2026/10/08/jqya-o08.html" },
+        { name: "WSWS – Victorian doctors reject sellout interim pay offer", url: "https://www.wsws.org/en/articles/2026/10/10/vffe-o10.html" }
+    ],
+    tags: ["labour union", "healthcare", "ASMOF", "VAHPA", "doctors", "allied health", "Victoria"]
+},
+    {
+    id: 9128,
+    actionId: "premier-coal-meu-amwu",
+    title: "Premier Coal Workers Strike After Rejecting Yancoal Deal",
+    union: "MEU / AMWU",
+    industry: "Mining",
+    type: "strike",
+    startDate: "2026-10-03",
+    endDate: "",
+    workers: null,
+    state: "WA",
+    adddate: "2026-11-30",
+    description: "Workers at Yancoal's Premier Coal mine in Collie began strike action from 8am on 3 October after 91.5% voted down the company's proposed enterprise agreement. With the mine approaching closure, this is expected to be the workforce's last agreement, and workers are demanding fair pay along with protection of their redundancy entitlements. Yancoal had told workers they could not have both decent pay rises and protected redundancies. The mine has already cut around 100 jobs this year.",
+    locations: [
+        { city: "Collie", state: "WA", lat: -33.391728, lng: 116.286509, name: "Premier Coal Mine, Collie" }
+    ],
+    sources: [
+        { name: "Mining Weekly (Reuters) – Yancoal Australia's Premier Coal workers reject pay deal, set strike action", url: "https://www.miningweekly.com/article/yancoal-australias-premier-coal-workers-reject-pay-deal-set-strike-action-2026-10-02" },
+        { name: "Medianet – Premier Coal workers reject deal and demand fair share", url: "https://newshub.medianet.com.au/?p=174703" },
+        { name: "WSWS – Workers Struggles: Asia, Australia and the Pacific (9 October 2026)", url: "https://www.wsws.org/en/articles/2026/10/09/ycmb-o09.html" }
+    ],
+    tags: ["labour union", "mining", "MEU", "AMWU", "coal", "Yancoal", "Collie", "redundancy"]
+},
+    {
     id: 9127,
     actionId: "veolia-bcc-twu",
     title: "Veolia Brisbane City Council Workers to Vote on Industrial Action",
