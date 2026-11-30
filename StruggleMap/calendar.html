@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Struggle Calendar — Struggle Map</title>
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+
+    <!-- Set theme before first paint -->
+    <script src="js/lightmode.js"></script>
+
+    <!-- Shared theme/fonts -->
+    <link rel="stylesheet" href="css/styles_alt.css">
+    <!-- Calendar-specific styles -->
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="calendar-page">
+
+    <div id="calendar-main">
+
+        <!-- ═══ TOP BAR ═══ -->
+        <header class="cal-topbar">
+            <a href="./index.html" class="cal-back" title="Back to map">← Map</a>
+            <h1 class="cal-title">Struggle Map Calendar</h1>
+
+            <div class="cal-nav">
+                <button id="prev-month" type="button" aria-label="Previous month" title="Previous month">‹</button>
+                <span id="current-month" aria-live="polite">—</span>
+                <button id="next-month" type="button" aria-label="Next month" title="Next month">›</button>
+                <button id="today-btn" type="button" title="Jump to today">Today</button>
+            </div>
+
+            <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+                Filters <span id="filter-badge" class="filter-badge" hidden>0</span>
+            </button>
+
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- ═══ FILTER PANEL (collapsible) ═══ -->
+        <div id="filter-panel" hidden>
+            <div class="filter-section">
+                <label class="filter-label" for="search-input">Search</label>
+                <input type="search" id="search-input" class="filter-search"
+                       placeholder="Title, union, industry, description…" autocomplete="off">
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Type</label>
+                <div class="filter-chips" id="type-filters"></div>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">State / Territory</label>
+                <div class="filter-chips" id="state-filters"></div>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Industry</label>
+                <div class="filter-chips" id="industry-filters"></div>
+                <button type="button" class="tag-toggle" id="industry-toggle" aria-expanded="false">Show all industries</button>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Union</label>
+                <div class="filter-chips" id="union-filters"></div>
+                <button type="button" class="tag-toggle" id="union-toggle" aria-expanded="false">Show all unions</button>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Tags</label>
+                <div class="filter-chips" id="tag-filters"></div>
+                <button type="button" class="tag-toggle" id="tag-toggle" aria-expanded="false">Show all tags</button>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Date Range</label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="date-enabled">
+                    <span>Enable date range filter</span>
+                </label>
+                <div class="date-row">
+                    <input type="date" id="date-from" aria-label="From date">
+                    <span class="date-sep">→</span>
+                    <input type="date" id="date-to" aria-label="To date">
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <label class="filter-label">Display Options</label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="include-ongoing" checked>
+                    <span>Include ongoing (no end date)</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="include-stale">
+                    <span>Include stale entries (30+ days without update)</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="upcoming-only">
+                    <span>Upcoming only</span>
+                </label>
+            </div>
+
+            <div class="filter-actions">
+                <button type="button" id="clear-filters" class="btn-clear">Clear all filters</button>
+            </div>
+        </div>
+
+        <!-- ═══ CALENDAR ═══ -->
+        <div id="calendar-scroll">
+            <div id="calendar"></div>
+        </div>
+
+    </div>
+
+    <script defer src="js/locations.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/normalize.js"></script>
+    <script defer src="js/calendar.js"></script>
+</body>
+</html>

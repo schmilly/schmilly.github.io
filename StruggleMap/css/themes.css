@@ -1,0 +1,607 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Struggle Map themes, after Earth Elects' theme switch (earthelects.com):
+   Y2K, Metro, Aero, Fluent and Liquid, alongside the original dark ("Original")
+   and light themes, which live in styles_alt.css and are untouched.
+
+   js/lightmode.js sets html[data-theme] and builds the picker that the
+   existing #theme-toggle button opens. Each theme below first remaps the
+   variables from styles_alt.css (so everything already themed by variable
+   follows), then restyles the buttons, panels, fields and scrollbars.
+   Layout is not changed: widths, paddings and the order of things stay as
+   they are; only colour, borders, corners, shadows and fonts change. The
+   display faces (Folsom map title, Mort numbers, Union Gothic labels) are kept
+   in every theme as the Struggle Map's own lettering.
+
+   Load after styles_alt.css (and info.css / calendar.css on those pages).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Theme picker (all themes) ─── */
+.theme-picker {
+    position: fixed;
+    z-index: 5000;
+    min-width: 220px;
+    max-width: calc(100vw - 16px);
+    padding: 8px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+    font-family: var(--font-sans);
+}
+.theme-picker[hidden] { display: none; }
+.theme-picker-title {
+    font-family: 'Union Gothic', var(--font-sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    color: var(--text-muted);
+    margin: 0 2px 6px;
+}
+.theme-picker-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.theme-picker button {
+    flex: 1 0 auto;
+    padding: 4px 10px;
+    font: 600 12px var(--font-sans);
+    color: var(--text-secondary);
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.theme-picker button:hover { color: var(--text-primary); border-color: var(--accent); }
+.theme-picker button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.theme-picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Pages whose dark-only rules are keyed on data-theme="dark" (info.css pills) get them in the new dark themes too */
+html:is([data-theme="y2k"], [data-theme="metro"], [data-theme="aero"], [data-theme="fluent"], [data-theme="liquid"]) .pill.ui { color: #f1c40f; }
+html:is([data-theme="y2k"], [data-theme="metro"], [data-theme="aero"], [data-theme="fluent"], [data-theme="liquid"]) .pill.collab { color: #2ecc71; }
+html:is([data-theme="y2k"], [data-theme="metro"], [data-theme="aero"], [data-theme="fluent"], [data-theme="liquid"]) .pill.dream { color: #b07cd6; }
+html:is([data-theme="y2k"], [data-theme="metro"], [data-theme="aero"], [data-theme="fluent"], [data-theme="liquid"]) { color-scheme: dark; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Y2K: Windows 98 / 2000. Grey desktop, charcoal windows with bevelled 3D
+   edges, light-grey 98 buttons, blue Windows 2000 title bars, XP's flat
+   selection blue for anything switched on, Tahoma and Trebuchet MS, grey
+   98-style scrollbars. Windows stay dark (as on Earth Elects) so the party /
+   event colours and white text written for a dark page still read.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="y2k"] {
+    --font-sans: Tahoma, Verdana, "DejaVu Sans", Geneva, sans-serif;
+    --y2k-title: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+    --y2k-face: #d4d0c8;
+    --y2k-active: linear-gradient(90deg, #0a246a, #3a6ea5 60%, #a6caf0);
+    --y2k-inactive: linear-gradient(90deg, #6f7275, #9a9d9f 60%, #c0c0c0);
+    --y2k-sel: #316ac5;
+    --y2k-raised: inset -1px -1px 0 #0a0a0a, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+    --y2k-sunken: inset -1px -1px 0 #ffffff, inset 1px 1px 0 #0a0a0a, inset -2px -2px 0 #dfdfdf, inset 2px 2px 0 #808080;
+    --y2k-window: inset 1px 1px 0 #868b8f, inset -1px -1px 0 #0b0c0d, inset 2px 2px 0 #50555a, inset -2px -2px 0 #1c1e20;
+
+    --bg-dark: #535a57;
+    --bg-panel: #313436;
+    --bg-elevated: #3b3f42;
+    --bg-active: #2a2d2f;
+    --bg-ticker: #2a2d2f;
+    --bg-footer: #313436;
+    --border: #5b6064;
+    --bg-alt: #2a2d2f;
+    --text-primary: #ffffff;
+    --text-secondary: #eef1ee;
+    --text-tertiary: #dde2df;
+    --text-quaternary: #c3cac6;
+    --text-heading: #eef1ee;
+    --text-muted: #c3cac6;
+    --text-really-muted: #9aa19d;
+    --link: #a9d1ff;
+    --accent: #316ac5;
+    --accent-alt: #0a246a;
+    --accent-alt-muted: #3a6ea5;
+    --selected: #0a246a;
+    --map-background: rgba(49, 52, 54, .95);
+    --map-border: #868b8f;
+}
+html[data-theme="y2k"] ::selection { background: #0a246a; color: #fff; }
+
+/* frames: the sidebar and its bands are a 98 window frame in button grey */
+html[data-theme="y2k"] #sidebar { border-right-color: var(--y2k-face); }
+html[data-theme="y2k"] .row,
+html[data-theme="y2k"] .buttonsContainer { border-color: var(--y2k-face); }
+html[data-theme="y2k"] .buttonsContainer { background: #2a2d2f; }
+
+/* windows */
+html[data-theme="y2k"] :is(.minor, .modal, .leaflet-popup-content-wrapper, .map-legend, .card, .theme-picker, .notice-bar, .next-link) {
+    background: var(--bg-panel);
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: var(--y2k-window), 3px 3px 0 rgba(0, 0, 0, .22) !important;
+}
+html[data-theme="y2k"] .minor { padding: 3px 3px 6px; }
+html[data-theme="y2k"] .minor > div > div { padding: 0 4px; }
+html[data-theme="y2k"] .minor h1 {
+    font-family: var(--y2k-title); font-size: 11px; font-weight: 700; text-transform: none;
+    color: #fff; background: var(--y2k-active); padding: 2px 5px 3px; margin-bottom: 4px;
+}
+html[data-theme="y2k"] .minor.alt h1 { background: var(--y2k-inactive); }
+html[data-theme="y2k"] .minor div { font-family: var(--font-sans); }
+html[data-theme="y2k"] .modal h3,
+html[data-theme="y2k"] .theme-picker-title {
+    font-family: var(--y2k-title); font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: 0;
+    color: #fff; background: var(--y2k-active); padding: 3px 6px; margin: -2px -2px 8px;
+}
+html[data-theme="y2k"] .theme-picker { padding: 5px; }
+html[data-theme="y2k"] .leaflet-popup-tip { background: var(--bg-panel); border-color: #868b8f; box-shadow: none; }
+
+/* buttons: raised 98 grey, black text */
+html[data-theme="y2k"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .cal-back, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .notice-close, .theme-picker button, .list-count) {
+    background: var(--y2k-face) !important;
+    color: #000 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: var(--y2k-raised) !important;
+    filter: none !important;
+    text-shadow: none;
+}
+html[data-theme="y2k"] .icon-btn svg,
+html[data-theme="y2k"] .icon-btn svg path { fill: #000 !important; }
+html[data-theme="y2k"] #theme-toggle svg { fill: none !important; }
+html[data-theme="y2k"] #theme-toggle svg path { fill: none !important; stroke: #000; }
+html[data-theme="y2k"] #map-chrome-toggle svg { stroke: #000; }
+html[data-theme="y2k"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .cal-nav button, .page-nav a, .theme-picker button):active { box-shadow: var(--y2k-sunken) !important; }
+html[data-theme="y2k"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .page-nav a, .theme-picker button):focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+/* switched on: pressed in and filled with XP's flat selection blue */
+html[data-theme="y2k"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"], .filter-chip.active, .page-nav a.active, .theme-picker button[aria-pressed="true"], .cal-topbar #filter-toggle[aria-expanded="true"]) {
+    background: var(--y2k-sel) !important;
+    color: #fff !important;
+    font-weight: 700;
+    box-shadow: var(--y2k-sunken) !important;
+}
+html[data-theme="y2k"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg,
+html[data-theme="y2k"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg path { fill: #fff !important; }
+html[data-theme="y2k"] #theme-toggle[aria-expanded="true"] svg path { fill: none !important; stroke: #fff; }
+html[data-theme="y2k"] .header .chip:hover { color: #0a246a !important; }
+html[data-theme="y2k"] .cal-back { background: #3a8a30 !important; color: #fff !important; font-weight: 700; }
+
+/* fields: white, sunken */
+html[data-theme="y2k"] :is(.search-box, .date-field input, .modal input, .modal select, .modal textarea, .filter-search, .date-row input) {
+    background: #fff !important; color: #000 !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: var(--y2k-sunken) !important;
+}
+html[data-theme="y2k"] .search-box::placeholder { color: #6a6a6a; }
+html[data-theme="y2k"] .search-dropdown-inner { background: var(--y2k-face); }
+
+/* lists */
+html[data-theme="y2k"] .filter-header:hover { background: #0a246a; color: #fff; }
+html[data-theme="y2k"] .event-item .event-meta .meta-tag,
+html[data-theme="y2k"] .list-filter-chip,
+html[data-theme="y2k"] .tag { border-radius: 0; }
+html[data-theme="y2k"] .event-item.selected { border-left-color: #a6caf0; }
+html[data-theme="y2k"] .sidebar-list-header { background: #2a2d2f; }
+
+/* scrollbars: grey 98 bars with bevelled thumb and arrows' worth of track */
+html[data-theme="y2k"] * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+html[data-theme="y2k"] ::-webkit-scrollbar { width: 16px !important; height: 16px !important; }
+html[data-theme="y2k"] ::-webkit-scrollbar-track {
+    background-color: #c0c0c0 !important;
+    background-image: repeating-conic-gradient(#dfdfdf 0 25%, #c0c0c0 0 50%) !important;
+    background-size: 2px 2px !important;
+}
+html[data-theme="y2k"] ::-webkit-scrollbar-thumb { background: var(--y2k-face) !important; border-radius: 0 !important; box-shadow: var(--y2k-raised); }
+html[data-theme="y2k"] ::-webkit-scrollbar-corner { background: var(--y2k-face); }
+@supports not selector(::-webkit-scrollbar) {
+    html[data-theme="y2k"] * { scrollbar-color: var(--y2k-face) #9a9a9a !important; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   METRO: Windows XP Royale / Media Center 2005. Rich blue desktop, deep blue
+   windows with a glossy Luna strip along the top and a blue frame, rounded
+   silver-beige plastic buttons with XP's orange hover rim, glossy Luna blue
+   for whatever is switched on, the green Start button for "← Map".
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="metro"] {
+    --font-sans: Tahoma, Verdana, "DejaVu Sans", Geneva, sans-serif;
+    --mt-title: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+    --mt-win: linear-gradient(180deg, #1c3466 0, #162a52 160px, #162a52 100%);
+    --mt-frame: #3567cf;
+    --mt-strip: linear-gradient(180deg, #8ab8ff 0, #4a8cf7 3px, #2364e0 4px, #1f5bd6 6px, #1849b8 7px, transparent 7px) no-repeat;
+    --mt-titlebar: linear-gradient(180deg, #0997ff 0%, #0053ee 9%, #0050ee 40%, #0066ff 88%, #005bff 95%, #003dd7 100%);
+    --mt-titlebar-off: linear-gradient(180deg, #a6b9ea 0%, #7a96df 10%, #7a96df 45%, #8aa6e6 90%, #6f8bd5 100%);
+    --mt-face: linear-gradient(180deg, #ffffff 0%, #f8f7f2 45%, #eeebe1 85%, #ddd8c8 100%);
+    --mt-press: linear-gradient(180deg, #ddd9c9 0%, #e7e4d8 20%, #f0eee6 80%, #f4f3ee 100%);
+    --mt-sel: linear-gradient(180deg, #6ea6fb 0%, #3a7cee 22%, #2d6fe6 40%, #1f5cd8 60%, #1a52cc 85%, #2361d8 100%);
+    --mt-start: linear-gradient(180deg, #62b95a 0%, #3e9e37 48%, #348f2e 52%, #45a83d 100%);
+    --mt-hover-rim: inset 0 2px 0 #ffe9a8, inset 0 -2px 0 #eea43a, inset 2px 0 0 #fbcc6c, inset -2px 0 0 #fbcc6c;
+
+    --bg-dark: #133877;
+    --bg-panel: #162a52;
+    --bg-elevated: #1c3466;
+    --bg-active: #12213f;
+    --bg-ticker: #12213f;
+    --bg-footer: #162a52;
+    --border: #3567cf;
+    --bg-alt: #12213f;
+    --text-primary: #ffffff;
+    --text-secondary: #eef3fb;
+    --text-tertiary: #dbe5f5;
+    --text-quaternary: #b9c8e0;
+    --text-heading: #eef3fb;
+    --text-muted: #b9c8e0;
+    --text-really-muted: #8fa3c4;
+    --link: #8ec5ff;
+    --accent: #2d6fe6;
+    --accent-alt: #1f5bd6;
+    --accent-alt-muted: #7fb8ff;
+    --selected: #1f4fa8;
+    --map-background: rgba(22, 42, 82, .95);
+    --map-border: #3567cf;
+}
+html[data-theme="metro"] ::selection { background: #316ac5; color: #fff; }
+html[data-theme="metro"] body {
+    background:
+        radial-gradient(circle 240px at 90% 30px, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%, rgba(255, 255, 255, 0) 100%) no-repeat,
+        #133877 linear-gradient(180deg, #2a64c6 0, #1f52aa 300px, #173f88 800px, #133877 1200px) no-repeat;
+}
+html[data-theme="metro"] #sidebar { background: var(--mt-strip), var(--mt-win); }
+html[data-theme="metro"] .buttonsContainer { background: #12213f; }
+
+/* windows */
+html[data-theme="metro"] :is(.modal, .leaflet-popup-content-wrapper, .map-legend, .card, .theme-picker, .notice-bar, .next-link) {
+    background: var(--mt-strip), var(--mt-win) !important;
+    border: 1px solid var(--mt-frame) !important;
+    border-radius: 9px 9px 5px 5px !important;
+    box-shadow: inset 0 0 0 1px rgba(140, 180, 255, .12), 0 3px 10px rgba(0, 10, 40, .4) !important;
+}
+html[data-theme="metro"] .minor {
+    background: #12213f !important; border: 1px solid var(--mt-frame) !important; border-radius: 8px 8px 4px 4px;
+    padding: 0 0 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 10, 40, .35);
+}
+html[data-theme="metro"] .minor > div > div { padding: 0 6px; }
+html[data-theme="metro"] .minor h1 {
+    font-family: var(--mt-title); font-size: 11px; font-weight: 700; text-transform: none;
+    color: #fff; background: var(--mt-titlebar); padding: 3px 7px; margin-bottom: 4px;
+    text-shadow: 1px 1px 0 rgba(0, 20, 80, .7);
+}
+html[data-theme="metro"] .minor.alt h1 { background: var(--mt-titlebar-off); }
+html[data-theme="metro"] .minor div { font-family: var(--font-sans); }
+html[data-theme="metro"] .modal h3,
+html[data-theme="metro"] .theme-picker-title { font-family: var(--mt-title); text-transform: none; letter-spacing: 0; color: #fff; font-size: 13px; font-weight: 700; padding-top: 4px; }
+
+/* buttons: rounded silver plastic, orange rim under the pointer */
+html[data-theme="metro"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .notice-close, .theme-picker button, .list-count) {
+    background: var(--mt-face) !important;
+    color: #1c2a44 !important;
+    border: 1px solid #003c74 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .06) !important;
+    filter: none !important;
+    text-shadow: none;
+}
+html[data-theme="metro"] #map-chrome-toggle { border-radius: 0 6px 6px 0 !important; border-left: 0 !important; }
+html[data-theme="metro"] .icon-btn svg,
+html[data-theme="metro"] .icon-btn svg path { fill: #1c2a44 !important; }
+html[data-theme="metro"] #theme-toggle svg, html[data-theme="metro"] #theme-toggle svg path { fill: none !important; stroke: #1c2a44; }
+html[data-theme="metro"] #map-chrome-toggle svg { stroke: #1c2a44; }
+html[data-theme="metro"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .theme-picker button):hover {
+    box-shadow: var(--mt-hover-rim) !important;
+}
+html[data-theme="metro"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .cal-nav button, .page-nav a, .theme-picker button):active { background: var(--mt-press) !important; }
+/* switched on: glossy Luna blue */
+html[data-theme="metro"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"], .filter-chip.active, .page-nav a.active, .theme-picker button[aria-pressed="true"], .cal-topbar #filter-toggle[aria-expanded="true"]) {
+    background: var(--mt-sel) !important;
+    color: #fff !important;
+    border-color: #0a2a8a !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 20, 80, .35) !important;
+    text-shadow: 0 1px 0 rgba(0, 25, 90, .75);
+}
+html[data-theme="metro"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg,
+html[data-theme="metro"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg path { fill: #fff !important; }
+html[data-theme="metro"] #theme-toggle[aria-expanded="true"] svg path { fill: none !important; stroke: #fff; }
+html[data-theme="metro"] .cal-back {
+    background: var(--mt-start) !important; color: #fff !important; font-style: italic; font-weight: 700;
+    border: 1px solid #1d5a17 !important; border-radius: 0 10px 10px 0 !important; text-shadow: 1px 1px 1px rgba(0, 0, 0, .45);
+}
+
+/* fields: white with the XP blue frame */
+html[data-theme="metro"] :is(.search-box, .date-field input, .modal input, .modal select, .modal textarea, .filter-search, .date-row input) {
+    background: #fff !important; color: #000 !important; border: 1px solid #7f9db9 !important; border-radius: 3px !important;
+}
+html[data-theme="metro"] .search-box::placeholder { color: #6a7a90; }
+html[data-theme="metro"] .search-dropdown-inner { background: #12213f; }
+html[data-theme="metro"] .filter-header:hover { background: #1c3466; }
+html[data-theme="metro"] .event-item.selected { border-left-color: #fbcc6c; }
+html[data-theme="metro"] .sidebar-list-header { background: #12213f; }
+
+/* scrollbars: XP's pale blue on a cream track */
+html[data-theme="metro"] * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+html[data-theme="metro"] ::-webkit-scrollbar { width: 15px !important; height: 15px !important; }
+html[data-theme="metro"] ::-webkit-scrollbar-track { background: #f4f3ee !important; }
+html[data-theme="metro"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c8d6fb, #bcd0fc 50%, #a9c1f7) !important;
+    border: 1px solid #fff; border-radius: 3px !important; box-shadow: inset 0 0 0 1px #9fb7ef;
+}
+@supports not selector(::-webkit-scrollbar) {
+    html[data-theme="metro"] * { scrollbar-color: #bcd0fc #f4f3ee !important; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AERO: Vista / Windows 7. Dark blue with the green-to-blue aurora behind
+   everything, frosted glass panels, glossy aqua pill buttons, chrome title
+   lettering, soft blue glow on hover.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="aero"] {
+    --font-sans: "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", "Helvetica Neue", Verdana, sans-serif;
+    --aero-gloss: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .12) 50%, rgba(255, 255, 255, 0) 51%);
+    --aero-pill: linear-gradient(180deg, #4fb6ff 0%, #1f7ee6 50%, #1569d4 51%, #3a9cf5 100%);
+    --aero-glass: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 55%, rgba(120, 190, 255, .07));
+    --aero-chrome: linear-gradient(180deg, #ffffff 0%, #e4ecf7 45%, #b7c6db 50%, #d9e3f0 75%, #f6f9ff 100%);
+    --aero-edge: rgba(190, 230, 255, .34);
+
+    --bg-dark: #051a44;
+    --bg-panel: rgba(255, 255, 255, .06);
+    --bg-elevated: rgba(255, 255, 255, .10);
+    --bg-active: rgba(0, 20, 60, .35);
+    --bg-ticker: rgba(0, 20, 60, .5);
+    --bg-footer: rgba(255, 255, 255, .06);
+    --border: rgba(160, 210, 255, .28);
+    --bg-alt: rgba(120, 255, 205, .08);
+    --text-primary: #ffffff;
+    --text-secondary: #f0f6ff;
+    --text-tertiary: #dce9fb;
+    --text-quaternary: #b3c9e8;
+    --text-heading: #f0f6ff;
+    --text-muted: #b3c9e8;
+    --text-really-muted: #8aa3c6;
+    --link: #7fd8ff;
+    --accent: #1f7ee6;
+    --accent-alt: #3a9cf5;
+    --accent-alt-muted: #7fd8ff;
+    --selected: rgba(127, 216, 255, .18);
+    --map-background: rgba(8, 36, 80, .85);
+    --map-border: rgba(190, 230, 255, .4);
+}
+html[data-theme="aero"] body {
+    background:
+        radial-gradient(ellipse 70% 40% at 50% -8%, rgba(110, 205, 255, .28), transparent 70%),
+        radial-gradient(ellipse 40% 55% at 10% 42%, rgba(120, 255, 205, .14), transparent 70%),
+        linear-gradient(104deg, #073f39 0%, #084a42 14%, #09465f 40%, #0a3a7a 68%, #072a66 100%) fixed;
+}
+html[data-theme="aero"] #sidebar {
+    background: var(--aero-glass);
+    border-right-color: var(--aero-edge);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, .25);
+}
+html[data-theme="aero"] :is(.row, .buttonsContainer) { border-color: var(--aero-edge); }
+
+/* glass */
+html[data-theme="aero"] :is(.minor, .modal, .leaflet-popup-content-wrapper, .map-legend, .card, .theme-picker, .notice-bar, .next-link) {
+    background: var(--aero-glass), rgba(10, 40, 90, .55) !important;
+    border: 1px solid var(--aero-edge) !important;
+    box-shadow: 0 8px 26px rgba(0, 8, 30, .42), inset 0 1px 0 rgba(255, 255, 255, .40), inset 0 -1px 0 rgba(130, 210, 255, .16) !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-theme="aero"] .minor { border-left: 1px solid var(--aero-edge) !important; }
+html[data-theme="aero"] .minor.alt { background: var(--aero-glass), rgba(8, 74, 66, .45) !important; }
+html[data-theme="aero"] .card { border-radius: 16px; }
+html[data-theme="aero"] .leaflet-popup-tip { background: #0b2f66; }
+html[data-theme="aero"] :is(.minor h1, .modal h3, .page-title, .section-head h2, .cal-title, .theme-picker-title) {
+    background: var(--aero-chrome); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    filter: drop-shadow(0 1px 0 rgba(0, 20, 60, .55));
+}
+html[data-theme="aero"] .page-title .accent { -webkit-text-fill-color: currentColor; color: var(--strike) !important; }
+
+/* buttons: glossy aqua pills */
+html[data-theme="aero"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .cal-back, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .notice-close, .theme-picker button, .list-count) {
+    background: var(--aero-gloss), linear-gradient(180deg, rgba(60, 110, 180, .55), rgba(20, 50, 110, .65)) !important;
+    color: #fff !important;
+    border: 1px solid rgba(190, 230, 255, .45) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 3px rgba(0, 8, 30, .45) !important;
+    text-shadow: 0 1px 1px rgba(0, 20, 60, .6);
+}
+html[data-theme="aero"] :is(.header .chip, .filter-chip, .btn, .page-nav a, .theme-picker button, .cal-back) { border-radius: 999px !important; }
+html[data-theme="aero"] .icon-btn svg,
+html[data-theme="aero"] .icon-btn svg path { fill: #fff !important; }
+html[data-theme="aero"] #theme-toggle svg, html[data-theme="aero"] #theme-toggle svg path { fill: none !important; stroke: #fff; }
+html[data-theme="aero"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .cal-nav button, .cal-topbar #filter-toggle, .cal-back, .page-nav a, #map-chrome-toggle, .leaflet-bar a, .theme-picker button):hover {
+    border-color: rgba(127, 216, 255, .9) !important;
+    box-shadow: 0 0 0 3px rgba(127, 216, 255, .25), 0 0 14px rgba(90, 190, 255, .45), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+    filter: none !important;
+}
+html[data-theme="aero"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"], .filter-chip.active, .page-nav a.active, .theme-picker button[aria-pressed="true"], .cal-topbar #filter-toggle[aria-expanded="true"]) {
+    background: var(--aero-pill) !important;
+    border-color: rgba(255, 255, 255, .8) !important;
+    box-shadow: 0 0 12px rgba(80, 180, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .6) !important;
+}
+
+/* fields: frosted */
+html[data-theme="aero"] :is(.search-box, .date-field input, .modal input, .modal select, .modal textarea, .filter-search, .date-row input) {
+    background: rgba(255, 255, 255, .92) !important; color: #0c2346 !important;
+    border: 1px solid rgba(190, 230, 255, .8) !important; border-radius: 6px !important;
+    box-shadow: inset 0 1px 2px rgba(0, 20, 60, .25) !important;
+}
+html[data-theme="aero"] .search-box::placeholder { color: #5a7090; }
+html[data-theme="aero"] .search-dropdown-inner { background: rgba(31, 126, 230, .35); }
+html[data-theme="aero"] .search-dropdown,
+html[data-theme="aero"] .filter-dropdown { background: rgba(0, 20, 60, .25); }
+html[data-theme="aero"] .filter-header:hover { background: rgba(127, 216, 255, .12); }
+html[data-theme="aero"] .event-item:hover { background: rgba(127, 216, 255, .10); }
+html[data-theme="aero"] .event-item.selected { border-left-color: #7fd8ff; }
+html[data-theme="aero"] .sidebar-list-header { background: rgba(0, 20, 60, .35); }
+
+html[data-theme="aero"] * { scrollbar-color: rgba(190, 230, 255, .5) transparent !important; }
+html[data-theme="aero"] ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(150, 210, 255, .35)) !important; border-radius: 6px !important; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FLUENT: Windows 10, 2017-2021. Near-black with soft colour washes and a
+   faint grain behind translucent "acrylic" panels, small even corners (4px
+   controls, 8px panels), one light-blue accent, and the reveal light that
+   follows the pointer across a button (lightmode.js sets --rx / --ry).
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="fluent"] {
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fl-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fl-accent: #60cdff;
+    --fl-on-accent: #00253a;
+    --fl-stroke: rgba(255, 255, 255, .09);
+    --fl-control: rgba(255, 255, 255, .06);
+    --fl-control-hi: rgba(255, 255, 255, .1);
+    --fl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --fl-acrylic: var(--fl-grain), linear-gradient(rgba(42, 42, 48, .78), rgba(42, 42, 48, .78));
+    --fl-shadow: 0 8px 20px rgba(0, 0, 0, .32), 0 1px 3px rgba(0, 0, 0, .28);
+
+    --bg-dark: #1b1b1f;
+    --bg-panel: rgba(44, 44, 50, .72);
+    --bg-elevated: rgba(255, 255, 255, .06);
+    --bg-active: rgba(255, 255, 255, .035);
+    --bg-ticker: #1b1b1f;
+    --bg-footer: rgba(44, 44, 50, .72);
+    --border: rgba(255, 255, 255, .1);
+    --bg-alt: rgba(255, 255, 255, .045);
+    --text-primary: #ffffff;
+    --text-secondary: #f3f3f3;
+    --text-tertiary: #e0e0e4;
+    --text-quaternary: #b9b9c0;
+    --text-heading: #f3f3f3;
+    --text-muted: #b9b9c0;
+    --text-really-muted: #8d8d95;
+    --link: #60cdff;
+    --accent: #60cdff;
+    --accent-alt: rgba(255, 255, 255, .1);
+    --accent-alt-muted: #7ad6ff;
+    --selected: rgba(96, 205, 255, .12);
+    --map-background: rgba(42, 42, 48, .9);
+    --map-border: rgba(255, 255, 255, .12);
+}
+html[data-theme="fluent"] ::selection { background: #0078d4; color: #fff; }
+html[data-theme="fluent"] body {
+    background-color: #1b1b1f;
+    background-image:
+        radial-gradient(440px circle at 6% 300px, rgba(36, 99, 214, .34), rgba(36, 99, 214, 0) 70%),
+        radial-gradient(400px circle at 97% 40px, rgba(122, 63, 196, .30), rgba(122, 63, 196, 0) 70%),
+        radial-gradient(420px circle at 80% 60%, rgba(15, 143, 122, .22), rgba(15, 143, 122, 0) 70%),
+        radial-gradient(420px circle at 14% 90%, rgba(122, 63, 196, .22), rgba(122, 63, 196, 0) 70%);
+    background-repeat: no-repeat;
+}
+html[data-theme="fluent"] #sidebar { background: var(--fl-acrylic); border-right-color: rgba(255, 255, 255, .08); }
+html[data-theme="fluent"] :is(.row, .buttonsContainer) { border-color: rgba(255, 255, 255, .08); }
+
+/* acrylic panels */
+html[data-theme="fluent"] :is(.modal, .leaflet-popup-content-wrapper, .map-legend, .card, .theme-picker, .notice-bar, .next-link) {
+    background: var(--fl-acrylic) !important;
+    border: 1px solid var(--fl-stroke) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--fl-shadow) !important;
+}
+html[data-theme="fluent"] .minor { background: rgba(255, 255, 255, .045) !important; border: 1px solid rgba(255, 255, 255, .07) !important; border-left: 3px solid var(--fl-accent) !important; }
+html[data-theme="fluent"] .minor.alt { border-left-color: rgba(255, 255, 255, .07) !important; }
+html[data-theme="fluent"] :is(.minor h1, .modal h3, .page-title, .section-head h2, .cal-title) { font-family: var(--fl-display); letter-spacing: -.1px; }
+html[data-theme="fluent"] .minor h1 { text-transform: none; font-weight: 600; font-size: 12px; }
+
+/* controls: flat, 4px corners, reveal light */
+html[data-theme="fluent"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .cal-back, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .notice-close, .theme-picker button, .list-count) {
+    background: var(--fl-control) !important;
+    color: #f3f3f3 !important;
+    border: 1px solid var(--fl-stroke) !important;
+    border-bottom-color: rgba(255, 255, 255, .05) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+html[data-theme="fluent"] #map-chrome-toggle { border-radius: 0 8px 8px 0 !important; }
+html[data-theme="fluent"] .icon-btn svg,
+html[data-theme="fluent"] .icon-btn svg path { fill: #f3f3f3 !important; }
+html[data-theme="fluent"] #theme-toggle svg, html[data-theme="fluent"] #theme-toggle svg path { fill: none !important; stroke: #f3f3f3; }
+html[data-theme="fluent"] :is(.icon-btn, .header .chip, .filter-chip, .btn, .btn-clear, .cal-nav button, .cal-topbar #filter-toggle, .cal-back, .page-nav a, .theme-toggle, #map-chrome-toggle, .leaflet-bar a, .theme-picker button):hover {
+    background:
+        radial-gradient(90px circle at var(--rx, 50%) var(--ry, 50%), rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 70%),
+        var(--fl-control-hi) !important;
+    border-color: rgba(255, 255, 255, .22) !important;
+}
+/* switched on: the accent, with dark text; tabs-style underline for the page nav */
+html[data-theme="fluent"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"], .filter-chip.active, .theme-picker button[aria-pressed="true"], .cal-topbar #filter-toggle[aria-expanded="true"]) {
+    background: var(--fl-accent) !important;
+    color: var(--fl-on-accent) !important;
+    border-color: #7ad6ff !important;
+}
+html[data-theme="fluent"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg,
+html[data-theme="fluent"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg path { fill: var(--fl-on-accent) !important; }
+html[data-theme="fluent"] #theme-toggle[aria-expanded="true"] svg path { fill: none !important; stroke: var(--fl-on-accent); }
+html[data-theme="fluent"] .page-nav a.active { box-shadow: inset 0 -3px 0 var(--fl-accent) !important; }
+
+html[data-theme="fluent"] :is(.search-box, .date-field input, .modal input, .modal select, .modal textarea, .filter-search, .date-row input) {
+    background: rgba(255, 255, 255, .06) !important; color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, .08) !important; border-bottom: 1px solid rgba(255, 255, 255, .45) !important; border-radius: 4px !important;
+}
+html[data-theme="fluent"] :is(.search-box, .filter-search, .modal input, .modal textarea):focus { border-bottom: 2px solid var(--fl-accent) !important; background: rgba(30, 30, 34, .9) !important; }
+html[data-theme="fluent"] .search-dropdown-inner { background: rgba(96, 205, 255, .08); }
+html[data-theme="fluent"] .search-dropdown,
+html[data-theme="fluent"] .filter-dropdown { background: transparent; }
+html[data-theme="fluent"] .event-item.selected { border-left-color: var(--fl-accent); }
+html[data-theme="fluent"] .sidebar-list-header { background: rgba(0, 0, 0, .2); }
+html[data-theme="fluent"] .list-filter-chip { color: var(--fl-on-accent); }
+
+html[data-theme="fluent"] * { scrollbar-color: rgba(255, 255, 255, .35) transparent !important; }
+html[data-theme="fluent"] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .35) !important; border-radius: 4px !important; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIQUID: Earth Elects' original dark theme. Plain dark navy, slate cards
+   with a thin line, 8px corners, a single teal accent.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="liquid"] {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+    --bg-dark: #0f1420;
+    --bg-panel: #18202f;
+    --bg-elevated: #202a3d;
+    --bg-active: #131a28;
+    --bg-ticker: #0b0f18;
+    --bg-footer: #18202f;
+    --border: #2a3447;
+    --bg-alt: #131a28;
+    --text-primary: #ffffff;
+    --text-secondary: #e8edf5;
+    --text-tertiary: #d3dae6;
+    --text-quaternary: #9aa6ba;
+    --text-heading: #e8edf5;
+    --text-muted: #9aa6ba;
+    --text-really-muted: #6f7b90;
+    --link: #2fbfb8;
+    --accent: #2fbfb8;
+    --accent-alt: #24908b;
+    --accent-alt-muted: #6fd6d0;
+    --selected: #1b3240;
+    --map-background: rgba(24, 32, 47, .92);
+    --map-border: #2a3447;
+}
+html[data-theme="liquid"] .minor { border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+html[data-theme="liquid"] .minor.alt { border-color: var(--border); }
+html[data-theme="liquid"] .header .chip { background: #111722; color: #eef3f8; border: 1px solid #30394a; border-radius: 8px; }
+html[data-theme="liquid"] .header .chip:hover { border-color: var(--accent); background: #111722; color: var(--accent); }
+html[data-theme="liquid"] :is(.icon-btn, .theme-picker button, .filter-chip, .page-nav a, .theme-toggle) { border: 1px solid #30394a; }
+html[data-theme="liquid"] .icon-btn { background: #111722; }
+html[data-theme="liquid"] .icon-btn:hover { background: #18202f; border-color: var(--accent); }
+html[data-theme="liquid"] .icon-btn svg path[style] { fill: var(--text-heading) !important; }
+html[data-theme="liquid"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"], .filter-chip.active, .theme-picker button[aria-pressed="true"]) {
+    background: var(--accent) !important; border-color: var(--accent) !important; color: #06201f !important;
+    box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(47, 191, 184, .45);
+}
+html[data-theme="liquid"] :is(.icon-btn[aria-pressed="true"], .icon-btn[aria-expanded="true"]) svg path[style] { fill: #06201f !important; }
+html[data-theme="liquid"] .search-dropdown-inner { background: #131a28; }
+html[data-theme="liquid"] .list-filter-chip { color: #06201f; }
+html[data-theme="liquid"] .notice-bar { background: #18202f; border-top-color: #2a3447; }
+
+/* Floating layers sit over busy content, so they get a near-opaque fill (Fluent's acrylic and Aero's glass
+   are see-through enough that the event list read through the picker) */
+html[data-theme="fluent"] :is(.theme-picker, .modal, .leaflet-popup-content-wrapper) {
+    background: var(--fl-grain), linear-gradient(rgba(40, 40, 46, .97), rgba(40, 40, 46, .97)) !important;
+}
+html[data-theme="aero"] :is(.theme-picker, .modal) { background: var(--aero-glass), rgba(8, 34, 80, .94) !important; }
+
+/* About / Roadmap: the top bar's flex row stretched the theme button to its full height, which the new
+   themes' button faces made visible. Centred in those themes only; Original and Light are left as they were. */
+html:is([data-theme="y2k"], [data-theme="metro"], [data-theme="aero"], [data-theme="fluent"], [data-theme="liquid"]) #topbar .theme-toggle {
+    align-self: center; padding: 4px 9px; line-height: 1.2; cursor: pointer;
+}

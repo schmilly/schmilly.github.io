@@ -275,6 +275,10 @@ function syncSidebarToggle() {
                 const dateA = new Date(a.startDate);
                 const dateB = new Date(b.startDate);
                 if (dateA - dateB !== 0) return dateA - dateB;
+                // Same start date: the entry that runs later is the more recent update
+                const endA = new Date(a.endDate || a.startDate);
+                const endB = new Date(b.endDate || b.startDate);
+                if (endA - endB !== 0) return endA - endB;
                 return (a.id || 0) - (b.id || 0);
             });
 
@@ -368,6 +372,8 @@ function syncSidebarToggle() {
 
     // ─── Union helpers ───
     function splitUnions(unionStr) {
+        // Base union names, so "AMWU Vic" and "AMWU Victoria" both count as AMWU
+        if (window.StruggleNormalize) return window.StruggleNormalize.baseUnions(unionStr);
         if (!unionStr) return [];
         return unionStr.split('/').map(s => s.trim()).filter(Boolean);
     }
@@ -509,18 +515,25 @@ function syncSidebarToggle() {
         });
     }
 
+    const UNKNOWN_STATE = 'UNKNOWN';
+    function entryHasState(e) {
+        return Boolean(e.state) || (Array.isArray(e.locations) && e.locations.some(loc => loc && loc.state));
+    }
+
     // ─── Collect states present in the data (normalised to upper-case) ───
     function collectStates() {
         const set = new Set();
         const add = (s) => { if (s) set.add(s.toUpperCase()); };
         allEntries.forEach(entry => {
             add(entry.state);
-            if (Array.isArray(entry.locations)) entry.locations.forEach(loc => add(loc.state));
+            if (Array.isArray(entry.locations)) entry.locations.forEach(loc => loc && add(loc.state));
         });
         const preferred = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'];
         const known = preferred.filter(s => set.has(s));
         const extra = [...set].filter(s => !preferred.includes(s)).sort();
-        return [...known, ...extra];
+        // Disputes with no state anywhere still need to be findable
+        const anyUnknown = groupedActions.some(a => !entryHasState(a.latestEntry));
+        return [...known, ...extra, ...(anyUnknown ? [UNKNOWN_STATE] : [])];
     }
 
     // ─── Build state filter chips dynamically ───
@@ -543,7 +556,8 @@ function syncSidebarToggle() {
 
         stateFilterContainer.appendChild(makeChip('all', 'All', activeStateFilter === 'all'));
         collectStates().forEach(state => {
-            stateFilterContainer.appendChild(makeChip(state, state, activeStateFilter === state));
+            const label = state === UNKNOWN_STATE ? 'Unknown' : state;
+            stateFilterContainer.appendChild(makeChip(state, label, activeStateFilter === state));
         });
     }
 
@@ -661,7 +675,9 @@ function syncSidebarToggle() {
             filteredActions.forEach(action => {
                 const latest = action.latestEntry;
                 const locs = latest.locations || [{ lat: latest.lat, lng: latest.lng }];
-                locs.forEach(l => allLatLngs.push([l.lat, l.lng]));
+                locs.forEach(l => {
+                    if (l && Number.isFinite(l.lat) && Number.isFinite(l.lng)) allLatLngs.push([l.lat, l.lng]);
+                });
             });
             const bounds = L.latLngBounds(allLatLngs);
             if (bounds.isValid()) {
@@ -684,7 +700,10 @@ function syncSidebarToggle() {
         const locations = latest.locations && latest.locations.length > 0
             ? latest.locations
             : [{ city: latest.city, lat: latest.lat, lng: latest.lng, name: latest.city, state: latest.state }];
-        const markers = locations.map(location => createMarker(latest, location, action.actionId, action));
+        // Skip any location without usable coordinates so one bad entry can't break the whole map
+        const markers = locations
+            .filter(loc => loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng))
+            .map(location => createMarker(latest, location, action.actionId, action));
         markerCache.set(action.actionId, { entry: latest, markers });
         return markers;
     }
@@ -895,8 +914,8 @@ if (dateFilterEnabled) {
                     (e.industry && e.industry.toLowerCase().includes(q)) ||
                     (e.description && e.description.toLowerCase().includes(q)) ||
                     (e.locations && e.locations.some(loc =>
-                        loc.city.toLowerCase().includes(q) ||
-                        (loc.name && loc.name.toLowerCase().includes(q))
+                        (loc && loc.city && loc.city.toLowerCase().includes(q)) ||
+                        (loc && loc.name && loc.name.toLowerCase().includes(q))
                     ))
                 );
             });
@@ -910,6 +929,7 @@ if (dateFilterEnabled) {
             const target = activeStateFilter.toUpperCase();
             result = result.filter(action => {
                 const e = action.latestEntry;
+                if (target === UNKNOWN_STATE) return !entryHasState(e);
                 if ((e.state || '').toUpperCase() === target) return true;
                 if (e.locations && e.locations.some(loc => (loc.state || '').toUpperCase() === target)) return true;
                 return false;
@@ -981,7 +1001,7 @@ if (dateFilterEnabled) {
         };
 
         setSummary('type', activeTypeFilter === 'all' ? '' : activeChipLabel('type-filters'));
-        setSummary('state', activeStateFilter === 'all' ? '' : activeStateFilter);
+        setSummary('state', activeStateFilter === 'all' ? '' : (activeStateFilter === UNKNOWN_STATE ? 'Unknown' : activeStateFilter));
         setSummary('industry', activeIndustryFilter || '');
         setSummary('union', activeUnionFilter || '');
         const dateSummary = !dateFilterEnabled

@@ -1,0 +1,476 @@
+/* ============================================================
+   Struggle Calendar — page-specific styles (v3)
+   - Continuous segmented bars (no interior borders or gaps)
+   - Per-segment titles
+   - Update ticks at entry boundaries
+   ============================================================ */
+
+body.calendar-page { overflow: hidden; }
+
+#calendar-main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    background: var(--bg-dark);
+}
+
+/* ─── Top bar ─── */
+.cal-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px;
+    background: var(--bg-panel);
+    border-bottom: 2px solid var(--border);
+    min-height: 60px;
+}
+.cal-back {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+.cal-back:hover {
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border-color: var(--accent);
+}
+.cal-title {
+    font-family: 'Folsom', var(--font-sans);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: nowrap;
+}
+.cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cal-nav button {
+    background: var(--bg-active);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s;
+    font-family: inherit;
+    line-height: 1;
+}
+.cal-nav button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+#current-month {
+    font-family: 'Mort', var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 180px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+#filter-toggle {
+    background: var(--bg-active);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+#filter-toggle:hover,
+#filter-toggle[aria-expanded="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.filter-badge {
+    display: inline-block;
+    background: var(--strike);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 10px;
+    min-width: 16px;
+    text-align: center;
+    line-height: 16px;
+}
+#theme-toggle { width: 36px; height: 36px; flex-shrink: 0; }
+
+/* ─── Filter panel ─── */
+#filter-panel {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px 20px;
+    padding: 16px 18px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    max-height: 45vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+#filter-panel[hidden] { display: none; }
+
+.filter-section { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.filter-label {
+    display: block;
+    font-family: 'Union Gothic', var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+.filter-search {
+    width: 100%;
+    padding: 7px 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.filter-search:focus { border-color: var(--accent); }
+
+#filter-panel .filter-chips { padding: 0; gap: 4px; }
+#filter-panel .tag-toggle {
+    margin: 2px 0 0;
+    padding: 2px 0;
+    font-size: 10px;
+    align-self: flex-start;
+}
+.date-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+.date-row input[type="date"] {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 6px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color-scheme: dark;
+}
+.date-row input[type="date"]:focus { border-color: var(--accent); outline: none; }
+.date-row input[type="date"]:disabled { opacity: 0.4; cursor: not-allowed; }
+.date-sep { color: var(--text-muted); font-size: 12px; }
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.4;
+}
+.checkbox-label input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--accent);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+}
+.btn-clear {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.15s;
+}
+.btn-clear:hover {
+    color: var(--text-primary);
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+}
+
+/* ─── Calendar scroll area ─── */
+#calendar-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 18px 40px;
+    background: var(--bg-dark);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+#calendar-scroll::-webkit-scrollbar { width: 8px; }
+#calendar-scroll::-webkit-scrollbar-track { background: transparent; }
+#calendar-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+#calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ─── Week ─── */
+.week {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-height: 88px;
+}
+
+/* ─── Day headers grid ─── */
+.day-headers {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+.day-label {
+    padding: 6px 8px;
+    background: var(--bg-dark);
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.1;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 44px;
+}
+.day-label .day-name {
+    font-family: 'Union Gothic', var(--font-sans);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.day-label .day-num {
+    font-family: 'Mort', var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+.day-label.today {
+    background: rgba(219, 34, 42, 0.14);
+    border: 1px solid var(--accent);
+}
+.day-label.today .day-num { color: var(--accent); font-weight: 900; }
+.day-label.today .day-name { color: var(--accent); }
+.day-label.outside-month { opacity: 0.35; background: transparent; }
+
+/* ─── Bars container ─── */
+.bars-container {
+    position: relative;
+    width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SEGMENTED BAR
+   Base style has NO left/right border and NO radius — those
+   are applied only to the outermost segment of each bar, so
+   adjacent segments merge into one continuous shape.
+   ═══════════════════════════════════════════════════════════ */
+.struggle-bar-segment {
+    position: absolute;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px 3px 10px;   /* content always 10px from outer-left */
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--bar-color, var(--accent)) 20%, var(--bg-elevated));
+    border-top:    1px solid color-mix(in srgb, var(--bar-color, var(--accent)) 40%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--bar-color, var(--accent)) 40%, transparent);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--text-primary);
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: filter 0.12s, transform 0.12s;
+    min-width: 0;
+    z-index: 1;
+}
+.struggle-bar-segment:hover {
+    filter: brightness(1.25);
+    transform: translateY(-1px);
+    z-index: 5;
+}
+.struggle-bar-segment:active { transform: translateY(0); }
+
+/* ─── First segment: 3px coloured left edge + rounded left corners ─── */
+.struggle-bar-segment.is-first {
+    border-left: 3px solid var(--bar-color, var(--accent));
+    padding-left: 7px;         /* 3px border + 7px padding = 10px content */
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+/* ─── Last segment: 1px right border + rounded right corners ─── */
+.struggle-bar-segment.is-last {
+    border-right: 1px solid color-mix(in srgb, var(--bar-color, var(--accent)) 40%, transparent);
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* ─── Continuation from previous week: dashed left edge ─── */
+.struggle-bar-segment.is-first.continues-before {
+    border-left-style: dashed;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* ─── Continuation into next week: dashed right edge ─── */
+.struggle-bar-segment.is-last.continues-after {
+    border-right-style: dashed;
+    border-right-width: 2px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* ─── Ongoing struggle whose bar terminates at "today" mid-week:
+       dashed right edge, no corner rounding ─── */
+.struggle-bar-segment.is-last.is-ongoing {
+    border-right-style: dashed;
+    border-right-width: 2px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   UPDATE TICK — bright vertical line at the leading edge of a
+   segment that represents an actual entry transition within
+   the currently visible week.
+   ═══════════════════════════════════════════════════════════ */
+.struggle-bar-segment.has-update::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    bottom: 1px;
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.65);
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ─── Content inside bars ─── */
+.struggle-bar-segment .bar-emoji {
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--bar-color, var(--accent));
+}
+.struggle-bar-segment .bar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    min-width: 0;
+}
+
+/* ─── Empty state ─── */
+.calendar-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 900px) {
+    .cal-topbar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 12px;
+        min-height: 0;
+    }
+    .cal-title { font-size: 17px; }
+    .cal-nav {
+        order: 5;
+        margin: 0;
+        width: 100%;
+        justify-content: center;
+    }
+    #current-month { font-size: 14px; min-width: 140px; }
+    #calendar-scroll { padding: 10px 10px 30px; }
+    .week { padding: 6px; gap: 3px; min-height: 74px; }
+    .day-label { padding: 4px 6px; min-height: 36px; }
+    .day-label .day-num { font-size: 14px; }
+    .day-label .day-name { font-size: 8px; }
+    .struggle-bar-segment { height: 20px; font-size: 10px; padding: 2px 5px 2px 8px; }
+    .struggle-bar-segment.is-first { padding-left: 5px; }
+    .struggle-bar-segment .bar-emoji { font-size: 10px; }
+    #filter-panel { grid-template-columns: 1fr; max-height: 60vh; padding: 12px; }
+}
+
+@media (max-width: 560px) {
+    .cal-title { font-size: 15px; }
+    .cal-back { font-size: 11px; padding: 5px 8px; }
+    #current-month { font-size: 13px; min-width: 120px; }
+    .cal-nav button { padding: 4px 8px; font-size: 12px; }
+    .week { padding: 4px; gap: 2px; }
+    .day-label { padding: 3px 4px; min-height: 30px; }
+    .day-label .day-num { font-size: 12px; }
+    .struggle-bar-segment { height: 18px; font-size: 9px; padding: 1px 4px 1px 6px; }
+    .struggle-bar-segment.is-first { padding-left: 4px; }
+    .struggle-bar-segment .bar-emoji { display: none; }
+}

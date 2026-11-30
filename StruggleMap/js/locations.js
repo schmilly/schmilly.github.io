@@ -77,6 +77,99 @@ const CITY_COORDS = {
 };
 
 const COMPANY = {
+        JOHN_HOLLAND: {
+        "LineWide Project": {
+            city: "Sydney",
+            state: "NSW",
+            lat: -33.8688,
+            lng: 151.2093,
+            name: "LineWide Project, Sydney Metro West"
+        },
+        "Seven Hills Site Office": {
+            city: "Seven Hills",
+            state: "NSW",
+            lat: -33.7760,
+            lng: 150.9350,
+            name: "John Holland Site Office, Seven Hills"
+        }
+        },
+        DOWNER: {
+        HEAD_OFFICE: {
+            city: "Sydney",
+            state: "NSW",
+            lat: -33.7940,
+            lng: 151.1280,
+            name: "Downer EDI Head Office, Triniti Business Campus, 39 Delhi Rd, North Ryde NSW 2113"
+        },
+        NSW: {"Rosehill": { city: "Sydney", state: "NSW", lat: -33.8200, lng: 151.0200, name: "Downer EDI Works, 9 Devon St, Rosehill NSW"},
+            "Mogo": { city: "Mogo", state: "NSW",lat: -35.7800,lng: 150.1400, name: "Downer EDI Works, 84 Bimbiomie Rd, Mogo NSW"}},
+        NT: {
+            "Darwin": {
+                city: "Darwin",
+                state: "NT",
+                lat: -12.4500,
+                lng: 130.9300,
+                name: "Downer, 37 Syrimi Rd, Berrimah NT 0828"
+            },
+        },
+        QLD: {
+            "Brisbane Milton": {
+                city: "Brisbane",
+                state: "QLD",
+                lat: -27.4700,
+                lng: 153.0000,
+                name: "Downer, 135 Coronation Dr, Milton QLD 4064"
+            },
+            "Brisbane Airport": {
+                city: "Brisbane",
+                state: "QLD",
+                lat: -27.3900,
+                lng: 153.1200,
+                name: "Downer, 60-62 Qantas Dr, Brisbane Airport QLD 4008"
+            },
+            "Brendale": {
+                city: "Brisbane",
+                state: "QLD",
+                lat: -27.3200,
+                lng: 152.9900,
+                name: "Downer EDI Works, 15-27 Armstrong St / 190 Leitchs Rd, Brendale QLD"
+            }
+        },
+        SA: {
+            "Largs Bay": {
+                city: "Adelaide",
+                state: "SA",
+                lat: -34.8300,
+                lng: 138.4900,
+                name: "Downer EDI Works, 88-94 Jetty Rd, Largs Bay SA"
+            }
+        },
+        VIC: {
+            "Melbourne Collins St (567)": {
+                city: "Melbourne",
+                state: "VIC",
+                lat: -37.8180,
+                lng: 144.9550,
+                name: "Downer, Level 10, 567 Collins St, Melbourne VIC 3000"
+            },
+            "Melbourne Collins St (699)": {
+                city: "Melbourne",
+                state: "VIC",
+                lat: -37.8180,
+                lng: 144.9550,
+                name: "Downer, Level 10, 699 Collins St, Melbourne VIC 3000"
+            },
+        },
+        WA: {
+            "High Wycombe": {
+                city: "Perth",
+                state: "WA",
+                lat: -31.9500,
+                lng: 116.0000,
+                name: "Downer / Skilltech, 959 Abernethy Rd, High Wycombe WA 6057"
+            },
+        }
+    },
     QANTAS: {
         QLD: [-27.409384485807134, 153.0999336812067],"SYD":[-33.92548617476988,151.18660150979397],"MELB":[-37.66684762449579,144.85497791041078]},
     Mazda: {
@@ -933,6 +1026,57 @@ const TWU_TRANSPORT_STRIKE_LOCATIONS = [
     { city: "Perth", state: "WA", lat: -31.8800, lng: 116.0000, name: "K&S ChemTrans Perth (Hazelmere)" }
 ];
 
+// ============================================
+// VEOLIA AUSTRALIA SITES
+// Source: Veolia ANZ "Our locations" and "Our facilities" pages (checked 30 Nov 2026).
+// Coordinates geocoded from the published addresses via OpenStreetMap.
+// "(approx.)" = only the road or suburb could be matched, not the exact site.
+// Not listed: Ti Tree Bioenergy (QLD), SA thermal and liquid treatment plants
+// (no address published).
+// ============================================
+const VEOLIA_LOCATIONS = [
+    // NSW
+    { city: "Pyrmont", state: "NSW", lat: -33.86776, lng: 151.19597, name: "Veolia Sydney Corporate Head Office", office: true },
+    { city: "Camellia", state: "NSW", lat: -33.82031, lng: 151.04228, name: "Veolia EarthPower, 35 Grand Ave, Camellia" },
+    { city: "Eastern Creek", state: "NSW", lat: -33.81390, lng: 150.85138, name: "Veolia Eastern Creek Resource Recovery Park, Wallgrove Rd (approx.)" },
+    { city: "Spring Farm", state: "NSW", lat: -34.07142, lng: 150.74590, name: "Veolia Spring Farm Resource Recovery Park, 20 Barrow Rd (approx.)" },
+    { city: "Tarago", state: "NSW", lat: -35.06276, lng: 149.57021, name: "Veolia Woodlawn Eco Precinct (Bioreactor & MBT), Tarago" },
+    { city: "Clyde", state: "NSW", lat: -33.83514, lng: 151.01834, name: "Veolia Clyde Transfer Station (approx.)" },
+    { city: "Greenacre", state: "NSW", lat: -33.90229, lng: 151.05855, name: "Veolia Greenacre Transfer Station, Anzac Rd (approx.)" },
+    { city: "Banksmeadow", state: "NSW", lat: -33.95425, lng: 151.21571, name: "Veolia Banksmeadow Transfer Terminal (approx.)" },
+    { city: "Matraville", state: "NSW", lat: -33.96980, lng: 151.23256, name: "Veolia Port Botany Transfer Station, 3/19 Military Rd, Matraville" },
+    // VIC
+    { city: "Southbank", state: "VIC", lat: -37.82959, lng: 144.97069, name: "Veolia VIC State Office, 324 St Kilda Rd", office: true },
+    { city: "Dandenong South", state: "VIC", lat: -38.02075, lng: 145.23930, name: "Veolia Dandenong South Service Centre, 64-84 Waterview Cl" },
+    { city: "Bulla", state: "VIC", lat: -37.60771, lng: 144.77212, name: "Veolia Bulla Organics Facility, 600 Sunbury Rd" },
+    { city: "Dandenong South", state: "VIC", lat: -38.02203, lng: 145.19238, name: "Veolia Dandenong Composting Facility, 72 Ordish Rd" },
+    { city: "Dandenong South", state: "VIC", lat: -38.03996, lng: 145.22798, name: "Veolia Taylors Road Resource Recovery Precinct, 890 Taylors Rd" },
+    { city: "Brooklyn", state: "VIC", lat: -37.81411, lng: 144.84595, name: "Veolia Brooklyn Treatment Plant" },
+    { city: "Shepparton", state: "VIC", lat: -36.38387, lng: 145.40604, name: "Veolia Shepparton Liquid (approx.)" },
+    { city: "Corio", state: "VIC", lat: -38.07409, lng: 144.35865, name: "Veolia Corio Medical Waste Facility (approx.)" },
+    // QLD
+    { city: "Brisbane", state: "QLD", lat: -27.47038, lng: 153.02946, name: "Veolia QLD State Office, 133 Mary St", office: true },
+    { city: "Archerfield", state: "QLD", lat: -27.57394, lng: 152.99763, name: "Veolia Archerfield Transfer Station, Beaufighter Ave" },
+    { city: "Emerald", state: "QLD", lat: -23.52404, lng: 148.14532, name: "Veolia Emerald Resource Recovery Centre, 5 McCosker St" },
+    // TAS
+    { city: "Cambridge", state: "TAS", lat: -42.82970, lng: 147.47170, name: "Veolia Cambridge Waste & TAS State Office, 95 Kennedy Dr" },
+    // SA
+    { city: "Kilburn", state: "SA", lat: -34.86689, lng: 138.58363, name: "Veolia SA State Office, 500 Churchill Rd (approx.)", office: true },
+    // WA
+    { city: "Welshpool", state: "WA", lat: -31.98904, lng: 115.96289, name: "Veolia WA State Office, 116 Kurnall Rd", office: true },
+    { city: "North Bannister", state: "WA", lat: -32.55682, lng: 116.42239, name: "Veolia North Bannister Resource Recovery Park, Albany Hwy (approx.)" },
+    { city: "Bibra Lake", state: "WA", lat: -32.11097, lng: 115.80861, name: "Veolia Bibra Lake Resource Recovery Park, 65 Howson Way" },
+    { city: "Landsdale", state: "WA", lat: -31.80180, lng: 115.84755, name: "Veolia Landsdale Resource Recovery Park, 15 Attwell St" },
+    // NT
+    { city: "East Arm", state: "NT", lat: -12.47383, lng: 130.90571, name: "Veolia NT State Office, 42 O'Sullivan Cct", office: true },
+    { city: "Berrimah", state: "NT", lat: -12.43636, lng: 130.92269, name: "Veolia Darwin Depot, 5 Dennis Ct" }
+];
+
+// Operational (non-office) Veolia sites in NSW, QLD, VIC and TAS:
+// the states covered by the TWU NSW/QLD/VIC/TAS branch.
+const VEOLIA_TWU_EASTERN_SITES = VEOLIA_LOCATIONS.filter(l =>
+    !l.office && ["NSW", "QLD", "VIC", "TAS"].includes(l.state));
+
 // Export globally
 window.CITY_COORDS = CITY_COORDS;
 window.VICLoc = VICLoc;
@@ -958,6 +1102,8 @@ window.POWER = POWER;
 window.HOSP = HOSP;
 window.LIB = LIB;
 window.SPECIFIC = SPECIFIC;
+window.VEOLIA_LOCATIONS = VEOLIA_LOCATIONS;
+window.VEOLIA_TWU_EASTERN_SITES = VEOLIA_TWU_EASTERN_SITES;
 
 // Make variables accessible to the CSV utility
 /* Object.assign(window, {

@@ -3,6 +3,28 @@
 
 const STRIKE_DATA = [
     {
+    id: 9127,
+    actionId: "veolia-bcc-twu",
+    title: "Veolia Brisbane City Council Workers to Vote on Industrial Action",
+    union: "TWU",
+    industry: "Waste",
+    type: "ballot",
+    startDate: "2026-11-16",
+    endDate: "2026-11-30",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-11-30",
+    description: "TWU members employed by Veolia Recycling & Recovery under the Veolia Brisbane City Council Agreement 2023 will vote on protected industrial action, with voting closing on 30 November 2026. Veolia objected to the ballot's scope and to two questions on the grounds of their 'broader social and environmental impacts'. Deputy President Wright rejected both objections, finding nothing in the Act allowed the ballot to be refused on that basis, and included TWU members who are their own bargaining representatives. The TWU dropped one question by consent.",
+    locations: [
+        { city: "Archerfield", state: "QLD", lat: -27.57394, lng: 152.99763, name: "Veolia Archerfield, Brisbane (depot for the Brisbane City Council contract not named in FWC decision)" }
+    ],
+    sources: [
+        { name: "On Notice – Veolia Brisbane employees to vote on TWU industrial action after social and environmental impact objection rejected", url: "https://onnotice.com.au/news/veolia-brisbane-employees-to-vote-on-twu-industrial-action/" },
+        { name: "Fair Work Commission – [2026] FWC 4428 (Deputy President Wright, 16 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwc4428.pdf" }
+    ],
+    tags: ["labour union", "waste", "TWU", "ballot", "Veolia", "Brisbane City Council"]
+},
+    {
     id: 9116,
     actionId: "metcash-crestmead-uwu",
     title: "Metcash Crestmead Workers Strike for Interstate Pay Parity",
@@ -847,7 +869,7 @@ const STRIKE_DATA = [
         description: "4-hour stoppage by workers from 8 councils. Rally outside Parliament House. Demands: 10% first year, then 4% annual; rate capping reform.",
 
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -34.9213, lng: 138.5989, name: "Parliament House" },
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Parliament House" },
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Coburg Town Hall"].lat, lng: SPECIFIC["Coburg Town Hall"].lng, name: "Various councils" }
         ],
         sources: [
@@ -956,7 +978,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "Members rejected offer despite leadership recommendation. 67% voted no. Matter referred to SA Employment Tribunal.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Various hospitals" }
+            { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various hospitals" }
         ],
         sources: [
             { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
@@ -1857,7 +1879,7 @@ const STRIKE_DATA = [
         industry: "Emergency Services",
         type: "protest",
         startDate: "2026-09-07",
-        endDate: "",
+        endDate: "2026-09-07",
         workers: null,
         description: "Rally outside Premier's office in Niddrie. Demands 25% pay increase over 3 years. No pay rise for ~5 years.",
         locations: [
@@ -2371,14 +2393,14 @@ const STRIKE_DATA = [
     },
     {
         id: 5014,
-        actionId: "twu-veolia-recycling-recovery-pty-ltd-veolia-environmental-services-australia-pty-ltd",
-        title: "TWU and Veolia Recycling & Recovery Pty Ltd, Veolia Environmental Services (Australia) Pty Ltd - Protected Action Ballot",
+        actionId: "veolia-twu",
+        title: "Veolia workers vote in support of stoppages and strike action",
         union: "TWU",
         industry: "Other",
-        type: "ballot",
+        type: "ballotpass",
         startDate: "2026-09-02",
         endDate: "",
-        workers: null,
+        workers: 45,
         description: "Protected action ballot result from Fair Work Commission.",
         locations: [
             {
@@ -3549,7 +3571,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "ANMF reached an in-principle agreement with the SA government for public sector nurses and midwives. The deal includes a 16% wage increase: 3% in January 2027, 3% in July 2027, 4% in July 2028, plus the 6% already agreed in February (4% backdated to 1 January and 2% from 26 October). This falls short of the 23% sought but improves on the 10.75% over 3 years rejected earlier. Industrial action is suspended while members vote.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Various public hospitals" }
+            { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various public hospitals" }
         ],
         sources: [
             { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
@@ -5281,7 +5303,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Week 2 of VAHPA's 'Four Weeks To Fix It' campaign is encouraging members to put up campaign posters, chalk messages and distribute campaign materials at the start of shifts.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Various hospitals" }
+            { city: "Melbourne", state: "VIC", lat: HOSP.VIC["Royal Melbourne"][0], lng: HOSP.VIC["Royal Melbourne"][1], name: "Various hospitals" }
         ],
         sources: [
             { name: "Disputes Report - 16 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-september" }
@@ -5726,7 +5748,7 @@ const STRIKE_DATA = [
         ]
     },
     {
-        id: 8711,
+        id: 9118,
         actionId: "vahpa-allied-health",
         title: "VAHPA 'Four Weeks To Fix It' Campaign Enters Week Three",
         union: "VAHPA",
@@ -6237,7 +6259,7 @@ const STRIKE_DATA = [
     state: "SA",
     description: "The ANMF announced that members would recommence industrial action in the public sector on Monday 18 May. Industrial action was suspended in February when the government made an offer of a 6% 'interim administrative increase' in the lead up to the state election. Following the election, negotiations resumed over the ANMF's full wage claim and demands for improved conditions. These negotiations have now stalled. On Monday, ANMF members started wearing campaign t-shirts to work as well as only fulfilling roles strictly within their job requirements. Next week industrial action will escalate to bans on non-clinical duties. If a decent offer has not been made by June, nurses will move to strike action - most likely starting with a strike at the Lyell McEwin Hospital.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Various public hospitals" }
+        { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various public hospitals" }
     ],
     sources: [
         { name: "Disputes Report - 20 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-20-may" }
@@ -7011,7 +7033,7 @@ const STRIKE_DATA = [
         union: "HSU WA",
         industry: "Healthcare",
         type: "update",
-        startDate: "2026-01-22",
+        startDate: "2025-01-22",
         endDate: "2025-01-22",
         workers: null,
         state: "WA",
@@ -9257,7 +9279,7 @@ const STRIKE_DATA = [
     industry: "Healthcare",
     type: "stoppage",
     startDate: "2026-10-14",
-    endDate: " 10,500",
+    endDate: "",
     workers: null,
     state: "VIC",
     description: "VAHPA escalated industrial action by notifying 43 employers of new bans affecting NDIS referrals, elective surgery data, coding and actions intended to delay some scans. These bans supplement existing industrial action. The union expects the measures to disrupt hospital operations, particularly patient bed flow and discharge processes. VAHPA said there remained time to reach an acceptable agreement before the Victorian state government enters caretaker mode.",
@@ -9551,7 +9573,7 @@ const STRIKE_DATA = [
     industry: "Healthcare",
     type: "update",
     startDate: "2026-10-28",
-    endDate: "2026-10-26",
+    endDate: "2026-10-28",
     workers: null,
     state: "VIC",
     description: "Following the narrow 51.73% vote in favour of the revised MOU, doctors expressed anger over the 22-hour voting window. AMA Vic President Dr Simon Judkins issued a statement addressing the 'anger and vitriol'. The revised MOU allows industrial action to recommence in March 2027 (not October, as initially reported), and ASMOF intends to conduct a new protected action ballot in early 2027 to expand its range of activities.",
@@ -9738,7 +9760,7 @@ const STRIKE_DATA = [
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "Australian Aviation - Virgin Australia airport workers launch industrial action", URL: "https://australianaviation.com.au/2026/10/virgin-australia-airport-workers-launch-industrial-action/"},
+        { name: "Australian Aviation - Virgin Australia airport workers launch industrial action", url: "https://australianaviation.com.au/2026/10/virgin-australia-airport-workers-launch-industrial-action/"},
         { name: "My flight back to Perth - 4 November 2026", url: "https://x.com/Schmilly2/status/2117794596977815824?a=aYVjXf2fq4SdLzMSDq0"
         }
     ],
@@ -10000,6 +10022,224 @@ const STRIKE_DATA = [
         { "name": "National Tribune - Darwin Port faces strike action as workers unanimously endorse industrial action", "url": "https://www.nationaltribune.com.au/darwin-port-faces-strike-action-as-workers-unanimously-endorse-industrial-action/" }
     ],
     "tags": ["labour union", "ports", "maritime", "strike ballot", "MUA"]
+},
+{
+    id: 9119,
+    actionId: "veolia-twu",
+    title: "Veolia Workers to Vote on Action",
+    union: "TWU",
+    industry: "Waste",
+    type: "ballot",
+    startDate: "2026-11-20",
+    endDate: "2026-12-04",
+    workers: null,
+    state: "",
+    description: "TWU organised Veolia workers will vote on protected industrial action.",
+    locations: [
+        // FWC order names no site: pinned at all Veolia operational sites in TWU NSW/QLD/VIC/TAS branch states
+        ...VEOLIA_TWU_EASTERN_SITES
+    ],
+    sources: [
+        { name: "On Notice – Veolia workers to vote on indefinite stoppages and vehicle refuelling bans in TWU ballot", url: "https://onnotice.com.au/news/veolia-workers-to-vote-on-refuelling-bans-in-twu-ballot/" },
+        { name: "Fair Work Commission – [2026] FWC 4507 (Deputy President Cross, 20 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/2026fwc4507.pdf" }
+    ],
+    tags: ["labour union", "waste", "TWU", "ballot", "Veolia"]
+},
+{
+    id: 9120,
+    actionId: "metcash-uwu",
+    title: "Metcash Workers Strike",
+    union: "UWU",
+    industry: "Logistics",
+    type: "strike",
+    startDate: "2026-11-09",
+    endDate: "",
+    workers: 300,
+    state: "QLD",
+    description: "Over 300 distribution workers who supply IGA, Cellarbrations, Thirsty Camel walked off the job for 24 hours in Brisbane. UWU members at Metcash in Crestmead voted to stop work getting stock to IGAs across Queensland from Monday if a fair offer isn't made. The union expects a rapid effect on stock levels in some stores and a greater impact if the dispute continues, warning that many smaller communities rely on an IGA as their only supermarket. Queensland workers are paid significantly less than their Victorian counterparts for doing exactly the same work.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Metcash Crestmead Distribution Centre" }
+    ],
+    sources: [
+        { name: "On Notice – Metcash workers strike as union warns of IGA shortages", url: "https://onnotice.com.au/news/metcash-workers-strike-as-union-warns-of-iga-shortages/" },
+        { name: "United Workers Union – Increasing shortages expected at IGA stores in lead up to Christmas", url: "https://unitedworkers.org.au" },
+        { name: "MyCity Logan – Crestmead workers strike over interstate pay gap", url: "https://mycitylogan.com.au" }
+    ],
+    tags: ["labour union", "logistics", "UWU", "strike", "Metcash", "IGA"]
+},
+{
+    id: 9121,
+    actionId: "john-holland-rail-rtbu",
+    title: "John Holland Rail Workers to Vote on Industrial Action",
+    union: "RTBU",
+    industry: "Transport",
+    type: "ballot",
+    startDate: "2026-11-19",
+    endDate: "2026-12-04",
+    workers: null,
+    state: "VIC",
+    description: "Employees of John Holland Rail vote on protected industrial action, with voting closing on 4 December 2026.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "John Holland Rail, Victorian rail infrastructure (sites not named in FWC order)" }
+    ],
+    sources: [
+        { name: "On Notice – John Holland Rail workers to vote on RTBU industrial action", url: "https://onnotice.com.au/news/john-holland-rail-workers-to-vote-on-rtbu-industrial-action/" },
+        { name: "Fair Work Commission – [2026] FWC 4494 (Hampton DP, 19 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/2026fwc4494.pdf" }
+    ],
+    tags: ["labour union", "transport", "RTBU", "ballot", "John Holland Rail"]
+},
+{
+    id: 9122,
+    actionId: "john-holland-rail-etu",
+    title: "John Holland Rail Electricians Strike Over 84c Tunnelling Allowance",
+    union: "ETU",
+    industry: "Construction",
+    type: "strike",
+    startDate: "2026-11-18",
+    endDate: "",
+    workers: null,
+    state: "NSW",
+    description: "Electrical workers employed by John Holland Rail on the LineWide project, connected to Sydney Metro West, have walked off the job over pay and conditions. The ETU says the company is offering a tunnelling allowance of 84c an hour, against up to $8.75 an hour for similar work on a John Holland metro site in Victoria. Workers held a rally outside John Holland's site office at Seven Hills. The union argues the work resembles construction tunnelling more than rail tunnelling — workers will be 'spending lots of time underground, wearing dust masks, with a lack of access to amenities and daylight'. The ETU also identifies a rostering principles clause as a remaining point of disagreement, with members wanting more certainty, adequate notice of changes and compensation for last-minute changes. ETU Organiser Luke Rawson said: 'We know we've got a strong position, and if we continue to back ourselves we should win a better agreement.'",
+    locations: [
+        COMPANY.JOHN_HOLLAND["LineWide Project"],
+        COMPANY.JOHN_HOLLAND["Seven Hills Site Office"]
+    ],
+    sources: [
+        { name: "On Notice – John Holland Rail electricians strike on Sydney Metro West rail works", url: "https://onnotice.com.au/news/john-holland-rail-electricians-strike-over-84c-allowance/" },
+        { name: "ETU NSW – John Holland Rail members strike for better pay", url: "https://www.etunsw.asn.au" }
+    ],
+    tags: ["labour union", "construction", "ETU", "strike", "John Holland Rail", "Sydney Metro"]
+},
+{
+    id: 9123,
+    actionId: "bhp-coal-meu",
+    title: "BHP Coal Workers to Vote on Industrial Action",
+    union: "MEU / AMWU / CEPU",
+    industry: "Mining",
+    type: "ballot",
+    startDate: "2026-11-17",
+    endDate: "2026-12-01",
+    workers: null,
+    state: "QLD",
+    description: "Employees of BHP Coal vote on protected industrial action after the MEU a ballot. BHP had in effect objected, but the parties reached a consent position and voting closes on 1 December 2026. Two other unions — the AMWU and CEPU — have each lodged their own ballot order applications covering the same proposed enterprise agreement.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "BHP Coal (Queensland operations)" }
+    ],
+    sources: [
+        { name: "On Notice – BHP coal workers to vote on MEU industrial action", url: "https://onnotice.com.au/news/bhp-coal-workers-to-vote-on-meu-industrial-action/" },
+        { name: "Fair Work Commission – [2026] FWC 4464 (Deputy President Dobson, 17 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/2026fwc4464.pdf" }
+    ],
+    tags: ["labour union", "mining", "MEU", "CEPU","AMWU","ballot", "BHP Coal"]
+},
+{
+    id: 9124,
+    actionId: "downer-edi-works-2026",
+    title: "AWU and CEPU Downer EDI Works Employees Vote on Industrial Action",
+    union: "AWU / CEPU",
+    industry: "Manufacturing",
+    type: "ballot",
+    startDate: "2026-11-16",
+    endDate: "2026-12-04",
+    workers: null,
+    state: "",
+    description: "Employees of Downer EDI Works are voting on whether to take protected industrial. Voting closes on 30 November 2026 for AWU members and on 4 December 2026 for CEPU members.",
+    locations: [
+        // Head Office
+        COMPANY.DOWNER.HEAD_OFFICE,
+
+        // New South Wales
+        COMPANY.DOWNER.NSW["Rosehill"],
+        COMPANY.DOWNER.NSW["Mogo"],
+
+        // Northern Territory
+        COMPANY.DOWNER.NT["Darwin"],
+
+        // Queensland
+        COMPANY.DOWNER.QLD["Brisbane Milton"],
+        COMPANY.DOWNER.QLD["Brisbane Airport"],
+        COMPANY.DOWNER.QLD["Brendale"],
+
+        // South Australia
+        COMPANY.DOWNER.SA["Largs Bay"],
+
+        // Victoria
+        COMPANY.DOWNER.VIC["Melbourne Collins St (567)"],
+        COMPANY.DOWNER.VIC["Melbourne Collins St (699)"],
+
+        // Western Australia
+        COMPANY.DOWNER.WA["High Wycombe"]
+    ],
+    sources: [
+        { name: "On Notice – Downer EDI Works employees to vote on AWU industrial action", url: "https://onnotice.com.au/news/downer-edi-works-employees-to-vote-on-awu-industrial-action/" },
+        { name: "Fair Work Commission – [2026] FWC 4426 (Deputy President Wright, 16 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/2026fwc4426.pdf" },
+    ],
+    tags: ["labour union", "manufacturing", "AWU" ,"CEPU", "ballot", "Downer EDI"],
+},
+{
+    id: 9125,
+    actionId: "deakin-nteu",
+    title: "Deakin University Staff Strike Over Pay and AI Protections",
+    union: "NTEU",
+    industry: "Education",
+    type: "strike",
+    startDate: "2026-11-12",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    description: "NTEU members at Deakin University will walk off the job, with work bans applying in the days before the stoppage. The union announced the strike on 12 November 2026. Bargaining began in July, and the NTEU's claims are: a 20 per cent pay rise across the term of the new agreement, protections against harm caused by artificial intelligence, guaranteed job security, and limits on major change with genuine consultation before it happens. According to the union, Deakin has not responded to the main claims put by staff. NTEU Deakin Branch President Professor Reece Walters said: 'After 50 hours of talks, management has dragged the chain and provided nothing in writing to a single staff claim.' He warned: 'If management doesn't start taking these negotiations seriously then this, regrettably, will be a long and ugly fight.' NTEU National President Dr Alison Barnes linked the dispute to a proposal on academic work patterns that would leave staff 'worked to the bone during the busiest teaching months and then left with no hours and no pay for the rest of the year'.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: -37.8470, lng: 145.1150, name: "Deakin University (Burwood Campus)" },
+        { city: "Geelong", state: "VIC", lat: -38.1499, lng: 144.3617, name: "Deakin University (Waurn Ponds Campus)" }
+    ],
+    sources: [
+        { name: "On Notice – Deakin University staff to strike as NTEU seeks 20 per cent pay rise and AI protections", url: "https://onnotice.com.au/news/deakin-university-staff-to-strike-over-pay-and-ai/" }
+    ],
+    tags: ["labour union", "education", "NTEU", "strike", "Deakin University", "AI"]
+},
+{
+    id: 9126,
+    actionId: "coca-cola-cepu",
+    title: "Coca-Cola Technicians to Vote on Company App and Phone Bans",
+    union: "CEPU",
+    industry: "Manufacturing",
+    type: "ballot",
+    startDate: "2026-11-27",
+    endDate: "2026-12-14",
+    workers: null,
+    state: "QLD",
+    description: "Field technicians employed by Coca-Cola Europacific Partners Australia in regional Queensland will vote on whether to authorise bans on company apps and on mobile phones used for job allocation. The Fair Work Commission declined the company's request to clarify or amend those ballot questions. Deputy President Hampton made the protected action ballot order ([2026] FWC 4580) on 27 November 2026, with voting to close on 14 December 2026. Coca-Cola did not oppose the application but asked for some ballot questions to be clarified or amended, a safety undertaking, a longer ballot period and a reduced set of employee personal information. The CEPU filed an amended application that dropped question 13 and offered its standard safety undertaking that members will be available for emergency work where there is a risk to personal health and safety. The Deputy President found the proposed questions satisfied the Act and stated the nature of the proposed action with sufficient clarity.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Coca-Cola Europacific Partners (Regional Queensland)" }
+    ],
+    sources: [
+        { name: "On Notice – Coca-Cola regional Queensland technicians to vote on app and phone bans", url: "https://onnotice.com.au/news/coca-cola-technicians-to-vote-on-company-app-and-phone-bans/" },
+        { name: "Fair Work Commission – [2026] FWC 4580 (Hampton DP, 27 November 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/2026fwc4580.pdf" }
+    ],
+    tags: ["labour union", "manufacturing", "CEPU", "ballot", "Coca-Cola"]
+},
+{
+    id: 9117,
+    actionId: "hacsu-theatre-cleaners-tas",
+    title: "Operating Theatre Cleaners at LGH and RHH Stop Work Over Pay Classification",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-11-20",
+    endDate: "2026-11-20",
+    workers: null,
+    state: "TAS",
+    description: "Operating theatre cleaners at Launceston General Hospital (LGH) and Royal Hobart Hospital (RHH) held a simultaneous one-hour stop-work on 20 November 2026. The dispute concerns classification. HACSU says theatre cleaners at both hospitals are classified at OHO1, the same level as general ward cleaners, despite working under stringent infection-control requirements. Under the earlier HSO structure, theatre cleaners held the HSO4 classification, two levels above the HSO2 level for general housekeeping staff. The union also points to an internal Tasmanian disparity: theatre cleaners at North West Regional Hospital and Mersey Community Hospital receive an allowance for their theatre duties, effectively lifting their pay to OHO2, while their LGH and RHH colleagues do not. HACSU State Secretary Robbie Moore said: “An operating theatre can’t function without these cleaners. They’re an essential part of the team that makes surgery possible, yet the government continues to treat their specialised work as though it is no different from general cleaning”[reference:1]. The action is part of a broader, months-long campaign by HACSU members at LGH and RHH over public sector pay, which has included rolling stoppages and stoppages by theatre support staff, cleaners, and sterilising department workers in late 2025 and early 2026[reference:2][reference:3].",
+    locations: [
+        { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
+        { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital" }
+    ],
+    sources: [
+        { name: "On Notice – Theatre cleaners at Launceston General and Royal Hobart hospitals stop work over being paid the same as ward cleaners", url: "https://onnotice.com.au/news/launceston-and-hobart-theatre-cleaners-stop-work-over-pay/" },
+        { name: "The Examiner – Suspicious package found in bin outside LGH doesn't stop union protest (17 March 2026)", url: "https://www.examiner.com.au/story/9201032/suspicious-package-at-lgh-since-deemed-safe-relocates-strike/" },
+        { name: "The Examiner – 'Treating us like fools': LGH support staff strike over wage negotiations (9 December 2025)", url: "https://www.examiner.com.au/story/9129830/tasmanian-hospital-support-staff-strike-over-pay-dispute/" },
+        { name: "The Examiner – 'Come spend a day with us': LGH workers burning out as wage negotiations drag (29 January 2026)", url: "https://www.examiner.com.au/story/9157678/union-tensions-rise-with-tasmanian-negotiators-resignation/" }
+    ],
+    tags: ["labour union", "healthcare", "HACSU", "Tasmania", "theatre cleaners", "classification", "stoppage"]
 }
 
 ];
