@@ -1085,6 +1085,113 @@ ${latest.tags ? latest.tags.map(t => {
         eventListEl.replaceChildren(fragment);
     }
 
+    // ─── Share ───
+    // Hashtag that opens the post text, by entry type. Edit to taste.
+    const SHARE_HASHTAGS = {
+        strike: '#Strike', stoppage: '#Strike', action: '#IndustrialAction', lockout: '#Lockout',
+        protest: '#Protest', planned: '#Upcoming', update: '#StruggleUpdate', resolved: '#WorkerWin',
+        ballot: '#StrikeBallot', ballotpass: '#StrikeBallot', ballotfail: '#StrikeBallot', scab: '#ScabAlert',
+    };
+
+    function shareUrl(actionId) {
+        return window.location.origin + window.location.pathname + actionUrl(actionId);
+    }
+
+    // "Nationally" across three or more states; otherwise the states, or the one place
+    function shareLocation(entry) {
+        const locs = (entry.locations && entry.locations.length) ? entry.locations : [{ city: entry.city, state: entry.state }];
+        const states = [...new Set(locs.map(l => (l.state || '').trim()).filter(Boolean))];
+        if (states.length >= 3) return 'Nationally';
+        if (states.length === 2) return states.join(' & ');
+        if (locs.length === 1) return [locs[0].city || locs[0].name, locs[0].state].filter(Boolean).join(', ');
+        return states[0] || '';
+    }
+
+    function plainText(html) {
+        const div = document.createElement('div');
+        div.innerHTML = html || '';
+        return (div.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Format: "#WorkerWin: Title\n✔ Resolved\n📍Nationally\nWorkers: 900\nDescription"
+    function shareText(action) {
+        const e = action.latestEntry;
+        const info = getTypeInfo(e.type);
+        const tag = SHARE_HASHTAGS[e.type];
+        const lines = [
+            (tag ? tag + ': ' : '') + e.title,
+            `${info.emoji} ${info.label}`,
+        ];
+        const where = shareLocation(e);
+        if (where) lines.push('📍' + where);
+        if (e.workers) lines.push('Workers: ' + Number(e.workers).toLocaleString());
+        const desc = plainText(e.description);
+        if (desc) lines.push(desc);
+        return lines.join('\n');
+    }
+
+    async function copyToClipboard(text, fallbackField) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (err) {
+            if (!fallbackField) return false;
+            fallbackField.focus();
+            fallbackField.select();
+            try { return document.execCommand('copy'); } catch (e) { return false; }
+        }
+    }
+
+    function flash(btn, msg) {
+        const original = btn.dataset.label || btn.textContent;
+        btn.dataset.label = original;
+        btn.textContent = msg;
+        clearTimeout(btn._flashTimer);
+        btn._flashTimer = setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    function setupSharePanel(action) {
+        const toggle = detailModalContent.querySelector('#detail-share');
+        const panel = detailModalContent.querySelector('#share-panel');
+        if (!toggle || !panel) return;
+        const linkField = panel.querySelector('.share-link');
+        const textField = panel.querySelector('.share-text');
+        const count = panel.querySelector('.share-count');
+        const nativeBtn = panel.querySelector('.share-native');
+        const url = shareUrl(action.actionId);
+        const defaultText = shareText(action);
+
+        linkField.value = url;
+        textField.value = defaultText;
+        const updateCount = () => { count.textContent = `(${[...textField.value].length} characters)`; };
+        updateCount();
+        textField.addEventListener('input', updateCount);
+
+        toggle.addEventListener('click', () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+        linkField.addEventListener('focus', () => linkField.select());
+
+        panel.querySelector('[data-share-copy="link"]').addEventListener('click', async (ev) => {
+            flash(ev.currentTarget, (await copyToClipboard(url, linkField)) ? 'Copied!' : 'Press Ctrl+C');
+        });
+        panel.querySelector('[data-share-copy="text"]').addEventListener('click', async (ev) => {
+            flash(ev.currentTarget, (await copyToClipboard(textField.value, textField)) ? 'Copied!' : 'Press Ctrl+C');
+        });
+        panel.querySelector('[data-share-reset]').addEventListener('click', () => {
+            textField.value = defaultText;
+            updateCount();
+        });
+
+        if (navigator.share) {
+            nativeBtn.hidden = false;
+            nativeBtn.addEventListener('click', () => {
+                navigator.share({ title: action.latestEntry.title, url }).catch(() => {});
+            });
+        }
+    }
+
     // ─── Detail Modal ───
     function openDetailModal(actionId) {
         const action = groupedActions.find(a => a.actionId === actionId);
@@ -1152,7 +1259,25 @@ ${latest.tags ? latest.tags.map(t => {
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
         <div>${getEmojiHtml(latest.type, 24)}</div>
         <span style="font-size: 13px; font-weight: 700; color: ${typeInfo.color};">${getLabelText(latest.type)}</span>
-        <span style="margin-left: auto; font-size: 12px; color: var(--text-really-muted);">${formatDate(latest.startDate)}</span><button class="btn" id="detail-close">X</button>
+        <span style="margin-left: auto; font-size: 12px; color: var(--text-really-muted);">${formatDate(latest.startDate)}</span><button class="btn" id="detail-share" type="button" aria-expanded="false" aria-controls="share-panel" title="Share this entry" aria-label="Share this entry"><svg class="share-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button><button class="btn" id="detail-close">X</button>
+        </div>
+        <div class="share-panel" id="share-panel" hidden>
+            <div class="share-row">
+                <div class="detail-label">Link</div>
+                <div class="share-inline">
+                    <input type="text" class="share-link" readonly aria-label="Link to this entry">
+                    <button type="button" class="btn" data-share-copy="link">Copy link</button>
+                    <button type="button" class="btn share-native" hidden>Share…</button>
+                </div>
+            </div>
+            <div class="share-row">
+                <div class="detail-label">Post text <span class="share-count"></span></div>
+                <textarea class="share-text" rows="7" aria-label="Text to share, editable"></textarea>
+                <div class="share-inline share-actions">
+                    <button type="button" class="btn" data-share-reset>Reset</button>
+                    <button type="button" class="btn primary" data-share-copy="text">Copy text</button>
+                </div>
+            </div>
         </div>
         <h3 style="margin-bottom: 8px;">${escapeHtml(latest.title)}</h3>
         ${staleHtml}
@@ -1177,6 +1302,7 @@ ${latest.tags ? latest.tags.map(t => {
         document.getElementById('detail-close').addEventListener('click', () => {
             detailModal.classList.remove('visible');
         });
+        setupSharePanel(action);
         const locationsToggle = detailModalContent.querySelector('.locations-toggle');
         if (locationsToggle) {
             locationsToggle.addEventListener('click', () => {

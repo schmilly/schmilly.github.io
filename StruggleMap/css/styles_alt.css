@@ -1179,3 +1179,34 @@ html[data-theme="light"] .list-count {
         top: 72px;
     }
 }
+
+/* ─── Share panel (detail modal) ─── */
+/* Share sits left of the close button and matches it exactly: both fixed to the close button's desktop size */
+#detail-share, #detail-close {
+    width: 44px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+#detail-share[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+#detail-share .share-icon { display: block; }
+.share-panel {
+    display: grid;
+    gap: 10px;
+    margin: -4px 0 14px;
+    padding: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.share-panel[hidden] { display: none; }
+.share-row { display: grid; gap: 4px; min-width: 0; }
+.share-inline { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.share-inline .share-link { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12px; }
+.share-inline .btn { white-space: nowrap; }
+.share-actions { justify-content: flex-end; }
+.share-count { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-really-muted); }
+.share-panel .share-text { min-height: 130px; font-size: 13px; line-height: 1.4; }
