@@ -262,8 +262,16 @@
     const unitOne = () => (state.mode === 'entries' ? 'entry' : 'dispute');
 
     function barList(el, opts) {
-        const { title, sub, rows, total, valueOf, valueLabel, colorOf, tipExtra, empty, linkOf } = opts;
-        const sorted = rows.slice().sort((a, b) => valueOf(b) - valueOf(a) || a.name.localeCompare(b.name));
+        const { title, sub, rows, total, valueOf, valueLabel, colorOf, tipExtra, empty, linkOf, order } = opts;
+        const sorted = rows.slice().sort(order
+            ? (a, b) => order.indexOf(a.name) - order.indexOf(b.name)
+            : (a, b) => valueOf(b) - valueOf(a) || a.name.localeCompare(b.name));
+        const rowTip = (r, href) => {
+            const v = valueOf(r);
+            const why = !href && opts.dim && F[opts.dim] ? `<br><span class="tip-muted">The map can only filter by one of these ${noLinkReason[opts.dim]} at a time, so this one isn't linked while the ${F_NAMES[opts.dim].toLowerCase()} filter is on.</span>` : '';
+            return `<strong>${esc(r.label || r.name)}</strong>${valueLabel(v)}${total ? ` <span class="tip-muted">(${pct(v, total)}% of ${fmt(total)})</span>` : ''}${tipExtra ? tipExtra(r) : ''}${href ? '<br><span class="tip-muted">Click to see these on the map</span>' : why}`;
+        };
+        if (pieCharts.has(el.id)) { pieChart(el, opts, sorted, rowTip); return; }
         const max = Math.max(1, ...sorted.map(valueOf));
         const expanded = el.dataset.expanded === '1';
         const shown = expanded ? sorted : sorted.slice(0, LIST_LIMIT);
@@ -272,8 +280,7 @@
             const share = total ? `<span class="pct">${pct(v, total)}%</span>` : '';
             const style = colorOf ? ` style="background:${colorOf(r)}"` : '';
             const href = linkOf ? linkOf(r) : null;
-            const why = !href && opts.dim && F[opts.dim] ? `<br><span class="tip-muted">The map can only filter by one of these ${noLinkReason[opts.dim]} at a time, so this one isn't linked while the ${F_NAMES[opts.dim].toLowerCase()} filter is on.</span>` : '';
-            const tipHtml = `<strong>${esc(r.label || r.name)}</strong>${valueLabel(v)}${total ? ` <span class="tip-muted">(${pct(v, total)}% of ${fmt(total)})</span>` : ''}${tipExtra ? tipExtra(r) : ''}${href ? '<br><span class="tip-muted">Click to see these on the map</span>' : why}`;
+            const tipHtml = rowTip(r, href);
             const open = href ? `<li><a class="bar-row is-link" href="${esc(href)}"${tipAttr(tipHtml).replace(' tabindex="0"', '')}>` : `<li class="bar-row"${tipAttr(tipHtml)}>`;
             return `${open}
                 <span class="bar-name">${colorOf ? `<span class="swatch"${style}></span>` : ''}${esc(r.label || r.name)}</span>
@@ -283,11 +290,104 @@
         }).join('');
         const more = sorted.length > LIST_LIMIT
             ? `<button type="button" class="show-more">${expanded ? 'Show top ' + LIST_LIMIT : 'Show all ' + sorted.length}</button>` : '';
-        el.innerHTML = `<h3>${esc(title)}</h3><p class="chart-sub">${sub}</p>` +
+        el.innerHTML = chartHead(el.id, title) + `<p class="chart-sub">${sub}</p>` +
             (sorted.length ? `<ul class="bar-list">${items}</ul>${more}` : `<p class="chart-empty">${empty || 'Nothing in this period.'}</p>`);
         const btn = el.querySelector('.show-more');
         if (btn) btn.addEventListener('click', () => { el.dataset.expanded = expanded ? '0' : '1'; barList(el, opts); });
     }
+
+    // ─── Pie charts ───
+    // Any breakdown can be shown as a pie instead of bars. A pie shows at most
+    // PIE_SLICES groups, largest first, and folds the rest into "All others", because
+    // more slices than the 8 palette colours can't be told apart. The legend beside
+    // it gives every slice's name, figure and share, so colour never carries the
+    // meaning alone. Shares are of everything counted in that chart, which can be
+    // more than the total when a dispute counts under several groups.
+    const PIE_SLICES = 10;
+    const PIE_CHARTS = ['by-union', 'by-state', 'by-industry', 'by-type', 'workers-size', 'workers-union', 'workers-industry', 'workers-state'];
+    const pieCharts = new Set();
+
+    function chartHead(id, title) {
+        if (!PIE_CHARTS.includes(id)) return `<h3>${esc(title)}</h3>`;
+        const pie = pieCharts.has(id);
+        return `<div class="chart-head"><h3>${esc(title)}</h3>
+            <div class="seg seg-sm" role="group" aria-label="Chart style for ${esc(title)}">
+                <button type="button" data-style-for="${id}" data-style="bars" aria-pressed="${!pie}">Bars</button>
+                <button type="button" data-style-for="${id}" data-style="pie" aria-pressed="${pie}">Pie</button>
+            </div></div>`;
+    }
+
+    function slicePath(cx, cy, r, a0, a1) {
+        if (a1 - a0 >= Math.PI * 2 - 1e-6) {
+            return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`;
+        }
+        const x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0);
+        const x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1);
+        return `M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+    }
+
+    function pieChart(el, opts, sorted, rowTip) {
+        const { title, sub, valueOf, valueLabel, linkOf, empty } = opts;
+        const rows = sorted.filter(r => valueOf(r) > 0);
+        let slices = rows;
+        if (rows.length > PIE_SLICES + 1) {
+            const rest = rows.slice(PIE_SLICES);
+            const other = { name: '__other__', label: `All others (${rest.length})`, count: 0, workers: 0, withWorkers: 0, rest };
+            rest.forEach(r => { other.count += r.count; other.workers += r.workers; other.withWorkers += r.withWorkers; });
+            slices = rows.slice(0, PIE_SLICES).concat(other);
+        }
+        const sum = slices.reduce((a, r) => a + valueOf(r), 0);
+        const head = chartHead(el.id, title) + `<p class="chart-sub">${sub}${sum && opts.total && sum !== opts.total ? ` Pie shares are of all ${fmt(sum)} counted here.` : ''}</p>`;
+        if (!sum) { el.innerHTML = head + `<p class="chart-empty">${empty || 'Nothing in this period.'}</p>`; return; }
+
+        let a = 0;
+        const paths = [], legend = [];
+        slices.forEach((r, i) => {
+            const v = valueOf(r);
+            const isOther = r.name === '__other__';
+            const color = isOther ? 'var(--pie-other)' : `var(--pie-${i + 1})`;
+            const href = !isOther && linkOf ? linkOf(r) : null;
+            const share = Math.round((v / sum) * 1000) / 10;
+            const tip = isOther
+                ? `<strong>${esc(r.label)}</strong>${valueLabel(v)} <span class="tip-muted">(${share}%)</span><br><span class="tip-muted">${esc(r.rest.slice(0, 8).map(x => x.label || x.name).join(', '))}${r.rest.length > 8 ? '…' : ''}</span>`
+                : rowTip(r, href).replace(/\(\d+% of [\d,]+\)/, `(${share}% of ${fmt(sum)})`);
+            const a1 = a + (v / sum) * Math.PI * 2;
+            const path = `<path d="${slicePath(100, 100, 92, a, a1)}" fill="${color}" class="pie-slice"></path>`;
+            paths.push(href ? `<a href="${esc(href)}"${tipAttr(tip).replace(' tabindex="0"', '')}>${path}</a>` : `<g${tipAttr(tip)}>${path}</g>`);
+            const name = `<span class="swatch" style="background:${color}"></span><span class="legend-name">${esc(r.label || r.name)}</span>`;
+            const val = `<span class="legend-val">${fmt(v)}<span class="pct">${share}%</span></span>`;
+            legend.push(href
+                ? `<li><a class="legend-row is-link" href="${esc(href)}"${tipAttr(tip).replace(' tabindex="0"', '')}>${name}${val}</a></li>`
+                : `<li class="legend-row"${tipAttr(tip)}>${name}${val}</li>`);
+            a = a1;
+        });
+        el.innerHTML = head + `<div class="pie-wrap">
+            <svg class="pie" viewBox="0 0 200 200" role="img" aria-label="${esc(title)} pie chart">${paths.join('')}</svg>
+            <ul class="pie-legend">${legend.join('')}</ul></div>`;
+    }
+
+    // Per-chart Bars / Pie buttons
+    document.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-style-for]');
+        if (!b) return;
+        const id = b.getAttribute('data-style-for');
+        if (b.dataset.style === 'pie') pieCharts.add(id); else pieCharts.delete(id);
+        syncAllStyle();
+        render();
+    });
+    // "All charts" Bars / Pie in the controls card
+    function syncAllStyle() {
+        const allPie = PIE_CHARTS.every(id => pieCharts.has(id));
+        const noPie = pieCharts.size === 0;
+        document.querySelectorAll('[data-all-style]').forEach(x => x.setAttribute('aria-pressed',
+            String(x.dataset.allStyle === 'pie' ? allPie : noPie)));
+    }
+    document.querySelectorAll('[data-all-style]').forEach(x => x.addEventListener('click', () => {
+        pieCharts.clear();
+        if (x.dataset.allStyle === 'pie') PIE_CHARTS.forEach(id => pieCharts.add(id));
+        syncAllStyle();
+        render();
+    }));
 
     function tiles(records, picked) {
         const [from, to] = rangeBounds();
@@ -379,13 +479,9 @@
         barList(sizeEl, {
             title: `${state.mode === 'disputes' ? 'Disputes' : 'Entries'} by number of workers`,
             sub: `Worker numbers are only reported for ${fmt(withW.length)} of ${fmt(total)} ${word} (${pct(withW.length, total)}%).`,
-            rows: bands.filter(b => b.count), total, valueOf: r => r.count, valueLabel: countLabel,
+            rows: bands.filter(b => b.count), total, valueOf: r => r.count, valueLabel: countLabel, order: bands.map(b => b.name),
             tipExtra: r => (r.withWorkers ? `<br>${fmt(r.workers)} workers in total` : '')
         });
-        // keep size bands in size order rather than by value
-        const order = bands.map(b => b.name);
-        const list = sizeEl.querySelector('.bar-list');
-        if (list) [...list.children].sort((a, b) => order.indexOf(a.querySelector('.bar-name').textContent) - order.indexOf(b.querySelector('.bar-name').textContent)).forEach(li => list.appendChild(li));
 
         const wSub = state.mode === 'disputes'
             ? 'Sum of the largest worker figure reported for each dispute. Disputes without a figure are left out.'
@@ -578,6 +674,10 @@
             from.value = state.from; to.value = state.to;
         }
         F_KEYS.forEach(k => { const v = p.get(k); if (v) F[k] = k === 'state' ? v.toUpperCase() : v; });
+        const pie = p.get('pie');
+        if (pie === 'all') PIE_CHARTS.forEach(id => pieCharts.add(id));
+        else if (pie) pie.split(',').forEach(x => { const id = PIE_CHARTS.includes(x) ? x : 'by-' + x; if (PIE_CHARTS.includes(id)) pieCharts.add(id); });
+        syncAllStyle();
         if (F.type && !TYPE_LABELS[F.type]) F.type = null;
         // reflect in the controls
         document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
@@ -593,6 +693,7 @@
         if (state.mode === 'entries') p.set('count', 'entries');
         if (state.range === '90' || state.range === 'year') p.set('period', state.range);
         if (state.range === 'custom') { p.set('from', state.from || ''); if (state.to) p.set('to', state.to); }
+        if (pieCharts.size) p.set('pie', pieCharts.size === PIE_CHARTS.length ? 'all' : PIE_CHARTS.filter(id => pieCharts.has(id)).map(id => id.replace(/^by-/, '')).join(','));
         const q = p.toString();
         const url = window.location.pathname + (q ? '?' + q : '') + window.location.hash;
         if (url !== window.location.pathname + window.location.search + window.location.hash) {

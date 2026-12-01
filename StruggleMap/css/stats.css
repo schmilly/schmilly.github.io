@@ -300,3 +300,47 @@ a.stat-tile:hover, a.stat-tile:focus-visible { border-color: var(--accent); back
     padding: 7px 10px;
     font: 13px var(--font-sans);
 }
+
+/* ─── Pie charts ───
+   Slice colours: the 8-colour categorical palette from the dataviz reference
+   (checked for colour-blind separation), dark steps for the dark themes and
+   light steps for the light theme. "Other" is grey. */
+:root {
+    --pie-1: #338ced; --pie-2: #e76624; --pie-3: #00a888; --pie-4: #d28e05;
+    --pie-5: #e24d8b; --pie-6: #0aac23; --pie-7: #9887ef; --pie-8: #eb6263;
+    /* slices 9–15: extra hues, less distinct than the first 8; the legend names every slice */
+    --pie-9: #b5763c; --pie-10: #17becf; --pie-11: #bcbd22; --pie-12: #c77dff;
+    --pie-13: #ff9f7f; --pie-14: #2f8f8f; --pie-15: #c2185b;
+    --pie-other: #8b949e;
+}
+html[data-theme="light"] {
+    --pie-1: #257de0; --pie-2: #f47230; --pie-3: #00b894; --pie-4: #f2a600;
+    --pie-5: #ee7fac; --pie-6: #008a17; --pie-7: #6a4ce2; --pie-8: #ec4647;
+    --pie-9: #9c5f2a; --pie-10: #0fa3b1; --pie-11: #9a9b1a; --pie-12: #b05ce6;
+    --pie-13: #ff8a65; --pie-14: #1f7a7a; --pie-15: #ad1457;
+    --pie-other: #9aa0a6;
+}
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.seg-sm button { padding: 3px 9px; font-size: 11px; }
+.pie-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pie { width: 180px; height: 180px; flex: 0 0 auto; overflow: visible; }
+.pie-slice { stroke: var(--bg-panel); stroke-width: 2; stroke-linejoin: round; transition: opacity 0.15s; }
+.pie a, .pie g { cursor: default; outline: none; }
+.pie a { cursor: pointer; }
+.pie:hover .pie-slice { opacity: 0.55; }
+.pie a:hover .pie-slice, .pie g:hover .pie-slice,
+.pie a:focus-visible .pie-slice, .pie g:focus-visible .pie-slice { opacity: 1; }
+.pie-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 200px; min-width: 0; }
+.pie-legend > li { list-style: none; }
+.legend-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 4px; margin: 0 -4px; border-radius: 6px;
+    font-size: 12.5px; color: var(--text-secondary);
+}
+.legend-row:hover, .legend-row:focus-visible { background: var(--bg-active); outline: none; }
+.page-wrap a.legend-row, .page-wrap a.legend-row:hover { text-decoration: none; color: var(--text-secondary); }
+a.legend-row:hover .legend-name { color: var(--text-primary); text-decoration: underline; }
+.legend-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend-val { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
+.legend-val .pct { color: var(--text-really-muted); margin-left: 5px; }
+.legend-row .swatch { flex: 0 0 auto; margin-right: 2px; }
