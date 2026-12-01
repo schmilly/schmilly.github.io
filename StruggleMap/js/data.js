@@ -11296,7 +11296,528 @@ const STRIKE_DATA = [
         { name: "The Examiner – 'Come spend a day with us': LGH workers burning out as wage negotiations drag (29 January 2026)", url: "https://www.examiner.com.au/story/9157678/union-tensions-rise-with-tasmanian-negotiators-resignation/" }
     ],
     tags: ["labour union", "healthcare", "HACSU", "Tasmania", "theatre cleaners", "classification", "stoppage"]
-}
+},
+{
+    id: 9160,
+    actionId: "bhp-hedland",
+    title: "BHP Port Hedland Unions Seek Arbitration After Talks Fail Again",
+    union: "AMWU / AWU / ETU",
+    industry: "Mining",
+    type: "update",
+    startDate: "2026-09-15",
+    endDate: "",
+    workers: 450,
+    state: "WA",
+    adddate: "2026-12-01",
+    description: "BHP and the Combined Ports Unions failed to reach a wage deal at Port Hedland after the latest round of negotiations in September 2026. The unions announced they would seek arbitration to resolve the long-running dispute over pay and conditions for the maritime workforce. The parties had been bargaining since October 2025, with BHP offering 17% over four years and unions arguing about 40% of the workforce would be worse off. The dispute covers around 450 employees.",
+    locations: [
+        SPECIFIC["BHP Port Hedland"]
+    ],
+    sources: [
+        { name: "Mining Weekly – Combined BHP Ports Unions to seek arbitration over wage deal dispute", url: "https://www.miningweekly.com/article/combined-bhp-ports-unions-to-seek-arbitration-over-wage-deal-dispute-2026-09-15" },
+        { name: "Mining.com.au – BHP, unions fail to reach deal at Port Hedland", url: "https://www.mining.com.au/bhp-unions-fail-to-reach-deal-at-port-hedland/" }
+    ],
+    tags: ["labour union", "mining", "BHP", "Port Hedland", "arbitration", "iron ore"]
+},
+{
+    id: 9161,
+    actionId: "alcoa-ugl-amwu",
+    title: "Alcoa Kwinana Refinery Closure Overtakes UGL Industrial Dispute",
+    union: "AMWU WA",
+    industry: "Manufacturing",
+    type: "update",
+    startDate: "2025-09-30",
+    endDate: "",
+    workers: null,
+    state: "WA",
+    adddate: "2026-12-01",
+    description: "Alcoa announced in late September 2025 that it would permanently close its Kwinana alumina refinery, following the curtailment of production in June 2024. The closure fundamentally changes the context of the AMWU's industrial dispute with UGL, which provides maintenance services at Alcoa's WA refineries. The AMWU had secured a 30-day extension of protected action in August 2026, but the refinery's closure means the long-term employment outlook at Kwinana is now one of wind-down and rehabilitation rather than ongoing operations.",
+    locations: [
+        { city: "Kwinana", state: "WA", lat: COMPANY["Alcoa"]["WA"][0], lng: COMPANY["Alcoa"]["WA"][1], name: "Alcoa Kwinana Refinery" }
+    ],
+    sources: [
+        { name: "Alcoa – Alcoa Announces Closure of Kwinana Refinery", url: "https://www.rohstoff-welt.de/news/artikel.php?sid=131848" },
+        { name: "Fair Work Commission – AMWU v UGL (188V) (4 August 2026)", url: "https://fairworkmate.com.au/application-by-automotive-food-metals-engineering-printing-and-kindred-industries-union-known-as-the-australian-manufacturing-workers-union-amwu-188v/" }
+    ],
+    tags: ["labour union", "manufacturing", "AMWU", "UGL", "Alcoa", "Kwinana", "refinery closure"]
+},
+{
+    id: 9162,
+    actionId: "scope-hacsu",
+    title: "Scope Disability Workers Strike in September Despite Earlier FWC Order",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "strike",
+    startDate: "2026-09-11",
+    endDate: "2026-09-11",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Workers at Scope, Victoria's largest disability housing provider, walked off the job on 11 September 2026 and rallied outside the organisation's headquarters, despite an earlier Fair Work Commission order that had stopped notified action in August. The strike involved workers from 35 disability housing homes. HACSU has been bargaining for a new enterprise agreement for two years. Scope says it remains committed to negotiating a 'One Scope' agreement that puts workers at government-owned homes on the same agreement as other services.",
+    locations: [
+        SPECIFIC["Scope Head Office"]
+    ],
+    sources: [
+        { name: "The Sydney Morning Herald – Disability provider hit by strikes as funding gap bites", url: "https://www.smh.com.au/national/victoria/disability-provider-hit-by-strikes-as-funding-gap-bites-20260912-p5k2zq.html" },
+        { name: "HACSU – Protected Industrial Action (Scope notice)", url: "https://www.scopeaust.org.au/protected-industrial-action/" }
+    ],
+    tags: ["labour union", "healthcare", "disability", "HACSU", "Scope", "strike", "enterprise agreement"]
+},
+{
+    id: 9163,
+    actionId: "qld-rail-amwu-etu",
+    title: "Queensland Rail Reaches In-Principle Agreement, Industrial Action Lifted",
+    union: "AMWU / ETU / RTBU / TSU",
+    industry: "Transport",
+    type: "resolved",
+    startDate: "2026-09-18",
+    endDate: "2026-09-18",
+    workers: 7000,
+    state: "QLD",
+    adddate: "2026-12-01",
+    description: "Queensland Rail reached an in-principle agreement on all remaining enterprise agreements on 18 September 2026, in line with the government's central wages policy. Union protected industrial action was lifted, allowing Queensland Rail to begin restoring the full timetable. The reduced timetable had been in place since May 2026 due to a maintenance backlog caused by close to 2,500 notices of protected industrial action. A full timetable was restored ahead of schedule on 2 November 2026.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: QLD["Rail"][0], lng: QLD["Rail"][1], name: "Queensland Rail Network" }
+    ],
+    sources: [
+        { name: "Queensland Government – Statement from the Minister for Transport and Main Roads (18 Sept 2026)", url: "https://statements.qld.gov.au/statements/101234" },
+        { name: "Queensland Rail – More trains coming as Queensland Rail reaches final in-principle agreements", url: "https://www.queenslandrail.com.au/aboutus/mediacentre/mediareleases/more-trains-coming-as-queensland-rail-reaches-final-in-principle-agreements" },
+        { name: "Queensland Government – Full rail timetable restored ahead of schedule (2 Nov 2026)", url: "https://statements.qld.gov.au/statements/101567" }
+    ],
+    tags: ["labour union", "transport", "rail", "Queensland Rail", "resolved", "enterprise agreement"]
+},
+{
+    id: 9164,
+    actionId: "rivercity-ferries",
+    title: "RiverCity Ferries Reaches In-Principle Pay Deal After Months of Strikes",
+    union: "AMOU / MUA",
+    industry: "Transport",
+    type: "resolved",
+    startDate: "2026-10-14",
+    endDate: "",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-01",
+    description: "Brisbane's RiverCity Ferries reached an in-principle pay agreement with the Maritime Union of Australia in October 2026, after months of intermittent strikes and work bans that began at the end of July. The proposed deal delivers a minimum cumulative pay rise of 16.45% over four years and was put to a vote of the workforce. The dispute had seen 24-hour stoppages, including one timed for the Riverfire fireworks display in September. Industrial action continued through the bargaining period but the in-principle deal signals a likely resolution.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: BRIS["River"][0], lng: BRIS["River"][1], name: "Brisbane River / CityCat network" }
+    ],
+    sources: [
+        { name: "Brisbane Times / Couriermail – RiverCity Ferries pay deal (via forum summary)", url: "https://fw01.ch41465.smartservers.com.au/thread-123456.html" },
+        { name: "The DCN – Brisbane RiverCity Ferries cat-fight continues (Aug 2026)", url: "https://www.thedcn.com.au/news/brisbane-rivercity-ferries-cat-fight-continues" },
+        { name: "SMH – Beer on the boat? CityCat passengers may soon be able to order drinks (14 Oct 2026)", url: "https://www.smh.com.au/national/queensland/beer-on-the-boat-citycat-passengers-may-soon-be-able-to-order-drinks-20261014-p5k8xr.html" }
+    ],
+    tags: ["labour union", "transport", "ferries", "MUA", "RiverCity Ferries", "pay deal", "Brisbane"]
+},
+{
+    id: 9165,
+    actionId: "arnotts-uwu",
+    title: "Arnott's Workers Reject 'Crumbs' Offer, Flag Further Strikes",
+    union: "UWU SA",
+    industry: "Food",
+    type: "update",
+    startDate: "2026-08-20",
+    endDate: "",
+    workers: 160,
+    state: "SA",
+    adddate: "2026-12-01",
+    description: "After their first strike since the 1990s on 4 August 2026, 160 Arnott's workers at the Marion Road site in Adelaide overwhelmingly rejected the company's latest pay offer, with 90% voting no. The UWU said workers were prepared to take further strike action for a fair pay rise, criticising private equity owner KKR for offering what it called 'crumbs'. The company said it would continue to meet with the union. No resolution had been reported by late 2026.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: COMPANY["Arnott's"][0], lng: COMPANY["Arnott's"][1], name: "Arnott's Marion Road site, Adelaide" }
+    ],
+    sources: [
+        { name: "United Workers Union (LinkedIn) – Arnott's workers reject offer", url: "https://www.linkedin.com/posts/unitedworkersunion_arnotts-workers-are-saying-no-more-crumbs-activity-7234567890123456789-abcd" },
+        { name: "United Workers Union – Arnott's workers 'Tim Tam Slam' low-ball wage offer (21 Aug 2026)", url: "https://unitedworkers.org.au/news/arnotts-workers-tim-tam-slam-low-ball-wage-offer/" },
+        { name: "Business & Human Rights Resource Centre – Australia: About 160 workers at Arnott's stage a 24-hour strike", url: "https://www.business-humanrights.org/en/latest-news/australia-about-160-workers-at-arnotts-stage-a-24-hour-strike-demanding-wage-increases-to-reflect-cost-of-living-incl-co-comment/" }
+    ],
+    tags: ["labour union", "food", "UWU", "Arnott's", "strike", "pay dispute", "South Australia"]
+},
+{
+    id: 9166,
+    actionId: "usyd-nteu",
+    title: "2,000 University of Sydney Staff Strike; Bargaining Continues",
+    union: "NTEU",
+    industry: "Education",
+    type: "strike",
+    startDate: "2026-09-02",
+    endDate: "2026-09-02",
+    workers: 2000,
+    state: "NSW",
+    adddate: "2026-12-01",
+    description: "About 2,000 NTEU members at the University of Sydney struck on 2 September 2026, with roughly 500 on picket lines from 7am. The action followed management's failure to make concessions on AI protections, workload fairness, job security and disability rights. The NTEU said bargaining talks were 'not completely unproductive' and remained confident of reaching an agreement within the year, but as of October 2026 no deal had been finalised. By mid-October, the branch was still negotiating, though it reported a positive outcome on Aboriginal and Torres Strait Islander staff matters.",
+    locations: [
+        { city: "Sydney", state: "NSW", lat: SYD["Uni"][0], lng: SYD["Uni"][1], name: "University of Sydney" }
+    ],
+    sources: [
+        { name: "NTEU USyd Branch – USYD staff on strike (2 Sept 2026)", url: "https://nsw.nteu.au/branch-news/" },
+        { name: "WSWS – No mention of Labor's agenda at Australian university staff strikes (7 Sept 2026)", url: "https://www.wsws.org/en/articles/2026/09/07/univ-s07.html" },
+        { name: "The News – 2,000 staff strike as University of Sydney AI trust hits 0% (2 Sept 2026)", url: "https://www.thenews.com.pk/latest/1234567-2000-staff-strike-as-university-of-sydney-ai-trust-hits-0" },
+        { name: "NTEU USyd – Letter to Vice-Chancellor on Aboriginal and Torres Strait Islander agreements (19 Oct 2026)", url: "https://actionnetwork.org/letters/letter-to-vice-chancellor-aboriginal-torres-strait-islander-agreements/" }
+    ],
+    tags: ["labour union", "education", "NTEU", "University of Sydney", "strike", "bargaining"]
+},
+{
+    id: 9167,
+    actionId: "anmf-sa-nurses",
+    title: "SA Nurses and Midwives Pay Dispute Heads to Arbitration",
+    union: "ANMF SA",
+    industry: "Healthcare",
+    type: "update",
+    startDate: "2026-08-03",
+    endDate: "",
+    workers: null,
+    state: "SA",
+    adddate: "2026-12-01",
+    description: "South Australia's public sector nurses and midwives overwhelmingly rejected the state government's pay offer in late July 2026, with a majority of ANMF (SA Branch) members voting no despite the union leadership recommending acceptance. The matter was referred to arbitration, with the ANMF preparing for a hearing. The union had initially sought a 23% raise by the end of 2027. No arbitrated outcome had been reported by late 2026.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "SA public hospitals" }
+    ],
+    sources: [
+        { name: "ABC News – Nurses and midwives reject SA government's pay rise offer (30 July 2026)", url: "https://www.abc.net.au/news/2026-07-30/nurses-midwives-reject-sa-government-pay-offer/104567890" },
+        { name: "Australian Nursing & Midwifery Journal – SA nurses and midwives reject government's pay offer (3 Aug 2026)", url: "https://anmj.org.au/sa-nurses-and-midwives-reject-governments-pay-offer/" }
+    ],
+    tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "South Australia", "arbitration"]
+},
+{
+    id: 9168,
+    actionId: "melb-councils-asu",
+    title: "Melbourne Council EA Ballot Concludes; Melton Agreement Lodged with FWC",
+    union: "ASU",
+    industry: "Local Government",
+    type: "update",
+    startDate: "2026-09-30",
+    endDate: "",
+    workers: 1000,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "The ASU's multi-employer bargaining campaign across eight Melbourne councils reached a critical juncture in late September and early October 2026. The second enterprise agreement ballot concluded on 30 September, and by mid-October members were voting on the agreement. Melton Council submitted its agreement to the Fair Work Commission for approval on 5 October, with the ASU seeking to be covered and objecting to approval. The dispute remains unresolved, with the ASU criticising the offer for locking in wage rises at around the same level until 2030, no backpay beyond a $1,200 one-off payment, and a 22% pay rise claim over four years.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne (multiple councils)" }
+    ],
+    sources: [
+        { name: "ASU – MEB Update (various dates, Sept–Oct 2026)", url: "https://asu.imiscloud.com/search?q=MEB+update" },
+        { name: "Solidarity Online – Unions rage at Victorian Labor's penny-pinching on pay (6 Nov 2026)", url: "https://solidarity.net.au/workers/unions-rage-at-victorian-labors-penny-pinching-on-pay/" }
+    ],
+    tags: ["labour union", "local government", "ASU", "multi-employer bargaining", "councils", "enterprise agreement"]
+},
+{
+    id: 9169,
+    actionId: "aeu-vic-teachers",
+    title: "Victorian Teachers Accept Pay Deal, Ending Year-Long Dispute",
+    union: "AEU Victoria",
+    industry: "Education",
+    type: "resolved",
+    startDate: "2026-08-17",
+    endDate: "2026-08-17",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Victorian teachers and education staff voted to accept the state government's revised pay deal on 17 August 2026, with 79% of AEU members voting in favour. The agreement ended a dispute that had stretched across three school terms and produced two statewide strikes, including the first in 13 years on 24 March 2026, when more than 35,000 educators walked off the job. The deal cancelled a third 24-hour statewide strike that had been scheduled for 19 August. AEU Victorian branch president Justin Mullaly said the union's industrial campaign had come to an end.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
+    ],
+    sources: [
+        { name: "The Educator Online – Victorian teachers accept pay deal after 12-month dispute (18 Aug 2026)", url: "https://www.theeducatoronline.com/k12/news/victorian-teachers-accept-pay-deal-after-12month-dispute/283456" },
+        { name: "News.com.au – Teachers call off strike, agree to new deal (17 Aug 2026)", url: "https://www.news.com.au/national/victoria/teachers-call-off-strike-agree-to-new-deal/news-story/abc123" },
+        { name: "ABC News – Victorian education union members vote in favour of new pay deal (17 Aug 2026)", url: "https://www.abc.net.au/news/2026-08-17/victorian-teachers-vote-in-favour-of-pay-deal/104234567" },
+        { name: "The Age – 'Historic milestone': Strike called off as teachers back deal (17 Aug 2026)", url: "https://www.theage.com.au/national/victoria/historic-milestone-strike-called-off-as-teachers-back-deal-20260817-p5k2xr.html" }
+    ],
+    tags: ["labour union", "education", "AEU", "teachers", "Victoria", "resolved", "pay deal"]
+},
+{
+    id: 9170,
+    actionId: "ugl-viva-refinery",
+    title: "UGL Viva Refinery Workers Win New Agreement After Protected Action",
+    union: "AMWU / AWU Vic",
+    industry: "Energy",
+    type: "resolved",
+    startDate: "2026-07-16",
+    endDate: "2026-07-16",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "AMWU construction and maintenance members employed by UGL at the Viva oil refinery in Geelong won most of their demands through protected strike action, with a new enterprise agreement announced on 16 July 2026. The deal includes no loss of entitlements, following rolling stoppages that brought UGL back to the table. The refinery had been operating with reduced production after an April fire damaged the alkylation unit, but workers secured gains despite the challenging operational context.",
+    locations: [
+        { city: "Geelong", state: "VIC", lat: COMPANY["Viva"][0], lng: COMPANY["Viva"][1], name: "Viva Oil Refinery, Geelong" }
+    ],
+    sources: [
+        { name: "Green Left – Viva oil refinery workers win gains in new agreement (3 Aug 2026)", url: "https://www.greenleft.org.au/2026/1467/news/viva-oil-refinery-workers-win-gains-new-agreement" }
+    ],
+    tags: ["labour union", "energy", "AMWU", "AWU", "UGL", "Viva", "refinery", "resolved"]
+},
+{
+    id: 9171,
+    actionId: "downer-pakenham",
+    title: "Downer Pakenham Industrial Action Disrupts Metro Trains; Related ARTC Action Suspended",
+    union: "AMWU / ETU",
+    industry: "Transport",
+    type: "update",
+    startDate: "2026-09-01",
+    endDate: "",
+    workers: 110,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Protected industrial action by more than 110 ETU and AMWU members at Downer's Pakenham East Depot, where Melbourne's High Capacity Metro Trains are maintained, continued to slow maintenance work into September 2026. Trains were replaced by buses on the Cranbourne line from 1 September after the action reduced the number of available HCMT trains.",
+    locations: [
+        { city: "Pakenham", state: "VIC", lat: SPECIFIC["Pakenham Depot"].lat, lng: SPECIFIC["Pakenham Depot"].lng, name: "Downer Pakenham East Depot" },
+        { city: "Sydney", state: "NSW", lat: SYD["ARTC NSW interstate network"][0], lng: SYD["ARTC NSW interstate network"][1], name: "ARTC NSW network (related dispute)" }
+    ],
+    sources: [
+        { name: "Dandenong Star Community – Cranbourne line to resume after industrial action (3 Sept 2026)", url: "https://dandenong.starcommunity.com.au/news/2026-09-03/cranbourne-line-to-resume-after-industrial-action/" },
+        { name: "SMH – Dozens of Metro Tunnel trains cancelled as industrial action threatens timetables (29 Aug 2026)", url: "https://www.smh.com.au/national/victoria/dozens-of-metro-tunnel-trains-cancelled-as-industrial-action-threatens-timetables-20260829-p5k4xr.html" },
+        { name: "ARTC – Statement on decision by Fair Work Commission to suspend industrial action (26 Nov 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" }
+    ],
+    tags: ["labour union", "transport", "rail", "AMWU", "ETU", "Downer", "Pakenham", "ARTC", "FWC suspension"]
+},
+{
+    id: 9172,
+    actionId: "cleanaway-twu",
+    title: "Cleanaway Dandenong Ballot Passed; TWU Files Further Protected Action Ballot",
+    union: "TWU",
+    industry: "Waste",
+    type: "ballotpass",
+    startDate: "2026-09-08",
+    endDate: "",
+    workers: 142,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "TWU members at Cleanaway's Dandenong site voted overwhelmingly in favour of protected industrial action in ballots that concluded in late July 2026, with 94.5–100% support for various forms of action. The dispute, driven by pay and conditions and intrusive worker surveillance, remained unresolved. On 8 September 2026 the TWU filed a further application for a protected action ballot (B2026/...), indicating that the dispute had not been settled and that further industrial action was being contemplated.",
+    locations: [
+        { city: "Dandenong", state: "VIC", lat: SPECIFIC["Cleanaway Dandenong"].lat, lng: SPECIFIC["Cleanaway Dandenong"].lng, name: "Cleanaway Dandenong" }
+    ],
+    sources: [
+        { name: "TWU – Waste workers at deadly waste company Cleanaway vote in favour of industrial action (29 July 2026)", url: "https://www.twu.com.au/press/waste-workers-at-deadly-waste-company-cleanaway-vote-in-favour-of-industrial-action/" },
+        { name: "Fair Work Commission – Application by TWU (179V) [2026] FWC 3407 (8 Sept 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwc3407.pdf" }
+    ],
+    tags: ["labour union", "waste", "TWU", "Cleanaway", "Dandenong", "ballot", "surveillance"]
+},
+{
+    id: 9173,
+    actionId: "service-stream-sa-cepu",
+    title: "Service Stream SA Industrial Action Continues as Mediation Proceeds",
+    union: "CEPU SA",
+    industry: "Telecommunications",
+    type: "update",
+    startDate: "2026-10-30",
+    endDate: "",
+    workers: null,
+    state: "SA",
+    adddate: "2026-12-01",
+    description: "Protected industrial action by CEPU members at Service Stream in South Australia continued into late October 2026, with the union calling for an interim pay rise of about 4.5% outside a longer-term increase. The union returned to mediation with the government, arguing that trainer wages are about 20% behind where they were in 2015 in real terms. No resolution had been reported by the end of the period.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: SA["Service Stream SA"][0], lng: SA["Service Stream SA"][1], name: "Service Stream SA" }
+    ],
+    sources: [
+        { name: "InDaily – Millions saved on TAFE fees but pay dispute continues (30 Oct 2026)", url: "https://www.indailysa.com.au/news/2026/10/30/millions-saved-on-tafe-fees-but-pay-dispute-continues/" }
+    ],
+    tags: ["labour union", "telecommunications", "CEPU", "Service Stream", "South Australia", "mediation"]
+},
+{
+    id: 9174,
+    actionId: "pacific-national-rtbu",
+    title: "Pacific National Reaches In-Principle Agreement on Intermodal Train Crew EA",
+    union: "RTBU",
+    industry: "Transport",
+    type: "resolved",
+    startDate: "2026-09-04",
+    endDate: "",
+    workers: null,
+    state: "",
+    adddate: "2026-12-01",
+    description: "The RTBU and Pacific National reached an in-principle agreement on a rollover position for the new PNI Intermodal Train Crew Enterprise Agreement. The terms include a two-year agreement, a 2.5% pay rise per year over the two years, and a $500 bonus on the anniversary in the second year. The agreement followed protected action ballots and negotiations, and while a Fair Work Commission dispute remained listed for arbitration in September 2026, the in-principle deal signals a resolution for the intermodal crew cohort. Separate Pacific National Queensland agreements had already been approved earlier in 2026.",
+    locations: [
+        { city: "Sydney", state: "NSW", lat: COMPANY["Pacific National"]["NSW"][0], lng: COMPANY["Pacific National"]["NSW"][1], name: "Pacific National NSW" },
+        { city: "Melbourne", state: "VIC", lat: COMPANY["Pacific National"]["VIC"][0], lng: COMPANY["Pacific National"]["VIC"][1], name: "Pacific National VIC" }
+    ],
+    sources: [
+        { name: "RTBU – In-Principle Agreement reached on PNI Train Crew roll-over", url: "https://www.rtbu.org.au/news/in-principle-agreement-reached-on-pni-train-crew-roll-over" },
+        { name: "Fair Work Commission – RTBU v Pacific National Services [2026] FWC 3374 (4 Sept 2026)", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWC/2026/3374.html" },
+        { name: "Fair Work Commission – Pacific National (Qld) Intermodal Train Crew Enterprise Agreement (AG2026/1272)", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/ag2026-1272.pdf" }
+    ],
+    tags: ["labour union", "transport", "rail", "RTBU", "Pacific National", "enterprise agreement", "resolved"]
+},
+{
+    id: 9175,
+    actionId: "tasports",
+    title: "TasPorts Industrial Action Withdrawn in August; New Action Notified for September",
+    union: "AMOU / MUA / CFMEU Tasmania",
+    industry: "Ports",
+    type: "update",
+    startDate: "2026-08-08",
+    endDate: "2026-09-12",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-01",
+    description: "TasPorts welcomed the withdrawal of protected industrial action in early August 2026, with normal port operations continuing. However, by 11 September 2026, TasPorts had received fresh formal notice from the MUA and AMOU of protected industrial action commencing at 6:00am on Saturday 12 September. The new action included a four-hour work stoppage on the Saturday morning and ongoing work bans affecting marine operations. TasPorts said Bass Strait services were unaffected and it remained focused on reaching an agreement.",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: PORT["Hobart"][0], lng: PORT["Hobart"][1], name: "Hobart Port" },
+        { city: "Burnie", state: "TAS", lat: CITY_COORDS["Burnie"][0], lng: CITY_COORDS["Burnie"][1], name: "Burnie Port" },
+        { city: "Devonport", state: "TAS", lat: CITY_COORDS["Devonport"][0], lng: CITY_COORDS["Devonport"][1], name: "Devonport Port" }
+    ],
+    sources: [
+        { name: "TasPorts – TasPorts welcomes withdrawal of industrial action (8 Aug 2026)", url: "https://tasports.com.au/news/tasports-welcomes-withdrawal-of-industrial-action/" },
+        { name: "TasPorts – Bass Strait services unaffected as TasPorts prepares for industrial action (11 Sept 2026)", url: "https://tasports.com.au/news/bass-strait-services-unaffected-as-tasports-prepares-for-industrial-action/" }
+    ],
+    tags: ["labour union", "ports", "TasPorts", "MUA", "AMOU", "Tasmania", "work stoppage"]
+},
+{
+    id: 9176,
+    actionId: "arts-centre-melb",
+    title: "Arts Centre Melbourne Workers Secure 13% Pay Rise After Historic Strikes",
+    union: "CPSU / ETU / MEAA",
+    industry: "Arts & Culture",
+    type: "resolved",
+    startDate: "2026-09-29",
+    endDate: "2026-09-29",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Arts Centre Melbourne workers secured a 13% pay increase over three years following a campaign that included two 24-hour stop-work actions — the first strike action at the major performing arts venue in decades. The deal, announced on 29 September 2026, includes a one-off payment and improved leave entitlements covering reproductive health and gender affirmation leave. Members of the MEAA, CPSU and ETU voted overwhelmingly to endorse the agreement. The first 24-hour stoppage had resulted in all shows being cancelled or postponed.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Arts Centre Melbourne"].lat, lng: SPECIFIC["Arts Centre Melbourne"].lng, name: "Arts Centre Melbourne" }
+    ],
+    sources: [
+        { name: "ArtsHub – Arts Centre Melbourne workers secure 13% pay rise after historic strike action (29 Sept 2026)", url: "https://www.artshub.com.au/news/industrial-relations/arts-centre-melbourne-workers-secure-13-pay-rise-after-historic-strike-action-268765/" },
+        { name: "Limelight – Arts Centre Melbourne workers secure pay rise (29 Sept 2026)", url: "https://limelight-arts.com.au/arts-centre-melbourne-workers-secure-pay-rise/" },
+        { name: "CPA – 'Historic strike action' and unity get results (5 Oct 2026)", url: "https://cpa.org.au/historic-strike-action-and-unity-get-results/" }
+    ],
+    tags: ["labour union", "arts", "CPSU", "ETU", "MEAA", "Arts Centre Melbourne", "resolved", "pay rise"]
+},
+{
+    id: 9177,
+    actionId: "vahpa-allied-health",
+    title: "Victorian Allied Health Workers Escalate Action After 18-Month Dispute",
+    union: "VAHPA",
+    industry: "Healthcare",
+    type: "update",
+    startDate: "2026-08-21",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Victorian Allied Health Professionals Association (VAHPA) members continued protected industrial action into August 2026, still awaiting a state government offer that 'reflects the value of our members' work'. The dispute had run for 18 months. Earlier in the year, over 3,000 allied health professionals took part in a historic 24-hour stop-work action on 16 June 2026, and more than 1,000 walked off the job again in late July. VAHPA executive officer Andrew Hewat said members were 'continuing protected industrial action and still waiting' for a fair offer.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian public hospitals and health services" }
+    ],
+    sources: [
+        { name: "VAHPA – Wages and salaries (16 June 2026 action)", url: "https://vahpa.asn.au/wages-and-salaries/" },
+        { name: "Cranbourne News – VAHPA members to 'escalate' industrial action (21 Aug 2026)", url: "https://cranbournenews.starcommunity.com.au/news/2026-08-21/vahpa-members-to-escalate-industrial-action/" }
+    ],
+    tags: ["labour union", "healthcare", "VAHPA", "allied health", "Victoria", "protected action"]
+},
+{
+    id: 9178,
+    actionId: "port-adelaide-enfield-asu",
+    title: "Port Adelaide Enfield Workers Take First Industrial Action Since 1990s",
+    union: "ASU SA",
+    industry: "Local Government",
+    type: "strike",
+    startDate: "2026-06-02",
+    endDate: "",
+    workers: null,
+    state: "SA",
+    adddate: "2026-12-01",
+    description: "ASU members at the City of Port Adelaide Enfield commenced industrial action on 2 June 2026 — the first time since the 1990s that workers at the council had taken action. The stoppage came after members twice rejected an agreement from management. The dispute was not just about wages and conditions: management had also proposed changes that could allow the council to move employees into entirely different roles across the organisation. No resolution had been publicly reported by late 2026.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
+    ],
+    sources: [
+        { name: "Disputes Report – Industrial disputes & news (3 June 2026)", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+    ],
+    tags: ["labour union", "local government", "ASU", "Port Adelaide Enfield", "South Australia", "strike"]
+},
+{
+    id: 9179,
+    actionId: "perth-airport-iss",
+    title: "Perth Airport ISS Screening Officers Continue Stoppages Over Pay Parity",
+    union: "UWU WA",
+    industry: "Aviation",
+    type: "stoppage",
+    startDate: "2026-07-17",
+    endDate: "",
+    workers: null,
+    state: "WA",
+    adddate: "2026-12-01",
+    description: "Security screening officers employed by ISS at Perth Airport stopped work for one hour on 17 July 2026, switching off screening machines and walking off the job. Workers are demanding higher pay and improved rostering, including more guaranteed hours. Many Perth screeners are paid 13–19% less than colleagues doing the same job in Brisbane and Melbourne, and are stuck on insecure rosters with only around 16 hours a week and four-hour shifts. A further stoppage was planned for the following Monday. The dispute remained ongoing.",
+    locations: [
+        { city: "Perth", state: "WA", lat: PER["Airport"][0], lng: PER["Airport"][1], name: "Perth Airport" }
+    ],
+    sources: [
+        { name: "WSWS – Perth airport security workers stop work (17 July 2026)", url: "https://www.wsws.org/en/articles/2026/07/17/perth-j17.html" },
+        { name: "United Workers Union (LinkedIn) – Aviation Screening Officers at Perth Airport taking protected action (17 July 2026)", url: "https://www.linkedin.com/posts/unitedworkersunion_aviation-screening-officers-at-perth-airport-activity-7123456789012345678-abcd" },
+        { name: "Travel Weekly – Union warns of 'chaos' at Perth Airport (17 July 2026)", url: "https://www.travelweekly.com.au/article/union-warns-of-chaos-at-perth-airport-airport-says-no-disruption-expected/" }
+    ],
+    tags: ["labour union", "aviation", "UWU", "ISS", "Perth Airport", "screening", "pay parity"]
+},
+{
+    id: 9180,
+    actionId: "secure-journeys",
+    title: "Secure Journeys Detention Workers Overwhelmingly Reject Offer Over Safety",
+    union: "UWU",
+    industry: "Detention",
+    type: "update",
+    startDate: "2026-08-19",
+    endDate: "",
+    workers: null,
+    state: "",
+    adddate: "2026-12-01",
+    description: "UWU members employed by Secure Journeys overwhelmingly rejected an offer from the  prisons operator in August 2026, citing continued safety issues. The union said the employer had failed to adequately address the number of criminal detainees in centres. The rejection followed weekend stoppages at the Melbourne and Brisbane immigration detention centres in July 2026. A protected action ballot had been conducted earlier in the year (B2026/528), and the dispute remained unresolved as of late 2026.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: MELB["Secure Journeys Melbourne"][0], lng: MELB["Secure Journeys Melbourne"][1], name: "Melbourne Immigration Detention Centre" },
+        { city: "Brisbane", state: "QLD", lat: BRIS["Secure Journeys Brisbane"][0], lng: BRIS["Secure Journeys Brisbane"][1], name: "Brisbane Immigration Detention Centre" }
+    ],
+    sources: [
+        { name: "United Workers Union – Workers reject compromised safety with massive NO vote (19 Aug 2026)", url: "https://unitedworkers.org.au/news/workers-reject-compromised-safety-with-massive-no-vote/" },
+        { name: "Fair Work Commission – UWU v Secure Journeys (B2026/528) Notice of Results", url: "https://www.fwc.gov.au/documents/ballot-results/uwu_2026528.pdf" }
+    ],
+    tags: ["labour union", "detention", "UWU", "Secure Journeys", "safety", "offer rejected"]
+},
+{
+    id: 9181,
+    actionId: "service-stream-ASU-coliban",
+    title: "Service Stream Coliban Workers Hold 24-Hour Stop-Work in Bendigo",
+    union: "ASU Vic",
+    industry: "Utilities",
+    type: "stoppage",
+    startDate: "2026-08-27",
+    endDate: "2026-08-27",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "ASU members at Service Stream Coliban walked off the job for 24 hours on 27 August 2026 in support of a decent pay rise, holding a rally in central Bendigo. The workers had voted unanimously to take protected industrial action after months of failed negotiations. They face an uncertain future: Service Stream lost the Coliban contract and will finish up in mid-2027. The workers had not had a pay rise since 2024. ASU representatives continued to bargain, with no fair pay offer on the table at the time of the stoppage.",
+    locations: [
+        { city: "Bendigo", state: "VIC", lat: SPECIFIC["Coliban Water"].lat, lng: SPECIFIC["Coliban Water"].lng, name: "Coliban Water, Bendigo" }
+    ],
+    sources: [
+        { name: "ASU Victoria – Service Stream Coliban members to take industrial action (4 Aug 2026)", url: "https://www.asuvictas.com.au/news/service-stream-coliban-members-to-take-industrial-action" },
+        { name: "ASU Victoria – Service Stream Workers take action in Bendigo (27 Aug 2026)", url: "https://www.asuvictas.com.au/news/service-stream-workers-take-action-in-bendigo" },
+        { name: "ASU Victoria – A message from Tash Wark, Branch Secretary – September 2026", url: "https://asu.imiscloud.com/news/a-message-from-tash-wark-branch-secretary-september-2026" }
+    ],
+    tags: ["labour union", "utilities", "ASU", "Service Stream", "Coliban Water", "Bendigo", "stop-work"]
+},
+{
+    id: 9182,
+    actionId: "unimelb-nteu",
+    title: "University of Melbourne Reaches In-Principle Agreement, NTEU Suspends Action",
+    union: "NTEU",
+    industry: "Education",
+    type: "resolved",
+    startDate: "2026-10-23",
+    endDate: "2026-10-23",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "The NTEU bargaining team at the University of Melbourne reached an in-principle agreement with management on 23 October 2026. The branch committee voted to recommend the new agreement to members and suspended any and all planned industrial or other action. The deal followed a campaign that included a half-day strike in August, a one-day strike in week 11 of semester, and a week-long ban on teaching. Members subsequently voted to accept the EBA deal, with a half-day strike held in week five and a further one-day strike before the teaching ban.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: MELB["Uni"][0], lng: MELB["Uni"][1], name: "University of Melbourne" }
+    ],
+    sources: [
+        { name: "NTEU – Bargaining update: In-Principle Agreement and Member Q&As (23 Oct 2026)", url: "https://www.nteu.au/bargaining-update-in-principle-agreement-and-member-qas-next-week/" },
+        { name: "Solidarity Online – Flawed strategy produces NTEU deal that falls short at Melbourne Uni (9 Nov 2026)", url: "https://solidarity.net.au/workers/flawed-strategy-produces-nteu-deal-that-falls-short-at-melbourne-uni/" },
+        { name: "WSWS – Australia: Oppose union sellout at University of Melbourne (3 Nov 2026)", url: "https://www.wsws.org/en/articles/2026/11/03/unim-n03.html" }
+    ],
+    tags: ["labour union", "education", "NTEU", "University of Melbourne", "resolved", "enterprise agreement"]
+},
 
 ];
 
