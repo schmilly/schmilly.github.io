@@ -37,7 +37,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "DP World sacked Adrian Zammit, an elected Health and Safety Representative who chaired the safety committee at its Port of Melbourne container terminal. The MUA says the dismissal is retaliation for his safety work: he had reported hazards including a straddle carrier radio fault that sent incorrect vehicle IDs, forklifts working near live cranes, and emergency rescue arrangements after a worker's death. The union is demanding his immediate reinstatement and an independent investigation into whether the sacking was unlawful adverse action. No industrial action in response had been reported.",
     locations: [
-        { city: "West Melbourne", state: "VIC", lat: -37.8110, lng: 144.9160, name: "DP World Melbourne container terminal" }
+        { city: "West Melbourne", state: "VIC", lat: MELB["DP World West Melbourne"][0], lng: MELB["DP World West Melbourne"][1], name: "DP World Melbourne container terminal" }
     ],
     sources: [
         { name: "MUA – DP World sacks workplace safety rep for standing up for workers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/dp-world-sacks-workplace-safety-rep.aspx" }
@@ -101,7 +101,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "Carers, cleaners and general staff at Corumbene aged care in New Norfolk walked off the job for one hour from 1:30pm on 28 October, escalating their dispute over unequal leave. Nurses at the facility get 14 weeks of paid parental leave and 20 days of personal leave, while general staff get six weeks paid only after they return to work and 13 days of personal leave. HACSU says management's offer would still leave them weeks behind, and members are also seeking better wages, higher shift penalties and cultural leave.",
     locations: [
-        { city: "New Norfolk", state: "TAS", lat: -42.7820, lng: 147.0600, name: "Corumbene aged care, New Norfolk" }
+        { city: "New Norfolk", state: "TAS", lat: TAS["Corumbene aged care"][0], lng: TAS["Corumbene aged care"][1], name: "Corumbene aged care, New Norfolk" }
     ],
     sources: [
         { name: "HACSU – Corumbene workers escalate industrial action over leave inequality", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/corumbene_workers_escalate_industrial_action_over_leave_inequality.aspx" }
@@ -122,7 +122,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "Carers, cleaners and general staff at Corumbene aged care walked off the job on Friday 16 October, among the first aged care workers in Tasmania to take strike action. They are demanding management return to bargaining with an offer that ends the gap in leave entitlements between nurses and general staff: nurses receive 14 weeks of paid parental leave and 20 days of personal leave, while general staff get six weeks, paid only after returning to work, and 13 days.",
     locations: [
-        { city: "New Norfolk", state: "TAS", lat: -42.7820, lng: 147.0600, name: "Corumbene aged care, New Norfolk" }
+        { city: "New Norfolk", state: "TAS", lat: TAS["Corumbene aged care"][0], lng: TAS["Corumbene aged care"][1], name: "Corumbene aged care, New Norfolk" }
     ],
     sources: [
         { name: "HACSU – Historic strike by Corumbene workers over unfair leave entitlements", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/historic_strike_by_corumbene_workers_over_unfair_leave_entitlements.aspx" }
@@ -164,10 +164,10 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "IEU NSW/ACT members, preschool staff and families held a series of rallies outside the offices of state Labor MPs against planned funding cuts to community preschools, including Cessnock and Lismore on 29 October, western Sydney, Nowra on 6 November and Queanbeyan on 13 November. At the same time, IEU preschool members pressed their case for fair pay at the Fair Work Commission. On 16 November, after three weeks of rallies, the IEU said the NSW Government had announced that community preschools would not face funding cuts over the next two years, giving around 700 preschools a lifeline.",
     locations: [
-        { city: "Cessnock", state: "NSW", lat: -32.8340, lng: 151.3560, name: "Office of Clayton Barr MP, Cessnock" },
-        { city: "Lismore", state: "NSW", lat: -28.8130, lng: 153.2770, name: "Lismore rally" },
-        { city: "Nowra", state: "NSW", lat: -34.8800, lng: 150.6000, name: "Office of Liza Butler MP, Nowra" },
-        { city: "Queanbeyan", state: "NSW", lat: -35.3530, lng: 149.2320, name: "Office of Steve Whan MP, Queanbeyan" }
+        { city: "Cessnock", state: "NSW", lat: NSW["Office of Clayton Barr MP"][0], lng: NSW["Office of Clayton Barr MP"][1], name: "Office of Clayton Barr MP, Cessnock" },
+        { city: "Lismore", state: "NSW", lat: CITY_COORDS["Lismore"][0], lng: CITY_COORDS["Lismore"][1], name: "Lismore rally" },
+        { city: "Nowra", state: "NSW", lat: NSW["Office of Liza Butler MP"][0], lng: NSW["Office of Liza Butler MP"][1], name: "Office of Liza Butler MP, Nowra" },
+        { city: "Queanbeyan", state: "NSW", lat: NSW["Office of Steve Whan MP"][0], lng: NSW["Office of Steve Whan MP"][1], name: "Office of Steve Whan MP, Queanbeyan" }
     ],
     sources: [
         { name: "IEU NSW/ACT (Bluesky) – Rallies in Cessnock and Lismore", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u" },
@@ -191,8 +191,8 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "NTEU members at Federation University walked off the job for 24 hours on Monday 9 November, with rallies at the Ballarat and Gippsland campuses, after eight months of enterprise bargaining with little progress. Staff are seeking a better pay offer, job security, fair workloads and a say in decisions about the university. The strike followed a snap meeting where arts and criminal justice staff were told most arts subjects would be cut, which management later called a 'miscommunication'. Staff said they would hold three more stoppages the following week, disrupting the release of student results.",
     locations: [
-        { city: "Ballarat", state: "VIC", lat: -37.6290, lng: 143.8890, name: "Federation University Mt Helen campus, Ballarat" },
-        { city: "Churchill", state: "VIC", lat: -38.3110, lng: 146.4220, name: "Federation University Gippsland campus" }
+        { city: "Ballarat", state: "VIC", lat: UNI["Federation Mt Helen"][0], lng: UNI["Federation Mt Helen"][1], name: "Federation University Mt Helen campus, Ballarat" },
+        { city: "Churchill", state: "VIC", lat: UNI["Federation Gippsland"][0], lng: UNI["Federation Gippsland"][1], name: "Federation University Gippsland campus" }
     ],
     sources: [
         { name: "ABC News – Federation University staff take industrial action as management walks back arts cuts", url: "https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274" },
@@ -215,7 +215,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "NTEU National Assistant Secretary Lachlan Clohesy reported on 22 October that University of Queensland members had voted to strike on 5 November, while QUT members were holding an all-staff meeting on 27 October in their campaign for fair salaries and healthy workloads. Whether the UQ strike went ahead has not yet been confirmed.",
     locations: [
-        { city: "St Lucia", state: "QLD", lat: -27.4975, lng: 153.0137, name: "University of Queensland" }
+        { city: "St Lucia", state: "QLD", lat: UNI["QLD"][0], lng: UNI["QLD"][1], name: "University of Queensland" }
     ],
     sources: [
         { name: "Lachlan Clohesy, NTEU National Assistant Secretary (Bluesky)", url: "https://bsky.app/profile/lachlanclohesy.bsky.social/post/3mygxldxnlc2m" }
@@ -236,7 +236,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "NTEU WA urged members across all WA branches to join a snap rally outside State Parliament at 1pm on Wednesday 21 October against a proposed university merger.",
     locations: [
-        { city: "Perth", state: "WA", lat: -31.9510, lng: 115.8456, name: "Parliament House, Perth" }
+        { city: "Perth", state: "WA", lat: PER["Parliament House"][0], lng: PER["Parliament House"][1], name: "Parliament House, Perth" }
     ],
     sources: [
         { name: "NTEU WA (Bluesky) – Snap rally against the proposed university merger", url: "https://bsky.app/profile/nteuwa.bsky.social/post/3my6xze4ft22s" }
@@ -257,7 +257,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "The Fair Work Commission made protected action ballot orders on 25 November for ETU members employed by electrical contractors Stowe Australia, Fredon Industries, Klenner Murphy Electrical and Perigon, four of the 11 employers covered by a single interest employer authorisation in Queensland. Voting closes on 9 December. The employers argued the union was not genuinely trying to reach agreement, pointing to its coarse language and its push to settle before the Queensland Construction Productivity Code 2026 took effect on 17 November. Commissioner Spencer rejected the argument, finding the union wanted to reach agreement faster, not to avoid one.",
     locations: [
-        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Brisbane (FWC hearing; worksites across QLD not named in decision)" }
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane (FWC hearing; worksites across QLD not named in decision)" }
     ],
     sources: [
         { name: "On Notice – Stowe and Fredon fail to stop ETU industrial action ballot", url: "https://onnotice.com.au/news/stowe-and-fredon-fail-to-stop-etu-industrial-action-ballot/" }
@@ -267,7 +267,7 @@ const STRIKE_DATA = [
     {
     id: 9138,
     actionId: "artc-rtbu-asu",
-    title: "Fair Work Commission Suspends ARTC Rail Action Hours Before Week-Long Strike",
+    title: "Fair Work Commission Suspends Rail Action for 3 Months Hours Before Week-Long Strike; Workers ‘Furious’.",
     union: "RTBU / ASU",
     industry: "Transport",
     type: "update",
@@ -276,10 +276,10 @@ const STRIKE_DATA = [
     workers: null,
     state: "NSW",
     adddate: "2026-11-30",
-    description: "RTBU and ASU members at the Australian Rail Track Corporation had notified a week of protected action from 27 November to 3 December, including a ban on issuing work-on-track authorities and alternating 24-hour bans on working coal and general freight trains. The action was expected to cancel regional and interstate NSW TrainLink services. ARTC applied to the Fair Work Commission under s.424 and, after a hearing on the evening of Thursday 26 November, all action was suspended, reportedly for three months. NSW RTBU Secretary Toby Warnes said the union would comply but members were furious, and warned of more significant action once the order lifts.",
+    description: "RTBU and ASU members at the Australian Rail Track Corporation had notified a week of protected action from 27 November to 3 December, including a ban on issuing work-on-track authorities and alternating 24-hour bans on working coal and general freight trains. The action was expected to cancel regional and interstate NSW TrainLink services. ARTC applied to the Fair Work Commission and after a hearing on the evening of Thursday 26 November, all action was suspended, reportedly for three months. NSW RTBU Secretary Toby Warnes said the union would comply but members were furious, and warned of more significant action once the order lifts.",
     locations: [
-        { city: "Newcastle", state: "NSW", lat: -32.9283, lng: 151.7817, name: "ARTC Hunter Valley coal network" },
-        { city: "Sydney", state: "NSW", lat: -33.8832, lng: 151.2070, name: "ARTC NSW interstate network (regional and interstate passenger services)" }
+        { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "ARTC Hunter Valley coal network" },
+        { city: "Sydney", state: "NSW", lat: SYD["ARTC NSW interstate network"][0], lng: SYD["ARTC NSW interstate network"][1], name: "ARTC NSW interstate network (regional and interstate passenger services)" }
     ],
     sources: [
         { name: "ARTC – Statement on protected industrial action (26 November 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" },
@@ -303,7 +303,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "The AWU and the Australian Licensed Aircraft Engineers' Association jointly secured a protected action ballot order for engineering and ramp staff covered by the PHI International Australia Gascoyne Engineering and Ramp Staff Enterprise Agreement 2022. PHI effectively did not object. Voting closes on 10 December. Deputy President Hampton found exceptional circumstances justifying five working days' notice for some of the proposed actions.",
     locations: [
-        { city: "Exmouth", state: "WA", lat: -22.2356, lng: 114.0886, name: "Learmonth Airport, Exmouth (assumed Gascoyne base; not named in FWC decision)" }
+        { city: "Exmouth", state: "WA", lat: WA["Learmonth Airport"][0], lng: WA["Learmonth Airport"][1], name: "Learmonth Airport, Exmouth (assumed Gascoyne base; not named in FWC decision)" }
     ],
     sources: [
         { name: "On Notice – PHI Gascoyne staff to vote on industrial action", url: "https://onnotice.com.au/news/phi-gascoyne-staff-to-vote-on-industrial-action/" }
@@ -324,7 +324,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "HSU members covered by the ACT Public Sector Support Services Enterprise Agreement 2023-2026 will vote on protected industrial action after Deputy President Hampton made a ballot order on 18 November. The ACT Government did not object to the amended application. Voting closes on 9 December. By agreement, two of the proposed actions will not be taken in the ICU or in any way that affects patient movements to and from theatre, and extra notice will apply to them.",
     locations: [
-        { city: "Canberra", state: "ACT", lat: -35.3456, lng: 149.0990, name: "Canberra Hospital (support services across ACT public sector)" }
+        { city: "Canberra", state: "ACT", lat: HOSP["ACT"]["Canberra"][0], lng: HOSP["ACT"]["Canberra"][1], name: "Canberra Hospital (support services across ACT public sector)" }
     ],
     sources: [
         { name: "On Notice – ACT support workers to vote on HSU action, ICU carved out", url: "https://onnotice.com.au/news/act-support-workers-to-vote-on-hsu-action-icu-carved-out/" }
@@ -345,7 +345,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "ANMF members employed by the NT Department of Health will vote on protected industrial action, with voting closing on 6 December. The NT Government initially objected and sought seven working days' notice for all action; after an urgent listing on 16 November the parties reached a consent position. Deputy President Grayson set seven working days' notice for one form of action, five days for four others and the standard three days for the rest.",
     locations: [
-        { city: "Darwin", state: "NT", lat: -12.3549, lng: 130.8828, name: "Royal Darwin Hospital (NT Health facilities territory-wide)" }
+        { city: "Darwin", state: "NT", lat: HOSP["NT"]["Royal Darwin"][0], lng: HOSP["NT"]["Royal Darwin"][1], name: "Royal Darwin Hospital (NT Health facilities territory-wide)" }
     ],
     sources: [
         { name: "On Notice – NT Health to get up to seven days' notice of ANMF action", url: "https://onnotice.com.au/news/nt-health-to-get-up-to-seven-days-notice-of-anmf-action/" }
@@ -366,8 +366,8 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "Protected industrial action by RTBU and ASU members on the Australian Rail Track Corporation network in NSW affected NSW TrainLink regional services from Thursday 12 to Sunday 15 November, with some trains replaced by coaches, some cancelled for all or part of their journey, and new bookings suspended on affected services. The action is part of a months-long dispute over a new enterprise agreement.",
     locations: [
-        { city: "Newcastle", state: "NSW", lat: -32.9283, lng: 151.7817, name: "ARTC Hunter Valley network" },
-        { city: "Sydney", state: "NSW", lat: -33.8832, lng: 151.2070, name: "ARTC NSW interstate network" }
+        { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "ARTC Hunter Valley network" },
+        { city: "Sydney", state: "NSW", lat: SYD["ARTC NSW interstate network"][0], lng: SYD["ARTC NSW interstate network"][1], name: "ARTC NSW interstate network" }
     ],
     sources: [
         { name: "Transport for NSW – Industrial action may affect some NSW TrainLink services", url: "https://transportnsw.info/news/2026/lndustrial-action-may-affect-some-nsw-trainlink-services" }
@@ -388,9 +388,9 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "From Wednesday 4 November, RTBU bus drivers in Sydney's Eastern Suburbs, Northern Beaches, lower North Shore and inner north-west began work bans that included refusing to operate certain vehicles, causing some delays and cancellations. The action covers Region 7 (Busways), Region 8 (Keolis Downer Northern Beaches) and Region 9 (Transdev John Holland). Two one-hour stoppages planned for the morning and evening peaks on Friday 13 November were called off, and further action from 16 November was flagged that could affect real-time travel information.",
     locations: [
-        { city: "Ryde", state: "NSW", lat: -33.8150, lng: 151.1050, name: "Region 7 – Busways (Epping, Ryde, Lane Cove, North Sydney)" },
-        { city: "Brookvale", state: "NSW", lat: -33.7640, lng: 151.2700, name: "Region 8 – Keolis Downer Northern Beaches" },
-        { city: "Bondi Junction", state: "NSW", lat: -33.8915, lng: 151.2475, name: "Region 9 – Transdev John Holland (Eastern Suburbs)" }
+        { city: "Ryde", state: "NSW", lat: SYD["Busways Ryde"][0], lng: SYD["Busways Ryde"][1], name: "Region 7 – Busways (Epping, Ryde, Lane Cove, North Sydney)" },
+        { city: "Brookvale", state: "NSW", lat: SYD["Keolis Downer Brookvale"][0], lng: SYD["Keolis Downer Brookvale"][1], name: "Region 8 – Keolis Downer Northern Beaches" },
+        { city: "Bondi Junction", state: "NSW", lat: SYD["Transdev John Holland Bondi Junction"][0], lng: SYD["Transdev John Holland Bondi Junction"][1], name: "Region 9 – Transdev John Holland (Eastern Suburbs)" }
     ],
     sources: [
         { name: "Transport for NSW – Bus industrial action may impact your travel across parts of Sydney", url: "https://transportnsw.info/news/2026/bus-industrial-action-may-impact-your-travel-across-parts-of-sydney" },
@@ -413,7 +413,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "More than 1,000 ASU members from Darebin, Greater Dandenong, Hobsons Bay, Hume, Maribyrnong, Melbourne, Merri-bek and Yarra councils met on 4 November to decide the next steps in their multi-employer bargaining campaign. The councils' offer is a 2.75% rise from January 2027, which workers had already rejected. Members voted to move from their 10/4/4/4 claim to 7% in 2025 and 2026 followed by 4% in 2027 and 2028, with Merri-bek members voting against the change. No new strike dates were set; the union plans to seek an extension of the multi-employer bargaining authorisation at the Fair Work Commission.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8136, lng: 144.9631, name: "Melbourne (mass meeting venue not stated)" }
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne (mass meeting venue not stated)" }
     ],
     sources: [
         { name: "WSWS – Australia: Union pressures council workers to lower wage demand", url: "https://www.wsws.org/en/articles/2026/11/12/uwli-n12.html" }
@@ -457,9 +457,9 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "About 500 NTEU members from the University of Queensland, Queensland University of Technology and Griffith University held a joint half-day stoppage and rally in Brisbane on Thursday 8 October. Their previous three-year agreements have expired and bargaining has dragged on for months alongside earlier isolated actions at each campus. UQ has offered 12% over four years, and university managements have applied to the Fair Work Commission to shut down industrial action.",
     locations: [
-        { city: "St Lucia", state: "QLD", lat: -27.4975, lng: 153.0137, name: "University of Queensland" },
-        { city: "Brisbane", state: "QLD", lat: -27.4772, lng: 153.0280, name: "QUT Gardens Point" },
-        { city: "Nathan", state: "QLD", lat: -27.5533, lng: 153.0530, name: "Griffith University" }
+        { city: "St Lucia", state: "QLD", lat: UNI["QLD"][0], lng: UNI["QLD"][1], name: "University of Queensland" },
+        { city: "Brisbane", state: "QLD", lat: UNI["QLD Uni Tech"][0], lng: UNI["QLD Uni Tech"][1], name: "QUT Gardens Point" },
+        { city: "Nathan", state: "QLD", lat: UNI["Griffith"][0], lng: UNI["Griffith"][1], name: "Griffith University" }
     ],
     sources: [
         { name: "WSWS – Staff at 3 Brisbane universities hold joint stoppage but union limits demands", url: "https://www.wsws.org/en/articles/2026/10/12/mqrx-o12.html" }
@@ -480,7 +480,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "Thousands of Victorian public sector doctors and allied health professionals walked off the job on Thursday 1 October. Allied health workers in VAHPA held their third 24-hour statewide strike of the year with a rally from 11:30am, while ASMOF doctors held a statewide stoppage from 1:30pm to 5:30pm and rallied outside Parliament House, with emergency departments excluded and staffing kept at weekend levels. Doctors had received no offer despite their agreement expiring in February, and are calling for action on fatigue and patient safety. The day after the stoppage, ASMOF put an interim offer to doctors, which they rejected.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8111, lng: 144.9734, name: "Parliament House, Melbourne" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Parliament House, Melbourne" }
     ],
     sources: [
         { name: "Medianet – Striking doctors call on Carroll Government to urgently address fatigue, protect patient safety", url: "https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/" },
@@ -503,7 +503,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "Workers at Yancoal's Premier Coal mine in Collie began strike action from 8am on 3 October after 91.5% voted down the company's proposed enterprise agreement. With the mine approaching closure, this is expected to be the workforce's last agreement, and workers are demanding fair pay along with protection of their redundancy entitlements. Yancoal had told workers they could not have both decent pay rises and protected redundancies. The mine has already cut around 100 jobs this year.",
     locations: [
-        { city: "Collie", state: "WA", lat: -33.391728, lng: 116.286509, name: "Premier Coal Mine, Collie" }
+        { city: "Collie", state: "WA", lat: MINE["Premier Coal Collie"][0], lng: MINE["Premier Coal Collie"][1], name: "Premier Coal Mine, Collie" }
     ],
     sources: [
         { name: "Mining Weekly (Reuters) – Yancoal Australia's Premier Coal workers reject pay deal, set strike action", url: "https://www.miningweekly.com/article/yancoal-australias-premier-coal-workers-reject-pay-deal-set-strike-action-2026-10-02" },
@@ -526,7 +526,7 @@ const STRIKE_DATA = [
     adddate: "2026-11-30",
     description: "TWU members employed by Veolia Recycling & Recovery under the Veolia Brisbane City Council Agreement 2023 will vote on protected industrial action, with voting closing on 30 November 2026. Veolia objected to the ballot's scope and to two questions on the grounds of their 'broader social and environmental impacts'. Deputy President Wright rejected both objections, finding nothing in the Act allowed the ballot to be refused on that basis, and included TWU members who are their own bargaining representatives. The TWU dropped one question by consent.",
     locations: [
-        { city: "Archerfield", state: "QLD", lat: -27.57394, lng: 152.99763, name: "Veolia Archerfield, Brisbane (depot for the Brisbane City Council contract not named in FWC decision)" }
+        { city: "Archerfield", state: "QLD", lat: BRIS["Veolia Archerfield"][0], lng: BRIS["Veolia Archerfield"][1], name: "Veolia Archerfield, Brisbane (depot for the Brisbane City Council contract not named in FWC decision)" }
     ],
     sources: [
         { name: "On Notice – Veolia Brisbane employees to vote on TWU industrial action after social and environmental impact objection rejected", url: "https://onnotice.com.au/news/veolia-brisbane-employees-to-vote-on-twu-industrial-action/" },
@@ -3428,7 +3428,7 @@ const STRIKE_DATA = [
         workers: null,
         description: "Aviation screening officers walked off on 17 and 20 July. Paid 13-19% less than interstate counterparts. Insecure rosters (16 hrs/week guaranteed, 4-hr shifts). One proposal already voted down. Demands: pay parity, secure jobs, respectful rostering.",
         locations: [
-            { city: "Perth", state: "WA", lat: -31.9391, lng: 115.9666, name: "Perth Airport" }
+            { city: "Perth", state: "WA", lat: SPECIFIC["Perth Airport"].lat, lng: SPECIFIC["Perth Airport"].lng, name: "Perth Airport" }
         ],
         sources: [
             { name: "Disputes Report - July 22", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-july" }
@@ -3807,10 +3807,10 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "VAHPA members rallied at GV Health Shepparton on 3 July and at Barwon Health Geelong, Peninsula University Hospital Frankston and Olivia Newton John Cancer Wellness Centre Heidelberg on 7 July. Work bans and stoppages continue after 10 months bargaining and one unsatisfactory government offer.",
         locations: [
-            { city: "Shepparton", state: "VIC", lat: -36.3833, lng: 145.4000, name: "GV Health" },
+            { city: "Shepparton", state: "VIC", lat: HOSP["VIC"]["Shepparton GV Health"][0], lng: HOSP["VIC"]["Shepparton GV Health"][1], name: "GV Health" },
             { city: "Geelong", state: "VIC", lat: CITY_COORDS["Geelong"][0], lng: CITY_COORDS["Geelong"][1], name: "Barwon Health" },
-            { city: "Frankston", state: "VIC", lat: -38.1440, lng: 145.1220, name: "Peninsula University Hospital" },
-            { city: "Heidelberg", state: "VIC", lat: -37.7580, lng: 145.0670, name: "Olivia Newton John Cancer Wellness Centre" }
+            { city: "Frankston", state: "VIC", lat: HOSP["VIC"]["Frankston"][0], lng: HOSP["VIC"]["Frankston"][1], name: "Peninsula University Hospital" },
+            { city: "Heidelberg", state: "VIC", lat: HOSP["VIC"]["Olivia Newton John Cancer Wellness Centre"][0], lng: HOSP["VIC"]["Olivia Newton John Cancer Wellness Centre"][1], name: "Olivia Newton John Cancer Wellness Centre" }
         ],
         sources: [
             { name: "Disputes Report - 8 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-8-july" }
@@ -3848,7 +3848,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "HSU members at Orange Base Hospital walked off the job for 2 hours over dangerous rosters that leave workers with only a seven-hour gap between shifts. The Downer Group is contracted to operate non-clinical services at the public-private partnership hospital.",
         locations: [
-            { city: "Orange", state: "NSW", lat: -33.2833, lng: 149.1000, name: "Orange Base Hospital" }
+            { city: "Orange", state: "NSW", lat: HOSP["NSW"]["Orange Base"][0], lng: HOSP["NSW"]["Orange Base"][1], name: "Orange Base Hospital" }
         ],
         sources: [
             { name: "Disputes Report - 8 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-8-july" }
@@ -3924,7 +3924,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "The AMWU applied for a protected action ballot on behalf of members at BP Refinery employed by UGL. Workers are fighting for a fair wage increase, industry standard site and travel allowances, and recognition for working on a major hazard facility.",
         locations: [
-            { city: "Kwinana", state: "WA", lat: -32.2333, lng: 115.7833, name: "BP Refinery Kwinana" }
+            { city: "Kwinana", state: "WA", lat: SPECIFIC["BP Refinery Kwinana"].lat, lng: SPECIFIC["BP Refinery Kwinana"].lng, name: "BP Refinery Kwinana" }
         ],
         sources: [
             { name: "Disputes Report - 8 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-8-july" }
@@ -3962,7 +3962,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "BHP's proposed agreement covering workers at Mining Area C and South Flank was endorsed by a narrow majority of 58%. The agreement includes annual pay increases of 4% over 4 years, 14% superannuation contributions, and a delayed flight compensation scheme commencing next year. Both the AMWU and ETU recommended a no vote; the Western Mine Workers Alliance acknowledged the agreement failed to meet a number of claims.",
         locations: [
-            { city: "Pilbara", state: "WA", lat: -22.0, lng: 119.0, name: "Mining Area C / South Flank" }
+            { city: "Pilbara", state: "WA", lat: SPECIFIC["Mining Area C"].lat, lng: SPECIFIC["Mining Area C"].lng, name: "Mining Area C / South Flank" }
         ],
         sources: [
             { name: "Disputes Report - 8 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-8-july" }
@@ -4003,7 +4003,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "MUA members at the Port of Broome met at 6am on Friday 28 August to hear a full report back on outcomes in the new agreement, following written reports from the Fair Work process the week before that resulted in a suspension of all industrial action. The session allowed full debate and questions between members, committee and officials present including WA Branch Secretary Will Tracey and Organiser Paul Brett. The outcome reached in Fair Work had been before three different Fair Work Commissioners and came about after 30 days of bans and stoppages including a full 11-day shutdown of all operations at the Port of Broome. The Port of Broome had filed for an Intractable Bargaining Declaration programmed for hearing on 21-22 September. At the conclusion of the meeting the Broome membership voted unanimously to back the agreement in principle, subject to drafting. The final draft is to be presented to the workforce the following Tuesday.",
         locations: [
-            { city: "Broome", state: "WA", lat: -17.9614, lng: 122.2353, name: "Port of Broome" }
+            { city: "Broome", state: "WA", lat: WA["Port of Broome"][0], lng: WA["Port of Broome"][1], name: "Port of Broome" }
         ],
         sources: [
             { name: "MUA WA Branch - Facebook post, 29 August 2026", url: "https://www.facebook.com/muawabranch/posts/mua-members-at-the-port-of-broome-met-at-6am-on-friday-28th-to-hear-a-full-repor/1624928089639196/" }
@@ -4100,7 +4100,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "AMWU members at Campbell's Soup have been undertaking industrial action for 6 weeks, but negotiations remain at a standstill. Management won't move from 7.7% over 3 years and an increase in casuals. Campbell's claims workers seek 18% over 3 years. Local management is complaining about loss of raw food due to industrial action.",
         locations: [
-            { city: "Shepparton", state: "VIC", lat: -36.3833, lng: 145.4000, name: "Campbell's Soup Shepparton" }
+            { city: "Shepparton", state: "VIC", lat: SPECIFIC["Campbell's Soup Shepparton"].lat, lng: SPECIFIC["Campbell's Soup Shepparton"].lng, name: "Campbell's Soup Shepparton" }
         ],
         sources: [
             { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
@@ -4236,7 +4236,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "Both the AMWU and ETU are recommending a no vote on the agreement put out to a vote by BHP for workers at Mining Area C and South Flank. The Western Mineworkers Alliance (AWU and MEU) is not publicly recommending a yes or no vote, only saying it is important to vote. The ballot closes on Friday 3 July.",
         locations: [
-            { city: "Pilbara", state: "WA", lat: -22.0, lng: 119.0, name: "Mining Area C / South Flank" }
+            { city: "Pilbara", state: "WA", lat: SPECIFIC["Mining Area C"].lat, lng: SPECIFIC["Mining Area C"].lng, name: "Mining Area C / South Flank" }
         ],
         sources: [
             { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
@@ -4350,7 +4350,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "ASU members from 8 metropolitan Melbourne councils went on strike for 24 hours on 17 June, the second such strike in pursuit of a multi-employer agreement. Workers have been negotiating for 6 months without an offer. The ASU demands 10% in the first year and 4% annually after. Workers rallied at Trades Hall then marched to Parliament House. Services disrupted including closed libraries and uncollected bins. The ASU launched Federal Court action against Hume City Council for docking pay despite withdrawn bans; members voted to reinstate partial work bans.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.8065, lng: 144.9663, name: "Trades Hall / Parliament House" },
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Trades Hall"].lat, lng: SPECIFIC["Trades Hall"].lng, name: "Trades Hall / Parliament House" },
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Melbourne Town Hall"].lat, lng: SPECIFIC["Melbourne Town Hall"].lng, name: "Various metropolitan councils" }
         ],
         sources: [
@@ -4389,7 +4389,7 @@ const STRIKE_DATA = [
         state: "QLD",
         description: "On 18 June union members at Western Downs Council walked off the job and rallied at Dalby, and were again locked out by management. Workers last struck in May and were locked out in response. Council has threatened lockouts for extremely low-level bans such as working to rule or wearing campaign badges. Despite multiple QIRC hearings, bosses continue to stall. A conciliation meeting is scheduled for 6 July. Workers are fighting for a decent pay increase to keep up with cost of living.",
         locations: [
-            { city: "Dalby", state: "QLD", lat: -27.1833, lng: 151.2667, name: "Western Downs Council" }
+            { city: "Dalby", state: "QLD", lat: SPECIFIC["Western Downs Council"].lat, lng: SPECIFIC["Western Downs Council"].lng, name: "Western Downs Council" }
         ],
         sources: [
             { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
@@ -4484,7 +4484,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "On 18 June ANMF members at the Flinders Medical Centre participated in the second 24-hour strike by ANMF members since the resumption of industrial action. If a decent offer is not forthcoming, the next strike will take place at the Royal Adelaide Hospital in early July.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: -35.0167, lng: 138.5667, name: "Flinders Medical Centre" }
+            { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Flinders Medical Centre"][0], lng: HOSP["SA"]["Flinders Medical Centre"][1], name: "Flinders Medical Centre" }
         ],
         sources: [
             { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
@@ -4581,8 +4581,8 @@ const STRIKE_DATA = [
         <i> The Wambo specific lockout, dispute and resolution is tracked <a href='#glencore-peabody-wambo-meu'>here</a></i>",
         locations: [
             { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Mine" },
-            { city: "Hunter Valley", state: "NSW", lat: -32.2, lng: 150.9, name: "Mangoola Mine" },
-            { city: "Hunter Valley", state: "NSW", lat: -32.4, lng: 151.0, name: "Ravensworth Mine" }
+            { city: "Hunter Valley", state: "NSW", lat: MINE["Mangoola"][0], lng: MINE["Mangoola"][1], name: "Mangoola Mine" },
+            { city: "Hunter Valley", state: "NSW", lat: MINE["Ravensworth"][0], lng: MINE["Ravensworth"][1], name: "Ravensworth Mine" }
         ],
         sources: [
             { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
@@ -4753,7 +4753,7 @@ const STRIKE_DATA = [
         description: "CPSU members at Parks Victoria walked off the job for 24 hours on 11 June as an escalation in the campaign. ASU members held a one-hour stopwork rally on 8 June at Brimbank Park. CPSU altered long-weekend plans due to legal technicalities raised by Parks Victoria over 'closing' vs not opening parks, and instead escalated to a 24-hour strike. Indefinite bans remain on rubbish collection, cleaning facilities and fireplaces, and taking meal breaks in the field. Ballot membership: AWU 55, ASU 43, CPSU 304.",
         locations: [
             { city: "Melbourne", state: "VIC", lat: VIC["Parks Vic"][0], lng: VIC["Parks Vic"][1], name: "Parks Victoria" },
-            { city: "Melbourne", state: "VIC", lat: -37.7500, lng: 144.8500, name: "Brimbank Park" }
+            { city: "Melbourne", state: "VIC", lat: MELB["Brimbank Park"][0], lng: MELB["Brimbank Park"][1], name: "Brimbank Park" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -4810,7 +4810,7 @@ const STRIKE_DATA = [
         state: "NT",
         description: "On 9 June correctional officers at Darwin Correctional Centre and Berrimah Correctional Centre walked off the job for 12 hours. The NT Government and Department of Corrections applied to the FWC to stop the action, but the application was dismissed and the strike went ahead. Prisoners were stuck in their cells and court proceedings were disrupted. A revised offer of 13% over 4 years is out to ballot, closing 29 June; UWU recommends a no vote.",
         locations: [
-            { city: "Darwin", state: "NT", lat: -12.47, lng: 130.97, name: "Darwin Correctional Centre / Berrimah Correctional Centre" }
+            { city: "Darwin", state: "NT", lat: SPECIFIC["Darwin Correctional Centre"].lat, lng: SPECIFIC["Darwin Correctional Centre"].lng, name: "Darwin Correctional Centre / Berrimah Correctional Centre" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -4927,7 +4927,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Crown put another subpar agreement out to vote and UWU ran a successful no campaign, with the agreement voted down by a substantial margin. Crown refused to allow the union to run meetings, put up digital noticeboard signs saying 'the union is lying to you', and pressured workers to vote yes. Bargaining has been going for close to a year and Crown is refusing to budge despite 2 weeks of FWC-facilitated intensive bargaining. Workers previously struck on New Year's Eve and Valentine's Day. The proposed agreement does not meet expectations for wages, conditions or job security.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.8226, lng: 144.9580, name: "Crown Melbourne" }
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Crown Melbourne"].lat, lng: SPECIFIC["Crown Melbourne"].lng, name: "Crown Melbourne" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -4946,8 +4946,8 @@ const STRIKE_DATA = [
         state: "SA",
         description: "ANMF members walked off the job for 24 hours at the Lyell McEwin Hospital on 4 June, returning to significant industrial action in the fight for a decent EBA offer. On 18 June ANMF members at Flinders Medical Centre commenced a 24-hour strike. In February the ANMF accepted an interim administrative wage increase and paused action before the state election. Negotiations have since hit another stalemate.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: -34.7500, lng: 138.6000, name: "Lyell McEwin Hospital" },
-            { city: "Adelaide", state: "SA", lat: -35.0167, lng: 138.5667, name: "Flinders Medical Centre" }
+            { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Lyell McEwin"][0], lng: HOSP["SA"]["Lyell McEwin"][1], name: "Lyell McEwin Hospital" },
+            { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Flinders Medical Centre"][0], lng: HOSP["SA"]["Flinders Medical Centre"][1], name: "Flinders Medical Centre" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -5005,7 +5005,7 @@ const STRIKE_DATA = [
         description: "On 11 June ETU members at Stowe voted to commence strike action with 24-hour stoppages for the rest of the week. Workers met again on 15 June and voted to continue striking for another 48 hours. The stoppages are causing significant disruption including shutting down construction of the $1.3 billion Microsoft data centre in Kemps Creek. Workers are fighting for a better offer with higher wages and improved conditions.",
         locations: [
             { city: "Sydney", state: "NSW", lat: COMPANY["Stowe"][0], lng: COMPANY["Stowe"][1], name: "Stowe" },
-            { city: "Kemps Creek", state: "NSW", lat: -33.8500, lng: 150.8000, name: "Microsoft data centre, Kemps Creek" }
+            { city: "Kemps Creek", state: "NSW", lat: SYD["Microsoft Kemps Creek"][0], lng: SYD["Microsoft Kemps Creek"][1], name: "Microsoft data centre, Kemps Creek" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -5101,7 +5101,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "Mortuary technicians at Sir Charles Gairdner Hospital in Perth took stop work action in early June. Management put forward a proposal for 24/7 rosters. HSUWA members are fighting to ensure appropriate parameters are adopted so workers are supported through the change.",
         locations: [
-            { city: "Perth", state: "WA", lat: -31.9505, lng: 115.8000, name: "Sir Charles Gairdner Hospital" }
+            { city: "Perth", state: "WA", lat: HOSP["WA"]["Sir Charles Gairdner"][0], lng: HOSP["WA"]["Sir Charles Gairdner"][1], name: "Sir Charles Gairdner Hospital" }
         ],
         sources: [
             { name: "Disputes Report - 17 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" },
@@ -5216,7 +5216,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "ASU members at the City of Port Adelaide Enfield commenced industrial action on 2 June, the first time since the 1990s that City of PAE workers have taken action. The stoppage comes after ASU members twice rejected an agreement from management. The dispute is not just about wages and conditions; management has proposed allowing the Council to move employees into entirely different roles. ASU members are likely to escalate over the next fortnight with work bans across libraries, depots and the civic centre.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: -34.8604, lng: 138.5680, name: "City of Port Adelaide Enfield" }
+            { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
         ],
         sources: [
             { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
@@ -5312,7 +5312,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Over 95% of MEU members at the Wambo United Joint Venture coal mine near Singleton voted in favour of taking industrial action, with 95% of eligible workers participating. The MEU is negotiating a replacement EBA. Management has proposed lower tier classifications that would undermine Same Job Same Pay laws, changes to on-site conditions, no backpay, and has shown a lack of engagement on workers' claims.",
         locations: [
-            { city: "Singleton", state: "NSW", lat: -32.5667, lng: 151.1667, name: "Wambo United Joint Venture" }
+            { city: "Singleton", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo United Joint Venture" }
         ],
         sources: [
             { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
@@ -5379,7 +5379,7 @@ const STRIKE_DATA = [
         state: "QLD",
         description: "Workers at the Isis Sugar Mill in Cordalba voted in favour of taking industrial action. At least 85% of voters supported each measure on the ballot. AMWU members are ready to fight for a fair EBA with better pay, stronger conditions and respect.",
         locations: [
-            { city: "Cordalba", state: "QLD", lat: -25.1667, lng: 152.2333, name: "Isis Sugar Mill" }
+            { city: "Cordalba", state: "QLD", lat: SPECIFIC["Isis Sugar Mill"].lat, lng: SPECIFIC["Isis Sugar Mill"].lng, name: "Isis Sugar Mill" }
         ],
         sources: [
             { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
@@ -5715,8 +5715,8 @@ const STRIKE_DATA = [
         locations: [
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Melbourne Town Hall"].lat, lng: SPECIFIC["Melbourne Town Hall"].lng, name: "Various metropolitan councils" },
             { city: "Coburg", state: "VIC", lat: SPECIFIC["Merri-bek Council"].lat, lng: SPECIFIC["Merri-bek Council"].lng, name: "Merri-bek Council" },
-            { city: "Broadmeadows", state: "VIC", lat: -37.682, lng: 144.9183, name: "Hume City Council" },
-            { city: "Melbourne", state: "VIC", lat: -37.8, lng: 144.98, name: "City of Yarra" }
+            { city: "Broadmeadows", state: "VIC", lat: SPECIFIC["Hume City Council"].lat, lng: SPECIFIC["Hume City Council"].lng, name: "Hume City Council" },
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Yarra City Council"].lat, lng: SPECIFIC["Yarra City Council"].lng, name: "City of Yarra" }
         ],
         sources: [
             { name: "Disputes Report - 16 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-september" }
@@ -6045,7 +6045,7 @@ const STRIKE_DATA = [
         state: "QLD",
         description: "After lengthy negotiations and protected industrial action, AWU members at Isis Central Sugar Mill have secured wins in cane railways including better conditions, allowances, wages and improved safety. The AWU and AMWU hosted a BBQ for union members to discuss the latest EBA offer. Workers at the mill share a sense of collective responsibility, working for the last locally owned sugar mill in Queensland, with many family generations working side-by-side. The locally focused bargaining collective between workers and management reached an agreement that benefits workers, the mill's viability, and the Childers community and economy.",
         locations: [
-            { city: "Childers", state: "QLD", lat: -25.2333, lng: 152.2833, name: "Isis Central Sugar Mill" }
+            { city: "Childers", state: "QLD", lat: SPECIFIC["Isis Sugar Mill"].lat, lng: SPECIFIC["Isis Sugar Mill"].lng, name: "Isis Central Sugar Mill" }
         ],
         sources: [
             { name: "AWU Queensland & NT Branch - Facebook post, 1 July 2026", url: "https://www.facebook.com/AWUqueensland/posts/the-awu-and-amwu-qld-nt-hosted-a-bbq-for-union-members-at-isis-central-sugar-mil/1344596671195987/" }
@@ -6390,7 +6390,7 @@ const STRIKE_DATA = [
     state: "SA",
     description: "Nurses to hold a planned demonstration on February 5th, rallying at Parliament House before marching to SA Health at Hindmarsh Square. The ANMF wrote to the state government on 10 December outlining an acceptable offer and requested a response by 22 December. The government requested an extension until 23 January, which the ANMF agreed to. The due date has now passed and the ANMF has not received a response.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: -34.9213, lng: 138.5989, name: "Parliament House / SA Health" }
+        { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House / SA Health" }
     ],
     sources: [
         { name: "Disputes Report - 28 January 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-january" }
@@ -6507,8 +6507,8 @@ const STRIKE_DATA = [
     state: "SA",
     description: "On 4 February, the ANMF rejected a fourth offer from the state government. The offer included a pay increase of 10.75% over 3 years. The next day (5/2), nurses and midwives went ahead with their planned mass stopwork rally in Adelaide. The ANMF has endorsed a 'staged and sustainable site-based engagement process for the implementation of heightened Industrial Action'. First cab off the rank is a 24-hour stoppage on 19 February at the Lyell McEwin Hospital.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: -34.9213, lng: 138.5989, name: "Parliament House" },
-        { city: "Adelaide", state: "SA", lat: -34.7500, lng: 138.6000, name: "Lyell McEwin Hospital" }
+        { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House" },
+        { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Lyell McEwin"][0], lng: HOSP["SA"]["Lyell McEwin"][1], name: "Lyell McEwin Hospital" }
     ],
     sources: [
         { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
@@ -6527,7 +6527,7 @@ const STRIKE_DATA = [
     state: "WA",
     description: "NTEU members at Curtin University set to commence industrial action when the semester starts on 23 February. Workers will stay home on certain days of the week and run lectures and tutorials online. Negotiations for a new EBA commenced in July last year, but no meaningful progress has been made. Key issues are unsustainable workloads, wages, and limitation on work-from-home. Workers have demanded a 20% wage increase over 4 years as well as action on workloads and improved job security.",
     locations: [
-        { city: "Perth", state: "WA", lat: -32.0064, lng: 115.8940, name: "Curtin University" }
+        { city: "Perth", state: "WA", lat: SPECIFIC["Curtin University"].lat, lng: SPECIFIC["Curtin University"].lng, name: "Curtin University" }
     ],
     sources: [
         { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
@@ -6546,7 +6546,7 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "HWU members in the public sector struck on 18 February, rallying outside the new Footscray Hospital from 11am as part of their industrial campaign for a fair deal from the Allan government. In addition to the strike, workers are walking off the job for 20 minutes each day as well as participating in other work bans.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.7965, lng: 144.8990, name: "Footscray Hospital" }
+        { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Footscray"][0], lng: HOSP["VIC"]["Footscray"][1], name: "Footscray Hospital" }
     ],
     sources: [
         { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
@@ -6607,7 +6607,7 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "MSAV members across the Victorian public health sector took strike action and rallied in Treasury Gardens at 11am before marching to Parliament House. It's been over a year since the state government offered MSAV members a 3% pay rise, and they have refused to budge. Stage 1 protected industrial action started on 10 March with workers wearing union t-shirts and putting up posters. Stage 2 commenced on 23 March with a range of bans including bans on answering telephones, administrative bans including billing, invoicing and processing PBS claims, and bans on non-clinical and non-patient facing duties.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.815, lng: 144.973, name: "Treasury Gardens / Parliament House" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Treasury Gardens"].lat, lng: SPECIFIC["Treasury Gardens"].lng, name: "Treasury Gardens / Parliament House" }
     ],
     sources: [
         { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
@@ -6706,9 +6706,9 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "ASU members at the 8 Melbourne metropolitan councils negotiating a multi-employer agreement are set to strike for 24 hours on 5 May. Workers will rally at Trades Hall in Melbourne from 10:30am before marching to Parliament House. The decision to strike was made by a mass meeting of ASU members on 17 April. Merri-bek Council has been docking the wages of Home Support Workers and Home Maintenance Workers for participating in work bans; Hume City Council has contracted scab labour to collect bins and docked workers' wages.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8065, lng: 144.9663, name: "Trades Hall / Parliament House" },
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Trades Hall"].lat, lng: SPECIFIC["Trades Hall"].lng, name: "Trades Hall / Parliament House" },
         { city: "Coburg", state: "VIC", lat: SPECIFIC["Merri-bek Council"].lat, lng: SPECIFIC["Merri-bek Council"].lng, name: "Merri-bek Council" },
-        { city: "Broadmeadows", state: "VIC", lat: -37.682, lng: 144.9183, name: "Hume City Council" }
+        { city: "Broadmeadows", state: "VIC", lat: SPECIFIC["Hume City Council"].lat, lng: SPECIFIC["Hume City Council"].lng, name: "Hume City Council" }
     ],
     sources: [
         { name: "Disputes Report - 22 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-april" }
@@ -6729,7 +6729,7 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "Over 1000 workers from 8 metropolitan Melbourne city councils rallied outside Trades Hall on 5 May before marching to Parliament House. ASU members at the 8 councils struck for 24 hours, missing bin collections, closing libraries and disrupting council services. Workers are fighting for their first multi-employer agreement. They are demanding a fair pay rise (10%/4%/4%/4%), locking in and protecting all existing conditions, as well as improving a range of common conditions such as dispute resolution, discipline, replacement of vacancies and parental leave.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8065, lng: 144.9663, name: "Trades Hall / Parliament House" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Trades Hall"].lat, lng: SPECIFIC["Trades Hall"].lng, name: "Trades Hall / Parliament House" }
     ],
     sources: [
         { name: "Disputes Report - 6 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may" }
@@ -6869,7 +6869,7 @@ const STRIKE_DATA = [
     description: "CPSU members at Parks Victoria walked off the job for 24 hours on 11 June as an escalation in the campaign. ASU members held a one-hour stopwork rally on 8 June at Brimbank Park. CPSU altered long-weekend plans due to legal technicalities raised by Parks Victoria over 'closing' vs not opening parks, and instead escalated to a 24-hour strike. Indefinite bans remain on rubbish collection, cleaning facilities and fireplaces, and taking meal breaks in the field.",
     locations: [
         { city: "Melbourne", state: "VIC", lat: VIC["Parks Vic"][0], lng: VIC["Parks Vic"][1], name: "Parks Victoria" },
-        { city: "Melbourne", state: "VIC", lat: -37.7500, lng: 144.8500, name: "Brimbank Park" }
+        { city: "Melbourne", state: "VIC", lat: MELB["Brimbank Park"][0], lng: MELB["Brimbank Park"][1], name: "Brimbank Park" }
     ],
     sources: [
         { name: "Disputes Report - 17 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -6927,8 +6927,8 @@ const STRIKE_DATA = [
     state: "SA",
     description: "ANMF members walked off the job for 24 hours at the Lyell McEwin Hospital on 4 June, returning to significant industrial action in the fight for a decent EBA offer. On 18 June ANMF members at Flinders Medical Centre commenced a 24-hour strike. In February the ANMF accepted an interim administrative wage increase and paused action before the state election. Negotiations have since hit another stalemate.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: -34.7500, lng: 138.6000, name: "Lyell McEwin Hospital" },
-        { city: "Adelaide", state: "SA", lat: -35.0167, lng: 138.5667, name: "Flinders Medical Centre" }
+        { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Lyell McEwin"][0], lng: HOSP["SA"]["Lyell McEwin"][1], name: "Lyell McEwin Hospital" },
+        { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Flinders Medical Centre"][0], lng: HOSP["SA"]["Flinders Medical Centre"][1], name: "Flinders Medical Centre" }
     ],
     sources: [
         { name: "Disputes Report - 17 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-17-june" }
@@ -7063,7 +7063,7 @@ const STRIKE_DATA = [
     state: "QLD",
     description: "On 18 June union members at Western Downs Council walked off the job and rallied at Dalby, and were again locked out by management. Workers last struck in May and were locked out in response. Council has threatened lockouts for extremely low-level bans such as working to rule or wearing campaign badges. Despite multiple QIRC hearings, bosses continue to stall. A conciliation meeting is scheduled for 6 July. Workers are fighting for a decent pay increase to keep up with cost of living.",
     locations: [
-        { city: "Dalby", state: "QLD", lat: -27.1833, lng: 151.2667, name: "Western Downs Council" }
+        { city: "Dalby", state: "QLD", lat: SPECIFIC["Western Downs Council"].lat, lng: SPECIFIC["Western Downs Council"].lng, name: "Western Downs Council" }
     ],
     sources: [
         { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
@@ -7178,8 +7178,8 @@ const STRIKE_DATA = [
     description: "MEU members at three Glencore mines have voted in favour of industrial action: Wambo 95% yes, Mangoola 97% yes and Ravensworth 95% yes. Workers are ready to fight back against Glencore's proposed tiered pay structures.",
     locations: [
         { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Mine" },
-        { city: "Hunter Valley", state: "NSW", lat: -32.2, lng: 150.9, name: "Mangoola Mine" },
-        { city: "Hunter Valley", state: "NSW", lat: -32.4, lng: 151.0, name: "Ravensworth Mine" }
+        { city: "Hunter Valley", state: "NSW", lat: MINE["Mangoola"][0], lng: MINE["Mangoola"][1], name: "Mangoola Mine" },
+        { city: "Hunter Valley", state: "NSW", lat: MINE["Ravensworth"][0], lng: MINE["Ravensworth"][1], name: "Ravensworth Mine" }
     ],
     sources: [
         { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
@@ -7257,7 +7257,7 @@ const STRIKE_DATA = [
     state: "SA",
     description: "Nurses and midwives in SA kicked off industrial action on 30 October with a stop work rally on the steps of Parliament House. ANMF members rejected the state government's offer of a 13% pay increase over 4 years, and the government failed to provide an improved offer by the union's deadline of 17 September.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: -34.9213, lng: 138.5989, name: "Parliament House" }
+        { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House" }
     ],
     sources: [
         { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
@@ -7315,7 +7315,7 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "CSR refused to pay workers at its Yarraville factory their wages after workers commenced industrial action. This follows 21 weeks of EBA negotiations which had stalled. After their wages were withheld, workers resolved to walk off the job indefinitely late on Friday night. Workers have been picketing the factory this week, and intend to keep fighting for 4% annual wage increases.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8167, lng: 144.8833, name: "CSR Yarraville" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["CSR Yarraville"].lat, lng: SPECIFIC["CSR Yarraville"].lng, name: "CSR Yarraville" }
     ],
     sources: [
         { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
@@ -7489,7 +7489,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Opal locked out 300 workers after 7 workers took a 6-hour stoppage. This was the first industrial action by production workers in twenty years. Workers passed a vote of no confidence in senior management. Dispute concerns increased ordinary hours, reclassification, casualisation, and rostering.",
         locations: [
-            { city: "Maryvale", state: "VIC", lat: -38.2, lng: 146.4, name: "Opal Maryvale Mill" }
+            { city: "Maryvale", state: "VIC", lat: SPECIFIC["Opal Maryvale Mill"].lat, lng: SPECIFIC["Opal Maryvale Mill"].lng, name: "Opal Maryvale Mill" }
         ],
         sources: [
             { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
@@ -7509,7 +7509,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "The 4 week lock out of workers draws to a close. 'The workers voted late Saturday,15 February, to accept an improved deal, and were back at work at 6am this morning (Sunday 16 February), a full month after the lockout was first instigated.'",
         locations: [
-            { city: "Maryvale", state: "VIC", lat: -38.2, lng: 146.4, name: "Opal Maryvale Mill" }
+            { city: "Maryvale", state: "VIC", lat: SPECIFIC["Opal Maryvale Mill"].lat, lng: SPECIFIC["Opal Maryvale Mill"].lng, name: "Opal Maryvale Mill" }
         ],
         sources: [
             { name: "Print21 - Feb 19 2026", url: "https://print21.com.au/packaging/lockout-ends-as-maryvale-dispute-over/" }
@@ -7650,7 +7650,7 @@ const STRIKE_DATA = [
         state: "QLD",
         description: "AMOU and AIMPE members who work on tug boats at Gladstone Port commenced industrial action expected to run through to 28 January. Action includes bans on overtime, work during rostered leave, and other work bans. Workers seek predictability in crew start and finish times, and rest periods while on duty.",
         locations: [
-            { city: "Gladstone", state: "QLD", lat: -23.842, lng: 151.255, name: "Gladstone Port" }
+            { city: "Gladstone", state: "QLD", lat: SPECIFIC["Gladstone Port"].lat, lng: SPECIFIC["Gladstone Port"].lng, name: "Gladstone Port" }
         ],
         sources: [
             { name: "Disputes Report - 15 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-january" }
@@ -7788,7 +7788,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "Nurses and midwives across South Australia walked off the job and marched through Adelaide demanding a fair new agreement. In addition to strike action, nurses and midwives participated in work bans including refusing to clean beds and mental health nurses refusing to complete NOCC forms.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: -34.9213, lng: 138.5989, name: "Adelaide CBD" }
+            { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Adelaide CBD" }
         ],
         sources: [
             { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
@@ -7889,7 +7889,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "Workers at Pluto 2 voted up Bechtel's offer. The proposed agreement includes approximately a 7% wage increase on commencement followed by 5% wage increases in December 2026 and 2027, plus a $10,000 sign-on bonus. Unions had reportedly been aiming for a 30% wage increase over the life of the agreement.",
         locations: [
-            { city: "Karratha", state: "WA", lat: -20.736, lng: 116.846, name: "Pluto 2 LNG Project" }
+            { city: "Karratha", state: "WA", lat: SPECIFIC["Pluto 2 LNG"].lat, lng: SPECIFIC["Pluto 2 LNG"].lng, name: "Pluto 2 LNG Project" }
         ],
         sources: [
             { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
@@ -7969,7 +7969,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Workers on Snowy 2.0 walked off the job over safety concerns. Workers raised concerns that safety chambers for underground emergencies have not been maintained, and there hasn't been sufficient training in their use. No safety drills in recent times. The project has been riddled with safety, environmental and engineering concerns.",
         locations: [
-            { city: "Cooma", state: "NSW", lat: -36.235, lng: 148.590, name: "Snowy 2.0 Project" }
+            { city: "Cooma", state: "NSW", lat: SPECIFIC["Snowy 2.0"].lat, lng: SPECIFIC["Snowy 2.0"].lng, name: "Snowy 2.0 Project" }
         ],
         sources: [
             { name: "Disputes Report - 5 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-february" }
@@ -8130,7 +8130,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "HACSU members stopped work for 2 hours at Northern Health and at St Vincent's as an escalation of their EBA campaign. The union says there has been 'no meaningful movement' from the Victorian Hospitals Industry Association or the government. Both HACSU and the ANMF have implemented a range of work bans. Negotiations have been underway for 7 months.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.676, lng: 144.93, name: "Northern Health / St Vincent's" }
+            { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Northern"][0], lng: HOSP["VIC"]["Northern"][1], name: "Northern Health / St Vincent's" }
         ],
         sources: [
             { name: "Disputes Report - 5 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-march" }
@@ -8170,7 +8170,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "At a mass meeting, ANMF members at St Vincent's Private Hospital voted to put the revised offer from management to a formal vote. This followed 100 days of protected industrial action. Wins include an extra week of annual leave for part-time shift workers, 5 days compassionate leave, 5 uncertified personal leave days, recognition of unpaid parental leave for long service leave accrual, and a Consultative Committee.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.809, lng: 144.978, name: "St Vincent's Private Hospital" }
+            { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["St Vincent's Hospital Melbourne"][0], lng: HOSP["VIC"]["St Vincent's Hospital Melbourne"][1], name: "St Vincent's Private Hospital" }
         ],
         sources: [
             { name: "Disputes Report - 5 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-march" }
@@ -8190,7 +8190,7 @@ const STRIKE_DATA = [
         state: "SA",
         description: "Over 400 workers at BAE Osborne walked off the job. Both morning and afternoon shifts held 1-hour stop work meetings to discuss their EBA campaign. Workers struck again on 4 March. Workers are seeking pay parity with ASC - this would look like ~10% annual wage increases. BAE is refusing to budge from their offer of 12% over 3 years.",
         locations: [
-            { city: "Adelaide", state: "SA", lat: -34.79, lng: 138.5, name: "Osborne Naval Shipyard" }
+            { city: "Adelaide", state: "SA", lat: SPECIFIC["Osborne Naval Shipyard"].lat, lng: SPECIFIC["Osborne Naval Shipyard"].lng, name: "Osborne Naval Shipyard" }
         ],
         sources: [
             { name: "Disputes Report - 5 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-march" }
@@ -8230,8 +8230,8 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Workers at Nestle Campbellfield and Broadford strongly voted in favour of taking industrial action after 9 months of negotiations. Workers implemented bans on overtime and callbacks, and stopped work for 1 hour at the start of every shift. The main sticking point is rostering - Nestle proposed moving to a 24/7 roster with 12-hour shifts, up to 5 in a row, every second weekend, and public holidays with no monetary compensation. Workers demanded 8% annual pay rises; Nestle refused to budge from 3.5%.",
         locations: [
-            { city: "Campbellfield", state: "VIC", lat: -37.680, lng: 144.950, name: "Nestle Campbellfield" },
-            { city: "Broadford", state: "VIC", lat: -37.200, lng: 145.050, name: "Nestle Broadford" }
+            { city: "Campbellfield", state: "VIC", lat: MELB["Nestle Campbellfield"][0], lng: MELB["Nestle Campbellfield"][1], name: "Nestle Campbellfield" },
+            { city: "Broadford", state: "VIC", lat: VIC["Nestle Broadford"][0], lng: VIC["Nestle Broadford"][1], name: "Nestle Broadford" }
         ],
         sources: [
             { name: "Disputes Report - 5 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-march" }
@@ -8251,7 +8251,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "The USU filed a dispute in the NSW IRC over a culture of bullying and harassment at the Council. The Council claimed the USU would participate in 'unlawful industrial action' from 1pm Thursday 27 February until 8:30am Monday 3 March. Further details pending.",
         locations: [
-            { city: "Bowral", state: "NSW", lat: -34.480, lng: 150.420, name: "Wingecarribee Shire Council" }
+            { city: "Bowral", state: "NSW", lat: SPECIFIC["Wingecarribee Shire Council"].lat, lng: SPECIFIC["Wingecarribee Shire Council"].lng, name: "Wingecarribee Shire Council" }
         ],
         sources: [
             { name: "Disputes Report - 5 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-march" }
@@ -8353,7 +8353,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Workers at Coca-Cola's factory in Northmead took 24 hours strike action starting at midnight. The ETU's State Secretary estimated the action would have a serious impact on the supply chain. Workers are fighting for a fair agreement that includes a decent wage increase to keep up with the cost of living and other employers in the industry.",
         locations: [
-            { city: "Sydney", state: "NSW", lat: -33.783, lng: 151.000, name: "Coca-Cola Northmead" }
+            { city: "Sydney", state: "NSW", lat: SPECIFIC["Coca-Cola Northmead"].lat, lng: SPECIFIC["Coca-Cola Northmead"].lng, name: "Coca-Cola Northmead" }
         ],
         sources: [
             { name: "Disputes Report - 12 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-12-march" }
@@ -8393,7 +8393,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "UWU members at Vindex in Sunshine took industrial action. Vindex is one of Australia's leading pipe system manufacturers. Its workers have not had a payrise since 2024.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.790, lng: 144.830, name: "Vindex Sunshine" }
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Vindex Sunshine"].lat, lng: SPECIFIC["Vindex Sunshine"].lng, name: "Vindex Sunshine" }
         ],
         sources: [
             { name: "Disputes Report - 25 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march" }
@@ -8492,7 +8492,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "CPSU members at Ravenhall and Fulham are set to vote in a ballot for protected industrial action. The Victorian state government has outsourced the running of these prisons to GEO Group. One key issue is that correctional officers employed by GEO Group are only entitled to 2 weeks paid parental leave as a primary caregiver. CPSU members want 8 weeks; GEO Group refuses to budge past 4 weeks.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.76, lng: 144.75, name: "Ravenhall and Fulham Correctional Centres" }
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Ravenhall Correctional Centre"].lat, lng: SPECIFIC["Ravenhall Correctional Centre"].lng, name: "Ravenhall and Fulham Correctional Centres" }
         ],
         sources: [
             { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
@@ -8574,7 +8574,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "USU members at Riverina Water walked off the job. Workers are angry that outdoor staff are rostered for 38 hours per week while indoor staff only work a 35-hour week. The union claims this equals 4.1 weeks of unpaid work per year and that outdoor workers earn nearly 8% less than indoor workers. Workers voted to return to work the next day as the CEO announced an extraordinary meeting of the board.",
         locations: [
-            { city: "Wagga Wagga", state: "NSW", lat: -35.108, lng: 147.359, name: "Riverina Water" }
+            { city: "Wagga Wagga", state: "NSW", lat: SPECIFIC["Riverina Water"].lat, lng: SPECIFIC["Riverina Water"].lng, name: "Riverina Water" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -8594,7 +8594,7 @@ const STRIKE_DATA = [
         state: "QLD",
         description: "Union members at Noosa City Council participated in a half day strike. In retaliation, Noosa City Council CEO advised that all workers participating in the industrial action would be subject to an unpaid lockout from 1 May to 4 May. Workers are fighting for an 18.5% wage increase over 3 years, with a 9.5% increase in the first year to keep up with wages of workers in neighbouring council areas.",
         locations: [
-            { city: "Noosa", state: "QLD", lat: -26.400, lng: 153.090, name: "Noosa City Council" }
+            { city: "Noosa", state: "QLD", lat: SPECIFIC["Noosa City Council"].lat, lng: SPECIFIC["Noosa City Council"].lng, name: "Noosa City Council" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -8654,7 +8654,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Waste services workers at Kiama Council took strike action in relation to the council's decision to put waste services out to contract. Discussions between the union and workers and the council on the morning of the strike resulted in an 'agreed plan forward'. The strike caused disruptions to the cleaning of public amenities and facilities, commercial and public place waste collection as well as household waste collection.",
         locations: [
-            { city: "Kiama", state: "NSW", lat: -34.670, lng: 150.855, name: "Kiama Council" }
+            { city: "Kiama", state: "NSW", lat: SPECIFIC["Kiama Council"].lat, lng: SPECIFIC["Kiama Council"].lng, name: "Kiama Council" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -8755,7 +8755,7 @@ const STRIKE_DATA = [
         description: "ANMF members at Epworth medical imaging commenced 'stage one' industrial action - wearing union t-shirts, putting up posters, talking to patients and potentially some administrative bans. Workers are fighting for 4.5% annual wage increases as well as improved entitlements including a $9 lead apron allowance. Nurses in Geelong stopped work for 4 hours and nurses in Richmond stopped work for 4 hours.",
         locations: [
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Epworth Medical Imaging"].lat, lng: SPECIFIC["Epworth Medical Imaging"].lng, name: "Epworth Medical Imaging" },
-            { city: "Geelong", state: "VIC", lat: -37.8136, lng: 144.9631, name: "Epworth Medical Imaging Geelong" }
+            { city: "Geelong", state: "VIC", lat: HOSP["VIC"]["Epworth Geelong"][0], lng: HOSP["VIC"]["Epworth Geelong"][1], name: "Epworth Medical Imaging Geelong" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -8775,7 +8775,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Following industrial action by HSU members in February alongside a community campaign, NSW Minister for Health reversed his decision to close the Cootamundra Hospital's Pathology Laboratory. The lab will now remain open.",
         locations: [
-            { city: "Cootamundra", state: "NSW", lat: -34.640, lng: 148.030, name: "Cootamundra Hospital" }
+            { city: "Cootamundra", state: "NSW", lat: HOSP["NSW"]["Cootamundra"][0], lng: HOSP["NSW"]["Cootamundra"][1], name: "Cootamundra Hospital" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -8795,7 +8795,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "ETU members employed by Ventia at Barrow Island have been participating in industrial action since 14 March - by mid-May this was around 90 days. Bargaining for a new EBA commenced in September 2024. Workers are seeking parity with maintenance workers on other Chevron assets.",
         locations: [
-            { city: "Barrow Island", state: "WA", lat: -20.800, lng: 115.400, name: "Barrow Island" }
+            { city: "Barrow Island", state: "WA", lat: SPECIFIC["Barrow Island"].lat, lng: SPECIFIC["Barrow Island"].lng, name: "Barrow Island" }
         ],
         sources: [
             { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
@@ -8895,8 +8895,8 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Nurses at Epworth Medical Imaging walked off the job. Nurses in Geelong stopped work for 4 hours followed by nurses in Richmond stopping work for 4 hours. Nurses at Epworth Medical Imaging commenced protected industrial action in April, but the stopwork actions are an escalation in tactics. The nurses are fighting for 4.5% annual pay increases and a lead apron allowance.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.8136, lng: 144.9631, name: "Epworth Medical Imaging Richmond" },
-            { city: "Geelong", state: "VIC", lat: -37.8136, lng: 144.9631, name: "Epworth Medical Imaging Geelong" }
+            { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Epworth Richmond"][0], lng: HOSP["VIC"]["Epworth Richmond"][1], name: "Epworth Medical Imaging Richmond" },
+            { city: "Geelong", state: "VIC", lat: HOSP["VIC"]["Epworth Geelong"][0], lng: HOSP["VIC"]["Epworth Geelong"][1], name: "Epworth Medical Imaging Geelong" }
         ],
         sources: [
             { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
@@ -9036,7 +9036,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "While the temperature in the hills drops, workers from five blue-collar unions continue their campaign of industrial action at Snowy 2.0. Workers have been participating in intermittent 24-hour stoppages at Tantangara, Marcia and Lobs Hole. They are fighting for better conditions, fairer rates of pay, and an industry standard agreement - including a standard inclement weather clause.",
         locations: [
-            { city: "Cooma", state: "NSW", lat: -36.235, lng: 148.590, name: "Snowy 2.0 Project" }
+            { city: "Cooma", state: "NSW", lat: SPECIFIC["Snowy 2.0"].lat, lng: SPECIFIC["Snowy 2.0"].lng, name: "Snowy 2.0 Project" }
         ],
         sources: [
             { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
@@ -9058,8 +9058,8 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Workers at Crown Equipment in Wodonga, Mulgrave and Trugunina commenced industrial action over a weekend. Workers are implementing bans on overtime and call outs. Workers are fighting for decent wages and improved working conditions.",
         locations: [
-            { city: "Wodonga", state: "VIC", lat: -36.120, lng: 146.890, name: "Crown Equipment Wodonga" },
-            { city: "Mulgrave", state: "VIC", lat: -37.920, lng: 145.170, name: "Crown Equipment Mulgrave" }
+            { city: "Wodonga", state: "VIC", lat: VIC["Crown Equipment Wodonga"][0], lng: VIC["Crown Equipment Wodonga"][1], name: "Crown Equipment Wodonga" },
+            { city: "Mulgrave", state: "VIC", lat: MELB["Crown Equipment Mulgrave"][0], lng: MELB["Crown Equipment Mulgrave"][1], name: "Crown Equipment Mulgrave" }
         ],
         sources: [
             { name: "Disputes Report - 18 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june" }
@@ -9119,7 +9119,7 @@ const STRIKE_DATA = [
         state: "VIC",
         description: "Over 2,500 nurses and midwives at 12 Healthscope facilities participated in the campaign. Following nurses and midwives voting down the last offer from Healthscope, the ANMF has been eager to get back to negotiations but Healthscope has not yet agreed to meet. In addition to theatre stoppages, ANMF members continue wearing campaign t-shirts, talking to patients and media about the dispute, ensuring to take all breaks and a number of work bans.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: -37.7965, lng: 144.957, name: "Healthscope facilities" }
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Healthscope Facilities"].lat, lng: SPECIFIC["Healthscope Facilities"].lng, name: "Healthscope facilities" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -9159,7 +9159,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "Union workers at the BP refinery in Kwinana walked off the job to hold a stop work meeting demanding fair wages and decent conditions. The three unions are committed to lifting standards across Kwinana and ensuring every worker is paid what they are worth.",
         locations: [
-            { city: "Kwinana", state: "WA", lat: -32.233, lng: 115.783, name: "BP Refinery Kwinana" }
+            { city: "Kwinana", state: "WA", lat: SPECIFIC["BP Refinery Kwinana"].lat, lng: SPECIFIC["BP Refinery Kwinana"].lng, name: "BP Refinery Kwinana" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -9259,7 +9259,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "Workers at Vales Point Power Station commenced strike action - the first picket line at Vales Point since 1981. Workers are fighting for pay parity with UGL employees doing similar work in other states. The gap in wages is up to $10 an hour.",
         locations: [
-            { city: "Lake Macquarie", state: "NSW", lat: -33.140, lng: 151.540, name: "Vales Point Power Station" }
+            { city: "Lake Macquarie", state: "NSW", lat: SPECIFIC["Vales Point Power Station"].lat, lng: SPECIFIC["Vales Point Power Station"].lng, name: "Vales Point Power Station" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -9380,7 +9380,7 @@ const STRIKE_DATA = [
         state: "WA",
         description: "CFMEU members at Freo Cranes in the Pilbara walked off the job for 24 hours commencing at 6am. 150 workers participated in the action, with more industrial action likely before Christmas.",
         locations: [
-            { city: "Pilbara", state: "WA", lat: -22.0, lng: 119.0, name: "Freo Cranes operations Pilbara" }
+            { city: "Pilbara", state: "WA", lat: SPECIFIC["Freo Cranes Pilbara"].lat, lng: SPECIFIC["Freo Cranes Pilbara"].lng, name: "Freo Cranes operations Pilbara" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -9400,7 +9400,7 @@ const STRIKE_DATA = [
         state: "NSW",
         description: "The MEU has been successful in its application for an intractable bargaining declaration. The union has been in negotiations with the multinational since March 2024, and MEU members at the Ulan Underground mine commenced industrial action in June 2025. The MEU and Glencore will now participate in a 21 day post declaration negotiation period.",
         locations: [
-            { city: "Mudgee", state: "NSW", lat: -32.600, lng: 149.590, name: "Ulan Underground Mine" }
+            { city: "Mudgee", state: "NSW", lat: SPECIFIC["Ulan Underground Mine"].lat, lng: SPECIFIC["Ulan Underground Mine"].lng, name: "Ulan Underground Mine" }
         ],
         sources: [
             { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
@@ -9625,8 +9625,8 @@ const STRIKE_DATA = [
         { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital" },
         { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
         { city: "Burnie", state: "TAS", lat: HOSP["TAS"]["North West Regional"][0], lng: HOSP["TAS"]["North West Regional"][1], name: "North West Regional Hospital" },
-        { city: "Beaconsfield", state: "TAS", lat: -41.19391, lng: 146.80606, name: "Beaconsfield District Health Service" },
-        { city: "Latrobe", state: "TAS", lat: -41.22916, lng: 146.42225, name: "Mersey Community Hospital" },
+        { city: "Beaconsfield", state: "TAS", lat: HOSP["TAS"]["Beaconsfield District Health Service"][0], lng: HOSP["TAS"]["Beaconsfield District Health Service"][1], name: "Beaconsfield District Health Service" },
+        { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital" },
     ],
     sources: [
         { name: "Disputes Report - 14th October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-october" }
@@ -10181,7 +10181,7 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "UWU members at Crown Melbourne voted down a third proposed agreement, with more workers voting no than on the previous deal despite Crown offering a sign-on bonus. The third agreement retained a dual wage structure with new employees on lower pay for 10 years. UWU and Crown are due before the FWC on Friday to determine whether bargaining is intractable. The previous two agreements were rejected by approximately 87% and 70% of voters.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8226, lng: 144.9580, name: "Crown Melbourne" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Crown Melbourne"].lat, lng: SPECIFIC["Crown Melbourne"].lng, name: "Crown Melbourne" }
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
@@ -10568,7 +10568,7 @@ const STRIKE_DATA = [
     state: "QLD",
     description: "Over 300 distribution workers who supply IGA, Cellarbrations, Thirsty Camel walked off the job for 24 hours in Brisbane. UWU members at Metcash in Crestmead voted to stop work getting stock to IGAs across Queensland from Monday if a fair offer isn't made. The union expects a rapid effect on stock levels in some stores and a greater impact if the dispute continues, warning that many smaller communities rely on an IGA as their only supermarket. Queensland workers are paid significantly less than their Victorian counterparts for doing exactly the same work.",
     locations: [
-        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Metcash Crestmead Distribution Centre" }
+        { city: "Crestmead", state: "QLD", lat: SPECIFIC["Metcash Crestmead DC"].lat, lng: SPECIFIC["Metcash Crestmead DC"].lng, name: "Metcash Crestmead Distribution Centre" }
     ],
     sources: [
         { name: "On Notice – Metcash workers strike as union warns of IGA shortages", url: "https://onnotice.com.au/news/metcash-workers-strike-as-union-warns-of-iga-shortages/" },
@@ -10633,7 +10633,7 @@ const STRIKE_DATA = [
     state: "QLD",
     description: "Employees of BHP Coal vote on protected industrial action after the MEU a ballot. BHP had in effect objected, but the parties reached a consent position and voting closes on 1 December 2026. Two other unions — the AMWU and CEPU — have each lodged their own ballot order applications covering the same proposed enterprise agreement.",
     locations: [
-        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "BHP Coal (Queensland operations)" }
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "BHP Coal (Queensland operations)" }
     ],
     sources: [
         { name: "On Notice – BHP coal workers to vote on MEU industrial action", url: "https://onnotice.com.au/news/bhp-coal-workers-to-vote-on-meu-industrial-action/" },
@@ -10698,8 +10698,8 @@ const STRIKE_DATA = [
     state: "VIC",
     description: "NTEU members at Deakin University will walk off the job, with work bans applying in the days before the stoppage. The union announced the strike on 12 November 2026. Bargaining began in July, and the NTEU's claims are: a 20 per cent pay rise across the term of the new agreement, protections against harm caused by artificial intelligence, guaranteed job security, and limits on major change with genuine consultation before it happens. According to the union, Deakin has not responded to the main claims put by staff. NTEU Deakin Branch President Professor Reece Walters said: 'After 50 hours of talks, management has dragged the chain and provided nothing in writing to a single staff claim.' He warned: 'If management doesn't start taking these negotiations seriously then this, regrettably, will be a long and ugly fight.' NTEU National President Dr Alison Barnes linked the dispute to a proposal on academic work patterns that would leave staff 'worked to the bone during the busiest teaching months and then left with no hours and no pay for the rest of the year'.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: -37.8470, lng: 145.1150, name: "Deakin University (Burwood Campus)" },
-        { city: "Geelong", state: "VIC", lat: -38.1499, lng: 144.3617, name: "Deakin University (Waurn Ponds Campus)" }
+        { city: "Melbourne", state: "VIC", lat: UNI["Deakin Burwood"][0], lng: UNI["Deakin Burwood"][1], name: "Deakin University (Burwood Campus)" },
+        { city: "Geelong", state: "VIC", lat: UNI["Deakin Waurn Ponds"][0], lng: UNI["Deakin Waurn Ponds"][1], name: "Deakin University (Waurn Ponds Campus)" }
     ],
     sources: [
         { name: "On Notice – Deakin University staff to strike as NTEU seeks 20 per cent pay rise and AI protections", url: "https://onnotice.com.au/news/deakin-university-staff-to-strike-over-pay-and-ai/" }
@@ -10719,7 +10719,7 @@ const STRIKE_DATA = [
     state: "QLD",
     description: "Field technicians employed by Coca-Cola Europacific Partners Australia in regional Queensland will vote on whether to authorise bans on company apps and on mobile phones used for job allocation. The Fair Work Commission declined the company's request to clarify or amend those ballot questions. Deputy President Hampton made the protected action ballot order ([2026] FWC 4580) on 27 November 2026, with voting to close on 14 December 2026. Coca-Cola did not oppose the application but asked for some ballot questions to be clarified or amended, a safety undertaking, a longer ballot period and a reduced set of employee personal information. The CEPU filed an amended application that dropped question 13 and offered its standard safety undertaking that members will be available for emergency work where there is a risk to personal health and safety. The Deputy President found the proposed questions satisfied the Act and stated the nature of the proposed action with sufficient clarity.",
     locations: [
-        { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Coca-Cola Europacific Partners (Regional Queensland)" }
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Coca-Cola Europacific Partners (Regional Queensland)" }
     ],
     sources: [
         { name: "On Notice – Coca-Cola regional Queensland technicians to vote on app and phone bans", url: "https://onnotice.com.au/news/coca-cola-technicians-to-vote-on-company-app-and-phone-bans/" },

@@ -73,7 +73,9 @@ const CITY_COORDS = {
     "Tuggeranong": [-35.4150, 149.0700],
     "Collie": [-33.3600, 116.1500],
     "South Melbourne": [-37.8330, 144.9670],
-    "Broome": [-17.961952828044733, 122.23511148707894]
+    "Broome": [-17.961952828044733, 122.23511148707894],
+    // Moved here from data.js, 1 Dec 2026
+    "Lismore": [-28.8130, 153.2770],
 };
 
 const COMPANY = {
@@ -263,12 +265,19 @@ const MELB = {
     "RLA Polymers": [-37.817593111961365, 145.305556385398],
     "Overnewton College": [-37.706363106002726, 144.8216275455058],
     "Secure Journeys Melbourne": [-37.68409443780323, 144.94450175001506],
+    // Moved here from data.js, 1 Dec 2026
+    "DP World West Melbourne": [-37.8110, 144.9160],
+    "Brimbank Park": [-37.7500, 144.8500],
+    "Nestle Campbellfield": [-37.680, 144.950],
+    "Crown Equipment Mulgrave": [-37.920, 145.170],
 }
 
 const BRIS = {
     "Mater Hospital Brisbane": [-27.486102725716407, 153.02784104315765],
     "Secure Journeys Brisbane": [-27.422621424649737, 153.1022575959132],
-    "River": [-27.48038317578606, 153.03099475353326]
+    "River": [-27.48038317578606, 153.03099475353326],
+    // Moved here from data.js, 1 Dec 2026
+    "Veolia Archerfield": [-27.57394, 152.99763],
 }
 
 const PER = {
@@ -280,6 +289,8 @@ const PER = {
     "ANMF WA": [-31.949586251782964, 115.86587675582653],
     "HSU WA": [-31.94611621466486, 115.87272625396254],
     "Forrest Place": [-31.95206567826836, 115.85939905898098],
+    // Moved here from data.js, 1 Dec 2026
+    "Parliament House": [-31.9510, 115.8456],
 }
 
 const SYD = {
@@ -290,11 +301,21 @@ const SYD = {
     "QANTAS": [-33.92548617476988, 151.18660150979397],
     "Airport": [-33.94111, 151.1746],
     "Water": [-33.81681165499027, 151.00586267114213],
-    "Crown": [-33.86263252647517, 151.20102149587257]
+    "Crown": [-33.86263252647517, 151.20102149587257],
+    // Moved here from data.js, 1 Dec 2026
+    "ARTC NSW interstate network": [-33.8832, 151.2070],
+    "Busways Ryde": [-33.8150, 151.1050],
+    "Keolis Downer Brookvale": [-33.7640, 151.2700],
+    "Transdev John Holland Bondi Junction": [-33.8915, 151.2475],
+    "Microsoft Kemps Creek": [-33.8500, 150.8000],
 }
 
 const MINE = {
-    "Wambo": [-32.58159379060998, 151.01065361676308]
+    "Wambo": [-32.58159379060998, 151.01065361676308],
+    // Moved here from data.js, 1 Dec 2026
+    "Premier Coal Collie": [-33.391728, 116.286509],
+    "Mangoola": [-32.2, 150.9],
+    "Ravensworth": [-32.4, 151.0],
 }
 
 const REF = { //refinerys
@@ -316,7 +337,9 @@ const SA = {
 const WA = {
     "Varanus Island": [-20.651803004964947, 115.57788827871269],
     "Worsley Alumina": [-33.2421, 116.0666],
-    "Port of Broome": [-18.00372, 122.2107]
+    "Port of Broome": [-18.00372, 122.2107],
+    // Moved here from data.js, 1 Dec 2026
+    "Learmonth Airport": [-22.2356, 114.0886],
 }
 
 const QLD = {
@@ -332,6 +355,8 @@ const QLD = {
 
 const TAS = {
     "Royal Hobart Hospital": [-42.8798, 147.3292],
+    // Moved here from data.js, 1 Dec 2026
+    "Corumbene aged care": [-42.7820, 147.0600],
 }
 
 const VIC = {
@@ -341,6 +366,16 @@ const VIC = {
     "Hume City": [-37.681992618429874, 144.91828546273769],
     "Melton Civic Centre": [-37.68207628629816, 144.58708142307282],
     "Thornbury": [-37.75519146696384, 144.9986849416703],
+    // Moved here from data.js, 1 Dec 2026
+    "Nestle Broadford": [-37.200, 145.050],
+    "Crown Equipment Wodonga": [-36.120, 146.890],
+}
+
+const NSW = {
+    // Moved here from data.js, 1 Dec 2026
+    "Office of Clayton Barr MP": [-32.8340, 151.3560],
+    "Office of Liza Butler MP": [-34.8800, 150.6000],
+    "Office of Steve Whan MP": [-35.3530, 149.2320]
 }
 
 const PORT = {
@@ -360,7 +395,12 @@ const UNI = {
     "QLD Uni Tech": [-27.4779, 153.0274],
     "MELB": [-37.79840685767232, 144.96095388740878],
     "TAS": [-42.880384430852374, 147.32736605510502],
-    "ANU": [-35.2809, 149.1175], 
+    "ANU": [-35.2809, 149.1175],
+    // Moved here from data.js, 1 Dec 2026
+    "Federation Mt Helen": [-37.6290, 143.8890],
+    "Federation Gippsland": [-38.3110, 146.4220],
+    "Deakin Burwood": [-37.8470, 145.1150],
+    "Deakin Waurn Ponds": [-38.1971, 144.2992],
 }
 
 const POWER = { //Power plants
@@ -426,6 +466,9 @@ const HOSP = {
     // VICTORIA
     // ============================================
     VIC: {
+        // Added 1 Dec 2026
+        "Epworth Geelong": [-38.193773, 144.303107],
+        "Epworth Richmond": [-37.817213, 144.993064],
         // Melbourne metropolitan
         "Royal Melbourne": [-37.7990, 144.9560],
         "Royal Women's": [-37.7980, 144.9560],
@@ -580,30 +623,32 @@ const HOSP = {
         "Royal Hobart": [-42.8798, 147.3292],
         "Launceston General": [-41.4420, 147.1400],
         "North West Regional": [-41.0520, 145.9060],
-        "Mersey Community": [-41.1800, 146.3500],
+        "Mersey Community": [-41.22916, 146.42225], // Corrected 1 Dec 2026: was Devonport; the hospital is in Latrobe
         "Tolosa Street Mental Health Service": [-42.8650, 147.3000],
         "Roy Fagan Centre": [-42.8800, 147.3100],
         "Wellington Clinics": [-42.8798, 147.3292],
         "St John's Park": [-42.8700, 147.3050],
-        "Clare House": [-42.8900, 147.3200]
+        "Clare House": [-42.8900, 147.3200],
+        // Moved here from data.js, 1 Dec 2026
+        "Beaconsfield District Health Service": [-41.19391, 146.80606],
     },
 
     // ============================================
     // AUSTRALIAN CAPITAL TERRITORY
     // ============================================
     ACT: {
-        "Canberra": [-35.3420, 149.0870],
+        "Canberra": [-35.3456, 149.0990], // Corrected 1 Dec 2026: Canberra Hospital, Garran
         "Calvary Public Hospital Bruce": [-35.2340, 149.0700],
         "University of Canberra": [-35.2380, 149.0880],
-        "Centenary Hospital for Women and Children": [-35.3420, 149.0870],
-        "ACT Government Analytical Laboratory": [-35.3315, 149.0498]
+        "Centenary Hospital for Women and Children": [-35.3456, 149.0990], // Corrected 1 Dec 2026: on the Canberra Hospital campus
+        "ACT Government Analytical Laboratory": [-35.3315, 149.0498],
     },
 
     // ============================================
     // NORTHERN TERRITORY
     // ============================================
     NT: {
-        "Royal Darwin": [-12.4200, 130.8530],
+        "Royal Darwin": [-12.3549, 130.8828], // Corrected 1 Dec 2026: Tiwi
         "Darwin Private": [-12.4230, 130.8580],
         "Alice Springs": [-23.6980, 133.8807],
         "Gove District": [-12.1870, 136.7820],
@@ -611,7 +656,7 @@ const HOSP = {
         "Palmerston Regional": [-12.4830, 130.9800],
         "Darwin Correctional Centre": [-12.4700, 130.9700],
         "Berrimah Correctional Centre": [-12.4500, 130.9300],
-        "Alice Springs Correctional Centre": [-23.7200, 133.8700]
+        "Alice Springs Correctional Centre": [-23.7200, 133.8700],
     }
 };
 
@@ -763,7 +808,7 @@ const SPECIFIC = {
     "Brisbane Youth Detention Centre": { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Brisbane Youth Detention Centre" },
     "Cairns Youth Detention Centre": { city: "Cairns", state: "QLD", lat: -16.9186, lng: 145.7781, name: "Cairns Youth Detention Centre" },
     "Western Downs Council": { city: "Dalby", state: "QLD", lat: -27.1833, lng: 151.2667, name: "Western Downs Council" },
-    "Isis Sugar Mill": { city: "Cordalba", state: "QLD", lat: -25.1667, lng: 152.2333, name: "Isis Sugar Mill" },
+    "Isis Sugar Mill": { city: "Isis Central", state: "QLD", lat: -25.1954, lng: 152.2088, name: "Isis Central Sugar Mill" }, // Corrected 1 Dec 2026: Kevin Livingstone Dr, Isis Central
     "Noosa City Council": { city: "Noosa", state: "QLD", lat: -26.4000, lng: 153.0900, name: "Noosa City Council" },
     "Queensland Fertility Group": { city: "Brisbane", state: "QLD", lat: -27.4698, lng: 153.0251, name: "Queensland Fertility Group" },
     "UGL Townsville": { city: "Townsville", state: "QLD", lat: -19.2589, lng: 146.8169, name: "UGL Townsville" },
@@ -1096,6 +1141,7 @@ window.WA = WA;
 window.QLD = QLD;
 window.TAS = TAS;
 window.VIC = VIC;
+window.NSW = NSW;
 window.PORT = PORT;
 window.UNI = UNI;
 window.POWER = POWER;
