@@ -3,6 +3,33 @@
 
 const STRIKE_DATA = [
     {
+    id: 9154,
+    actionId: "book-grocer-raffwu",
+    title: "Book Grocer Locks Out Union Members for Wearing Union Stickers",
+    union: "RAFFWU",
+    industry: "Retail",
+    type: "lockout",
+    startDate: "2026-11-20",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-01",
+    description: "Book Grocer owner Karl Slotte locked out RAFFWU members at the Bourke Street, Spencer Street and Northcote stores in Melbourne and the Tullamarine warehouse from Friday night, 20 November, telling them at 8pm that they were barred from work and would not be paid. RAFFWU says it is the first lockout in Australian retail. The union links it to members' 16 November notice of protected industrial action, which included wearing union stickers and handing out leaflets. RAFFWU covers 80% of the workforce, including half the warehouse. Workers have been bargaining since May for their first enterprise agreement, and Slotte has rejected their claims five times. They want secure jobs, including permanent roles for casuals who have worked there up to 10 years; a safe workplace, including protection from working in over-35-degree heat without proper air-conditioning; to be able to take their 10-minute breaks in stores staffed by one person; and protection from unfair treatment. Members held a snap rally outside the shuttered Northcote store on Saturday 21 November and a protest picnic outside the Tullamarine warehouse on Tuesday 24 November, and RAFFWU has launched a strike fund. RAFFWU secretary Loukas Kakogiannis called Book Grocer 'the worst union-busting employer in the retail sector'.",
+    locations: [
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally - The Book Grocer Northcote" },
+        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "Protest Picnic - The Book Grocer warehouse, Tullamarine" },
+        { city: "Melbourne", state: "VIC", lat: MELB["Book Grocer Bourke Street"][0], lng: MELB["Book Grocer Bourke Street"][1], name: "The Book Grocer Bourke Street" },
+        { city: "Melbourne", state: "VIC", lat: MELB["Book Grocer Spencer Street"][0], lng: MELB["Book Grocer Spencer Street"][1], name: "The Book Grocer Spencer Street" },
+
+    ],
+    sources: [
+        { name: "Green Left – RAFFWU members locked out of work, rally against union-busting Book Grocer", url: "https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer" },
+        { name: "Solidarity – Nothing is Grocer than a lockout", url: "https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/" },
+        { name: "r/AusUnions – Book Grocer workers locked out, rally today (RAFFWU snap rally poster)", url: "https://www.reddit.com/r/AusUnions/comments/1y1e4jh/book_grocer_workers_locked_out_rally_today_vic/" }
+    ],
+    tags: ["labour union", "supporters wanted", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally", "union-busting"]
+},
+    {
     id: 9153,
     actionId: "armaguard-twu",
     title: "Armaguard Cash-in-Transit Workers Announce First-Ever National Strike",
@@ -44,8 +71,8 @@ const STRIKE_DATA = [
     adddate: "2026-12-01",
     description: "Uniformed correctional officers took protected industrial action on the morning of 26 November and attended Question Time at Tasmanian Parliament to protest design flaws in a new unit to be built at the Risdon Prison Complex. Officers say the 'programs specific' unit should be built to maximum security standard from the outset because Tasmania urgently needs more maximum security beds, and have given the Department a list of recommendations covering hostage situations, assaults and routine tasks like feeding and medication. They describe a prison system in crisis: Launceston Reception Prison is called a 'dungeon' by staff and Hobart Reception Prison uses trucks as holding cells. Officers say their concerns warrant ongoing industrial action.",
     locations: [
-        { city: "Hobart", state: "TAS", lat: -42.8865, lng: 147.3301, name: "Tasmanian Parliament House" },
-        { city: "Risdon Vale", state: "TAS", lat: -42.8090, lng: 147.3600, name: "Risdon Prison Complex" }
+        SPECIFIC["Tasmanian Parliament"],
+        { city: "Risdon Vale", state: "TAS", lat: TAS["Risdon Prison Complex"][0], lng: TAS["Risdon Prison Complex"][1], name: "Risdon Prison Complex" }
     ],
     sources: [
         { name: "UWU – TAS Corrections Officers walk off over prison safety concerns", url: "https://unitedworkers.org.au/media-release/tas-corrections-officers-walk-off-over-prison-safety-concerns/" }
@@ -55,10 +82,10 @@ const STRIKE_DATA = [
     {
     id: 9151,
     actionId: "virgin-asu",
-    title: "Virgin Australia Check-In and Gate Staff Strike for First Time",
+    title: "Virgin Australia Check-In and Gate Staff begin Stoppages",
     union: "ASU (USU)",
     industry: "Aviation",
-    type: "strike",
+    type: "stoppage",
     startDate: "2026-11-16",
     endDate: "2026-11-26",
     workers: 150,

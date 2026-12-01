@@ -270,6 +270,11 @@ const MELB = {
     "Brimbank Park": [-37.7500, 144.8500],
     "Nestle Campbellfield": [-37.680, 144.950],
     "Crown Equipment Mulgrave": [-37.920, 145.170],
+    // Moved here from data.js, 1 Dec 2026
+    "Book Grocer Northcote": [-37.7737, 145.0003],          // 263 High St, Northcote
+    "Book Grocer Bourke Street": [-37.8137, 144.9650],
+    "Book Grocer Spencer Street": [-37.8160, 144.9530],
+    "Book Grocer Tullamarine Warehouse": [-37.7084218, 144.8598233], // Unit 5/101-105 Keilor Park Dr, Tullamarine
 }
 
 const BRIS = {
@@ -357,6 +362,7 @@ const TAS = {
     "Royal Hobart Hospital": [-42.8798, 147.3292],
     // Moved here from data.js, 1 Dec 2026
     "Corumbene aged care": [-42.7820, 147.0600],
+    "Risdon Prison Complex": [-42.8090, 147.3600],
 }
 
 const VIC = {
@@ -840,7 +846,7 @@ const SPECIFIC = {
     "Aurizon SA": { city: "Adelaide", state: "SA", lat: -34.9285, lng: 138.6007, name: "Aurizon SA" },
     // TAS
     "TasRail": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "TasRail" },
-    "Tasmanian Parliament": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "Tasmanian Parliament" },
+    "Tasmanian Parliament": { city: "Hobart", state: "TAS", lat: -42.8865, lng: 147.3301, name: "Tasmanian Parliament House" }, // Parliament House, Salamanca Place (was Hobart city centre)
     "Launceston Reception Prison": { city: "Launceston", state: "TAS", lat: -41.4332, lng: 147.1441, name: "Launceston Reception Prison" },
     "TasWater": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "TasWater" },
     "Ambulance Tasmania": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "Ambulance Tasmania" },
