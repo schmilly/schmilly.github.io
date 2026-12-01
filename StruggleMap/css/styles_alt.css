@@ -222,6 +222,16 @@ a { color: var(--link); }
     border-right: none;
 }
 
+/* Desktop: the sidebar sits in the flex row beside the map, so it keeps its full width while it slides off.
+   Shrinking it to 0 as well as pulling it left by its width moved the map container 500px off the left edge,
+   taking the reopen tab (#map-chrome-toggle) with it. On mobile the sidebar floats over the map, so it's unaffected. */
+@media (min-width: 769px) {
+    #sidebar.collapsed {
+        width: var(--sidebar-width);
+        min-width: var(--sidebar-width);
+    }
+}
+
 .sidebar-top {
     flex: 0 0 auto; /* Never shrink */
 }
