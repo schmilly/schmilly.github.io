@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stats — Struggle Map</title>
+<meta name="description" content="Breakdown of strikes, industrial action and workers' struggle across Australia by union, state, industry and number of workers.">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<!-- Set theme before first paint to avoid a flash -->
+<script src="js/lightmode.js"></script>
+
+<link rel="stylesheet" href="css/styles_alt.css">
+<link rel="stylesheet" href="css/info.css">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="page stats-page">
+
+    <!-- ─── Top Bar ─── -->
+    <div id="topbar" style="display: flex;margin-top: 10px;">
+        <div class="map-title" style="position: relative;margin-right: 20px;">
+        <span>Struggle</span>
+        <span>Map</span>
+        </div>
+        <nav class="page-nav" style="align-content: center;">
+            <a href="index.html">Map</a>
+            <a href="stats.html" class="active">Stats</a>
+            <a href="about.html">About</a>
+            <a href="roadmap.html">Roadmap</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+                aria-label="Choose a theme" title="Choose a theme">
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+    </div>
+
+    <!-- ─── Main ─── -->
+    <main class="page-main">
+        <div class="page-wrap">
+
+            <header class="page-head">
+                <h1 class="page-title"><span class="accent">Stats</span></h1>
+                <p class="page-lede">A breakdown of every dispute on the map by union, state, industry and number of workers.</p>
+                <p class="data-note"><strong>Note:</strong> Struggle Map only collects disputes from the start of 2025 (1 January 2025) onwards, so these figures don't cover anything earlier. Use the filters to narrow everything down; the page address updates so you can share or bookmark the view. Click any bar, month or highlighted number to see those disputes on the map.</p>
+            </header>
+
+            <!-- ═══ Controls ═══ -->
+            <div class="card stats-controls" role="group" aria-label="Stats options">
+                <div class="ctl">
+                    <span class="ctl-label" id="count-label">Count</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="count-label">
+                        <button type="button" data-mode="disputes" aria-pressed="true" title="Each dispute (all entries sharing an action ID) counts once">Disputes</button>
+                        <button type="button" data-mode="entries" aria-pressed="false" title="Every entry on the map counts, including updates on the same dispute">Entries</button>
+                    </div>
+                </div>
+                <div class="ctl">
+                    <span class="ctl-label" id="range-label">Period</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="range-label" id="range-presets">
+                        <button type="button" data-range="all" aria-pressed="true">All time</button>
+                        <button type="button" data-range="90" aria-pressed="false">Last 90 days</button>
+                        <button type="button" data-range="year" aria-pressed="false">This year</button>
+                        <button type="button" data-range="custom" aria-pressed="false">Custom</button>
+                    </div>
+                    <div class="date-row" id="custom-range" hidden>
+                        <input type="date" id="date-from" aria-label="From date">
+                        <span class="date-sep">→</span>
+                        <input type="date" id="date-to" aria-label="To date">
+                    </div>
+                </div>
+                <p class="ctl-note" id="ctl-note"></p>
+            </div>
+
+            <!-- ═══ Filters (same as the map's; kept in the URL) ═══ -->
+            <div class="card stats-filters">
+                <div class="filters-head">
+                    <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters-body">
+                        Filters <span class="filters-badge" id="filters-badge" hidden>0</span>
+                    </button>
+                    <div class="active-filters" id="active-filters" aria-live="polite"></div>
+                    <button type="button" id="filters-clear" class="show-more" hidden>Clear filters</button>
+                </div>
+                <div id="filters-body" class="filters-body" hidden>
+                    <div class="filter-group">
+                        <label class="ctl-label" for="filter-search">Search</label>
+                        <input type="search" id="filter-search" class="filter-search-input" placeholder="Title, union, industry, description, place…" autocomplete="off">
+                    </div>
+                    <div class="filter-group"><span class="ctl-label">Type</span><div class="chip-row" id="f-type"></div></div>
+                    <div class="filter-group"><span class="ctl-label">State / Territory</span><div class="chip-row" id="f-state"></div></div>
+                    <div class="filter-group"><span class="ctl-label">Union</span><div class="chip-row" id="f-union"></div></div>
+                    <div class="filter-group"><span class="ctl-label">Industry</span><div class="chip-row" id="f-industry"></div></div>
+                    <div class="filter-group"><span class="ctl-label">Tags</span><div class="chip-row" id="f-tag"></div></div>
+                </div>
+            </div>
+
+            <!-- ═══ Headline numbers ═══ -->
+            <div class="stat-tiles" id="stat-tiles"></div>
+
+            <!-- ═══ Breakdowns ═══ -->
+            <div class="section-head"><h2>Who and where</h2></div>
+            <div class="stats-grid">
+                <section class="card chart-card" id="by-union"></section>
+                <section class="card chart-card" id="by-state"></section>
+                <section class="card chart-card" id="by-industry"></section>
+                <section class="card chart-card" id="by-type"></section>
+            </div>
+
+            <div class="section-head"><h2>Workers</h2></div>
+            <div class="stats-grid">
+                <section class="card chart-card" id="workers-size"></section>
+                <section class="card chart-card" id="workers-union"></section>
+                <section class="card chart-card" id="workers-industry"></section>
+                <section class="card chart-card" id="workers-state"></section>
+            </div>
+
+            <div class="section-head"><h2>Over time</h2></div>
+            <section class="card chart-card" id="by-month"></section>
+
+            <div class="section-head"><h2>Largest disputes</h2></div>
+            <section class="card chart-card" id="top-disputes"></section>
+
+            <a class="next-link" href="about.html">
+                <div>
+                    <div class="nl-label">Next</div>
+                    <div class="nl-title">About</div>
+                </div>
+                <div class="nl-arrow">→</div>
+            </a>
+
+        </div>
+    </main>
+
+    <div class="stats-tip" id="stats-tip" role="tooltip" hidden></div>
+
+    <!-- ─── Footer ─── -->
+    <footer id="site-footer">
+        <span><strong>Struggle Map</strong> — a project by schmilly</span>
+        <span class="footer-note">Sourced from Struggles reports &amp; FWC ballots</span>
+    </footer>
+
+    <script defer src="js/locations.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/normalize.js"></script>
+    <script defer src="js/stats.js"></script>
+</body>
+</html>

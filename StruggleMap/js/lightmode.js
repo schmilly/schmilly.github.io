@@ -19,11 +19,35 @@
     var META_COLOURS = { dark: '#1a1a1a', light: '#ffffff', y2k: '#535a57', metro: '#133877', aero: '#051a44', fluent: '#1b1b1f', liquid: '#0f1420' };
     function known(t) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === t) return true; return false; }
 
-    var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    /* The choice is also kept in window.name, which lasts for the whole browser tab.
+       localStorage alone doesn't always reach the next page: when the site is opened
+       as local files (file://), some browsers (Firefox) give every page its own storage.
+       window.name is only used if it is empty or already holds our value. */
+    var NAME_PREFIX = 'dm-theme=';
+    function fromWindowName() {
+        try {
+            var n = window.name || '';
+            return n.indexOf(NAME_PREFIX) === 0 ? n.slice(NAME_PREFIX.length) : null;
+        } catch (e) { return null; }
+    }
+    function toWindowName(t) {
+        try {
+            var n = window.name || '';
+            if (!n || n.indexOf(NAME_PREFIX) === 0) window.name = NAME_PREFIX + t;
+        } catch (e) {}
+    }
+    function readStored() {
+        var fromTab = fromWindowName();
+        if (known(fromTab)) return fromTab;
+        var stored = null;
+        try { stored = localStorage.getItem(KEY); } catch (e) {}
+        return known(stored) ? stored : null;
+    }
+
     var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    var theme = known(stored) ? stored : (prefersLight ? 'light' : 'dark');
+    var theme = readStored() || (prefersLight ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
+    toWindowName(theme);
 
     function setMeta(t) {
         var m = document.querySelector('meta[name="theme-color"]');
@@ -38,6 +62,7 @@
             if (!known(t)) t = 'dark';
             document.documentElement.setAttribute('data-theme', t);
             try { localStorage.setItem(KEY, t); } catch (e) {}
+            toWindowName(t);
             setMeta(t);
             syncPicker();
             window.dispatchEvent(new CustomEvent('dm:themechange', { detail: { theme: t } }));
@@ -118,6 +143,15 @@
         el.style.setProperty('--rx', (e.clientX - r.left) + 'px');
         el.style.setProperty('--ry', (e.clientY - r.top) + 'px');
     }, { passive: true });
+
+    /* A page brought back with the Back button comes from the browser's cache and
+       doesn't run this script again, so re-apply the latest choice when it is shown.
+       Another tab changing the theme updates this one too. */
+    function reapply(t) {
+        if (known(t) && t !== window.__dmTheme.get()) window.__dmTheme.set(t);
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) reapply(readStored()); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) reapply(e.newValue); });
 
     document.addEventListener('DOMContentLoaded', function () {
         setMeta(window.__dmTheme.get());

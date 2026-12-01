@@ -322,3 +322,28 @@ html[data-theme="dark"] .pill.dream { color: #b07cd6; }
         min-width: 640px;
     }
 }
+/* ─── Theme button (about, roadmap, stats) ───
+   These pages don't load styles.css, where .theme-toggle was styled, so the
+   button stretched to the top bar's height. Same look as on the map page. */
+#topbar .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin-left: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+#topbar .theme-toggle:hover { background: var(--bg-active); border-color: var(--accent); }
+#topbar .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#topbar .theme-toggle .theme-icon { display: block; line-height: 1; pointer-events: none; }

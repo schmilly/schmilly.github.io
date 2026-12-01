@@ -93,6 +93,7 @@
     let unionsExpanded = false;
     let industriesExpanded = false;
     let searchQuery = '';
+    let defaultDateFromValue = '';
     let selectedActionId = null;
     let hoveredActionId = null;
     let map;
@@ -153,6 +154,8 @@ const listCountEl       = document.getElementById('list-count');
         defaultDateFrom.setDate(defaultDateFrom.getDate() - STALE_DAYS);
         activeDateFrom = toDateInputValue(defaultDateFrom);
         activeDateTo = '';
+        defaultDateFromValue = activeDateFrom;
+        readFiltersFromUrl();
         if (dateFromInput) dateFromInput.value = activeDateFrom;
         if (dateToInput) dateToInput.value = activeDateTo;
         if (enableDateFilterInput) enableDateFilterInput.checked = dateFilterEnabled;
@@ -183,6 +186,7 @@ const listCountEl       = document.getElementById('list-count');
         initSidebarState();
         syncSidebarToggle();  
         bindUIEvents();
+        syncUrlFilterControls();
         buildTagFilters();
         buildUnionFilters();
         buildIndustryFilters();
@@ -792,6 +796,77 @@ function syncSidebarToggle() {
         selectAction(actionId, false);
     }
 
+    // ─── Filters in the URL ───
+    // index.html?union=AMWU&state=VIC&type=strike&industry=Healthcare&tag=…&q=…
+    //   &from=YYYY-MM-DD&to=YYYY-MM-DD   date window (from= with no value means no lower bound)
+    //   &dates=all                       date filter switched off
+    //   &stale=1  &ongoing=0  &upcoming=1
+    // Only filters that differ from the defaults are written, and the #actionId
+    // hash for a selected dispute is kept as it is. The stats page links here.
+    const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+    function readFiltersFromUrl() {
+        let params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+        const get = key => (params.has(key) ? params.get(key) : null);
+
+        if (get('q')) searchQuery = get('q');
+        const type = get('type');
+        if (type && TYPE_INFO[type] && TYPE_INFO[type].showInFilter !== false) activeTypeFilter = type;
+        if (get('state')) activeStateFilter = get('state').toUpperCase();
+        if (get('union')) activeUnionFilter = get('union');
+        if (get('industry')) activeIndustryFilter = get('industry');
+        if (get('tag')) activeTagFilter = get('tag');
+
+        if (get('dates') === 'all') {
+            dateFilterEnabled = false;
+        } else {
+            const from = get('from'), to = get('to');
+            if (from !== null && (from === '' || DATE_RE.test(from))) activeDateFrom = from;
+            if (to !== null && DATE_RE.test(to)) activeDateTo = to;
+        }
+        if (get('stale') === '1') includeStaleEntries = true;
+        if (get('ongoing') === '0') includeOngoingEntries = false;
+        if (get('upcoming') === '1') activeUpcomingFilter = true;
+    }
+
+    // Controls that init() doesn't set from the filter state
+    function syncUrlFilterControls() {
+        if (searchInput && searchQuery) {
+            searchInput.value = searchQuery;
+            if (searchToggleBtn) searchToggleBtn.classList.add('has-query');
+        }
+        if (includeStaleInput) includeStaleInput.checked = includeStaleEntries;
+        if (upcomingFilterChip) upcomingFilterChip.classList.toggle('active', activeUpcomingFilter);
+        if (upcomingFilterBtn) upcomingFilterBtn.setAttribute('aria-pressed', String(activeUpcomingFilter));
+    }
+
+    function writeFiltersToUrl() {
+        if (!window.history || !window.history.replaceState) return;
+        const params = new URLSearchParams();
+        if (searchQuery.trim()) params.set('q', searchQuery.trim());
+        if (activeTypeFilter !== 'all') params.set('type', activeTypeFilter);
+        if (activeStateFilter !== 'all') params.set('state', activeStateFilter);
+        if (activeUnionFilter) params.set('union', activeUnionFilter);
+        if (activeIndustryFilter) params.set('industry', activeIndustryFilter);
+        if (activeTagFilter) params.set('tag', activeTagFilter);
+        if (!dateFilterEnabled) {
+            params.set('dates', 'all');
+        } else {
+            if (activeDateFrom !== defaultDateFromValue) params.set('from', activeDateFrom || '');
+            if (activeDateTo) params.set('to', activeDateTo);
+            if (includeStaleEntries) params.set('stale', '1');
+            if (!includeOngoingEntries) params.set('ongoing', '0');
+        }
+        if (activeUpcomingFilter) params.set('upcoming', '1');
+
+        const query = params.toString();
+        const url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+        if (url !== window.location.pathname + window.location.search + window.location.hash) {
+            window.history.replaceState(window.history.state, '', url);
+        }
+    }
+
     // ─── Filtering ───
     function toDateInputValue(date) {
         const year = date.getFullYear();
@@ -981,6 +1056,7 @@ if (dateFilterEnabled) {
         }
 
         filteredActions = result;
+        writeFiltersToUrl();
         updateListHeader();
         updateFilterSummaries();
         updateStats();
