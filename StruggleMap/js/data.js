@@ -91,7 +91,7 @@ const STRIKE_DATA = [
     workers: 150,
     state: "",
     adddate: "2026-12-01",
-    description: "Virgin Australia airport staff in the United Services Union (the ASU's NSW and ACT Services Branch) held their first ever strikes at the airline: two one-hour stoppages on Monday 16 November (6:30–7:30am and 5–6pm) and two two-hour stoppages on Thursday 26 November (7–9am and 5–7pm). Membership has grown to more than 150 during the campaign, which escalated from uniform protests to fee waivers, unstaffed priority lines and a ban on non-safety announcements. Members are claiming 8% a year for three years and oppose Virgin's plans to remove days in lieu for public holiday overtime and make 9-hour shifts compulsory, which hits check-in staff who stand for their whole shift.",
+    description: "Virgin Australia airport workers held their first ever strikes at the airline: a one-hour stoppage on Monday 16 November (6:30–7:30am and 5–6pm). Membership has grown to more than 150 during the campaign, which escalated from uniform protests to fee waivers, unstaffed priority lines and a ban on non-safety announcements. Members are claiming 8% a year for three years and oppose Virgin's plans to remove days in lieu for public holiday overtime and make 9-hour shifts compulsory, which hits check-in staff who stand for their whole shift.",
     locations: [
         { city: "Brisbane", state: "QLD", lat: COMPANY.Virgin[0], lng: COMPANY.Virgin[1], name: "Virgin Australia National HQ" },
         ...AIRPORT_ARRAY
@@ -11022,6 +11022,32 @@ const STRIKE_DATA = [
         { "name": "Travel Weekly - Virgin Australia cabin crew prepare to vote on strike action", "url": "https://travelweekly.com.au/virgin-australia-cabin-crew-prepare-to-vote-on-strike-action/" }
     ],
     "tags": ["labour union", "aviation", "ballot", "FAAA", "TWU"]
+},
+{
+    id: 9118,
+    actionId: "virgin-asu",
+    title: "Virgin Australia Airport Staff Hold Stoppages at Four Airports",
+    union: "ASU",
+    industry: "Aviation",
+    type: "stoppage",
+    startDate: "2026-11-26",
+    endDate: "",
+    workers: null,
+    state: "",
+    description: "Workers of Virgin Australia Guest Services stopped work at Adelaide, Brisbane, Melbourne and Sydney airports on Thursday 26 November 2026, as enterprise agreement negotiations remain at an impasse. Union warned passengers to expect delays and cancellations, while Virgin said it had contingencies in place and did not expect any impact on flights. <a href='https://struggle-map.schmilly.xyz/index.html#virgin-twu'>Virgin Australia cabin crew represented by the TWU also voted 98% in favour of protected industrial action earlier in November.</a>",
+    locations: [
+        { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng:  SYD["Airport"][1], name: "Sydney Airport" },
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Airport" },
+        { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Adelaide Airport" },
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport" },
+    ],
+    sources: [
+        { name: "ABC News – Union warns of passenger delays to Virgin Australia flights in strike action", url: "https://www.abc.net.au/news/2026-11-26/virgin-australia-workers-industrial-action/107428072" },
+        { name: "HR Leader – Virgin Australia airport staff to strike again as negotiations stall", url: "https://www.hrleader.com.au/law/28966-virgin-australia-airport-staff-to-strike-again-as-negotiations-stall" },
+        { name: "7NEWS – Virgin Australia walk-out disrupts airport operations across Australia amid pay dispute", url: "https://7news.com.au/travel/virgin-australia-walk-out-disrupts-airport-operations-across-australia-amid-pay-dispute-c-23217225" },
+        { name: "ASU – Virgin Australia members win protected action ballot", url: "https://asu.imiscloud.com/ASU_National/Publications/Member_Updates/VA_members_win_PABO.aspx" }
+    ],
+    tags: ["labour union", "aviation", "ASU", "Virgin Australia", "stoppage", "Guest Services"]
 },
 {
     "id": 9102,
