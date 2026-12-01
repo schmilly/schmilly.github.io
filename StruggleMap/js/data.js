@@ -35,7 +35,7 @@ const STRIKE_DATA = [
     title: "Armaguard Cash-in-Transit Workers Announce First-Ever National Strike",
     union: "TWU",
     industry: "Transport",
-    type: "planned",
+    type: "stoppage",
     startDate: "2026-12-04",
     endDate: "2026-12-04",
     workers: null,
