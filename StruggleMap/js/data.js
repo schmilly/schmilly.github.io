@@ -3,6 +3,28 @@
 
 const STRIKE_DATA = [
     {
+    id: 9232,
+    actionId: "book-grocer-raffwu",
+    title: "Locked-Out Book Grocer Workers Plan Tullamarine Read-In and Northcote Rally",
+    union: "RAFFWU",
+    industry: "Retail",
+    type: "protest",
+    startDate: "2026-12-04",
+    endDate: "2026-12-05",
+    workers: 27,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "27 workers have been locked out by The Book Grocer, a business with fewer than 50 staff in total. Locked-out RAFFWU members are planning a read-in and picnic out the front of the Tullamarine warehouse on Friday 4 December and a bigger rally at the Northcote store on Saturday 5 December, pending confirmation from their organiser. Details will be posted on RAFFWU's social media.",
+    locations: [
+        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "Read-in / picnic – The Book Grocer warehouse, Tullamarine (Fri 4 Dec)" },
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally – The Book Grocer Northcote (Sat 5 Dec)" }
+    ],
+    sources: [
+        { name: "r/AusUnions – comment from a locked-out Book Grocer worker", url: "https://www.reddit.com/r/AusUnions/s/4CyRX8HYkT" }
+    ],
+    tags: ["labour union", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally", "read-in"]
+},
+    {
     id: 9231,
     actionId: "sydney-buses-rtbu-nov-2026",
     title: "Sydney Bus Drivers Win In-Principle Agreement, Averting Stoppages",
@@ -11729,7 +11751,7 @@ const STRIKE_DATA = [
     "tags": ["labour union", "aviation", "ballot", "FAAA", "TWU"]
 },
 {
-    id: 9118,
+    id: 9233,
     actionId: "virgin-asu",
     title: "Virgin Australia Airport Staff Hold Stoppages at Four Airports",
     union: "ASU",
@@ -11802,7 +11824,7 @@ const STRIKE_DATA = [
     "tags": ["labour union", "ports", "maritime", "strike ballot", "MUA"]
 },
 {
-    id: 9119,
+    id: 9234,
     actionId: "veolia-twu",
     title: "Veolia Workers to Vote on Action",
     adddate: "2026-11-30",
@@ -12552,7 +12574,7 @@ const STRIKE_DATA = [
 {
     id: 9119,
     actionId: "npt-vau",
-    title: "NPT Employees Vote 78% Against Non-Union Agreement, Industrial Action Continues",
+    title: "NPT Workers Vote Against Agreement, Industrial Action Continues",
     union: "VAU",
     industry: "Healthcare",
     type: "ballotpass",
