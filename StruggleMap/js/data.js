@@ -43,7 +43,7 @@ const STRIKE_DATA = [
     sources: [
         { name: "r/AusUnions – comment from a locked-out Book Grocer worker", url: "https://www.reddit.com/r/AusUnions/s/4CyRX8HYkT" }
     ],
-    tags: ["labour union", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally", "read-in"]
+    tags: ["labour union", "retail", "RAFFWU", "lockout", "books", "Book Grocer","supporters wanted", "rally", "read-in"]
 },
     {
     id: 9231,
@@ -11971,7 +11971,7 @@ const STRIKE_DATA = [
     state: "",
     description: "Employees of Downer EDI Works are voting on whether to take protected industrial. Voting closes on 30 November 2026 for AWU members and on 4 December 2026 for CEPU members.",
     locations: [
-        // Head Office
+        // Head Office 
         COMPANY.DOWNER.HEAD_OFFICE,
 
         // New South Wales
