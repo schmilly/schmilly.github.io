@@ -12549,6 +12549,33 @@ const STRIKE_DATA = [
     ],
     tags: ["labour union", "education", "NTEU", "University of Melbourne", "resolved", "enterprise agreement"]
 },
+{
+    id: 9119,
+    actionId: "npt-vau",
+    title: "NPT Employees Vote 78% Against Non-Union Agreement, Industrial Action Continues",
+    union: "VAU",
+    industry: "Healthcare",
+    type: "ballotpass",
+    startDate: "2026-11-24",
+    endDate: "",
+    workers: 629,
+    state: "VIC",
+    description: "Employees of National Patient Transport (NPT) have voted 78% against a proposed enterprise agreement, with 629 employees participating in the ballot—a turnout the Victorian Ambulance Union (VAU) described as 'huge'. The VAU said NPT put the offer out to vote without prior notice to the union and did not provide the results directly, with the union learning the outcome from members. The result follows an earlier protected action ballot in which 96.98% of participating VAU members voted in favour of industrial action, with a range of bans and stoppages commencing on 4 September 2026. Industrial action continues while the VAU seeks to resume bargaining with NPT for a better wage offer and to address issues NPT introduced in its non-endorsed draft agreement. The VAU is also pursuing NPT over allegedly docking pay from members who did not take industrial action, contrary to the Fair Work Act. NPT is a private patient transport provider operating across Victoria, and its current enterprise agreement expired on 30 June 2026.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "National Patient Transport (Melbourne metropolitan operations)" },
+        { city: "Geelong", state: "VIC", lat: CITY_COORDS["Geelong"][0], lng: CITY_COORDS["Geelong"][1], name: "National Patient Transport (Geelong)" },
+        { city: "Ballarat", state: "VIC", lat: CITY_COORDS["Ballarat"][0], lng: CITY_COORDS["Ballarat"][1], name: "National Patient Transport (Ballarat)" },
+        { city: "Bendigo", state: "VIC", lat: CITY_COORDS["Bendigo"][0], lng: CITY_COORDS["Bendigo"][1], name: "National Patient Transport (Bendigo)" }
+    ],
+    sources: [
+        { name: "Victorian Ambulance Union – NPT employees vote no!!! – the fight continues", url: "https://vau.org.au/npt-employees-vote-no-the-fight-continues/" },
+        { name: "Fair Work Commission – VAU v National Patient Transport Pty Ltd Protected Action Ballot B2026/996 Notice of Results", url: "https://www.fwc.gov.au/documents/ballot-results/vau_2026996.pdf" },
+        { name: "Victorian Ambulance Union – NPT members vote yes to industrial action (1 September 2026)", url: "https://vau.org.au/npt-members-vote-yes-to-industrial-action/" },
+        { name: "VAU bulletin – NPT IA commences (1 September 2026)", url: "https://drive.google.com/file/d/19vNpVv7qU-wVZPxlZ8jxMr3HiI06avJA/view" },
+        { name: "National Patient Transport – Heart to Heart newsletter, Issue 17 (June 2026)", url: "https://www.nptgroup.com.au" }
+    ],
+    tags: ["labour union", "healthcare", "VAU", "NPT", "patient transport", "vote no", "Victoria"]
+}
 
 ];
 
