@@ -3,6 +3,710 @@
 
 const STRIKE_DATA = [
     {
+    id: 9231,
+    actionId: "sydney-buses-rtbu-nov-2026",
+    title: "Sydney Bus Drivers Win In-Principle Agreement, Averting Stoppages",
+    union: "RTBU",
+    industry: "Transport",
+    type: "resolved",
+    startDate: "2026-11-12",
+    endDate: "2026-11-12",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "After 11 months of talks, RTBU bus drivers in Sydney's Regions 7, 8 and 9 reached an in-principle multi-enterprise agreement with the NSW Government on 12 November, calling off the stoppages planned for 13 November. Earlier work bans had included refusing to drive buses with dashboard warning lights showing or without a full tank or charged battery. The union had sought 22% over three years and resisted casualisation. Details of the deal have not yet been released.",
+    locations: [
+        { city: "Ryde", state: "NSW", lat: SYD["Busways Ryde"][0], lng: SYD["Busways Ryde"][1], name: "Region 7 – Busways" },
+        { city: "Brookvale", state: "NSW", lat: SYD["Keolis Downer Brookvale"][0], lng: SYD["Keolis Downer Brookvale"][1], name: "Region 8 – Keolis Downer Northern Beaches" },
+        { city: "Bondi Junction", state: "NSW", lat: SYD["Transdev John Holland Bondi Junction"][0], lng: SYD["Transdev John Holland Bondi Junction"][1], name: "Region 9 – Transdev John Holland" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "transport", "buses", "RTBU", "in-principle agreement"]
+},
+    {
+    id: 9230,
+    actionId: "msav-public-health",
+    title: "MSAV Public Health Professionals Endorse Agreement with 28% Pay Rise",
+    union: "MSAV",
+    industry: "Healthcare",
+    type: "resolved",
+    startDate: "2026-11-05",
+    endDate: "2026-11-05",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "Victorian public sector health professionals in MSAV endorsed their new agreement with 97% in favour in early November (exact date not reported). It includes a 28% pay rise over 3.5 years, a $1,500 one-off payment, $3,500 a year per worker for professional development, five days of paid reproductive health leave, wider portability of personal and long service leave, and classification improvements. Members began industrial action in March, their first strike since 2012.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian public health services" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "MSAV", "resolved", "win"]
+},
+    {
+    id: 9229,
+    actionId: "border-express-twu",
+    title: "Border Express Workers Win Up to 18.9% After Strikes",
+    union: "TWU QLD",
+    industry: "Transport",
+    type: "resolved",
+    startDate: "2026-11-30",
+    endDate: "2026-11-30",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "TWU members at Border Express in Queensland reached an in-principle agreement after strike action, including a 24-hour strike on 30 October. Workers had gone 18 months without a pay rise. The deal delivers increases of up to 18.9% by March 2028, plus back pay and other improvements.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Border Express, Queensland" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "transport", "TWU", "Border Express", "resolved", "win"]
+},
+    {
+    id: 92291,
+    actionId: "border-express-twu",
+    title: "Border Express Workers Win Up to 18.9% After Strikes",
+    union: "TWU QLD",
+    industry: "Transport",
+    type: "strike",
+    startDate: "2026-10-30",
+    endDate: "",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "TWU members at Border Express in Queensland did a 24-hour strike on 30 October. Workers had gone 18 months without a pay rise.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Border Express, Queensland" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "transport", "TWU", "Border Express", "resolved", "win"]
+},
+    {
+    id: 9228,
+    actionId: "certis-twu",
+    title: "Sydney Airport Security Workers Win In-Principle Agreement",
+    union: "TWU / UWU",
+    industry: "Aviation",
+    type: "resolved",
+    startDate: "2026-12-02",
+    endDate: "2026-12-02",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "Certis security workers at Sydney Airport reached an in-principle agreement after walk-offs on 30 October (5–8am and 4:30–7:30pm) and earlier action in September and October over pay, conditions and rostering. The TWU called it 'industry-leading'; details have not been released. Date of the agreement not reported; reported on 2 December.",
+    locations: [
+        SPECIFIC["Sydney Airport"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "aviation", "certis", "TWU", "UWU", "resolved", "win"]
+},
+    {
+    id: 9227,
+    actionId: "vahpa-teaching-health-clinics",
+    title: "Melbourne Teaching Health Clinics Staff Walk Off",
+    union: "VAHPA",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-12-02",
+    endDate: "2026-12-02",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "VAHPA members at the Melbourne Teaching Health Clinics held a 45-minute walk-off on 2 December after more than a year of negotiations for fair pay and conditions.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Teaching Health Clinics (site not named)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "VAHPA", "allied health", "stoppage"]
+},
+    {
+    id: 9226,
+    actionId: "bega-morwell-uwu",
+    title: "Bega Morwell Workers Strike",
+    union: "UWU Vic",
+    industry: "Food",
+    type: "strike",
+    startDate: "2026-12-01",
+    endDate: "2026-12-02",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "UWU members at Bega's Morwell site began a 36-hour strike on 1 December, seeking 12% over three years and 10 fully paid sick leave shifts.",
+    locations: [
+        { city: "Morwell", state: "VIC", lat: VIC["Bega Morwell"][0], lng: VIC["Bega Morwell"][1], name: "Bega, Morwell" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "food", "manufacturing", "UWU", "Bega", "strike"]
+},
+    {
+    id: 9225,
+    actionId: "cleanaway-twu",
+    title: "Cleanaway Dandenong Workers Strike for 3 Hours",
+    union: "TWU Vic",
+    industry: "Waste",
+    type: "strike",
+    startDate: "2026-11-20",
+    endDate: "2026-11-20",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "TWU members at Cleanaway's Dandenong depot held a 3-hour strike on 20 November, following their 4-hour strike in October.",
+    locations: [
+        SPECIFIC["Cleanaway Dandenong"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "waste", "TWU", "Cleanaway", "strike"]
+},
+    {
+    id: 9224,
+    actionId: "ks-sct-twu-2026",
+    title: "K&S and SCT Workers Strike in Queensland and WA",
+    union: "TWU QLD / TWU WA",
+    industry: "Logistics",
+    type: "strike",
+    startDate: "2026-10-30",
+    endDate: "",
+    workers: null,
+    state: "",
+    adddate: "2026-12-02",
+    description: "TWU members at K&S and SCT took strike action in Queensland and Western Australia on 30 October. K&S members in WA then walked off again for 36 hours; the Disputes Report dates this '30/11', which it notes may be a typo.",
+    locations: [
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "K&S and SCT, Queensland (sites not named)" },
+        SPECIFIC["SCT Logistics Perth"],
+        { city: "Perth", state: "WA", lat: CITY_COORDS["Perth"][0], lng: CITY_COORDS["Perth"][1], name: "K&S, Western Australia (site not named)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "logistics", "transport", "TWU", "K&S", "SCT", "strike"]
+},
+    {
+    id: 9223,
+    actionId: "griffith-nteu",
+    title: "Griffith University Staff Schedule Rolling Stoppages",
+    union: "NTEU",
+    industry: "Education",
+    type: "stoppage",
+    startDate: "2026-12-02",
+    endDate: "2026-12-04",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "NTEU members at Griffith University scheduled rolling stoppages for 2 and 4 December as their bargaining campaign continues.",
+    locations: [
+        { city: "Nathan", state: "QLD", lat: UNI["Griffith"][0], lng: UNI["Griffith"][1], name: "Griffith University" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "Griffith"]
+},
+    {
+    id: 9222,
+    actionId: "adelaide-catholic-schools",
+    title: "SA Catholic School Staff Stop Work and Rally in Victoria Square",
+    union: "IEU",
+    industry: "Education",
+    type: "stoppage",
+    startDate: "2026-11-05",
+    endDate: "2026-11-05",
+    workers: null,
+    state: "SA",
+    adddate: "2026-12-02",
+    description: "IEU members in South Australian Catholic schools held a stopwork and rally in Victoria Square, Adelaide, on 5 November.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Victoria Square, Adelaide" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "education", "IEU", "Catholic schools", "rally"]
+},
+    {
+    id: 9221,
+    actionId: "downer-bathurst-hsu",
+    title: "Bathurst Hospital Cleaners Walk Off Demanding More Staff",
+    union: "HSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-10-28",
+    endDate: "2026-10-28",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "HSU members employed by Downer at Bathurst Hospital walked off on 28 October demanding more cleaning staff.",
+    locations: [
+        { city: "Bathurst", state: "NSW", lat: HOSP["NSW"]["Bathurst Base"][0], lng: HOSP["NSW"]["Bathurst Base"][1], name: "Bathurst Hospital" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "HSU", "Downer", "cleaners", "staffing"]
+},
+    {
+    id: 9220,
+    actionId: "orygen-hacsu",
+    title: "Orygen Headspace Workers Hold Stopwork Rally for Public Sector Parity",
+    union: "HACSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-11-26",
+    endDate: "2026-11-26",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "HACSU members at Orygen headspace held a stopwork rally on 26 November, seeking pay and conditions in line with public sector mental health workers.",
+    locations: [
+        { city: "Parkville", state: "VIC", lat: VIC["Orygen Parkville"][0], lng: VIC["Orygen Parkville"][1], name: "Orygen, Parkville" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "mental health", "HACSU", "Orygen", "headspace"]
+},
+    {
+    id: 9219,
+    actionId: "hacsu-tas-child-safety-youth-justice",
+    title: "Southern Tasmania Child Safety and Youth Justice Workers Stop Work",
+    union: "HACSU",
+    industry: "Public Sector",
+    type: "stoppage",
+    startDate: "2026-11-26",
+    endDate: "2026-11-26",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-02",
+    description: "HACSU members in Child Safety and Youth Justice in southern Tasmania held a 1-hour stoppage on 26 November after rejecting the government's offer.",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: CITY_COORDS["Hobart"][0], lng: CITY_COORDS["Hobart"][1], name: "Child Safety and Youth Justice, southern Tasmania" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "public sector", "HACSU", "child safety", "youth justice", "Tasmania"]
+},
+    {
+    id: 9218,
+    actionId: "nufarm-etu",
+    title: "Nufarm Laverton North Workers Begin Industrial Action",
+    union: "ETU",
+    industry: "Manufacturing",
+    type: "action",
+    startDate: "2026-12-01",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "ETU members at Nufarm in Laverton North began industrial action on 1 December for a decent wage offer. Nufarm is an Australian-owned crop protection and seed technology company.",
+    locations: [
+        { city: "Laverton North", state: "VIC", lat: VIC["Nufarm Laverton North"][0], lng: VIC["Nufarm Laverton North"][1], name: "Nufarm, Laverton North" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "manufacturing", "ETU", "Nufarm"]
+},
+    {
+    id: 9217,
+    actionId: "tas-corrections-uwu",
+    title: "Launceston Reception Prison Officers Stop Work",
+    union: "CPSU / UWU",
+    industry: "Detention",
+    type: "stoppage",
+    startDate: "2026-11-19",
+    endDate: "2026-11-19",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-02",
+    description: "Correctional officers at Launceston Reception Prison held a 1-hour stoppage on 19 November after rejecting the Tasmanian Government's pay offer. A week later, Risdon Prison officers walked off over safety concerns about a proposed new unit.",
+    locations: [
+        SPECIFIC["Launceston Reception Prison"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Pulse Tasmania – Prison officers walk off the job over safety fears at new Risdon unit", url: "https://pulsetasmania.com.au/news/prison-officers-walk-off-the-job-over-safety-fears-at-new-risdon-unit/" }
+    ],
+    tags: ["labour union", "detention", "corrections", "CPSU", "UWU", "Tasmania"]
+},
+    {
+    id: 9216,
+    actionId: "country-club-tas-cepu",
+    title: "Country Club Tasmania Workers Hold 24-Hour Strike",
+    union: "CEPU",
+    industry: "Hospitality",
+    type: "strike",
+    startDate: "2026-11-27",
+    endDate: "2026-11-27",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-02",
+    description: "CEPU members at Country Club Tasmania held a 24-hour strike on 27 November.",
+    locations: [
+        { city: "Prospect Vale", state: "TAS", lat: TAS["Country Club Tasmania"][0], lng: TAS["Country Club Tasmania"][1], name: "Country Club Tasmania, Prospect Vale" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "hospitality", "CEPU", "Tasmania", "strike"]
+},
+    {
+    id: 9215,
+    actionId: "alcoa-ugl-amwu",
+    title: "UGL Workers at BP Kwinana Walk Off",
+    union: "AMWU / CFMEU",
+    industry: "Energy",
+    type: "stoppage",
+    startDate: "2026-11-19",
+    endDate: "2026-11-19",
+    workers: null,
+    state: "WA",
+    adddate: "2026-12-02",
+    description: "AMWU and CFMEU members employed by UGL at BP's Kwinana site walked off on 19 November after management rejected their proposals at a meeting with UGL.",
+    locations: [
+        SPECIFIC["BP Refinery Kwinana"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "energy", "AMWU", "CFMEU", "UGL", "BP"]
+},
+    {
+    id: 9214,
+    actionId: "bureau-veritas-amwu-sa",
+    title: "Bureau Veritas Workers in SA Walk Off",
+    union: "AMWU",
+    industry: "Mining",
+    type: "stoppage",
+    startDate: "2026-11-13",
+    endDate: "2026-11-13",
+    workers: null,
+    state: "SA",
+    adddate: "2026-12-02",
+    description: "AMWU members at BV (Bureau Veritas) in South Australia walked off on 13 November after rejecting a subpar offer.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Bureau Veritas, South Australia (site not named)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "mining", "AMWU", "Bureau Veritas", "laboratory"]
+},
+    {
+    id: 9213,
+    actionId: "boc-rocklea-amwu",
+    title: "BOC Rocklea Workers Take Industrial Action",
+    union: "AMWU",
+    industry: "Manufacturing",
+    type: "action",
+    startDate: "2026-11-09",
+    endDate: "",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "AMWU members at BOC in Rocklea began industrial action on 9 November for a decent enterprise agreement, and had taken three rounds of action by the start of December.",
+    locations: [
+        { city: "Rocklea", state: "QLD", lat: QLD["BOC Rocklea"][0], lng: QLD["BOC Rocklea"][1], name: "BOC, Rocklea" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "manufacturing", "AMWU", "BOC"]
+},
+    {
+    id: 9212,
+    actionId: "acrow-amwu-cfmeu",
+    title: "Acrow Hunter Workers in Fourth Week of Action for Pay Parity",
+    union: "AMWU / CFMEU",
+    industry: "Construction",
+    type: "action",
+    startDate: "2026-11-04",
+    endDate: "",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "AMWU and CFMEU members at Acrow in the Hunter had taken four weeks of industrial action by 2 December (start date approximate), seeking pay parity with Acrow workers in other states and regions.",
+    locations: [
+        { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Acrow, Hunter (site not named)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "construction", "AMWU", "CFMEU", "Acrow", "pay parity"]
+},
+    {
+    id: 9211,
+    actionId: "national-pharmacies-pa",
+    title: "National Pharmacies Pharmacists Workers Strike",
+    union: "Professionals Australia",
+    industry: "Retail",
+    type: "strike",
+    startDate: "2026-11-12",
+    endDate: "2026-11-14",
+    workers: null,
+    state: "",
+    adddate: "2026-12-02",
+    description: "Professionals Australia pharmacists at National Pharmacies held a first-hour stoppage on 12 November, described as the first multi-state action by community pharmacists, then a 24-hour stoppage on 14 November that forced at least 24 stores in SA and Victoria to close. In late November, 85% of members voted down management's latest offer. They are seeking 18% over three years, safe staffing and fair parental leave.",
+    locations: [
+        { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "National Pharmacies (SA)" },
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "National Pharmacies (Vic)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "retail", "pharmacy", "Professionals Australia", "strike"]
+},
+    {
+    id: 9210,
+    actionId: "deakin-nteu",
+    title: "Deakin Launches Voluntary Redundancies on Strike Day",
+    union: "NTEU",
+    industry: "Education",
+    type: "update",
+    startDate: "2026-11-19",
+    endDate: "",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "NTEU members at Deakin began periodic work interruptions on 17 November, an online systems ban on 18 November (Outlook, ServiceNow, DeakinGEM, Copilot and Target Connect) and a 2-hour strike across campuses on 19 November, after five months of bargaining with no offer. On the day of the strike, Deakin launched a voluntary redundancy timeline: two weeks of consultation, applications opening in December and finalisation in February. Members are seeking a 20% pay rise over the agreement, AI protections, job security and real consultation on major changes.",
+    locations: [
+        { city: "Melbourne", state: "VIC", lat: UNI["Deakin Burwood"][0], lng: UNI["Deakin Burwood"][1], name: "Deakin University (Burwood Campus)" },
+        { city: "Geelong", state: "VIC", lat: UNI["Deakin Waurn Ponds"][0], lng: UNI["Deakin Waurn Ponds"][1], name: "Deakin University (Waurn Ponds Campus)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Geelong Advertiser – Deakin University unveils voluntary redundancy timeline as staff strike", url: "https://www.geelongadvertiser.com.au/news/geelong/deakin-university-unveils-voluntary-redundancy-timeline-as-staff-strike-over-pay-and-conditions/news-story/6c7db4f088427eda68e877ac69655477" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "Deakin", "redundancies"]
+},
+    {
+    id: 9209,
+    actionId: "fed-uni-nteu",
+    title: "Federation University Staff Hold Three Further Stoppages",
+    union: "NTEU Vic",
+    industry: "Education",
+    type: "stoppage",
+    startDate: "2026-11-16",
+    endDate: "2026-11-18",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-02",
+    description: "Following their 24-hour strike, NTEU members at Federation University held 2.5-hour stoppages on 16, 17 and 18 November. After more than 25 meetings since March, the university had not tabled a pay offer as of 6 November, and management has threatened to stand down workers taking part in systems bans. Members want decent pay and conditions, a stronger process and staff voice on major changes, and workload protections.",
+    locations: [
+        { city: "Ballarat", state: "VIC", lat: UNI["Federation Mt Helen"][0], lng: UNI["Federation Mt Helen"][1], name: "Federation University Mt Helen campus, Ballarat" },
+        { city: "Churchill", state: "VIC", lat: UNI["Federation Gippsland"][0], lng: UNI["Federation Gippsland"][1], name: "Federation University Gippsland campus" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "NTEU – Fed Uni industrial action update 16 November", url: "https://www.nteu.au/News_Articles/Local_News/VIC/Fed_Uni/industrial_action_update_16.11.2026.aspx" }
+    ],
+    tags: ["labour union", "education", "NTEU", "universities", "Federation University", "stoppage"]
+},
+    {
+    id: 9208,
+    actionId: "tas-public-sector-nurses",
+    title: "Tasmanian Government Puts Second Wage Offer to Nurses and Midwives",
+    union: "ANMF / HACSU",
+    industry: "Healthcare",
+    type: "update",
+    startDate: "2026-11-27",
+    endDate: "",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-02",
+    description: "On 27 November the Tasmanian Government put a second wage offer to public sector nurses and midwives, after the unions rejected the first without putting it to members. The headline 8.25% over three years is unchanged; new items include three 'personal impact days', extra structural adjustments in year two, a $500 a year professional development allowance and a guaranteed minimum nine-hour break after a final on-call recall. Member meetings and a formal ballot will follow.",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Royal Hobart Hospital (statewide public sector nurses)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Premier of Tasmania – Second wage offer put to Tasmanian nurses and midwives", url: "https://www.premier.tas.gov.au/latest-news/2026/november/second-wage-offer-put-to-tasmanian-nurses-and-midwives" },
+        { name: "Pulse Tasmania – Nurses union credits industrial action for improved pay offer", url: "https://pulsetasmania.com.au/news/nurses-union-credits-industrial-action-for-improved-pay-offer/" }
+    ],
+    tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "Tasmania", "offer"]
+},
+    {
+    id: 9207,
+    actionId: "tas-public-sector-nurses",
+    title: "Tasmanian Nurses Hold Rolling Stoppages Across Hospitals",
+    union: "ANMF / HACSU",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-10-30",
+    endDate: "2026-11-25",
+    workers: null,
+    state: "TAS",
+    adddate: "2026-12-02",
+    description: "Public sector nurses and midwives in Tasmania held rolling stoppages: Roy Fagan Centre (30 October), Tolosa Street Adult Mental Health (2 November), Launceston General Hospital (6 and 13 November), Royal Hobart Hospital (7 and 17 November), John L Grove Centre (19 November) and Mersey Community Hospital (25 November). <a href='#wellington-clinics-hacsu'>The Wellington Clinics stoppage on 10 November has its own entry.</a>",
+    locations: [
+        { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Roy Fagan Centre"][0], lng: HOSP["TAS"]["Roy Fagan Centre"][1], name: "Roy Fagan Centre" },
+        { city: "Glenorchy", state: "TAS", lat: HOSP["TAS"]["Tolosa Street Mental Health Service"][0], lng: HOSP["TAS"]["Tolosa Street Mental Health Service"][1], name: "Tolosa Street Adult Mental Health" },
+        { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital (and John L Grove Centre)" },
+        { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital" },
+        { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "Tasmania", "stoppage"]
+},
+    {
+    id: 9206,
+    actionId: "healthe-care-nswnma",
+    title: "Healthe Care Nurses Escalate Bans Across All Sites",
+    union: "NSWNMA",
+    industry: "Healthcare",
+    type: "action",
+    startDate: "2026-11-26",
+    endDate: "2026-12-06",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "From 26 November to 6 December, NSWNMA members at all Healthe Care sites are refusing to work or be on call during breaks, to return when recalled during a break, and to agree to roster changes, on top of existing bans on overtime and non-essential paperwork.",
+    locations: [
+        { city: "Newcastle", state: "NSW", lat: HOSP["NSW"]["Lingard"][0], lng: HOSP["NSW"]["Lingard"][1], name: "Lingard Private Hospital, Merewether" },
+        { city: "Maitland", state: "NSW", lat: NSW["Maitland Private Hospital"][0], lng: NSW["Maitland Private Hospital"][1], name: "Maitland Private Hospital" },
+        { city: "Gosford", state: "NSW", lat: NSW["Gosford Private Hospital"][0], lng: NSW["Gosford Private Hospital"][1], name: "Gosford Private Hospital" },
+        { city: "Hurstville", state: "NSW", lat: NSW["Hurstville Private Hospital"][0], lng: NSW["Hurstville Private Hospital"][1], name: "Hurstville Private Hospital" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "work bans"]
+},
+    {
+    id: 9205,
+    actionId: "healthe-care-nswnma",
+    title: "Healthe Care Nurses Hold Rolling Stoppages and Vote Down Offer",
+    union: "NSWNMA",
+    industry: "Healthcare",
+    type: "stoppage",
+    startDate: "2026-10-29",
+    endDate: "2026-11-18",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-02",
+    description: "NSWNMA members at Healthe Care private hospitals held rolling stoppages: Mayo and Forster (29 October), Maitland and Lingard (4 November), Gosford, Brisbane Waters and Tuggerah Lakes (11 November), and Waratah and Hurstville (18 November). 87.11% of nurses and midwives voted down the proposed agreement; Healthe Care had raised its 2026 offer from 2.4% to 3.5%, which the union says falls short of public sector wages and inflation. They want enforceable nurse-to-patient ratios and a decent wage rise.",
+    locations: [
+        { city: "Taree", state: "NSW", lat: NSW["Mayo Private Hospital"][0], lng: NSW["Mayo Private Hospital"][1], name: "Mayo Private Hospital (29 Oct)" },
+        { city: "Forster", state: "NSW", lat: NSW["Forster Private Hospital"][0], lng: NSW["Forster Private Hospital"][1], name: "Forster Private Hospital (29 Oct)" },
+        { city: "Maitland", state: "NSW", lat: NSW["Maitland Private Hospital"][0], lng: NSW["Maitland Private Hospital"][1], name: "Maitland Private Hospital (4 Nov)" },
+        { city: "Newcastle", state: "NSW", lat: HOSP["NSW"]["Lingard"][0], lng: HOSP["NSW"]["Lingard"][1], name: "Lingard Private Hospital (4 Nov)" },
+        { city: "Gosford", state: "NSW", lat: NSW["Gosford Private Hospital"][0], lng: NSW["Gosford Private Hospital"][1], name: "Gosford Private Hospital (11 Nov)" },
+        { city: "Woy Woy", state: "NSW", lat: NSW["Brisbane Waters Private Hospital"][0], lng: NSW["Brisbane Waters Private Hospital"][1], name: "Brisbane Waters Private Hospital (11 Nov)" },
+        { city: "Kanwal", state: "NSW", lat: NSW["Tuggerah Lakes Private Hospital"][0], lng: NSW["Tuggerah Lakes Private Hospital"][1], name: "Tuggerah Lakes Private Hospital (11 Nov)" },
+        { city: "Hurstville", state: "NSW", lat: NSW["Waratah Private Hospital"][0], lng: NSW["Waratah Private Hospital"][1], name: "Waratah Private Hospital (18 Nov)" },
+        { city: "Hurstville", state: "NSW", lat: NSW["Hurstville Private Hospital"][0], lng: NSW["Hurstville Private Hospital"][1], name: "Hurstville Private Hospital (18 Nov)" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "The Lamp – On strike: Hunter private nurses rally for ratios and fair pay", url: "https://thelamp.com.au/specialities/privatesector/on-strike-hunter-private-nurses-rally-for-ratios-and-fair-pay/" }
+    ],
+    tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "ratios", "stoppage"]
+},
+    {
+    id: 9204,
+    actionId: "together-child-safety",
+    title: "Queensland Youth Justice and Child Safety Workers Walk Off",
+    union: "Together (ASU)",
+    industry: "Public Sector",
+    type: "strike",
+    startDate: "2026-10-29",
+    endDate: "2026-10-29",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "Together members in Queensland's Youth Justice and Child Safety services walked off at midday on 29 October and rallied outside Parliament House, their longest stopwork since 2018. They want action on workforce shortages and excessive workloads, and better pay and conditions. The union was in conciliation with the state government in the QIRC at the time.",
+    locations: [
+        SPECIFIC["Queensland Parliament"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "ABC News – Queensland child safety workers strike (29 October 2026)", url: "https://www.abc.net.au/news/2026-10-29/queensland-child-safety-workers-strike/107309876" }
+    ],
+    tags: ["labour union", "public sector", "Together", "child safety", "youth justice", "Queensland"]
+},
+    {
+    id: 9203,
+    actionId: "gold-coast-council",
+    title: "Gold Coast Council Workers Hold 4-Hour Stoppage",
+    union: "AMWU / AWU / CFMEU / ETU / PPTEU / Professionals Australia / TSU / TWU QLD",
+    industry: "Local Government",
+    type: "stoppage",
+    startDate: "2026-12-01",
+    endDate: "2026-12-01",
+    workers: null,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "Gold Coast City Council workers held a 4-hour stoppage on 1 December, following their strike on 18 November. They want a 13% pay rise with no loss of conditions and oppose a proposed 9-day fortnight with frozen wages.",
+    locations: [
+        { city: "Bundall", state: "QLD", lat: QLD["Gold Coast City Council"][0], lng: QLD["Gold Coast City Council"][1], name: "Gold Coast City Council, Evandale" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+    ],
+    tags: ["labour union", "local government", "Gold Coast", "council", "stoppage"]
+},
+    {
+    id: 9202,
+    actionId: "gold-coast-council",
+    title: "More Than 1,000 Gold Coast Council Workers Strike",
+    union: "AMWU / AWU / CFMEU / ETU / PPTEU / Professionals Australia / TSU / TWU QLD",
+    industry: "Local Government",
+    type: "strike",
+    startDate: "2026-11-18",
+    endDate: "2026-11-18",
+    workers: 1000,
+    state: "QLD",
+    adddate: "2026-12-02",
+    description: "More than 1,000 Gold Coast City Council workers went on strike on 18 November. A walk-off and rally at a council meeting planned for 10 November had been postponed after the council threatened a lockout. Workers want a 13% pay rise with no loss of conditions and oppose a proposed 9-day fortnight for many workers with wages frozen, citing workload. Council management received a 14% rise over three years, and some workers are reportedly sleeping in their cars at council depots because they can't afford housing.",
+    locations: [
+        { city: "Bundall", state: "QLD", lat: QLD["Gold Coast City Council"][0], lng: QLD["Gold Coast City Council"][1], name: "Gold Coast City Council, Evandale" }
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Gold Coast Bulletin – Thousands of Gold Coast council staff threaten strike over wage freeze dispute", url: "https://www.goldcoastbulletin.com.au/news/council/thousands-of-gold-coast-council-staff-threaten-strike-over-wage-freeze-dispute/news-story/52f71d14bbdca42fa995f3e6df849930" }
+    ],
+    tags: ["labour union", "local government", "Gold Coast", "council", "strike", "lockout threat"]
+},
+    {
+    id: 9200,
+    actionId: "act-aeu-teachers",
+    title: "AEU Urges ACT Teachers to Vote No on Revised Offer",
+    union: "AEU ACT",
+    industry: "Education",
+    type: "update",
+    startDate: "2026-11-13",
+    endDate: "",
+    workers: null,
+    state: "ACT",
+    adddate: "2026-12-02",
+    description: "The AEU ACT Branch Council rejected the ACT Government's revised offer for public school teaching staff and is recommending members vote no. The offer keeps the 9% pay rise over three years rejected in September, with added targeted pay uplifts. The union called off industrial action and the employee ballot opened on 25 November, closing in the week of 7 December.",
+    locations: [
+        SPECIFIC["ACT public schools"]
+    ],
+    sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Region Canberra – Union tells Canberra's teachers to vote no on latest offer", url: "https://region.com.au/union-tells-canberras-teachers-to-vote-no-on-latest-offer-despite-significant-improvements/1016157/" },
+        { name: "Canberra Times – ACT teachers reject 9 per cent pay offer as strike risks loom", url: "https://www.canberratimes.com.au/story/9392217/act-teachers-reject-9-per-cent-pay-offer-as-strike-risks-loom/" }
+    ],
+    tags: ["labour union", "education", "AEU", "teachers", "ACT", "ballot"]
+},
+    {
     id: 9154,
     actionId: "book-grocer-raffwu",
     title: "Book Grocer Locks Out Union Members for Wearing Union Stickers",
@@ -32,7 +736,7 @@ const STRIKE_DATA = [
     {
     id: 9153,
     actionId: "armaguard-twu",
-    title: "Armaguard Cash-in-Transit Workers Announce First-Ever National Strike",
+    title: "Armaguard Cash-in-Transit Workers Stoppages - Called First-Ever National Strike",
     union: "TWU",
     industry: "Transport",
     type: "stoppage",
@@ -41,7 +745,7 @@ const STRIKE_DATA = [
     workers: null,
     state: "",
     adddate: "2026-12-01",
-    description: "TWU members at Armaguard will park their trucks for two to four hours across the country on Friday 4 December, in the first national strike in the cash-in-transit sector. 90% of TWU members voted for protected action after enterprise agreement negotiations were frozen for two years while Armaguard argued with the big banks and retailers over who pays for cash distribution. TWU National Secretary Michael Kaine said workers should not pay the price for a commercial stoush and repeated delays to the Independent Pricing Mechanism. Earlier in November the ACCC imposed an interim price control; the Australian Banking Association says this gave Armaguard a near 34% price rise on major customers and that its owners should use it to settle with workers. Further action has not been ruled out.",
+    description: "TWU members at Armaguard will park their trucks for two to four hours across the country on Friday 4 December. It is being called in the first national strike in the cash-in-transit sector. 90% of TWU members voted for protected action after enterprise agreement negotiations were frozen for two years while Armaguard argued with the banks and retailers over who pays for cash distribution. Further action has not been ruled out. <br> <b>(NOTE: Under Struggle Map's Criteria we consider this a Stoppage not a Strike)</b>",
     locations: [
         { city: "Sydney", state: "NSW", lat: CITY_COORDS["Sydney"][0], lng: CITY_COORDS["Sydney"][1], name: "Armaguard depots, Sydney" },
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Armaguard depots, Melbourne" },
@@ -234,17 +938,18 @@ const STRIKE_DATA = [
     title: "Palm Beach Ferries Crew Strike, Halting Pittwater Services",
     union: "MUA",
     industry: "Maritime",
-    type: "strike",
+    type: "stoppage",
     startDate: "2026-11-26",
-    endDate: "",
+    endDate: "2026-11-26",
     workers: 18,
     state: "NSW",
     adddate: "2026-11-30",
-    description: "The 18 crew who run Palm Beach Ferries' three vessels escalated to strike action from 7:30am on Thursday 26 November, stopping all ferry services on the Pittwater, with a rally and press conference at Palm Beach Wharf. Earlier low-level action had not produced an outcome. Crew are paid about 30% less than Sydney Harbour ferry workers, and Central Coast commuters pay almost $5,000 a year more. The MUA wants the service brought into public ownership or the Opal Card extended to the Ettalong and Basin route.",
+    description: "The 18 crew who run Palm Beach Ferries' three vessels escalated to a 1-hour stoppage from 7:30am on Thursday 26 November, stopping all ferry services on the Pittwater, with a rally and press conference at Palm Beach Wharf. Earlier low-level action had not produced an outcome. Crew are paid about 30% less than Sydney Harbour ferry workers, and Central Coast commuters pay almost $5,000 a year more. The MUA wants the service brought into public ownership or the Opal Card extended to the Ettalong and Basin route.",
     locations: [
         { city: "Palm Beach", state: "NSW", lat: SYD.PalmBeach[0], lng: SYD.PalmBeach[1], name: "Palm Beach Wharf" }
     ],
     sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
         { name: "MUA – Workers on Palm Beach Ferries take strike action", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx" }
     ],
     tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership"]
@@ -306,7 +1011,7 @@ const STRIKE_DATA = [
     title: "UQ NTEU Members Vote to Strike on 5 November",
     union: "NTEU",
     industry: "Education",
-    type: "planned",
+    type: "update",
     startDate: "2026-11-05",
     endDate: "2026-11-05",
     workers: null,
@@ -1023,7 +1728,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "AEU / ANMF / CFMEU / CPSU",
         industry: "Public Sector",
-        type: "planned",
+        type: "update",
         startDate: "2026-07-20",
         endDate: "",
         workers: null,
@@ -1268,7 +1973,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "AMWU WA",
         industry: "Manufacturing",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-07-29",
         endDate: "",
         workers: null,
@@ -1289,7 +1994,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "HACSU Vic",
         industry: "Healthcare",
-        type: "planned",
+        type: "ballot",
         startDate: "2026-07-29",
         endDate: "",
         workers: null,
@@ -1358,7 +2063,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "AMOU / MUA / CFMEU Tasmania",
         industry: "Ports",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-07-29",
         endDate: "",
         workers: null,
@@ -1382,7 +2087,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "CPSU / ETU / MEAA",
         industry: "Arts & Culture",
-        type: "planned",
+        type: "ballot",
         startDate: "2026-07-29",
         endDate: "",
         workers: null,
@@ -1407,7 +2112,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "ASMOF Vic",
         industry: "Healthcare",
-        type: "planned",
+        type: "update",
         startDate: "2026-08-13",
         endDate: "2026-08-13",
         workers: null,
@@ -1565,7 +2270,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "NTEU",
         industry: "Education",
-        type: "planned",
+        type: "stoppage",
         startDate: "2026-08-10",
         endDate: "",
         state: "NSW",
@@ -1588,7 +2293,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "VAHPA",
         industry: "Healthcare",
-        type: "planned",
+        type: "strike",
         startDate: "2026-08-11",
         endDate: "",
         workers: null,
@@ -1679,7 +2384,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-12",
         union: "AEU Victoria",
         industry: "Education",
-        type: "planned",
+        type: "update",
         startDate: "2026-07-31",
         endDate: "2026-07-31",
         workers: null,
@@ -1820,7 +2525,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "CPSU / MEAA",
         industry: "Arts & Culture",
-        type: "planned",
+        type: "ballot",
         state: "VIC",
         startDate: "2026-07-29",
         endDate: "2026-08-05",
@@ -1866,7 +2571,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "ASU Vic",
         industry: "Utilities",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-08-05",
         endDate: "",
         workers: null,
@@ -2709,7 +3414,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "ASU",
         industry: "Aviation",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-09-09",
         endDate: "2026-09-09",
         workers: 900,
@@ -2732,7 +3437,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "AMWU / MEU",
         industry: "Mining",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-09-09",
         endDate: "",
         workers: null,
@@ -3572,7 +4277,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "AEU Victoria",
         industry: "Education",
-        type: "planned",
+        type: "strike",
         startDate: "2026-07-23",
         endDate: "2026-07-23",
         workers: null,
@@ -3720,7 +4425,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "CPSU ACT",
         industry: "Public Sector",
-        type: "planned",
+        type: "update",
         startDate: "2026-07-22",
         endDate: "",
         workers: null,
@@ -3762,7 +4467,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "MSAV",
         industry: "Healthcare",
-        type: "planned",
+        type: "update",
         startDate: "2026-07-22",
         endDate: "",
         workers: null,
@@ -3890,7 +4595,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-09",
         union: "MUA WA",
         industry: "Ports",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-07-24",
         endDate: "",
         workers: null,
@@ -4155,7 +4860,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-12",
         union: "AMWU WA",
         industry: "Energy",
-        type: "planned",
+        type: "ballot",
         startDate: "2026-07-08",
         endDate: "",
         workers: null,
@@ -4175,7 +4880,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-12",
         union: "AWU / AMWU / ETU",
         industry: "Mining",
-        type: "planned",
+        type: "ballotpass",
         startDate: "2026-07-07",
         endDate: "",
         workers: null,
@@ -4360,7 +5065,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-12",
         union: "AEU Victoria",
         industry: "Education",
-        type: "planned",
+        type: "action",
         startDate: "2026-07-13",
         endDate: "",
         workers: null,
@@ -4624,7 +5329,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-12",
         union: "AEU Victoria",
         industry: "Education",
-        type: "planned",
+        type: "update",
         startDate: "2026-06-19",
         endDate: "",
         workers: null,
@@ -6541,7 +7246,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-23",
         union: "ANMF WA",
         industry: "Healthcare",
-        type: "planned",
+        type: "update",
         startDate: "2026-09-23",
         endDate: "",
         workers: null,
@@ -6746,7 +7451,7 @@ const STRIKE_DATA = [
     adddate: "2026-09-25",
     union: "ANMF SA",
     industry: "Healthcare",
-    type: "planned",
+    type: "protest",
     startDate: "2026-02-05",
     endDate: "",
     workers: null,
@@ -7078,7 +7783,7 @@ const STRIKE_DATA = [
     adddate: "2026-09-25",
     union: "ASU Victoria",
     industry: "Local Government",
-    type: "planned",
+    type: "strike",
     startDate: "2026-05-05",
     endDate: "2026-05-05",
     workers: null,
@@ -8112,7 +8817,7 @@ const STRIKE_DATA = [
         adddate: "2026-09-25",
         union: "AEU Victoria",
         industry: "Education",
-        type: "planned",
+        type: "strike",
         startDate: "2025-02-26",
         endDate: "",
         workers: null,
@@ -11288,7 +11993,7 @@ const STRIKE_DATA = [
     endDate: "2026-12-14",
     workers: null,
     state: "QLD",
-    description: "Field technicians employed by Coca-Cola Europacific Partners Australia in regional Queensland will vote on whether to authorise bans on company apps and on mobile phones used for job allocation. The Fair Work Commission declined the company's request to clarify or amend those ballot questions. Deputy President Hampton made the protected action ballot order ([2026] FWC 4580) on 27 November 2026, with voting to close on 14 December 2026. Coca-Cola did not oppose the application but asked for some ballot questions to be clarified or amended, a safety undertaking, a longer ballot period and a reduced set of employee personal information. The CEPU filed an amended application that dropped question 13 and offered its standard safety undertaking that members will be available for emergency work where there is a risk to personal health and safety. The Deputy President found the proposed questions satisfied the Act and stated the nature of the proposed action with sufficient clarity.",
+    description: "Field technicians employed by Coca-Cola Europacific Partners Australia in regional Queensland will vote on whether to authorise bans on company apps and on mobile phones used for job allocation. Voting to close on 14 December 2026.",
     locations: [
         { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Coca-Cola Europacific Partners (Regional Queensland)" }
     ],

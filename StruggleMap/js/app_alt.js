@@ -23,7 +23,6 @@
         action: { emoji: '⚒', color: 'var(--type-action-color)', label: 'Action', showInFilter: true },
         lockout: { emoji: '⛔︎', color: 'var(--type-lockout-color)', label: 'Lockout', showInFilter: true },
         protest: { emoji: '⚑', color: 'var(--type-protest-color)', label: 'Protest', showInFilter: true },
-        planned: { emoji: '⛶', color: 'var(--type-planned-color)', label: 'Planned', showInFilter: true },
         update: { emoji: '⚠', color: 'var(--type-update-color)', label: 'Update', showInFilter: true },
         resolved: { emoji: '✔', color: 'var(--type-resolved-color)', label: 'Resolved', showInFilter: true },
         ballot: { emoji: '☐', color: 'var(--type-ballot-color)', label: 'Ballot', showInFilter: true },
@@ -1093,8 +1092,11 @@ if (dateFilterEnabled) {
     }
 
     function updateStats() {
-        const activeCount = filteredActions.filter(a => a.latestEntry.type !== 'resolved' && a.latestEntry.type !== 'planned').length;
-        const plannedCount = filteredActions.filter(a => a.latestEntry.type === 'planned').length;
+        // "Upcoming": disputes whose latest entry hasn't started yet (replaces the old "planned" type)
+        const today = toDateInputValue(new Date());
+        const isUpcoming = a => (a.latestEntry.startDate || '') > today;
+        const activeCount = filteredActions.filter(a => a.latestEntry.type !== 'resolved' && !isUpcoming(a)).length;
+        const plannedCount = filteredActions.filter(isUpcoming).length;
         const totalWorkers = filteredActions.reduce((sum, a) => sum + (a.latestEntry.workers || 0), 0);
         const totalCount = filteredActions.length;
 
@@ -1165,7 +1167,7 @@ ${latest.tags ? latest.tags.map(t => {
     // Hashtag that opens the post text, by entry type. Edit to taste.
     const SHARE_HASHTAGS = {
         strike: '#Strike', stoppage: '#Strike', action: '#IndustrialAction', lockout: '#Lockout',
-        protest: '#Protest', planned: '#Upcoming', update: '#StruggleUpdate', resolved: '#WorkerWin',
+        protest: '#Protest', update: '#StruggleUpdate', resolved: '#WorkerWin',
         ballot: '#StrikeBallot', ballotpass: '#StrikeBallot', ballotfail: '#StrikeBallot', scab: '#ScabAlert',
     };
 

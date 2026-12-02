@@ -356,6 +356,9 @@ const QLD = {
     "Griffith Uni": [-27.5531, 153.0510],
     "Parliament": [-27.475532182152072, 153.02740592577948],
     "Rail": [-27.4663, 153.0253],
+    // Added 2 Dec 2026 (Disputes Report, 2 December)
+    "Gold Coast City Council": [-28.00961, 153.41223],        // Evandale, Bundall Rd, Bundall
+    "BOC Rocklea": [-27.5598, 153.00346],                     // 1688 Ipswich Rd, Rocklea
 }
 
 const TAS = {
@@ -363,6 +366,8 @@ const TAS = {
     // Moved here from data.js, 1 Dec 2026
     "Corumbene aged care": [-42.7820, 147.0600],
     "Risdon Prison Complex": [-42.8090, 147.3600],
+    // Added 2 Dec 2026 (Disputes Report, 2 December)
+    "Country Club Tasmania": [-41.48546, 147.1081],           // Prospect Vale, Launceston
 }
 
 const VIC = {
@@ -375,13 +380,26 @@ const VIC = {
     // Moved here from data.js, 1 Dec 2026
     "Nestle Broadford": [-37.200, 145.050],
     "Crown Equipment Wodonga": [-36.120, 146.890],
+    // Added 2 Dec 2026 (Disputes Report, 2 December)
+    "Nufarm Laverton North": [-37.82503, 144.80002],          // 103-109 Pipe Rd, Laverton North
+    "Bega Morwell": [-38.23632, 146.39776],                   // Morwell (site address not given, town centre)
+    "Orygen Parkville": [-37.78085, 144.94768],               // 35-37 Poplar Rd, Parkville
 }
 
 const NSW = {
     // Moved here from data.js, 1 Dec 2026
     "Office of Clayton Barr MP": [-32.8340, 151.3560],
     "Office of Liza Butler MP": [-34.8800, 150.6000],
-    "Office of Steve Whan MP": [-35.3530, 149.2320]
+    "Office of Steve Whan MP": [-35.3530, 149.2320],
+    // Added 2 Dec 2026 (Disputes Report, 2 December) – Healthe Care private hospitals
+    "Mayo Private Hospital": [-31.88303, 152.43077],          // Taree
+    "Forster Private Hospital": [-32.18842, 152.51387],
+    "Gosford Private Hospital": [-33.41845, 151.34969],       // North Gosford
+    "Brisbane Waters Private Hospital": [-33.49533, 151.32167], // Woy Woy
+    "Tuggerah Lakes Private Hospital": [-33.26234, 151.48251],  // Kanwal
+    "Waratah Private Hospital": [-33.96439, 151.10046],       // Hurstville
+    "Hurstville Private Hospital": [-33.96222, 151.09588],
+    "Maitland Private Hospital": [-32.76593, 151.59811],      // East Maitland / Ashtonfield
 }
 
 const PORT = {

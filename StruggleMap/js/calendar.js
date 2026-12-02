@@ -25,7 +25,6 @@
         action:       { emoji: '⚒',  color: 'var(--type-action-color)',       label: 'Action',                       showInFilter: true },
         lockout:      { emoji: '⛔︎', color: 'var(--type-lockout-color)',      label: 'Lockout',                      showInFilter: true },
         protest:      { emoji: '⚑',  color: 'var(--type-protest-color)',      label: 'Protest',                      showInFilter: true },
-        planned:      { emoji: '⛶',  color: 'var(--type-planned-color)',      label: 'Planned',                      showInFilter: true },
         update:       { emoji: '⚠',  color: 'var(--type-update-color)',       label: 'Update',                       showInFilter: true },
         resolved:     { emoji: '✔',  color: 'var(--type-resolved-color)',     label: 'Resolved',                     showInFilter: true },
         ballot:       { emoji: '☐',  color: 'var(--type-ballot-color)',       label: 'Ballot',                       showInFilter: true },

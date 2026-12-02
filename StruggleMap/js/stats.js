@@ -21,7 +21,7 @@
 
     const TYPE_LABELS = {
         strike: 'Strike', stoppage: 'Stoppage', action: 'Industrial action', lockout: 'Lockout',
-        protest: 'Protest / rally', planned: 'Planned', ballot: 'Ballot', ballotpass: 'Ballot passed',
+        protest: 'Protest / rally', ballot: 'Ballot', ballotpass: 'Ballot passed',
         ballotfail: 'Ballot failed', resolved: 'Resolved', update: 'Update', scab: 'Scabs / strikebreakers',
         other: 'Other'
     };
@@ -124,7 +124,7 @@
     // ─── Links to the map ───
     // index.html reads these URL filters (see app_alt.js, "Filters in the URL").
     // The stats period becomes the map's date window.
-    const MAP_TYPES = new Set(['strike', 'stoppage', 'action', 'lockout', 'protest', 'planned', 'update',
+    const MAP_TYPES = new Set(['strike', 'stoppage', 'action', 'lockout', 'protest', 'update',
         'resolved', 'ballot', 'scab', 'ballotpass', 'ballotfail']);
     function periodParams() {
         const iso = d => d.toISOString().slice(0, 10);
