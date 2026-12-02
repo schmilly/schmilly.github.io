@@ -296,6 +296,8 @@ const PER = {
     "Forrest Place": [-31.95206567826836, 115.85939905898098],
     // Moved here from data.js, 1 Dec 2026
     "Parliament House": [-31.9510, 115.8456],
+    // Added 2 Dec 2026
+    "Wellington Square": [-31.9546913, 115.8717244],          // East Perth
 }
 
 const SYD = {

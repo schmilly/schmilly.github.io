@@ -3,6 +3,27 @@
 
 const STRIKE_DATA = [
     {
+    id: 9235,
+    actionId: "wa-school-support-staff-uwu",
+    title: "Hundreds of WA School Support Staff March for a Fair Pay Offer",
+    union: "UWU WA",
+    industry: "Education",
+    type: "protest",
+    startDate: "2026-12-02",
+    endDate: "2026-12-02",
+    workers: null,
+    state: "WA",
+    adddate: "2026-12-02",
+    description: "Hundreds of United Workers Union members who work as school support staff in WA public schools marched at Wellington Square in Perth on 2 December, calling on the WA Government to make a fair pay offer. Support staff are supporting growing numbers of students with complex medical and physical needs, managing increasingly challenging behaviours and facing violence and aggression at work, but their pay and classifications have not kept up. The government has yet to table an offer. Members are demanding fair pay, safe staffing and recognition of their skilled work, and say they are ready to take action if a fair offer doesn't come.",
+    locations: [
+        { city: "Perth", state: "WA", lat: PER["Wellington Square"][0], lng: PER["Wellington Square"][1], name: "Wellington Square, East Perth" }
+    ],
+    sources: [
+        { name: "United Workers Union (Facebook) – Hundreds of members march at Wellington Square, Perth", url: "https://www.facebook.com/UnitedWorkersOz/posts/hundreds-of-united-workers-union-members-marched-at-wellington-square-in-perth-t/1477166701258097/" }
+    ],
+    tags: ["labour union", "supporters wanted", "education", "UWU", "school support staff", "Western Australia", "rally"]
+},
+    {
     id: 9232,
     actionId: "book-grocer-raffwu",
     title: "Locked-Out Book Grocer Workers Plan Tullamarine Read-In and Northcote Rally",
