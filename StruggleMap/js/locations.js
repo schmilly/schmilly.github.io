@@ -315,6 +315,8 @@ const SYD = {
     "Keolis Downer Brookvale": [-33.7640, 151.2700],
     "Transdev John Holland Bondi Junction": [-33.8915, 151.2475],
     "Microsoft Kemps Creek": [-33.8500, 150.8000],
+    // Added 3 Dec 2026
+    "Ettalong Wharf": [-33.5170063, 151.3416433],             // Ferry Road Public Wharf, Ettalong Beach
 }
 
 const MINE = {

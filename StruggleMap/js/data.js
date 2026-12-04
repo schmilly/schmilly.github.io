@@ -3,6 +3,28 @@
 
 const STRIKE_DATA = [
     {
+    id: 9236,
+    actionId: "palm-beach-ferries-mua",
+    title: "Palm Beach Ferries Shut Down Again as Crew Strike, Rally at Ettalong",
+    union: "MUA",
+    industry: "Maritime",
+    type: "stoppage",
+    startDate: "2026-12-03",
+    endDate: "2026-12-03",
+    workers: null,
+    state: "NSW",
+    adddate: "2026-12-03",
+    description: "Palm Beach Ferries crew shut down services again with strike action on the afternoon of Thursday 3 December, including the Ettalong and Basin service (duration not stated), followed by a rally and press conference with community representatives at Ettalong Wharf at 5pm. A Central Coast commuter pays almost $5,000 a year more than on Sydney Harbour ferries, and crew are paid about 30% less. The MUA wants the services brought into public ownership or, failing that, the Opal Card extended to Ettalong and Basin, so passengers get the same weekly fare cap and workers the same pay. It is calling on the NRMA and NSW Government decision makers to act, and says the campaign will escalate unless the issue is resolved.",
+    locations: [
+        { city: "Ettalong Beach", state: "NSW", lat: SYD["Ettalong Wharf"][0], lng: SYD["Ettalong Wharf"][1], name: "Ettalong Wharf (rally and press conference, 5pm)" },
+        { city: "Palm Beach", state: "NSW", lat: SYD.PalmBeach[0], lng: SYD.PalmBeach[1], name: "Palm Beach Wharf" }
+    ],
+    sources: [
+        { name: "MUA via Medianet – Palm Beach Ferries shut down again by strike action as union campaign escalates", url: "https://newshub.medianet.com.au/2026/12/palm-beach-ferries-shut-down-again-by-strike-action-as-union-campaign-escalates/185111/" }
+    ],
+    tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership", "stoppage"]
+},
+    {
     id: 9235,
     actionId: "wa-school-support-staff-uwu",
     title: "Hundreds of WA School Support Staff March for a Fair Pay Offer",
