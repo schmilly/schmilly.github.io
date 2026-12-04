@@ -204,7 +204,7 @@ const pages = {
       <p class="lead">We're here to help. Reach out anytime.</p>
       <ul class="contact-card">
         <li><i class="fa-phone"></i> <a href="tel:+61487178768">(+61) 0487 178 768</a></li>
-        <li><i class="fa-envelope"></i> <a href="mailto:schmilly@proton.me">schmilly@proton.me</a></li>
+        <li><i class="fa-envelope"></i> <a href="mailto:support@magpie.red">support@magpie.red</a></li>
       </ul>
     </section>
   `
@@ -218,7 +218,7 @@ const pages = {
       <p class="lead">Let's talk about your IT needs.</p>
       <ul class="contact-card">
         <li><i class="fa-map-pin"></i> Australia wide</li>
-        <li><i class="fa-envelope"></i> <a href="mailto:schmilly@proton.me">schmilly@proton.me</a></li>
+        <li><i class="fa-envelope"></i> <a href="mailto:hello@magpie.red">hello@magpie.red</a></li>
         <li><i class="fa-phone"></i> <a href="tel:+61487178768">(+61) 0487 178 768</a></li>
       </ul>
     </section>
