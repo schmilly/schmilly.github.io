@@ -23,6 +23,7 @@
     const tileSets = () => (window.StruggleBasemap ? window.StruggleBasemap.layers() : FALLBACK_TILES);
     const HOME = { center: [134, -26], zoom: 2.6 };
     const SOURCE = 'disputes';
+    const CLUSTER_MAX_ZOOM = 15; // beyond this, markers on the same spot are spread out on click
 
     let container = null;
     let button = null;
@@ -105,6 +106,68 @@
         return [key, m];
     }
 
+    // ─── Spread out overlapping markers ("spiderfy"), like the flat map ───
+    // When a cluster can't be split by zooming (its places are on top of each other),
+    // clicking it fans its markers out in a circle with a line back to the real spot.
+    const SPIDER_LINES = 'spider-lines';
+    let spider = null; // { clusterKey, markers: [], center }
+
+    function unspiderfy() {
+        if (!spider) return;
+        spider.markers.forEach(m => m.remove());
+        const hidden = markers.get(spider.clusterKey);
+        if (hidden) hidden.getElement().style.visibility = '';
+        if (map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: [] });
+        spider = null;
+    }
+
+    async function spiderfy(props, coords, clusterKey) {
+        unspiderfy();
+        const leaves = await map.getSource(SOURCE).getClusterLeaves(props.cluster_id, Infinity, 0);
+        if (!leaves.length) return;
+        const centre = map.project(coords);
+        const n = leaves.length;
+        // A circle for a few markers, a spiral for many, as Leaflet.markercluster does.
+        const spots = [];
+        if (n <= 8) {
+            const r = Math.max(34, n * 9);
+            for (let i = 0; i < n; i++) {
+                const a = (2 * Math.PI * i) / n - Math.PI / 2;
+                spots.push([centre.x + r * Math.cos(a), centre.y + r * Math.sin(a)]);
+            }
+        } else {
+            // Leaflet.markercluster's spiral (foot separation 28px, start 11px).
+            let len = 11, ang = 0;
+            const out = [];
+            for (let i = n; i >= 0; i--) {
+                if (i < n) out[i] = [centre.x + len * Math.cos(ang), centre.y + len * Math.sin(ang)];
+                ang += 28 / len + i * 0.0005;
+                len += (2 * Math.PI * 5) / ang;
+            }
+            spots.push(...out);
+        }
+        const legs = [];
+        const ms = leaves.map((f, i) => {
+            const ll = map.unproject(spots[i]);
+            const p = f.properties;
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'globe-marker custom-emoji-marker spider-leg';
+            const action = byAction.get(p.actionId);
+            const info = (app().getTypeInfo || (() => ({ label: '' })))(p.type);
+            el.title = action ? `${action.latestEntry.title} (${info.label})` : '';
+            el.setAttribute('aria-label', el.title || 'Dispute');
+            el.innerHTML = app().getEmojiHtml ? app().getEmojiHtml(p.type, 18) : '●';
+            el.addEventListener('click', ev => { ev.stopPropagation(); showPopup(p.actionId, p.i, [ll.lng, ll.lat]); });
+            legs.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [coords, [ll.lng, ll.lat]] }, properties: {} });
+            return new window.maplibregl.Marker({ element: el }).setLngLat(ll).addTo(map);
+        });
+        if (map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: legs });
+        const clusterM = markers.get(clusterKey);
+        if (clusterM) clusterM.getElement().style.visibility = 'hidden';
+        spider = { clusterKey, markers: ms, center: coords };
+    }
+
     function clusterMarker(props, coords) {
         const key = `c:${props.cluster_id}:${props.point_count}`;
         let m = markerCache.get(key);
@@ -121,7 +184,17 @@
                 ev.stopPropagation();
                 try {
                     const zoom = await map.getSource(SOURCE).getClusterExpansionZoom(props.cluster_id);
-                    map.easeTo({ center: coords, zoom: Math.min(zoom + 0.5, 16), duration: 700 });
+                    if (zoom > CLUSTER_MAX_ZOOM || map.getZoom() >= CLUSTER_MAX_ZOOM) {
+                        // Zooming won't separate them: spread them out instead.
+                        if (map.getZoom() < CLUSTER_MAX_ZOOM - 0.5) {
+                            map.once('moveend', () => spiderfy(props, coords, key));
+                            map.easeTo({ center: coords, zoom: CLUSTER_MAX_ZOOM, duration: 700 });
+                        } else {
+                            spiderfy(props, coords, key);
+                        }
+                    } else {
+                        map.easeTo({ center: coords, zoom: Math.min(zoom + 0.5, 16), duration: 700 });
+                    }
                 } catch (e) {
                     map.easeTo({ center: coords, zoom: map.getZoom() + 2 });
                 }
@@ -202,6 +275,7 @@
 
     function refreshSource() {
         if (!map || !map.getSource(SOURCE)) return;
+        unspiderfy();
         markers.forEach(m => m.remove());
         markers.clear();
         markerCache.clear();
@@ -281,8 +355,16 @@
                 data: toGeoJSON(actions),
                 cluster: true,
                 clusterRadius: 32,
-                clusterMaxZoom: 11,
+                clusterMaxZoom: CLUSTER_MAX_ZOOM,
             });
+            map.addSource(SPIDER_LINES, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+            map.addLayer({
+                id: SPIDER_LINES, type: 'line', source: SPIDER_LINES,
+                paint: { 'line-color': '#9aa0a6', 'line-width': 1.5, 'line-opacity': 0.85 },
+            });
+            // Fold the spread-out markers back in when the view changes.
+            map.on('zoomstart', unspiderfy);
+            map.on('dragstart', unspiderfy);
             // Invisible layer so the source gets tiled and querySourceFeatures works.
             map.addLayer({ id: 'disputes-hit', type: 'circle', source: SOURCE, paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
             map.on('render', syncMarkers);
@@ -298,6 +380,7 @@
         });
         // Clicking empty globe closes a popup, or else clears the selected dispute.
         map.on('click', () => {
+            if (spider) { unspiderfy(); if (popup) popup.remove(); return; }
             if (popup && popup.isOpen()) popup.remove();
             else if (app().clearSelection) app().clearSelection();
         });
@@ -346,6 +429,7 @@
 
     // ─── Public API used by app_alt.js ───
     window.StruggleGlobe = {
+        getMap: () => map, // for debugging in the browser console
         isActive: () => active,
         update(list) {
             actions = list || [];

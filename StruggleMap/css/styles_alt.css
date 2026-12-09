@@ -1542,3 +1542,4 @@ html[data-theme="light"] { --supporters-on: #fff; }
 .popup-when { margin: 4px 0; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
 .popup-when-status { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
 .popup-when.is-today .popup-when-status, .popup-when.is-now .popup-when-status { color: var(--supporters-accent); }
+#globe .maplibregl-marker.spider-leg { z-index: 4; }
