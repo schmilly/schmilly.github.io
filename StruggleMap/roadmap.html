@@ -56,23 +56,18 @@
                 <h3><span class="bullet">{</span> Fix filtering <span class="pill bug">Bug</span></h3>
                 <ul class="sub-list">
                     <li>
-                        <strong>Category filter discards earlier entries.</strong>
+                        <strong>Type and date filters only look at the latest entry.</strong>
                         <span class="quote">
-                            Currently events only show their most recent entry, and the category of
-                            previous entries is discarded. Fixing this, so for example when you filter
-                            to ballots, it shows all events with ballots, without removing them, is the plan.
-                        </span>
-                    </li>
-                    <li>
-                        <strong>Date range filtering has the same issue.</strong>
-                        <span class="quote">
-                            Similar issue exists with date range filtering.
+                            A dispute's type and date still come from its most recent entry, so filtering to
+                            ballots hides disputes that had a ballot earlier. Union, industry and tag filters
+                            already match any entry in the dispute.
                         </span>
                     </li>
                     <li>
                         <strong>State filtering is unreliable.</strong>
                         <span class="quote">
-                            Filtering by state also has issues on occasion.
+                            Filtering by state still has issues on occasion. Some older entries have no
+                            state and rely on their locations.
                         </span>
                     </li>
                 </ul>
@@ -84,11 +79,14 @@
                     <li>
                         <strong>AI sucks</strong>
                         <span class="quote">
-                            Currently UI is very basic and drawing from “vibe coded” style (ew). Improving this so it’s not the case would be good
+                            Currently UI is very basic and drawing from &ldquo;vibe coded&rdquo; style (ew). Improving this so it&rsquo;s not the case would be good
                         </span>
                     </li>
                     <li>
-                        <strong>Use proper SVG’s instead of Emojis for symbols</strong>
+                        <strong>Use proper SVG&rsquo;s instead of Emojis for symbols</strong>
+                        <span class="quote">
+                            Newer controls (globe, maps links, timeline) use SVGs; the map markers and legend still use emojis.
+                        </span>
                     </li>
                     <li>
                         <strong>Fix Mobile Viewability</strong>
@@ -105,54 +103,121 @@
                 </ul>
             </div>
 
-                        <!-- ═══════════ FEATURES ═══════════ -->
+            <!-- ═══════════ DONE ═══════════ -->
+            <div class="section-head">
+                <h2>Recently Done</h2>
+                <span class="sec-count">10</span>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Supporters wanted front and centre <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Events where a union is asking people to come along are tagged &ldquo;supporters wanted&rdquo;
+                    and highlighted in the event list and on dispute timelines.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Event times for rallies and protests <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Rallies, marches and pickets have their own date and time, shown in a &ldquo;When&rdquo; section,
+                    the event list, timelines and map popups, with Today / Tomorrow / Happening now labels.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Dispute timelines <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Every entry in a dispute is shown as a dated timeline instead of a wall of updates,
+                    with each entry&rsquo;s locations and sources.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Show every location of a selected dispute <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Selecting a dispute zooms to all of its locations, takes them out of the numbered
+                    clusters, and shows places from earlier entries greyed out.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Globe and satellite views <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    A 3D globe alongside the flat map, and a satellite view with place names. Map colours follow the site theme.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Open locations in your maps app <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Location names link straight to Apple Maps, the Android maps app or Google Maps.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Stats page <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Breakdowns by union, state, industry, type and workers, with the same filters as the map.
+                    Every bar links to that filtered view on the map.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Filters and links you can share <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Each Struggle has its own link, and map and stats filters are kept in the URL. Filtering by Union is now possible.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Data checks and archived sources <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    Every change to the data is checked automatically on GitHub, and source links are saved to the
+                    Wayback Machine so they still work if the original goes down.
+                </p>
+            </div>
+
+            <div class="card done">
+                <h3><span class="bullet">{</span> Theme carries across pages <span class="pill done">Done</span></h3>
+                <p class="quote">
+                    The chosen theme now stays the same on the map, stats, about and road map pages.
+                </p>
+            </div>
+
+            <!-- ═══════════ FEATURES ═══════════ -->
             <div class="section-head">
                 <h2>Short Term Features</h2>
-                <span class="sec-count">2</span>
-            </div>
-
-            <div class="card done">
-                <h3><span class="bullet">{</span> Filtering by Union <span class="pill done">Done</span></h3>
-                <p class="quote">
-                    Currently not possible to filter entries by Union.
-                </p>
-            </div>
-
-            <div class="card done">
-                <h3><span class="bullet">{</span> Permanent links for Struggles <span class="pill done">Done</span></h3>
-                <p class="quote">
-                    Each Struggle now has a shareable URL using its action ID. Selecting a Struggle updates
-                    the link, and opening that link restores the selected Struggle and its details.
-                </p>
+                <span class="sec-count">4</span>
             </div>
 
             <div class="card">
                 <h3><span class="bullet">{</span> Improve "types" for events <span class="pill planned">Planned</span></h3>
                 <p class="quote">
-Current event type list isn't that helpful. Could be good to improve this. Also remove key. Seems unnecessary. E.g. IEU publicises details of offer from the Vic. Catholic Ed. Auth. - Campaign Update (?)
+                    The &ldquo;planned&rdquo; type has been removed. Next step is separating a dispute&rsquo;s status (ongoing or
+                    resolved) from each entry&rsquo;s type, so an update can&rsquo;t make an ongoing strike look finished.
+                    Also remove key. Seems unnecessary.
                 </p>
             </div>
-
-
 
             <div class="card">
-                <h3><span class="bullet">{</span> Show events where other people wanted (Solidarity Actions?) <span class="pill planned">Planned</span></h3>
+                <h3><span class="bullet">{</span> Add to calendar <span class="pill planned">Planned</span></h3>
                 <p class="quote">
-                    Showing events where a union is calling for other people to join them to show up
-                    and join them and that being front and centre is important for the website.
+                    A calendar download for rallies and pickets with a set time, and a feed of upcoming
+                    &ldquo;supporters wanted&rdquo; events.
                 </p>
             </div>
 
-                        <div class="card">
+            <div class="card">
                 <h3><span class="bullet">{</span> Improve Performance <span class="pill planned">Planned</span></h3>
                 <ul class="sub-list">
                     <li>
                         <strong>Serving of JS file</strong>
                         <span class="quote">
                             Currently all information is served up from one big data.js file. This works
-                    alright for now but as the amount of entries increase, it would be better to
-                    improve this by only serving up data from past month by default, and then letting
-                    people filter stuff as appropriate.
+                            alright for now but as the amount of entries increase, it would be better to
+                            improve this by only serving up data from past month by default, and then letting
+                            people filter stuff as appropriate.
                         </span>
                     </li>
                     <li>
@@ -164,47 +229,51 @@ Current event type list isn't that helpful. Could be good to improve this. Also 
                     <li>
                         <strong>Union Filtering</strong>
                         <span class="quote">
-                             Currently unions are found by searching for individual strings and extracting them. Might be more dynamic, but costs performance. Makes more sense to just be an array of strings.                       
+                            Currently unions are found by searching for individual strings and extracting them. Might be more dynamic, but costs performance. Makes more sense to just be an array of strings.
                         </span>
                     </li>
                 </ul>
             </div>
-                                    <div class="card">
+
+            <div class="card">
                 <h3><span class="bullet">{</span> Collaboration <span class="pill planned">Planned</span></h3>
                 <ul class="sub-list">
                     <li>
                         <strong>Allow reporting of actions</strong>
                         <span class="quote">
                             Currently there is a framework to report an event (Strike, lockout, Struggle e.t.c.),
-                    but server is not setup to handle requests. Setting up a way to handle the ability
-                    for people to file forms and then accept or reject if a Struggle is legitimate would
-                    be awesome.
+                            but server is not setup to handle requests. Setting up a way to handle the ability
+                            for people to file forms and then accept or reject if a Struggle is legitimate would
+                            be awesome.
                         </span>
                     </li>
                     <li>
                         <strong>Wiki integration</strong>
                         <span class="quote">
-                                                This is more of a dream, but integrating with a media wiki instance which anyone
-                    can contribute to, and then tying links to each Struggle and also pulling information
-                    into each other would be awesome.
+                            This is more of a dream, but integrating with a media wiki instance which anyone
+                            can contribute to, and then tying links to each Struggle and also pulling information
+                            into each other would be awesome.
                         </span>
                     </li>
                 </ul>
             </div>
+
             <div class="section-head">
                 <h2>Long Term</h2>
                 <span class="sec-count">2</span>
             </div>
-                        <div class="card">
+
+            <div class="card">
                 <h3><span class="bullet">{</span> Drop AI from data ingestion <span class="pill planned">Collaboration</span></h3>
                 <p class="quote">
                     Use collaboration features to stop using AI for data ingestion.
                 </p>
             </div>
-                                    <div class="card">
+
+            <div class="card">
                 <h3><span class="bullet">{</span> Link to Barcode/Product <span class="pill planned">Collaboration</span></h3>
                 <p class="quote">
-                    Allow scanning of a barcode product in a major retailer and show information about workers/factory. Enables solidatiy.
+                    Allow scanning of a barcode product in a major retailer and show information about workers/factory. Enables solidarity.
                 </p>
             </div>
             </div>

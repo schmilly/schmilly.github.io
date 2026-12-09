@@ -137,7 +137,8 @@ function indexLines() {
 // ─── Checks ─────────────────────────────────────────────────────────────────
 function checkEntries(data, { live, byId, inOrder }) {
     const seenIds = new Map();
-    const today = new Date().toISOString().slice(0, 10);
+    // A day of slack so entries added in Australian time aren't flagged before UTC catches up.
+    const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
 
     data.forEach((e, idx) => {
         const line = (inOrder.length === data.length ? inOrder[idx] : byId.get(e && e.id)) || 1;

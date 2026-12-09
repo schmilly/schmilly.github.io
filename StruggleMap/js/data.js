@@ -3,6 +3,1399 @@
 
 const STRIKE_DATA = [
 {
+id: 9240,
+actionId: "boc-rocklea-amwu",
+title: "BOC Rocklea Workers Take Third Round of Industrial Action",
+union: "AMWU",
+industry: "Manufacturing",
+type: "action",
+startDate: "2026-12-02",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "AMWU members at BOC Rocklea, who began industrial action on 9 November, had taken three rounds of action by early December in their fight for a decent enterprise agreement.",
+locations: [
+    { city: "Rocklea", state: "QLD", lat: QLD["BOC Rocklea"][0], lng: QLD["BOC Rocklea"][1], name: "BOC, Rocklea" }
+],
+sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+],
+tags: ["labour union"]
+},
+{
+id: 9241,
+actionId: "metcash-uwu",
+title: "Rolling Stoppages Continue at Metcash Crestmead",
+union: "UWU",
+industry: "Logistics",
+type: "stoppage",
+startDate: "2026-12-02",
+endDate: "",
+workers: 300,
+state: "QLD",
+adddate: "2026-12-10",
+description: "Since their 24-hour strike on 9 November, UWU members at Metcash's Crestmead distribution centre have kept up rolling stoppages in their fight for pay parity with Metcash workers in Victoria. Metcash has offered 14% over three years; the union is reported to be seeking 22%.",
+locations: [
+    { city: "Crestmead", state: "QLD", lat: SPECIFIC["Metcash Crestmead DC"].lat, lng: SPECIFIC["Metcash Crestmead DC"].lng, name: "Metcash Crestmead Distribution Centre" }
+],
+sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+],
+tags: ["labour union"]
+},
+{
+id: 9242,
+actionId: "apesma-kogan-creek-2026",
+title: "Industrial Action Begins at Kogan Creek Power Station",
+union: "APESMA / Professionals Australia",
+industry: "Energy",
+type: "action",
+startDate: "2026-11-19",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "Protected industrial action began at Kogan Creek Power Station on 19 November 2026 as part of negotiations for a new enterprise agreement.",
+locations: [
+    { city: "Brigalow", state: "QLD", lat: POWER["Kogan Creek"][0], lng: POWER["Kogan Creek"][1], name: "Kogan Creek Power Station" }
+],
+sources: [
+        { name: "WattClarity – Impact of industrial action at Kogan Creek Power Station", url: "https://wattclarity.com.au/articles/2026/11/a-look-at-the-impact-of-industrial-action-at-kogan-creek-power-station-starting-five-days-ago-on-november-19th-2026/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9243,
+actionId: "acrow-amwu-cfmeu",
+title: "Acrow Hunter Workers Enter Fourth Week of Industrial Action",
+union: "AMWU / CFMEU",
+industry: "Construction",
+type: "action",
+startDate: "2026-12-02",
+endDate: "",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "AMWU and CFMEU members at Acrow in the Hunter had been taking industrial action for four weeks by early December, fighting for pay parity with Acrow workers in other states and regions.",
+locations: [
+    { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Acrow, Hunter (site not named)" }
+],
+sources: [
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+],
+tags: ["labour union"]
+},
+{
+id: 9244,
+actionId: "unimelb-nteu",
+title: "University of Melbourne Staff Vote Up New Enterprise Agreement",
+union: "NTEU",
+industry: "Education",
+type: "resolved",
+startDate: "2026-11-23",
+endDate: "2026-11-23",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "After NTEU members endorsed the proposed agreement on 4 November, the all-staff ballot returned 94.3% in favour, ending the University of Melbourne bargaining dispute.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: MELB["Uni"][0], lng: MELB["Uni"][1], name: "University of Melbourne" }
+],
+sources: [
+        { name: "University of Melbourne – Outcome of Enterprise Agreement staff vote", url: "https://vcmail.unimelb.edu.au/__data/assets/pdf_file/0004/4826317/Outcome-of-Enterprise-Agreement-staff-vote.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9245,
+actionId: "aemo-professionals-australia-october-2026",
+title: "AEMO Staff Ballot on Further Industrial Action",
+union: "PA",
+industry: "Energy",
+type: "ballot",
+startDate: "2026-11-23",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "A protected action ballot of APESMA (Professionals Australia) members at AEMO opened after AEMO raised no objection, with voting due to close on 4 December 2026.",
+locations: [
+    SPECIFIC["AEMO"]
+],
+sources: [
+        { name: "OnNotice – AEMO staff to vote on APESMA industrial action", url: "https://onnotice.com.au/news/aemo-staff-to-vote-on-apesma-industrial-action-after-the-energy-market-operator-raises-no-objection-with-voting-to-close-4-december/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9246,
+actionId: "vahpa-allied-health",
+title: "VAHPA Members Reject Revised MOU",
+union: "VAHPA",
+industry: "Healthcare",
+type: "ballotfail",
+startDate: "2026-11-02",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "85.33% of VAHPA members voted no to the Victorian Government's revised MOU, after the government said it would not increase the wage terms. Protected industrial action continues.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Various Victorian public health services" }
+],
+sources: [
+        { name: "VAHPA (Facebook post, via findglocal)", url: "https://www.findglocal.com/AU/Carlton/112389755391633/Victorian-Allied-Health-Professionals-Association---VAHPA" }
+],
+tags: ["labour union"]
+},
+{
+id: 9247,
+actionId: "amwu-nissan-casting-australia-pty-ltd",
+title: "FWC Extends Window for Action at Nissan Casting",
+union: "AMWU",
+industry: "Other",
+type: "update",
+startDate: "2026-09-30",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "The Fair Work Commission gave the AMWU a further 30 days from 1 October 2026 to start protected industrial action at Nissan Casting Australia. The employer did not oppose the extension. No action had been reported.",
+locations: [
+    {
+    city: "Dandeong, Victoria",
+    state: "VIC",
+    lat: COMPANY["Nissan Casting"][0],
+    lng: COMPANY["Nissan Casting"][1],
+    name: "Nissan Casting Australia Pty Ltd"
+    }
+],
+sources: [
+        { name: "OnNotice – Nissan Casting: AMWU wins 30 extra days for action", url: "https://onnotice.com.au/news/nissan-casting-amwu-wins-30-extra-days-for-action/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9248,
+actionId: "ncig-strike",
+title: "NCIG Workers Walk Off and Rally as Action Ramps Up",
+union: "ETU / MUA",
+industry: "Mining",
+type: "strike",
+startDate: "2026-09-29",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "Waterfront and electrical workers at the Newcastle Coal Infrastructure Group terminal on Kooragang Island stepped up their industrial action by walking off the job, with MUA members rallying outside while a skeleton workforce kept the terminal running.",
+locations: [
+    { city: "Kooragang Island", lat: CITY_COORDS["Kooragang Island"][0], lng: CITY_COORDS["Kooragang Island"][1], name: "NCIG Terminal" }
+],
+sources: [
+        { name: "NBN News – Industrial action intensifies", url: "https://www.nbnnews.com.au/2026/09/29/industrial-action-intensifies/" },
+        { name: "Newcastle Herald – Coal loader workers ramp up industrial action in pay fight", url: "https://app.newcastleherald.com.au/story/coal-loader-workers-ramp-up-industrial-action-in-pay-fight/content.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9249,
+actionId: "keolis-downer-rtbu",
+title: "RTBU Undertakes No Industrial Action Until 2027",
+union: "RTBU NSW",
+industry: "Transport",
+type: "update",
+startDate: "2026-10-07",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "In Fair Work Commission proceedings over a new protected action ballot order for Keolis Downer Northern Beaches, the RTBU undertook not to take industrial action until 1 January 2027, when employees next expect a pay rise.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SYD["Northern Beaches"][0], lng: SYD["Northern Beaches"][1], name: "Northern Beaches" }
+],
+sources: [
+        { name: "Fair Work Commission – [2026] FWC 3832", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwc3832.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9250,
+actionId: "qantas-aipa",
+title: "Qantas and Pilots Reach In-Principle Long-Haul Agreement",
+union: "AIPA",
+industry: "Aviation",
+type: "update",
+startDate: "2026-08-06",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "Following discussions in the Fair Work Commission, Qantas reached in-principle agreement with AIPA and AFAP on the terms of a new long-haul pilots' enterprise agreement.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SYD["QANTAS"][0], lng: SYD["QANTAS"][1], name: "Qantas" }
+],
+sources: [
+        { name: "Qantas News Room – Update on long-haul pilot negotiations", url: "https://www.qantasnewsroom.com.au/media-releases/update-on-long-haul-pilot-negotiations/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9251,
+actionId: "qantas-aipa",
+title: "Qantas Long-Haul Pilots Vote to Accept LHEA 11",
+union: "AIPA",
+industry: "Aviation",
+type: "resolved",
+startDate: "2026-10-29",
+endDate: "2026-10-29",
+workers: null,
+adddate: "2026-12-10",
+description: "AIPA members voted 61% in favour of the proposed LHEA 11 enterprise agreement, ending the long-haul pilots' bargaining dispute.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SYD["QANTAS"][0], lng: SYD["QANTAS"][1], name: "Qantas" }
+],
+sources: [
+        { name: "AIPA – Members vote to accept LHEA 11", url: "https://www.aipa.org.au/news/all-news/lhea-update-members-vote-to-accept-lhea-11-29-oct-26/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9252,
+actionId: "bethany-christian-care",
+title: "Bethany Christian Care Enterprise Agreement Signed",
+union: "QNMU",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-09-09",
+endDate: "2026-09-09",
+workers: null,
+adddate: "2026-12-10",
+description: "The Bethany Christian Care Nurses and Direct Carers Enterprise Agreement 2026 was signed on 9 September 2026, with the QNMU among the bargaining representatives.",
+locations: [
+    { city: "Brisbane", state: "QLD", lat: QLD["Bethany Christian Care"]["Janoah Gardens"][0], lng: QLD["Bethany Christian Care"]["Janoah Gardens"][1], name: "Janoah Gardens - Bethany Christian Care" },
+    { city: "Brisbane", state: "QLD", lat: QLD["Bethany Christian Care"]["The Plains"][0], lng: QLD["Bethany Christian Care"]["The Plains"][1], name: "The Plains - Bethany Christian Care" }
+],
+sources: [
+        { name: "Fair Work Commission – Agreement application AG2026/2542", url: "https://www.fwc.gov.au/documents/agreement-applications/ag2026_2542.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9253,
+actionId: "glencore-townsville",
+title: "Glencore Townsville Refinery Action Continues",
+union: "ETU",
+industry: "Mining",
+type: "action",
+startDate: "2026-07-04",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "Townsville copper refinery workers kept up their industrial action after a meeting failed to resolve the dispute, with Glencore holding firm on an offer the ETU described as a real wage cut.",
+locations: [
+    { city: "Townsville", state: "QLD", lat: REF["Townsville Copper"][0], lng: REF["Townsville Copper"][1], name: "Townsville Copper Refinery" }
+],
+sources: [
+        { name: "Industry Queensland – Copper refinery pay battles continue", url: "https://industryqld.com.au/copper-refinery-pay-battles-continue/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9254,
+actionId: "cfmeu-sa-builders",
+title: "CFMEU SA Agreement With BESIX Watpac Approved",
+union: "CFMEU SA",
+industry: "Construction",
+type: "update",
+startDate: "2026-08-31",
+endDate: "",
+workers: null,
+state: "SA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved a CFMEU SA enterprise agreement with BESIX Watpac, one of the five major builders where protected action ballots passed. No outcome was found for the other builders.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Major construction sites" }
+],
+sources: [
+        { name: "Fair Work Commission – [2026] FWCA 2545", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwca2545.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9255,
+actionId: "nrma-amwu",
+title: "NRMA Patrol Enterprise Agreement 2026 Approved",
+union: "AMWU NSW",
+industry: "Insurance",
+type: "resolved",
+startDate: "2026-09-11",
+endDate: "2026-09-11",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the NRMA Patrol Enterprise Agreement 2026, covering the AMWU, after the first NRMA patrol strike in decades.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: COMPANY["NRMA"][0], lng: COMPANY["NRMA"][1], name: "NRMA Headquarters" }
+],
+sources: [
+        { name: "Fair Work Commission – NRMA Patrol Enterprise Agreement 2026", url: "https://www.fwc.gov.au/document-view/agreements/nrma-patrol-enterprise-agreement-2026" }
+],
+tags: ["labour union"]
+},
+{
+id: 9256,
+actionId: "tmr-qld-etu",
+title: "TMR Agreement Dispute Goes to QIRC Arbitration",
+union: "ETU QLD",
+industry: "Public Sector",
+type: "update",
+startDate: "2026-07-08",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "The ETU and other unions applied to the Queensland Industrial Relations Commission to refer the long-running Transport and Main Roads enterprise agreement dispute to arbitration, after five conferences. The department opposed arbitration.",
+locations: [
+    { city: "Cairns", state: "QLD", lat: SPECIFIC["Department of Transport and Main Roads"].lat, lng: SPECIFIC["Department of Transport and Main Roads"].lng, name: "Department of Transport and Main Roads" }
+],
+sources: [
+        { name: "Queensland Judgments – [2026] QIRC 227", url: "https://www.queenslandjudgments.com.au/qi/2026/227" }
+],
+tags: ["labour union"]
+},
+{
+id: 9257,
+actionId: "anmf-school-nurses",
+title: "School Nurses Win New Agreement",
+union: "ANMF Victoria",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-09-30",
+endDate: "2026-09-30",
+workers: 350,
+adddate: "2026-12-10",
+description: "The Victorian Government Schools Agreement 2026 was approved with 93% of employees voting in support, giving school nurses pay rises of at least 28.3% over four years and ending their protected industrial action of more than 100 days.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Various public schools" }
+],
+sources: [
+        { name: "ANMF Vic – Bargaining updates: school nurses", url: "https://otr.anmfvic.asn.au/articles/bargaining-updates-school-nurses-lumus-imaging-ahpra-and-lifeblood/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9258,
+actionId: "aurizon-rtbu",
+title: "Aurizon NSW Coal Operations Agreement Approved",
+union: "RTBU NSW",
+industry: "Transport",
+type: "resolved",
+startDate: "2026-08-27",
+endDate: "2026-08-27",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Aurizon NSW Coal Operations Enterprise Agreement 2026, covering the RTBU, ending the dispute that had included work bans and stoppages.",
+locations: [
+    { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Aurizon Hunter Rail Line" }
+],
+sources: [
+        { name: "Fair Work Commission – [2026] FWC 2318", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwc2318.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9259,
+actionId: "curtin-nteu",
+title: "Curtin NTEU Members Begin Full-Day Strikes",
+union: "NTEU",
+industry: "Education",
+type: "strike",
+startDate: "2026-03-23",
+endDate: "",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "After an initial ban on attending campus, NTEU members at Curtin University voted to authorise full-day strikes of up to one a week, with the first held on 23 March 2026.",
+locations: [
+    { city: "Perth", state: "WA", lat: SPECIFIC["Curtin University"].lat, lng: SPECIFIC["Curtin University"].lng, name: "Curtin University" }
+],
+sources: [
+        { name: "Curtin Student Guild – Guild President report", url: "https://guild.curtin.edu.au/guild-president-report/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9260,
+actionId: "curtin-nteu",
+title: "Curtin NTEU Members Endorse Agreement-in-Principle",
+union: "NTEU",
+industry: "Education",
+type: "resolved",
+startDate: "2026-10-07",
+endDate: "2026-10-07",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "On 7 October 2026, Curtin University NTEU members voted to endorse an agreement-in-principle after a tough bargaining round and protected industrial action.",
+locations: [
+    { city: "Perth", state: "WA", lat: SPECIFIC["Curtin University"].lat, lng: SPECIFIC["Curtin University"].lng, name: "Curtin University" }
+],
+sources: [
+        { name: "NTEU WA Division (Facebook post, via findglocal)", url: "https://www.findglocal.com/AU/Perth/112389755391633/NTEU-WA-Division" }
+],
+tags: ["labour union"]
+},
+{
+id: 9261,
+actionId: "tasrail-rtbu",
+title: "TasRail General Enterprise Agreement Approved",
+union: "RTBU Tasmania",
+industry: "Transport",
+type: "resolved",
+startDate: "2026-04-16",
+endDate: "2026-04-16",
+workers: null,
+state: "TAS",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the TasRail General Enterprise Agreement 2025, operating from 23 April 2026, ending the dispute that included protected action in January 2026.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: SPECIFIC["TasRail"].lat, lng: SPECIFIC["TasRail"].lng, name: "TasRail" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2026/737", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2026_737.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9262,
+actionId: "tas-public-sector",
+title: "Tasmanian Public Sector Unions Accept Three-Year Wages Deal",
+union: "AEU / CPSU / HACSU Tasmania",
+industry: "Public Sector",
+type: "resolved",
+startDate: "2026-08-10",
+endDate: "2026-08-10",
+workers: 15000,
+state: "TAS",
+adddate: "2026-12-10",
+description: "The AEU, CPSU and HACSU accepted the Tasmanian Government's three-year Public Sector Unions Wages Agreement offer of 3%, 3% and 2.75%, ending the coordinated campaign.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: SPECIFIC["Tasmanian Parliament"].lat, lng: SPECIFIC["Tasmanian Parliament"].lng, name: "Tasmanian State Government" }
+],
+sources: [
+        { name: "Tasmanian Government – State Service negotiations", url: "https://www.tas.gov.au/__data/assets/pdf_file/0028/1059426/Tasmanian-State-Service-negotiations.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9263,
+actionId: "hwu-vic-public-health-dec-2025",
+title: "HWU Members Endorse New Public Health Agreement",
+union: "HWU Vic",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-06-03",
+endDate: "2026-06-03",
+workers: 22000,
+state: "VIC",
+adddate: "2026-12-10",
+description: "HWU members across Victorian public health endorsed their new enterprise agreement, with 93.5% voting in favour and more than 22,000 workers taking part.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian Parliament" }
+],
+sources: [
+        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9264,
+actionId: "hwu-vic-public-health-2025",
+title: "HWU Members Endorse New Public Health Agreement",
+union: "HWU",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-06-03",
+endDate: "2026-06-03",
+workers: 22000,
+state: "VIC",
+adddate: "2026-12-10",
+description: "HWU members across Victorian public health endorsed their new enterprise agreement, with 93.5% voting in favour and more than 22,000 workers taking part.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Victorian public hospitals" }
+],
+sources: [
+        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9265,
+actionId: "aeu-tas-teachers-dec-2025",
+title: "Tasmanian Teachers Accept Three-Year Agreement",
+union: "AEU Tasmania",
+industry: "Education",
+type: "resolved",
+startDate: "2026-04-27",
+endDate: "2026-04-27",
+workers: null,
+state: "TAS",
+adddate: "2026-12-10",
+description: "The AEU formally accepted the Tasmanian Government's three-year Teachers Agreement, backed by 72% of members, ending months of strikes and work bans over pay, workload and school violence.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: SPECIFIC["Tasmanian Parliament"].lat, lng: SPECIFIC["Tasmanian Parliament"].lng, name: "Tasmanian public schools" }
+],
+sources: [
+        { name: "ABC News – Tasmanian teachers accept three-year deal", url: "https://www.abc.net.au/news/2026-04-28/tasmanian-teachers-strike-three-year-deal/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9266,
+actionId: "ambulance-victoria-2025",
+title: "Ambulance Victoria Support Staff Win New Agreement",
+union: "Professionals Australia / UWU",
+industry: "Emergency Services",
+type: "resolved",
+startDate: "2026-06-05",
+endDate: "2026-06-05",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "UWU support staff at Ambulance Victoria secured a new enterprise agreement with a 20% pay rise over four years, improved conditions and a new salary structure.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Ambulance Victoria"].lat, lng: SPECIFIC["Ambulance Victoria"].lng, name: "Ambulance Victoria" }
+],
+sources: [
+        { name: "United Workers Union (LinkedIn)", url: "https://www.linkedin.com/posts/unitedworkersunion_support-staff-at-ambulance-victoria-stood-together-took-action-and-won" }
+],
+tags: ["labour union"]
+},
+{
+id: 9267,
+actionId: "urban-utilities-2025",
+title: "Urban Utilities Agreement Approved",
+union: "ASU QLD",
+industry: "Utilities",
+type: "resolved",
+startDate: "2026-04-22",
+endDate: "2026-04-22",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Urban Utilities Administrative and Technical Employees' Enterprise Agreement 2026, covering the ASU.",
+locations: [
+    { city: "Brisbane", state: "QLD", lat: COMPANY["Urban Utilities"][0], lng: COMPANY["Urban Utilities"][1], name: "Urban Utilities" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1035", url: "https://classic.austlii.edu.au/au/cases/cth/FWCA/2026/1035.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9268,
+actionId: "tk-elevators-2025",
+title: "TK Elevators Workers Win 'Industry Leading' Agreement",
+union: "ETU WA",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-03-18",
+endDate: "2026-03-18",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "After seven weeks of on-call and overtime bans and 27 full 24-hour stoppages, ETU members at TK Elevators in Perth won a new enterprise agreement with annual 4.5% pay rises.",
+locations: [
+    { city: "Perth", state: "WA", lat: PER["TK Elev"][0], lng: PER["TK Elev"][1], name: "TK Elevators" }
+],
+sources: [
+        { name: "Disputes Report – 18 March 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-march-2026" }
+],
+tags: ["labour union"]
+},
+{
+id: 9269,
+actionId: "psa-sa-corrections-2025",
+title: "SA Correctional Officers Secure Pay Deal",
+union: "PSA SA",
+industry: "Detention",
+type: "resolved",
+startDate: "2026-01-29",
+endDate: "2026-01-29",
+workers: null,
+state: "SA",
+adddate: "2026-12-10",
+description: "The South Australian Government finalised a new pay deal for correctional officers, including a tailored package to address working conditions and staffing shortages.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: SPECIFIC["SA prisons"].lat, lng: SPECIFIC["SA prisons"].lng, name: "SA prisons" }
+],
+sources: [
+        { name: "InDaily – SA's lowest-paid workers secure long-awaited pay deal", url: "https://www.indailysa.com.au/news/2026/01/29/sa-lowest-paid-workers-secure-long-awaited-pay-deal/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9270,
+actionId: "awiu-experience-co-2025",
+title: "AWU Seeks Intractable Bargaining Declaration at Skydive Australia",
+union: "AWIU",
+industry: "Tourism",
+type: "update",
+startDate: "2026-06-24",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "The AWU applied to the Fair Work Commission for an intractable bargaining declaration for the proposed Skydive Australia Enterprise Agreement 2026, after protected action continued through February 2026.",
+locations: [
+    { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Experience Co" }
+],
+sources: [
+        { name: "AustLII – [2026] FWC 2311", url: "https://www8.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWC/2026/2311.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9271,
+actionId: "awiu-experience-co-2025",
+title: "Skydive Australia Intractable Bargaining Hearing Set",
+union: "AWIU",
+industry: "Tourism",
+type: "update",
+startDate: "2026-10-26",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "Experience Co disclosed that the intractable bargaining hearing with the AWU was set for early November 2026, with a binding decision due by February 2027.",
+locations: [
+    { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Experience Co" }
+],
+sources: [
+        { name: "InvestSMART – Experience Co (ASX: EXP)", url: "https://www.investsmart.com.au/shares/asx-exp/experience-co-limited" }
+],
+tags: ["labour union"]
+},
+{
+id: 9272,
+actionId: "csl-behring-2025",
+title: "FWC Order Stops Stoppages at CSL Broadmeadows",
+union: "AMWU / CPSU / UWU Vic",
+industry: "Manufacturing",
+type: "update",
+startDate: "2026-09-26",
+endDate: "",
+workers: 66,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission granted CSL an order stopping AMWU and CEPU stoppages at its Broadmeadows site, which had let about 66 maintenance and engineering workers choose their own hours. Bargaining itself was not reported as settled.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: COMPANY["CSL"]["VIC"][0], lng: COMPANY["CSL"]["VIC"][1], name: "CSL Broadmeadows" }
+],
+sources: [
+        { name: "OnNotice – CSL wins order stopping AMWU and CEPU stoppages", url: "https://onnotice.com.au/news/csl-wins-order-stopping-amwu-and-cepu-stoppages-that-let-workers-choose-their-own-hours/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9273,
+actionId: "progress-rail-2025",
+title: "Progress Rail Agreement Approved",
+union: "AMWU NSW",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-06-22",
+endDate: "2026-06-22",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved a Progress Rail Australia enterprise agreement covering the AMWU, after two 24-hour stoppages in late 2025.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SPECIFIC["Progress Rail"].lat, lng: SPECIFIC["Progress Rail"].lng, name: "Progress Rail" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1606", url: "https://classic.austlii.edu.au/au/cases/cth/FWCA/2026/1606.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9274,
+actionId: "freo-cranes-2025",
+title: "Freo Group Crane Hire Agreement Approved",
+union: "CFMEU WA",
+industry: "Construction",
+type: "resolved",
+startDate: "2026-04-30",
+endDate: "2026-04-30",
+workers: 150,
+state: "WA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Freo Group and CFMEU (WA) Northwest Mobile Crane Hire Collective Agreement 2026–2030, covering around 150 crane operators and riggers.",
+locations: [
+    { city: "Pilbara", state: "WA", lat: SPECIFIC["Freo Cranes Pilbara"].lat, lng: SPECIFIC["Freo Cranes Pilbara"].lng, name: "Freo Cranes operations Pilbara" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1115", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/1115.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9275,
+actionId: "glencore-ulan-2025",
+title: "Ulan Mineworkers Rally in Mudgee",
+union: "MEU NSW",
+industry: "Mining",
+type: "protest",
+startDate: "2026-09-16",
+endDate: "",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "Mineworkers rallied in Mudgee as the Ulan enterprise agreement dispute remained before the Fair Work Commission for arbitration, following its intractable bargaining declaration.",
+locations: [
+    { city: "Mudgee", state: "NSW", lat: SPECIFIC["Ulan Underground Mine"].lat, lng: SPECIFIC["Ulan Underground Mine"].lng, name: "Ulan Underground Mine" }
+],
+sources: [
+        { name: "MEU – Glencore floods Ulan mine with out-of-town contractors", url: "https://meu.org.au/news/glencore-floods-ulan-mine-out-of-town-contractors" }
+],
+tags: ["labour union"]
+},
+{
+id: 9276,
+actionId: "glencore-ulan-2025",
+title: "Ulan Miners Face Fourth Christmas Without a Pay Rise",
+union: "MEU NSW",
+industry: "Mining",
+type: "update",
+startDate: "2026-12-09",
+endDate: "",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "Ulan Underground workers still have no new agreement and face a fourth Christmas without a pay rise, with arbitration still before the Fair Work Commission.",
+locations: [
+    { city: "Mudgee", state: "NSW", lat: SPECIFIC["Ulan Underground Mine"].lat, lng: SPECIFIC["Ulan Underground Mine"].lng, name: "Ulan Underground Mine" }
+],
+sources: [
+        { name: "Medianet – Ulan miners face fourth Christmas without a pay rise", url: "https://newshub.medianet.com.au/2026/12/09/ulan-miners-face-fourth-christmas-without-a-pay-rise/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9277,
+actionId: "ventia-bp-kwinana-2025",
+title: "BP Kwinana Maintenance Agreement Approved",
+union: "AMWU / CFMEU / ETU WA",
+industry: "Energy",
+type: "resolved",
+startDate: "2026-06-19",
+endDate: "2026-06-19",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the BR & I BP Kwinana Maintenance Enterprise Agreement 2026, covering the maintenance workforce at the BP Kwinana refinery.",
+locations: [
+    { city: "Kwinana", state: "WA", lat: SPECIFIC["BP Refinery Kwinana"].lat, lng: SPECIFIC["BP Refinery Kwinana"].lng, name: "BP Refinery Kwinana" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2026/1565", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2026_1565.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9278,
+actionId: "hacsu-tas-public-health-dec-2025",
+title: "HACSU Accepts Tasmanian Public Sector Wages Agreement",
+union: "HACSU Tasmania",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-08-10",
+endDate: "2026-08-10",
+workers: null,
+state: "TAS",
+adddate: "2026-12-10",
+description: "HACSU, with the AEU and CPSU, accepted the Tasmanian Government's three-year wages agreement, ending the rolling stoppages by hospital workers.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital" },
+    { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
+],
+sources: [
+        { name: "Tasmanian Government – State Service negotiations", url: "https://www.tas.gov.au/__data/assets/pdf_file/0028/1059426/Tasmanian-State-Service-negotiations.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9279,
+actionId: "csr-cfmeu",
+title: "CSR Yarraville Workers Win After Eight-Week Strike",
+union: "CFMEU Vic",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-01-14",
+endDate: "2026-01-14",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "CFMEU members at CSR's Yarraville factory won a new deal after an eight-week strike over the holiday period. The Fair Work Commission approved the CSR Gyprock Yarraville Enterprise Agreement 2025 in February 2026.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["CSR Yarraville"].lat, lng: SPECIFIC["CSR Yarraville"].lng, name: "CSR Yarraville" }
+],
+sources: [
+        { name: "CFMEU Vic – Members win complete victory after eight-week strike at CSR", url: "https://vic.cfmeu.org/news/cfmeu-members-win-complete-victory-after-eight-week-strike-at-csr" },
+        { name: "AustLII – [2026] FWCA 483", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/483.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9280,
+actionId: "abc-cpsu-meaa",
+title: "ABC Staff Accept New Enterprise Agreement",
+union: "CPSU / MEAA",
+industry: "Media",
+type: "resolved",
+startDate: "2026-05-04",
+endDate: "2026-05-04",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "MEAA and CPSU members at the ABC voted to accept a new agreement with a 10.5% pay rise over three years and back pay to October 2025, with more than 90% of participating staff voting yes.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: COMPANY["ABC"]["NSW"][0], lng: COMPANY["ABC"]["NSW"][1], name: "ABC" }
+],
+sources: [
+        { name: "ABC News – ABC pay dispute ends as staff accept enterprise agreement", url: "https://www.abc.net.au/news/2026-05-04/abc-pay-dispute-ends-staff-accept-enterprise-agreement/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9281,
+actionId: "downer-amwu-etu",
+title: "Downer Engineering Power Agreement Approved",
+union: "AMWU / ETU NSW",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-02-13",
+endDate: "2026-02-13",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Downer EDI Engineering Power enterprise agreement, covering the AMWU and CEPU, operating from 13 February 2026.",
+locations: [
+    { city: "Newcastle", state: "NSW", lat: SPECIFIC["Downer Engineering"].lat, lng: SPECIFIC["Downer Engineering"].lng, name: "Downer Engineering sites" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2025/4689", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2025_4689.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9282,
+actionId: "bucher-municipal-amwu",
+title: "Bucher Municipal Agreement Approved",
+union: "AMWU Vic",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-06-22",
+endDate: "2026-06-22",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Bucher Municipal Victorian Operations Enterprise Agreement 2025–2027, covering the AMWU.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Bucher Municipal"].lat, lng: SPECIFIC["Bucher Municipal"].lng, name: "Bucher Municipal" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1605", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/1605.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9283,
+actionId: "sasmoa-doctors-2025",
+title: "SA Salaried Medical Officers Agreement Approved",
+union: "SASMOA",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2025-10-20",
+endDate: "2025-10-20",
+workers: null,
+state: "SA",
+adddate: "2026-12-10",
+description: "Doctors in South Australia's public health system overwhelmingly voted for the Salaried Medical Officers Enterprise Agreement 2025, ending the SASMOA dispute.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: SPECIFIC["SA public hospitals"].lat, lng: SPECIFIC["SA public hospitals"].lng, name: "SA public hospitals" }
+],
+sources: [
+        { name: "SA Attorney-General's Department – Doctors support new enterprise agreement", url: "https://www.agd.sa.gov.au/news/doctors-support-new-enterprise-agreement" }
+],
+tags: ["labour union"]
+},
+{
+id: 9284,
+actionId: "hacsu-vic-mental-health-2025",
+title: "Victorian Public Mental Health Agreement Approved",
+union: "HACSU Vic",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-02-23",
+endDate: "2026-02-23",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Victorian Public Mental Health Services Enterprise Agreement 2024–2028, covering HACSU and the ANMF.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian Trades Hall" }
+],
+sources: [
+        { name: "ANMF Vic – Mental health EBA 2025", url: "https://www.anmfvic.asn.au/campaigns/mental-health-eba-2025" },
+        { name: "Fair Work Commission – AG2026/433", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2026_433.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9285,
+actionId: "mental-health-hacsu-2025",
+title: "Victorian Public Mental Health Agreement Approved",
+union: "HACSU / ANMF",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-02-23",
+endDate: "2026-02-23",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Victorian Public Mental Health Services Enterprise Agreement 2024–2028, covering HACSU and the ANMF.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Northern"][0], lng: HOSP["VIC"]["Northern"][1], name: "Northern Health / St Vincent's" }
+],
+sources: [
+        { name: "ANMF Vic – Mental health EBA 2025", url: "https://www.anmfvic.asn.au/campaigns/mental-health-eba-2025" }
+],
+tags: ["labour union"]
+},
+{
+id: 9286,
+actionId: "crown-equipment-2025",
+title: "Crown Equipment Agreement Approved",
+union: "AMWU Vic",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-04-22",
+endDate: "2026-04-22",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved a Crown Equipment enterprise agreement covering the AMWU and AWU, operating from 29 April 2026.",
+locations: [
+    { city: "Wodonga", state: "VIC", lat: VIC["Crown Equipment Wodonga"][0], lng: VIC["Crown Equipment Wodonga"][1], name: "Crown Equipment Wodonga" },
+    { city: "Mulgrave", state: "VIC", lat: MELB["Crown Equipment Mulgrave"][0], lng: MELB["Crown Equipment Mulgrave"][1], name: "Crown Equipment Mulgrave" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1030", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/1030.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9287,
+actionId: "vindex-uwu-2025",
+title: "Vinidex Agreement Approved",
+union: "UWU Victoria",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-08-27",
+endDate: "2026-08-27",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Vinidex enterprise agreement covering the UWU, operating from 3 September 2026.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Vindex Sunshine"].lat, lng: SPECIFIC["Vindex Sunshine"].lng, name: "Vindex Sunshine" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2026/1278", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2026_1278.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9288,
+actionId: "ventia-chevron-barrow-island-2025",
+title: "Ventia and ETU Barrow Island Agreement Approved",
+union: "ETU WA",
+industry: "Energy",
+type: "resolved",
+startDate: "2026-06-11",
+endDate: "2026-06-11",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Ventia Infrastructure Services and ETU Enterprise Agreement 2025–2029, ending the Barrow Island pay parity dispute.",
+locations: [
+    { city: "Barrow Island", state: "WA", lat: SPECIFIC["Barrow Island"].lat, lng: SPECIFIC["Barrow Island"].lng, name: "Barrow Island" }
+],
+sources: [
+        { name: "Fair Work Commission – AE533104", url: "https://dms.fwc.gov.au/agreements/ae533104.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9289,
+actionId: "alstom-metronet-2025",
+title: "Alstom Perth Metronet Agreement Approved",
+union: "AMWU / ETU WA",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-07-17",
+endDate: "2025-07-17",
+workers: null,
+state: "WA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Alstom Transport Perth Metronet Enterprise Agreement 2025.",
+locations: [
+    { city: "Perth", state: "WA", lat: COMPANY["ALSTOM"][0], lng: COMPANY["ALSTOM"][1], name: "Alstom Metronet Bellevue" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2025/2032", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2025_2032.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9290,
+actionId: "nestle-2025",
+title: "Nestlé Campbellfield and Broadford Agreement Approved",
+union: "AMWU / ETU / PPTEU Vic",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-07-30",
+endDate: "2025-07-30",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Nestlé agreement covering the Broadford and Campbellfield factories, operating from 6 August 2025.",
+locations: [
+    { city: "Campbellfield", state: "VIC", lat: MELB["Nestle Campbellfield"][0], lng: MELB["Nestle Campbellfield"][1], name: "Nestle Campbellfield" },
+    { city: "Broadford", state: "VIC", lat: VIC["Nestle Broadford"][0], lng: VIC["Nestle Broadford"][1], name: "Nestle Broadford" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2025/1452", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2025_1452.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9291,
+actionId: "maurice-blackburn-2025",
+title: "Maurice Blackburn Employees' Agreement Approved",
+union: "ASU / USU",
+industry: "Services",
+type: "resolved",
+startDate: "2025-07-08",
+endDate: "2025-07-08",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Maurice Blackburn Employees' Agreement 2024, covering the ASU, operating from 15 July 2025.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Maurice Blackburn"].lat, lng: SPECIFIC["Maurice Blackburn"].lng, name: "Maurice Blackburn" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2025/1828", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2025_1828.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9292,
+actionId: "wingecarribee-council-usu-2025",
+title: "Wingecarribee Council Workers Escalate With 72-Hour Stop Work",
+union: "USU",
+industry: "Local Government",
+type: "action",
+startDate: "2025-03-25",
+endDate: "",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "USU members at Wingecarribee Shire Council escalated with a 72-hour stop work and a vote of no confidence in the General Manager, with three matters before the Industrial Relations Commission.",
+locations: [
+    { city: "Bowral", state: "NSW", lat: SPECIFIC["Wingecarribee Shire Council"].lat, lng: SPECIFIC["Wingecarribee Shire Council"].lng, name: "Wingecarribee Shire Council" }
+],
+sources: [
+        { name: "USU – Wingecarribee Shire Council: member frustration grows and actions escalate", url: "https://www.usu.org.au/news/wingecarribee-shire-council-member-frustration-grows-and-actions-escalate/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9293,
+actionId: "aeu-vic-early-childhood-2025",
+title: "Kindergarten Educators Vote Up In-Principle Agreement",
+union: "AEU Victoria",
+industry: "Education",
+type: "resolved",
+startDate: "2026-08-26",
+endDate: "2026-08-26",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "After bans, limitations and two 24-hour stopworks, AEU early childhood members voted 98% yes to the in-principle agreement covering Victorian community kindergartens.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian kindergartens" }
+],
+sources: [
+        { name: "AEU Vic – 98% of employees vote yes to in-principle agreement", url: "https://www.aeuvic.asn.au/news/early-childhood/breaking-news-26-august-2026-98-employees-vote-yes-in-principle-agreement" }
+],
+tags: ["labour union"]
+},
+{
+id: 9294,
+actionId: "ugl-townsville-amwu-2025",
+title: "UGL Rail Townsville Agreement Approved",
+union: "AMWU QLD",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-05-08",
+endDate: "2025-05-08",
+workers: null,
+state: "QLD",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the UGL Rail Townsville Enterprise Agreement 2024–2026, covering the AMWU.",
+locations: [
+    { city: "Townsville", state: "QLD", lat: SPECIFIC["UGL Townsville"].lat, lng: SPECIFIC["UGL Townsville"].lng, name: "UGL Townsville" }
+],
+sources: [
+        { name: "AustLII – [2025] FWCA 1549", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2025/1549.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9295,
+actionId: "st-vincents-private-2025",
+title: "St Vincent's Private Nurses' Agreement Approved",
+union: "ANMF Vic",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2025-04-15",
+endDate: "2025-04-15",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the St Vincent's Private Hospitals Victoria and ANMF nurses' agreement, ending about 100 days of protected industrial action.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["St Vincent's Hospital Melbourne"][0], lng: HOSP["VIC"]["St Vincent's Hospital Melbourne"][1], name: "St Vincent's Private Hospital" }
+],
+sources: [
+        { name: "AustLII – [2025] FWCA 1251", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2025/1251.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9296,
+actionId: "bae-systems-2025",
+title: "BAE Systems Osborne Agreement Approved",
+union: "AMWU / CEPU SA",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-11-26",
+endDate: "2025-11-26",
+workers: null,
+state: "SA",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the BAE Systems Maritime Australia (Osborne) Agreement 2025–2029, ending the pay parity dispute at the Osborne Naval Shipyard.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: SPECIFIC["Osborne Naval Shipyard"].lat, lng: SPECIFIC["Osborne Naval Shipyard"].lng, name: "Osborne Naval Shipyard" }
+],
+sources: [
+        { name: "Fair Work Commission – AG2025/3476", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/AG2025_3476.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9297,
+actionId: "anmf-sa-nurses-2025",
+title: "SA Nurses Suspend Industrial Action After Interim Pay Rise",
+union: "ANMF SA",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-02-20",
+endDate: "2026-02-20",
+workers: 20000,
+state: "SA",
+adddate: "2026-12-10",
+description: "ANMF SA indefinitely suspended all industrial action by the state's public sector nurses and midwives after accepting an interim pay rise.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Adelaide CBD" }
+],
+sources: [
+        { name: "WSWS – SA nurses' union suspends industrial action", url: "https://www.wsws.org/en/articles/2026/02/23/myla-f23.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9298,
+actionId: "victoria-university-aeu-2025",
+title: "Victoria University Vocational Teachers' Agreement Approved",
+union: "AEU",
+industry: "Education",
+type: "resolved",
+startDate: "2025-06-18",
+endDate: "2025-06-18",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Victoria University Vocational Teacher Enterprise Agreement 2025, operating from 25 June 2025.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victoria University"].lat, lng: SPECIFIC["Victoria University"].lng, name: "Victoria University" }
+],
+sources: [
+        { name: "AustLII – [2025] FWCA 2004", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2025/2004.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9299,
+actionId: "serco-uwu-2025",
+title: "Serco Redundancy Dispute Reaches Federal Court",
+union: "UWU",
+industry: "Detention",
+type: "update",
+startDate: "2026-11-03",
+endDate: "",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The dispute over redundancy payments in Serco's immigration detention contract transition went to the Federal Court, with judgment delivered in Serco Australia v United Workers Union.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SPECIFIC["Immigration Detention Centres"].lat, lng: SPECIFIC["Immigration Detention Centres"].lng, name: "Immigration Detention Centres" }
+],
+sources: [
+        { name: "Federal Court – [2026] FCA 1648", url: "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1648" }
+],
+tags: ["labour union"]
+},
+{
+id: 9300,
+actionId: "launceston-hospital-2025",
+title: "Launceston General Hospital Air-Conditioning Upgrades Finished",
+union: "ANMF / HACSU Tasmania",
+industry: "Healthcare",
+type: "resolved",
+startDate: "2026-12-07",
+endDate: "2026-12-07",
+workers: null,
+state: "TAS",
+adddate: "2026-12-10",
+description: "The Tasmanian Government said major air-conditioning upgrades at Launceston General Hospital would be completed within days, addressing the issue behind the February 2025 rally.",
+locations: [
+    { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
+],
+sources: [
+        { name: "Tasmanian Premier – LGH cooling upgrades to be completed this week", url: "https://www.premier.tas.gov.au/latest-news/2026/december/lgh-cooling-upgrades-to-be-completed-this-week" }
+],
+tags: ["labour union"]
+},
+{
+id: 9301,
+actionId: "dynelec-etu-2025",
+title: "Dynelec Agreement Approved",
+union: "ETU NSW",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2026-05-06",
+endDate: "2026-05-06",
+workers: null,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Dynelec (Australia) Enterprise Bargaining Agreement, ending the ETU strike over wages and conditions.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: COMPANY["DYNELEC"][0], lng: COMPANY["DYNELEC"][1], name: "Dynelec" }
+],
+sources: [
+        { name: "AustLII – [2026] FWCA 1170", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/1170.html" }
+],
+tags: ["labour union"]
+},
+{
+id: 9302,
+actionId: "qantas-engineers-2025",
+title: "FWC Extends Qantas Engineers' Protected Action Window",
+union: "AWU / AMWU / ALAEA",
+industry: "Aviation",
+type: "update",
+startDate: "2026-01-21",
+endDate: "",
+workers: null,
+adddate: "2026-12-10",
+description: "The Fair Work Commission extended the period in which Qantas engineers' protected action ballot authorises industrial action, after a new ballot result in December 2025.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SYD["QANTAS"][0], lng: SYD["QANTAS"][1], name: "Qantas" },
+    { city: "Melbourne", state: "VIC", lat: COMPANY.QANTAS.MELB[0], lng: COMPANY.QANTAS.MELB[1], name: "Qantas" },
+    { city: "Brisbane", state: "QLD", lat: COMPANY.QANTAS.QLD[0], lng: COMPANY.QANTAS.QLD[1], name: "Qantas" }
+],
+sources: [
+        { name: "Fair Work Commission – [2026] FWC 198", url: "https://dms.fwc.gov.au/decisionssigned/pdf/2026FWC198.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9303,
+actionId: "forest-firefighters-awu",
+title: "Forest Firefighters Win New Agreement",
+union: "AWU Victoria",
+industry: "Emergency Services",
+type: "resolved",
+startDate: "2026-03-05",
+endDate: "2026-03-05",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "Protected action by AWU forest firefighters ended after the union secured an agreement with better pay and conditions. The Fair Work Commission approved it in July 2026, with pay rises of 20–29% over 3.5 years.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Forest Fire Management Victoria" }
+],
+sources: [
+        { name: "Parliament of Victoria – Hansard", url: "https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-2145855009-34754" },
+        { name: "AWU – Forest firefighters win", url: "https://awu.net.au/awu-forest-firefighters-win/" }
+],
+tags: ["labour union"]
+},
+{
+id: 9304,
+actionId: "infrabuild-geelong-awu-2025",
+title: "InfraBuild Geelong Wire Mill Agreement Approved",
+union: "AWU Victoria",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-05-07",
+endDate: "2025-05-07",
+workers: null,
+state: "VIC",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the InfraBuild Wire Geelong Wire Mill Enterprise Agreement 2024–2027, covering the AWU, AMWU and ETU.",
+locations: [
+    { city: "Geelong", state: "VIC", lat: SPECIFIC["Infrabuild Wire Mill"].lat, lng: SPECIFIC["Infrabuild Wire Mill"].lng, name: "Infrabuild Wire Mill" }
+],
+sources: [
+        { name: "Fair Work Commission – AE528914", url: "https://www.fwc.gov.au/documents/agreements/fwa/AE528914.pdf" }
+],
+tags: ["labour union"]
+},
+{
+id: 9305,
+actionId: "tomago-aluminium-awu-2025",
+title: "Tomago Aluminium Agreement Approved",
+union: "AWU NSW",
+industry: "Manufacturing",
+type: "resolved",
+startDate: "2025-04-28",
+endDate: "2025-04-28",
+workers: 580,
+state: "NSW",
+adddate: "2026-12-10",
+description: "The Fair Work Commission approved the Tomago Aluminium AWU Enterprise Agreement 2025, operating from 5 May 2025.",
+locations: [
+    { city: "Newcastle", state: "NSW", lat: COMPANY["Tomago"][0], lng: COMPANY["Tomago"][1], name: "Tomago Aluminium" }
+],
+sources: [
+        { name: "Fair Work Commission – Tomago Aluminium AWU Enterprise Agreement", url: "https://www.fwc.gov.au/document-view/agreements/tomago-aluminium-company-pty-limited-australian-workers-union-enterprise-1" }
+],
+tags: ["labour union"]
+},
+{
 id: 9239,
 actionId: "rahu-fitzroy-rent-strike",
 title: "Fitzroy Rent Strikers Reject Landlord's 12% Rent Cut Offer",
@@ -7550,7 +8943,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Ports",
         type: "resolved",
         startDate: "2026-09-23",
-        endDate: "",
+        endDate: "2026-09-23",
         workers: null,
         state: "NSW",
         description: "MUA gatehouse workers employed by Certis at DP World Port Botany have endorsed a new agreement. The agreement includes a 10% wage increase on commencement, backdated to July, along with other improvements. Workers have been fighting for a fair deal for 6 months and participated in industrial action including two stoppages that effectively shut down the terminal.",
@@ -9297,7 +10690,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Healthcare",
         type: "protest",
         startDate: "2025-02-06",
-        endDate: "",
+        endDate: "2025-02-06",
         workers: null,
         state: "NSW",
         description: "Doctors rallied at the Royal Newcastle Centre in response to a leaked email where a hospital administrator called junior doctors 'clinical marshmallows'. Junior Doctors in NSW last year won a class action against the NSW Government in relation to unpaid overtime with NSW Health paying out $230 million. Award negotiations have stalled.",
@@ -9381,7 +10774,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Aviation",
         type: "resolved",
         startDate: "2025-02-05",
-        endDate: "",
+        endDate: "2025-02-05",
         workers: null,
         description: "The TWU reached an in-principle agreement with Dnata following recent strike action. The deal includes a 12% pay increase over 2 years, improvements to rosters and rest periods, and increased shift penalty rates. An earlier in-principle agreement from December was for 11% over 2 years.",
         locations: [
@@ -9635,7 +11028,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Local Government",
         type: "resolved",
         startDate: "2025-02-27",
-        endDate: "",
+        endDate: "2025-02-27",
         workers: null,
         state: "QLD",
         description: "After ASU members at Brisbane City Council took industrial action, RTBU members shelved their planned peak hour strike as a deal was made. The deal is a 7.35% wage increase over 2 years, only a fraction above the 7.25% offer originally made, and short of the 8.6% demand. The deal includes backpay, improvements to conditions including reproductive leave, more personal leave, and improved redundancy and redeployment clauses.",
@@ -9825,7 +11218,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Education",
         type: "resolved",
         startDate: "2025-04-27",
-        endDate: "",
+        endDate: "2025-04-27",
         workers: null,
         state: "TAS",
         description: "72% of AEU members voted in favour of the latest offer from the state government. The agreement includes pay rises of 8.75%-9.01% over the life of the agreement, improved reproductive leave and family and domestic violence leave, 5 'personal impact days' to manage the impact of critical incidents and vicarious trauma, and other improvements.",
@@ -10270,7 +11663,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Education",
         type: "protest",
         startDate: "2025-06-24",
-        endDate: "",
+        endDate: "2025-06-24",
         workers: null,
         state: "QLD",
         description: "Public school teachers in Queensland are holding a rally to call on the government to value teachers. The rally was held on Tuesday 24 June at 5pm at Parliament House in Brisbane. Teachers are frustrated with the Crisafulli Government's commitment to 'nation leading' wages and addressing the teacher shortage crisis, but no indication from the government of any greater wage increase than the blanket offer to the public sector of 3% in 2025 and 2.5% in 2026 and 2027.",
@@ -10354,7 +11747,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         industry: "Education",
         type: "protest",
         startDate: "2025-06-19",
-        endDate: "",
+        endDate: "2025-06-19",
         workers: null,
         state: "VIC",
         description: "AEU members rallied outside the Victorian Education Minister Ben Carroll's office. The rally is in response to the government's decision to 'strip $2.4 billion out of public schools by pushing back its commitment to fully fund the Gonski reforms by three years.' The 2025-26 Victorian state budget has made Victoria's public schools the lowest funded, and its teachers the lowest paid in the country.",
@@ -11325,7 +12718,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     industry: "Logistics",
     type: "resolved",
     startDate: "2026-10-14",
-    endDate: "",
+    endDate: "2026-10-14",
     workers: null,
     description: "After two strikes, three rejected votes and three legal cases, the TWU reached an in-principle agreement with FedEx. The reported offer includes an additional $1,000 sign-on bonus, 10.75% wage increases over three years, 15% superannuation, 20 days of domestic and family violence leave, and consultation on automation and job-security threats through consultative committee meetings. TWU members are to vote on whether to accept the union-recommended offer.",
     locations: [
@@ -11348,7 +12741,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     industry: "Detention",
     type: "resolved",
     startDate: "2026-10-14",
-    endDate: "",
+    endDate: "2026-10-14",
     workers: null,
     state: "WA",
     description: "Following 29 months of negotiations and industrial action, TWU members employed by Ventia as custodial officers received a Fair Work Commission decision in their intractable bargaining case. Workers did not win pay parity with G4S contractors doing the same work, but secured significant improvements to pay and conditions. The minimum wage increase equates to more than $17,000 per year, future wage rises will be tied to CPI, and the decision includes stronger workplace allowances, better protections for labour-hire workers and paid union yard meetings.",
@@ -12269,7 +13662,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     industry: "Transport",
     type: "resolved",
     startDate: "2026-10-14",
-    endDate: "",
+    endDate: "2026-10-14",
     workers: null,
     state: "QLD",
     adddate: "2026-12-01",
@@ -12495,7 +13888,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     industry: "Transport",
     type: "resolved",
     startDate: "2026-09-04",
-    endDate: "",
+    endDate: "2026-09-04",
     workers: null,
     state: "",
     adddate: "2026-12-01",
