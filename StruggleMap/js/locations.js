@@ -381,6 +381,8 @@ const VIC = {
     "Hume City": [-37.681992618429874, 144.91828546273769],
     "Melton Civic Centre": [-37.68207628629816, 144.58708142307282],
     "Thornbury": [-37.75519146696384, 144.9986849416703],
+    // Added 8 Dec 2026
+    "Fitzroy": [-37.7987, 144.9784],
     // Moved here from data.js, 1 Dec 2026
     "Nestle Broadford": [-37.200, 145.050],
     "Crown Equipment Wodonga": [-36.120, 146.890],

@@ -2,6 +2,71 @@
 
 
 const STRIKE_DATA = [
+{
+id: 9239,
+actionId: "rahu-fitzroy-rent-strike",
+title: "Fitzroy Rent Strikers Reject Landlord's 12% Rent Cut Offer",
+union: "RAHU",
+industry: "Tenants",
+type: "strike",
+startDate: "2026-11-18",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-09",
+description: "RAHU had given the landlord five business days to renegotiate or accept the tenants' terms. On 18 November the landlord came back with a revised offer: a 12% rent decrease (up from the 8% agreed at the October negotiation) and a partial waiver of the rent withheld during the strike. The tenants rejected the offer as insufficient and stayed on rent strike.",
+locations: [
+    { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy"][0], lng: VIC["Fitzroy"][1], name: "Fitzroy, VIC 3065" }
+],
+sources: [
+    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
+    { name: "Instagram (@rahu_national) – RAHU Members on Strike – and Winning Big", url: "https://www.instagram.com/rahu_national/" }
+],
+tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victoria"]
+},
+{
+id: 9238,
+actionId: "rahu-fitzroy-rent-strike",
+title: "RAHU Members in Fitzroy on Rent Strike",
+union: "RAHU",
+industry: "Tenants",
+type: "strike",
+startDate: "2026-10-18",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-08",
+description: "RAHU members renting a house in Fitzroy are on an indefinite rent strike. The landlord had not fixed structural and maintenance problems (uneven flooring, bare electrical cables, windows painted shut, poor ventilation and the landlord's clutter filling the house), had not lodged their bonds with the RTBA, and did not adequately respond to a collective letter demanding cheaper rent and better conditions. A negotiation on 18 October won a single 6-month lease, a minimum standards audit, qualified tradespeople for repairs, bond lodgement, clutter removal, consistent utility bills and an 8% rent cut, but rent levels and money withheld during the strike were left unresolved. The landlord entered the property without proper notice on 30 October, 1 November and 3 November. RAHU gave him five business days to renegotiate; on 18 November he offered a 12% rent cut and a partial waiver of the withheld rent, which tenants rejected as not enough. The strike continues, and the landlord still has retaliatory Notices to Vacate outstanding against tenants.",
+locations: [
+    { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy"][0], lng: VIC["Fitzroy"][1], name: "Fitzroy, VIC 3065" }
+],
+sources: [
+    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
+    { name: "Instagram (@rahu_national) – RAHU Members on Strike – and Winning Big", url: "https://www.instagram.com/rahu_national/" }
+],
+tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victoria"]
+},
+    {
+    id: 9237,
+    actionId: "book-grocer-raffwu",
+    title: "Rally to Support Locked-Out Book Grocer Workers at Northcote",
+    union: "RAFFWU",
+    industry: "Retail",
+    type: "protest",
+    startDate: "2026-12-05",
+    endDate: "2026-12-05",
+    workers: null,
+    state: "VIC",
+    adddate: "2026-12-04",
+    description: "RAFFWU is holding a rally in support of the locked-out Book Grocer workers at 2pm on Saturday 5 December outside The Book Grocer Northcote, 263 High St.",
+    locations: [
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally – The Book Grocer Northcote, 263 High St (Sat 5 Dec, 2pm)" }
+    ],
+    sources: [
+        { name: "r/AusUnions – RAFFWU rally poster: Rally to support locked-out Book Grocer workers", url: "https://www.reddit.com/r/AusUnions/s/ets5NqQC9g" }
+    ],
+    tags: ["labour union", "supporters wanted", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally"]
+},
     {
     id: 9236,
     actionId: "palm-beach-ferries-mua",
