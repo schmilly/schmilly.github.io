@@ -1271,6 +1271,100 @@ ${latest.tags ? latest.tags.map(t => {
     }
 
     // ─── Detail Modal ───
+    // ─── Dispute timeline (detail modal) ───
+    const TL_CLAMP_CHARS = 220; // descriptions longer than this start collapsed
+
+    function formatDateRange(start, end) {
+        if (!start) return '';
+        if (!end || end === start) return formatDate(start);
+        const s = new Date(start), e = new Date(end);
+        if (isNaN(s) || isNaN(e)) return `${formatDate(start)} – ${formatDate(end)}`;
+        const sameYear = s.getFullYear() === e.getFullYear();
+        const sameMonth = sameYear && s.getMonth() === e.getMonth();
+        const startFmt = s.toLocaleDateString('en-AU', sameMonth
+            ? { day: '2-digit' }
+            : sameYear ? { day: '2-digit', month: 'short' } : { day: '2-digit', month: 'short', year: 'numeric' });
+        return `${startFmt} – ${formatDate(end)}`;
+    }
+
+    function daysBetween(a, b) {
+        const da = new Date(a), db = new Date(b);
+        if (isNaN(da) || isNaN(db)) return null;
+        return Math.round((db - da) / 86400000);
+    }
+
+    function gapLabel(days) {
+        if (days === null || days <= 0) return '';
+        if (days === 1) return '1 day later';
+        if (days < 14) return `${days} days later`;
+        if (days < 60) return `${Math.round(days / 7)} weeks later`;
+        return `${Math.round(days / 30)} months later`;
+    }
+
+    function buildTimelineHtml(action) {
+        const latest = action.latestEntry;
+        const ordered = action.entries.slice().reverse(); // newest first
+        const latestUnion = latest.union || '';
+
+        const items = ordered.map((entry, i) => {
+            const info = getTypeInfo(entry.type);
+            const isLatest = entry === latest;
+            const desc = entry.description || '';
+            const long = plainText(desc).length > TL_CLAMP_CHARS;
+            const ongoing = !entry.endDate && ['strike', 'lockout', 'action', 'stoppage'].includes(entry.type);
+            const when = formatDateRange(entry.startDate, entry.endDate) + (ongoing ? ' – ongoing' : '');
+            const union = entry.union && entry.union !== latestUnion
+                ? `<span class="tl-union">${escapeHtml(entry.union)}</span>` : '';
+            const sources = (entry.sources || []).map(src =>
+                `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="tl-source">${escapeHtml(src.name || src.url)}</a>`
+            ).join('');
+
+            // gap to the next-older entry (rendered below this one)
+            const older = ordered[i + 1];
+            const gap = older ? gapLabel(daysBetween(older.startDate, entry.startDate)) : '';
+
+            return `
+            <li class="tl-item${isLatest ? ' tl-latest' : ''}" style="--tl-color:${info.color}">
+                <span class="tl-dot" aria-hidden="true">${info.emoji}</span>
+                <div class="tl-card">
+                    <div class="tl-meta">
+                        <time datetime="${escapeHtml(entry.startDate || '')}">${when}</time>
+                        <span class="tl-type">${escapeHtml(info.label)}</span>
+                        ${isLatest ? '<span class="tl-badge">Latest</span>' : ''}
+                        ${union}
+                    </div>
+                    <div class="tl-title">${escapeHtml(entry.title)}</div>
+                    ${desc ? `<div class="tl-desc${long ? ' is-clamped' : ''}">${desc}</div>` : ''}
+                    ${long ? '<button type="button" class="tl-more" aria-expanded="false">Show more</button>' : ''}
+                    ${sources ? `<div class="tl-sources">${sources}</div>` : ''}
+                </div>
+            </li>
+            ${gap ? `<li class="tl-gap" aria-hidden="true"><span>${gap}</span></li>` : ''}`;
+        }).join('');
+
+        const first = action.entries[0];
+        const span = daysBetween(first.startDate, latest.startDate);
+        const spanText = span && span > 0 ? ` · over ${gapLabel(span).replace(' later', '')}` : '';
+
+        return `
+        <div class="detail-section tl-section">
+            <div class="detail-label">Timeline <span class="tl-count">${action.entries.length} entries${spanText}</span></div>
+            <ol class="tl">${items}</ol>
+        </div>`;
+    }
+
+    function bindTimeline(root) {
+        root.querySelectorAll('.tl-more').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const desc = btn.previousElementSibling;
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                desc.classList.toggle('is-clamped', open);
+                btn.setAttribute('aria-expanded', String(!open));
+                btn.textContent = open ? 'Show more' : 'Show less';
+            });
+        });
+    }
+
     function openDetailModal(actionId) {
         const action = groupedActions.find(a => a.actionId === actionId);
         if (!action) return;
@@ -1300,23 +1394,7 @@ ${latest.tags ? latest.tags.map(t => {
 
         let historyHtml = '';
         if (action.entries.length > 1) {
-            historyHtml = `
-            <div class="detail-section">
-            <div class="detail-label">Update History</div>
-            <div style="border-left: 2px solid var(--bg-alt); padding-left: 12px; margin-top: 6px;">
-            ${action.entries.map(entry => `
-                <div style="margin-bottom: 12px;">
-                <div style="font-weight: 700; color:var(--text-heading); font-size: 13px;">${escapeHtml(entry.title)}</div>
-                <div style="font-size: 11px; color:var(--text-heading);">Union: ${escapeHtml(entry.union || 'Unknown')} · ${formatDate(entry.startDate)}</div>
-                <div style="font-size: 12px; color:var(--text-quaternary); margin-top: 4px;">${entry.description}</div>
-                ${entry.sources && entry.sources.length > 0 ? `
-                    <div style="font-size: 11px; margin-top: 4px; color: var(--accent-alt);">
-                    ${entry.sources.map(src => `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-link" style="font-size:11px;">${src.name || src.url}</a>`).join(' · ')}
-                    </div>` : ''}
-                    </div>
-                    `).join('')}
-                    </div>
-                    </div>`;
+            historyHtml = buildTimelineHtml(action);
         }
 
         // Stale block for the detail modal
@@ -1381,6 +1459,7 @@ ${latest.tags ? latest.tags.map(t => {
             detailModal.classList.remove('visible');
         });
         setupSharePanel(action);
+        bindTimeline(detailModalContent);
         const locationsToggle = detailModalContent.querySelector('.locations-toggle');
         if (locationsToggle) {
             locationsToggle.addEventListener('click', () => {
