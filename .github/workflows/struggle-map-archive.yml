@@ -1,0 +1,55 @@
+name: Struggle Map archive sources
+
+# Saves every source link in data.js to the Wayback Machine (web.archive.org)
+# and commits the snapshot links back as `archive: "…"` on each source.
+# Runs weekly and whenever you start it from the Actions tab.
+# It pushes a commit to main, so `git pull` before your next local commit.
+
+on:
+  schedule:
+    - cron: "17 18 * * 6"   # Sunday 2:17am Perth time
+  workflow_dispatch:
+    inputs:
+      retry_failed:
+        description: "Also retry links that failed on earlier runs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: struggle-map-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Find or create Wayback snapshots
+        run: |
+          node StruggleMap/scripts/archive-sources.js --jobs 3 --time-limit 10800 \
+            ${{ inputs.retry_failed && '--retry-failed' || '' }}
+
+      - name: Check data.js still validates
+        run: node StruggleMap/scripts/validate.js
+
+      - name: Commit snapshot links
+        run: |
+          if git diff --quiet -- StruggleMap/js/data.js StruggleMap/scripts/.archive-failed.json; then
+            echo "No new snapshots."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add StruggleMap/js/data.js StruggleMap/scripts/.archive-failed.json 2>/dev/null || git add StruggleMap/js/data.js
+          git commit -m "Archive source links on the Wayback Machine"
+          git pull --rebase
+          git push

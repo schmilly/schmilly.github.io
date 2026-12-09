@@ -1,0 +1,35 @@
+name: Struggle Map checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "StruggleMap/**"
+      - ".github/workflows/struggle-map-checks.yml"
+  pull_request:
+    paths:
+      - "StruggleMap/**"
+      - ".github/workflows/struggle-map-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate data and site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Errors fail the check; warnings are shown as annotations and in the run summary.
+      - name: Check data.js and locations.js
+        run: node StruggleMap/scripts/validate.js
+
+      - name: Check scripts parse and page links resolve
+        run: node StruggleMap/scripts/check-site.js

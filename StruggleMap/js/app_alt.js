@@ -373,6 +373,150 @@ function syncSidebarToggle() {
             title="Upcoming: starts ${formatDate(entry.startDate)}">📅 Upcoming · ${label}</span>`;
     }
 
+    // ─── Event times (rallies, protests, pickets) ───
+    // In data.js a location can say when something happens there:
+    //   { ..., name: "The Book Grocer Northcote", event: "Rally", date: "2026-12-05", time: "14:00", endTime: "16:00" }
+    // date defaults to the entry's startDate. An entry can also carry startTime / endTime
+    // for a single event. Times are local to the event's state.
+    const STATE_TZ = {
+        WA: 'Australia/Perth', SA: 'Australia/Adelaide', NT: 'Australia/Darwin', QLD: 'Australia/Brisbane',
+        NSW: 'Australia/Sydney', ACT: 'Australia/Sydney', VIC: 'Australia/Melbourne', TAS: 'Australia/Hobart',
+    };
+    const HHMM = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
+    function tzOffsetMs(tz, utcMs) {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+        }).formatToParts(new Date(utcMs)).reduce((o, p) => (o[p.type] = p.value, o), {});
+        return Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second) - utcMs;
+    }
+    // A wall-clock date + time in a time zone → the real moment.
+    function zonedDate(date, time, tz) {
+        const [y, m, d] = date.split('-').map(Number);
+        const [hh, mm] = (time || '00:00').split(':').map(Number);
+        const guess = Date.UTC(y, m - 1, d, hh, mm);
+        return new Date(guess - tzOffsetMs(tz, guess - tzOffsetMs(tz, guess)));
+    }
+    function formatClock(hhmm) {
+        const m = HHMM.exec(hhmm || '');
+        if (!m) return '';
+        const h = +m[1], min = m[2];
+        if (h === 12 && min === '00') return '12 noon';
+        return `${h % 12 || 12}${min === '00' ? '' : ':' + min}${h < 12 ? 'am' : 'pm'}`;
+    }
+    function tzAbbr(tz, when) {
+        try {
+            const part = new Intl.DateTimeFormat('en-AU', { timeZone: tz, timeZoneName: 'short' })
+                .formatToParts(when).find(p => p.type === 'timeZoneName');
+            return part ? part.value : '';
+        } catch (e) { return ''; }
+    }
+    function formatEventDay(date) {
+        const d = new Date(date + 'T00:00:00');
+        if (isNaN(d)) return date;
+        const opts = { weekday: 'short', day: 'numeric', month: 'short' };
+        if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+        return d.toLocaleDateString('en-AU', opts);
+    }
+
+    // Everything in an entry that has a specific day or time, in order.
+    function getSchedule(entry) {
+        if (!entry) return [];
+        const items = [];
+        (entry.locations || []).forEach(loc => {
+            if (!loc || !(loc.date || loc.time)) return; // an event label alone has no date to show
+            items.push({
+                loc,
+                event: loc.event || '',
+                date: loc.date || entry.startDate,
+                time: HHMM.test(loc.time || '') ? loc.time : (!loc.date && HHMM.test(entry.startTime || '') ? entry.startTime : ''),
+                endTime: HHMM.test(loc.endTime || '') ? loc.endTime : '',
+            });
+        });
+        if (!items.length && HHMM.test(entry.startTime || '')) {
+            const loc = (entry.locations || [])[0] || null;
+            items.push({ loc, event: '', date: entry.startDate, time: entry.startTime, endTime: HHMM.test(entry.endTime || '') ? entry.endTime : '' });
+        }
+        items.forEach(it => {
+            it.tz = STATE_TZ[(it.loc && it.loc.state) || entry.state] || 'Australia/Sydney';
+            if (!it.date || !/^\d{4}-\d{2}-\d{2}$/.test(it.date)) return;
+            it.start = zonedDate(it.date, it.time || '00:00', it.tz);
+            it.end = it.endTime ? zonedDate(it.date, it.endTime, it.tz)
+                : it.time ? new Date(it.start.getTime() + 2 * 3600e3)   // assume ~2 hours if no end given
+                    : zonedDate(it.date, '23:59', it.tz);
+        });
+        return items.filter(it => it.start).sort((a, b) => a.start - b.start);
+    }
+
+    // "Sat 5 Dec, 2pm–4pm AEDT"
+    function scheduleWhen(it, withZone = true) {
+        const clock = it.time ? `${formatClock(it.time)}${it.endTime ? `–${formatClock(it.endTime)}` : ''}` : '';
+        const zone = clock && withZone ? ` ${tzAbbr(it.tz, it.start)}` : '';
+        return `${formatEventDay(it.date)}${clock ? `, ${clock}${zone}` : ''}`;
+    }
+    // Upcoming / today / now / finished, relative to the viewer's clock.
+    function scheduleStatus(it) {
+        const now = new Date();
+        if (now >= it.start && now <= it.end) return it.time ? { key: 'now', label: 'Happening now' } : { key: 'today', label: 'Today' };
+        if (now > it.end) return { key: 'past', label: 'Finished' };
+        const dayStr = d => new Intl.DateTimeFormat('en-CA', { timeZone: it.tz }).format(d);
+        const today = dayStr(now), tomorrow = dayStr(new Date(now.getTime() + 864e5));
+        if (it.date === today) return { key: 'today', label: it.time ? `Today, ${formatClock(it.time)}` : 'Today' };
+        if (it.date === tomorrow) return { key: 'soon', label: 'Tomorrow' };
+        const days = Math.ceil((it.start - now) / 864e5);
+        return { key: 'soon', label: `In ${days} days` };
+    }
+    function nextScheduleItem(entry) {
+        const items = getSchedule(entry);
+        const now = new Date();
+        return items.find(it => it.end >= now) || null;
+    }
+    const CLOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+    // The "When" block in the details panel.
+    function scheduleHtml(entry) {
+        const items = getSchedule(entry);
+        if (!items.length) return '';
+        return `<div class="detail-section when-section"><div class="detail-label">When</div>
+            <ul class="when-list">${items.map(it => {
+            const st = scheduleStatus(it);
+            const day = new Date(it.date + 'T00:00:00');
+            const place = it.loc ? locLinkHtml(it.loc, escapeHtml(it.loc.name || it.loc.city || '')) : '';
+            return `<li class="when-row is-${st.key}">
+                <div class="when-cal" aria-hidden="true">
+                    <span class="when-cal-dow">${day.toLocaleDateString('en-AU', { weekday: 'short' })}</span>
+                    <span class="when-cal-day">${day.getDate()}</span>
+                    <span class="when-cal-mon">${day.toLocaleDateString('en-AU', { month: 'short' })}</span>
+                </div>
+                <div class="when-body">
+                    <div class="when-time">${it.time ? `${formatClock(it.time)}${it.endTime ? ` – ${formatClock(it.endTime)}` : ''} <span class="when-tz">${tzAbbr(it.tz, it.start)}</span>` : 'Time not announced'}
+                        <span class="when-status">${st.label}</span></div>
+                    <div class="when-what">${it.event ? `<strong>${escapeHtml(it.event)}</strong>${place ? ' · ' : ''}` : ''}${place}</div>
+                    <span class="sr-only">${escapeHtml(scheduleWhen(it))}</span>
+                </div>
+            </li>`;
+        }).join('')}</ul></div>`;
+    }
+
+    // Small "🕑 Sat 5 Dec, 2pm" chip for the event list.
+    function scheduleChipHtml(entry) {
+        const items = getSchedule(entry);
+        if (!items.length) return '';
+        const it = nextScheduleItem(entry) || items[items.length - 1];
+        const st = scheduleStatus(it);
+        const more = items.length > 1 ? ` +${items.length - 1}` : '';
+        return `<span class="meta-tag when-tag is-${st.key}" title="${escapeHtml(`${it.event ? it.event + ': ' : ''}${scheduleWhen(it)}${st.key === 'past' ? ' (finished)' : ''}`)}">${CLOCK_SVG} ${st.key === 'now' ? 'Now · ' : ''}${escapeHtml(scheduleWhen(it, false))}${more}</span>`;
+    }
+
+    // One line for map popups: "Rally · Sat 5 Dec, 2pm AEDT"
+    function popupWhenHtml(entry, loc) {
+        const it = getSchedule(entry).find(x => x.loc === loc);
+        if (!it) return '';
+        const st = scheduleStatus(it);
+        return `<div class="popup-when is-${st.key}">${CLOCK_SVG} ${it.event ? `<strong>${escapeHtml(it.event)}</strong> · ` : ''}${escapeHtml(scheduleWhen(it))}${st.key !== 'past' ? ` <span class="popup-when-status">${st.label}</span>` : ''}</div>`;
+    }
+
     // ─── Union helpers ───
     function splitUnions(unionStr) {
         // Base union names, so "AMWU Vic" and "AMWU Victoria" both count as AMWU
@@ -616,10 +760,9 @@ function syncSidebarToggle() {
             attributionControl: true,
         });
 
-        L.tileLayer(TILE_LAYER_URL, {
-            attribution: TILE_LAYER_ATTRIBUTION,
-            maxZoom: 20
-        }).addTo(map);
+        applyBasemap();
+        if (window.StruggleBasemap) window.StruggleBasemap.onChange(applyBasemap);
+        map.on('click', () => clearSelection()); // clicking empty map deselects
 
         markerClusterGroup = L.markerClusterGroup({
             chunkedLoading: true,
@@ -643,8 +786,152 @@ function syncSidebarToggle() {
         });
     }
 
+    // Base map tiles: themed grey map or satellite + labels (see js/basemap.js)
+    let baseLayers = [];
+    function applyBasemap() {
+        baseLayers.forEach(layer => map.removeLayer(layer));
+        const sets = window.StruggleBasemap
+            ? window.StruggleBasemap.layers()
+            : [{ url: TILE_LAYER_URL, attribution: TILE_LAYER_ATTRIBUTION, maxZoom: 16, themed: true }];
+        baseLayers = sets.map((t, i) => L.tileLayer(t.url, {
+            attribution: t.attribution,
+            maxZoom: 20,
+            maxNativeZoom: t.maxZoom,
+            className: t.themed ? 'sm-tiles sm-tiles-themed' : 'sm-tiles',
+            zIndex: i + 1,
+        }).addTo(map));
+    }
+
+    // ─── Previous locations of the selected dispute ───
+    // Places used by earlier entries but not by the latest one. Shown greyed out,
+    // and only while that dispute is selected.
+    let previousLayer = null;
+    const validLoc = l => l && Number.isFinite(l.lat) && Number.isFinite(l.lng);
+    const locKey = l => `${l.lat.toFixed(4)},${l.lng.toFixed(4)}`;
+
+    function getPreviousLocations(action) {
+        if (!action) return [];
+        const current = new Set((action.latestEntry.locations || []).filter(validLoc).map(locKey));
+        const seen = new Map();
+        action.entries.slice().reverse().forEach(entry => { // newest first, so each place shows its latest use
+            if (entry === action.latestEntry) return;
+            (entry.locations || []).filter(validLoc).forEach(location => {
+                const k = locKey(location);
+                if (!current.has(k) && !seen.has(k)) seen.set(k, { entry, location });
+            });
+        });
+        return [...seen.values()];
+    }
+
+    function previousPopupHtml(entry, location) {
+        return `<div style="text-align:center;">
+        <div class="prev-loc-label">Earlier location</div>
+        <strong>${escapeHtml(entry.title)}</strong><br>
+        <span style="font-size:12px;">${locLinkHtml(location, escapeHtml(location.name || location.city || ''))} · ${formatDate(entry.startDate)}</span>
+        ${popupWhenHtml(entry, location)}
+        </div>`;
+    }
+
+    function clearPreviousLocations() {
+        if (previousLayer) { map.removeLayer(previousLayer); previousLayer = null; }
+    }
+
+    function showPreviousLocations(action) {
+        clearPreviousLocations();
+        const previous = getPreviousLocations(action);
+        if (!previous.length) return previous;
+        previousLayer = L.layerGroup(previous.map(({ entry, location }) => {
+            const marker = L.marker([location.lat, location.lng], {
+                icon: L.divIcon({
+                    className: 'custom-emoji-marker previous-location-marker',
+                    html: getEmojiHtml(entry.type, 16),
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12],
+                    popupAnchor: [0, -12],
+                }),
+                zIndexOffset: 900, // above the cluster circles
+                title: `Earlier: ${location.name || location.city || ''}`,
+            });
+            marker.bindPopup(previousPopupHtml(entry, location), { maxWidth: 250 });
+            return marker;
+        })).addTo(map);
+        return previous;
+    }
+
+    // The selected dispute's markers are taken out of the numbered cluster circles
+    // and shown on their own (highlighted), so every location is visible at once.
+    let selectedLayer = null;
+    let ungroupedMarkers = [];
+    function ungroupSelected(actionId) {
+        regroupSelected();
+        const markers = markersMap.get(actionId) || [];
+        if (!markers.length) return markers;
+        markerClusterGroup.removeLayers(markers);
+        markers.forEach(m => m.setZIndexOffset(1000)); // above clusters and earlier locations
+        selectedLayer = L.layerGroup(markers).addTo(map);
+        ungroupedMarkers = markers;
+        updateMarkerHighlights();
+        return markers;
+    }
+    function regroupSelected() {
+        if (!selectedLayer) return;
+        map.removeLayer(selectedLayer);
+        selectedLayer.clearLayers();
+        ungroupedMarkers.forEach(m => m.setZIndexOffset(0));
+        selectedLayer = null;
+        const stillShown = ungroupedMarkers.filter(m => [...markersMap.values()].some(list => list.includes(m)));
+        if (stillShown.length) markerClusterGroup.addLayers(stillShown);
+        ungroupedMarkers = [];
+    }
+
+    function clearSelection() {
+        if (!selectedActionId) return;
+        selectedActionId = null;
+        regroupSelected();
+        clearPreviousLocations();
+        hideSelectionChip();
+        if (detailModal.classList.contains('visible')) detailModal.classList.remove('visible');
+        updateMarkerHighlights();
+        updateEventList();
+        if (window.StruggleGlobe) window.StruggleGlobe.clearSelection();
+        if (window.location.hash && window.history && window.history.replaceState) {
+            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    // Closing the details keeps the dispute selected, so its locations stay on the map.
+    // Clicking empty map, Escape, or the chip's ✕ clears the selection.
+    function closeDetailModal() {
+        detailModal.classList.remove('visible');
+    }
+
+    let selectionChip = null;
+    function showSelectionChip(action, previousCount) {
+        if (!selectionChip) {
+            selectionChip = document.createElement('div');
+            selectionChip.className = 'selection-chip';
+            selectionChip.setAttribute('role', 'status');
+            document.getElementById('map-container').appendChild(selectionChip);
+            selectionChip.addEventListener('click', e => {
+                if (e.target.closest('[data-clear]')) clearSelection();
+                else if (e.target.closest('[data-open]') && selectedActionId) openDetailModal(selectedActionId);
+            });
+        }
+        const count = (action.latestEntry.locations || []).filter(validLoc).length;
+        selectionChip.innerHTML = `
+            <button type="button" class="selection-chip-title" data-open title="Show details">${escapeHtml(action.latestEntry.title)}</button>
+            <span class="selection-chip-key"><span class="key-now"></span>${count} current</span>
+            ${previousCount ? `<span class="selection-chip-key"><span class="key-prev"></span>${previousCount} earlier</span>` : ''}
+            <button type="button" class="selection-chip-clear" data-clear title="Clear selection (Esc)" aria-label="Clear selection">✕</button>`;
+        selectionChip.hidden = false;
+    }
+    function hideSelectionChip() {
+        if (selectionChip) selectionChip.hidden = true;
+    }
+
     // ─── Rendering Markers ───
     function renderMarkers() {
+        regroupSelected(); // put the selected dispute back in the clusters while redrawing
         const visibleActionIds = new Set(filteredActions.map(action => action.actionId));
         const markersToRemove = [];
 
@@ -690,6 +977,7 @@ function syncSidebarToggle() {
             map.setView(MAP_CENTER, MAP_ZOOM);
         }
 
+        if (selectedActionId && markersMap.has(selectedActionId)) ungroupSelected(selectedActionId);
         updateMarkerHighlights();
     }
 
@@ -736,7 +1024,8 @@ function syncSidebarToggle() {
 
         let popupHtml = `<div style="text-align:center;">
         <strong>${escapeHtml(entry.title)}</strong><br>
-        <span style="font-size:12px;">${location.name || location.city} · ${formatDate(entry.startDate)}</span><br>
+        <span style="font-size:12px;">${locLinkHtml(location, escapeHtml(location.name || location.city || ''))} · ${formatDate(entry.startDate)}</span><br>
+        ${popupWhenHtml(entry, location)}
         <span style="font-size:11px; color:#aaa;">${entry.union} · ${entry.industry}</span><br>
         <button class="btn" style="margin-top:8px;" onclick="openDetailFromPopup('${actionId}')">Details</button>
         </div>`;
@@ -757,6 +1046,22 @@ function syncSidebarToggle() {
         });
     }
 
+    // Helpers shared with js/globe.js
+    window.StruggleMapApp = {
+        getTypeInfo,
+        getEmojiHtml,
+        formatDate: d => formatDate(d),
+        syncUrl: () => writeFiltersToUrl(),
+        getPreviousLocations,
+        previousPopupHtml,
+        getAction: id => groupedActions.find(a => a.actionId === id),
+        locLinkHtml,
+        popupWhenHtml,
+        clearSelection: () => clearSelection(),
+        getSelectedActionId: () => selectedActionId,
+        onFlatShown: () => { if (map) map.invalidateSize(); },
+    };
+
     window.openDetailFromPopup = function (actionId) {
         selectAction(actionId);
     };
@@ -776,10 +1081,22 @@ function syncSidebarToggle() {
         }
         updateEventList();
         openDetailModal(actionId);
+        if (window.StruggleGlobe) window.StruggleGlobe.focus(actionId);
 
-        const markers = markersMap.get(actionId);
-        if (markers && markers.length > 0) {
-            map.setView(markers[0].getLatLng(), 14);
+        const previous = showPreviousLocations(action);
+        const markers = ungroupSelected(actionId);
+        // Zoom to show every location of this dispute: current ones and greyed-out earlier ones.
+        const points = markers.map(m => m.getLatLng())
+            .concat(previous.map(p => L.latLng(p.location.lat, p.location.lng)));
+        showSelectionChip(action, previous.length);
+        // Keep the locations clear of the details panel, which covers the left of the map.
+        const panel = detailModal.querySelector('.modal');
+        const mapBox = mapContainer.getBoundingClientRect();
+        const panelRight = panel && detailModal.classList.contains('visible')
+            ? Math.max(0, panel.getBoundingClientRect().right - mapBox.left) : 0;
+        const leftPad = panelRight && panelRight < mapBox.width * 0.75 ? panelRight + 40 : 70;
+        if (points.length) {
+            map.fitBounds(L.latLngBounds(points), { paddingTopLeft: [leftPad, 90], paddingBottomRight: [70, 70], maxZoom: 14 });
         }
     }
 
@@ -858,6 +1175,8 @@ function syncSidebarToggle() {
             if (!includeOngoingEntries) params.set('ongoing', '0');
         }
         if (activeUpcomingFilter) params.set('upcoming', '1');
+        if (window.StruggleGlobe && window.StruggleGlobe.isActive()) params.set('view', 'globe');
+        if (window.StruggleBasemap && window.StruggleBasemap.get() === 'satellite') params.set('base', 'satellite');
 
         const query = params.toString();
         const url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
@@ -1061,6 +1380,7 @@ if (dateFilterEnabled) {
         updateStats();
         updateEventList();
         renderMarkers();
+        if (window.StruggleGlobe) window.StruggleGlobe.update(filteredActions);
     }
 
     // ─── Filter summary labels (shown in collapsed headers) ───
@@ -1132,6 +1452,8 @@ if (dateFilterEnabled) {
             const staleBadge = getStaleBadgeHtml(action);
             const staleNotice = getStaleNoticeHtml(action);
             const upcomingBadge = getUpcomingBadgeHtml(latest);
+            const whenChip = scheduleChipHtml(latest);
+            const upcomingOrWhen = whenChip || upcomingBadge; // the time chip already says how soon
 
             item.innerHTML = `
             <div class="event-heading">
@@ -1144,7 +1466,7 @@ if (dateFilterEnabled) {
             </div>
             <div class="event-meta">
             <span class="meta-tag">${getLabelHTML(latest.type, 10)}</span>
-            ${upcomingBadge}
+            ${upcomingOrWhen}
             <span class="meta-tag">${latest.union || 'N/A'}</span>
             <span class="meta-tag">${latest.industry || 'N/A'}</span>
             ${updateCount}
@@ -1202,6 +1524,10 @@ ${latest.tags ? latest.tags.map(t => {
         ];
         const where = shareLocation(e);
         if (where) lines.push('📍' + where);
+        getSchedule(e).forEach(it => {
+            const place = it.loc && getSchedule(e).length > 1 ? ` – ${it.loc.name || it.loc.city || ''}` : '';
+            lines.push(`🕑 ${it.event ? it.event + ': ' : ''}${scheduleWhen(it)}${place}`);
+        });
         if (e.workers) lines.push('Workers: ' + Number(e.workers).toLocaleString());
         const desc = plainText(e.description);
         if (desc) lines.push(desc);
@@ -1271,6 +1597,48 @@ ${latest.tags ? latest.tags.map(t => {
     }
 
     // ─── Detail Modal ───
+    // ─── Open a location in the device's maps app ───
+    // iPhone/iPad/Mac → Apple Maps, Android → geo: (asks which maps app, or uses the default),
+    // anything else → Google Maps in the browser.
+    function mapsPlatform() {
+        const ua = navigator.userAgent || '';
+        if (/android/i.test(ua)) return 'android';
+        if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && 'ontouchend' in document) || /Mac OS X/i.test(ua)) return 'apple';
+        return 'web';
+    }
+    function mapsUrl(loc) {
+        if (!loc || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return '';
+        const lat = +loc.lat.toFixed(6), lng = +loc.lng.toFixed(6);
+        // Brackets would end the geo: label early, so swap them for dashes.
+        const label = String(loc.name || loc.city || '').replace(/\s*\(([^)]*)\)/g, ' - $1').replace(/[()]/g, '').trim();
+        switch (mapsPlatform()) {
+            case 'android':
+                return `geo:${lat},${lng}?q=${lat},${lng}${label ? `(${encodeURIComponent(label)})` : ''}`;
+            case 'apple':
+                return `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(label || `${lat},${lng}`)}`;
+            default:
+                return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+        }
+    }
+    function coordsText(loc) {
+        return `${loc.lat.toFixed(6)}, ${loc.lng.toFixed(6)}`;
+    }
+    // Wrap a location's text in a link that opens it in the device's maps app.
+    function locLinkHtml(loc, html) {
+        const url = mapsUrl(loc);
+        if (!url) return html;
+        const external = url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="loc-link" href="${escapeHtml(url)}"${external} title="Open in your maps app (${escapeHtml(coordsText(loc))})">${html}</a>`;
+    }
+
+    // Link to the Wayback Machine copy of a source, if scripts/archive-sources.js found one.
+    function archiveLinkHtml(src, cls = 'archive-link') {
+        if (!src || !src.archive || !/^https:\/\/web\.archive\.org\//.test(src.archive)) return '';
+        const m = /\/web\/(\d{4})(\d{2})(\d{2})/.exec(src.archive);
+        const when = m ? ` from ${formatDate(`${m[1]}-${m[2]}-${m[3]}`)}` : '';
+        return `<a href="${escapeHtml(src.archive)}" target="_blank" rel="noopener noreferrer" class="${cls}" title="Archived copy${when} (Wayback Machine) - use this if the original link is dead">archived</a>`;
+    }
+
     // ─── Dispute timeline (detail modal) ───
     const TL_CLAMP_CHARS = 220; // descriptions longer than this start collapsed
 
@@ -1315,8 +1683,39 @@ ${latest.tags ? latest.tags.map(t => {
             const when = formatDateRange(entry.startDate, entry.endDate) + (ongoing ? ' – ongoing' : '');
             const union = entry.union && entry.union !== latestUnion
                 ? `<span class="tl-union">${escapeHtml(entry.union)}</span>` : '';
+            const supporters = hasHighlightTag(entry)
+                ? '<span class="tl-supporters" title="This action is asking for supporters to come along">Supporters wanted</span>' : '';
+            const locs = (entry.locations || []).filter(l => l && (l.name || l.city));
+            const entrySchedule = getSchedule(entry);
+            const locLink = l => {
+                const name = escapeHtml(l.name || `${l.city}${l.state ? `, ${l.state}` : ''}`);
+                const label = l.event && !entrySchedule.some(it => it.loc === l) ? `<strong>${escapeHtml(l.event)}</strong> · ` : '';
+                const url = mapsUrl(l);
+                if (!url) return label + name;
+                const external = url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+                return `${label}<a class="tl-loc-link" href="${escapeHtml(url)}"${external} title="Open in your maps app (${escapeHtml(coordsText(l))})">${name}</a>`;
+            };
+            const PIN_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+            let locationsHtml = '';
+            if (entrySchedule.length) {
+                // Something specific is happening: one line per event, time first.
+                const timed = entrySchedule.map(it => {
+                    const st = scheduleStatus(it);
+                    return `<div class="tl-event is-${st.key}">
+                        <span class="tl-when">${CLOCK_SVG}${escapeHtml(scheduleWhen(it))}</span>
+                        <span class="tl-event-what">${it.event ? `<strong>${escapeHtml(it.event)}</strong>${it.loc ? ' · ' : ''}` : ''}${it.loc ? locLink(it.loc) : ''}</span>
+                        ${st.key !== 'past' ? `<span class="tl-event-status">${st.label}</span>` : ''}
+                    </div>`;
+                }).join('');
+                const others = locs.filter(l => !entrySchedule.some(it => it.loc === l));
+                locationsHtml = `<div class="tl-events">${timed}</div>` + (others.length ? `
+                    <div class="tl-locations">${PIN_SVG}<span>${others.slice(0, 3).map(locLink).join('<span class="tl-loc-sep"> · </span>')}${others.length > 3 ? ` <span class="tl-loc-more">+${others.length - 3} more</span>` : ''}</span></div>` : '');
+            } else if (locs.length) {
+                locationsHtml = `
+                    <div class="tl-locations">${PIN_SVG}<span>${locs.slice(0, 3).map(locLink).join('<span class="tl-loc-sep"> · </span>')}${locs.length > 3 ? ` <span class="tl-loc-more">+${locs.length - 3} more</span>` : ''}</span></div>`;
+            }
             const sources = (entry.sources || []).map(src =>
-                `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="tl-source">${escapeHtml(src.name || src.url)}</a>`
+                `<span class="tl-src"><a href="${src.url}" target="_blank" rel="noopener noreferrer" class="tl-source">${escapeHtml(src.name || src.url)}</a>${archiveLinkHtml(src, 'tl-archive')}</span>`
             ).join('');
 
             // gap to the next-older entry (rendered below this one)
@@ -1324,16 +1723,18 @@ ${latest.tags ? latest.tags.map(t => {
             const gap = older ? gapLabel(daysBetween(older.startDate, entry.startDate)) : '';
 
             return `
-            <li class="tl-item${isLatest ? ' tl-latest' : ''}" style="--tl-color:${info.color}">
+            <li class="tl-item${isLatest ? ' tl-latest' : ''}${supporters ? ' tl-is-supporters' : ''}" style="--tl-color:${info.color}">
                 <span class="tl-dot" aria-hidden="true">${info.emoji}</span>
                 <div class="tl-card">
                     <div class="tl-meta">
                         <time datetime="${escapeHtml(entry.startDate || '')}">${when}</time>
                         <span class="tl-type">${escapeHtml(info.label)}</span>
                         ${isLatest ? '<span class="tl-badge">Latest</span>' : ''}
+                        ${supporters}
                         ${union}
                     </div>
                     <div class="tl-title">${escapeHtml(entry.title)}</div>
+                    ${locationsHtml}
                     ${desc ? `<div class="tl-desc${long ? ' is-clamped' : ''}">${desc}</div>` : ''}
                     ${long ? '<button type="button" class="tl-more" aria-expanded="false">Show more</button>' : ''}
                     ${sources ? `<div class="tl-sources">${sources}</div>` : ''}
@@ -1376,7 +1777,7 @@ ${latest.tags ? latest.tags.map(t => {
         let locationsHtml = '';
         if (latest.locations && latest.locations.length > 0) {
             locationsHtml = latest.locations.map((loc, index) =>
-                `<div class="location-entry${index >= 4 ? ' location-entry-hidden' : ''}"${index >= 4 ? ' hidden' : ''}>📍 ${escapeHtml(loc.name || loc.city)}, ${escapeHtml(loc.state || '')}</div>`
+                `<div class="location-entry${index >= 4 ? ' location-entry-hidden' : ''}"${index >= 4 ? ' hidden' : ''}><span>📍 ${loc.event ? `<strong>${escapeHtml(loc.event)}</strong> – ` : ''}${locLinkHtml(loc, `${escapeHtml(loc.name || loc.city)}, ${escapeHtml(loc.state || '')}`)}</span></div>`
             ).join('');
             if (latest.locations.length > 4) {
                 locationsHtml += `<button type="button" class="locations-toggle" aria-expanded="false">See more (${latest.locations.length - 4})</button>`;
@@ -1388,7 +1789,7 @@ ${latest.tags ? latest.tags.map(t => {
         let sourcesHtml = '';
         if (latest.sources && latest.sources.length > 0) {
             sourcesHtml = latest.sources.map(src =>
-                `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-link">${src.name || src.url}</a>`
+                `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-link">${src.name || src.url}</a>${archiveLinkHtml(src)}`
             ).join('<br>');
         }
 
@@ -1442,6 +1843,7 @@ ${latest.tags ? latest.tags.map(t => {
             <div style="flex:1;" class="detail-section"><div class="detail-label">Industry</div><div class="detail-value">${escapeHtml(latest.industry || 'Not specified')}</div></div>
             <div style="flex:1;" class="detail-section"><div class="detail-label">Workers Involved</div><div class="detail-value">${latest.workers ? latest.workers.toLocaleString() : 'Unknown'}</div></div>
         </div>
+        ${scheduleHtml(latest)}
         <div class="detail-section"><div class="detail-label">Locations</div><div class="detail-value">${locationsHtml}</div></div>
         
         <div class="detail-section"><div class="detail-label">Duration</div><div class="detail-value">${formatDate(firstStart)} — ${latest.endDate ? formatDate(latest.endDate) : 'Ongoing'}</div></div>
@@ -1456,7 +1858,7 @@ ${latest.tags ? latest.tags.map(t => {
 
         detailModal.classList.add('visible');
         document.getElementById('detail-close').addEventListener('click', () => {
-            detailModal.classList.remove('visible');
+            closeDetailModal();
         });
         setupSharePanel(action);
         bindTimeline(detailModalContent);
@@ -1474,7 +1876,7 @@ ${latest.tags ? latest.tags.map(t => {
             });
         }
         detailModal.onclick = (e) => {
-            if (e.target === detailModal) detailModal.classList.remove('visible');
+            if (e.target === detailModal) closeDetailModal();
         };
     }
 
@@ -1837,8 +2239,10 @@ document.addEventListener('keydown', (e) => {
         return;
     }
     if (detailModal && detailModal.classList.contains('visible')) {
-        detailModal.classList.remove('visible');
+        closeDetailModal();
+        return;
     }
+    clearSelection();
 });
     }
 

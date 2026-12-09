@@ -19,7 +19,7 @@ locations: [
     { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy"][0], lng: VIC["Fitzroy"][1], name: "Fitzroy, VIC 3065" }
 ],
 sources: [
-    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
+    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/", archive: "https://web.archive.org/web/20261209145859/https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
     { name: "Instagram (@rahu_national) – RAHU Members on Strike – and Winning Big", url: "https://www.instagram.com/rahu_national/" }
 ],
 tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victoria"]
@@ -41,7 +41,7 @@ locations: [
     { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy"][0], lng: VIC["Fitzroy"][1], name: "Fitzroy, VIC 3065" }
 ],
 sources: [
-    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
+    { name: "RAHU – RAHU Members in Fitzroy on Rent Strike", url: "https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/", archive: "https://web.archive.org/web/20261209145859/https://rahu.org.au/rahu-members-in-fitzroy-on-rent-strike/" },
     { name: "Instagram (@rahu_national) – RAHU Members on Strike – and Winning Big", url: "https://www.instagram.com/rahu_national/" }
 ],
 tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victoria"]
@@ -60,7 +60,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-04",
     description: "RAFFWU is holding a rally in support of the locked-out Book Grocer workers at 2pm on Saturday 5 December outside The Book Grocer Northcote, 263 High St.",
     locations: [
-        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally – The Book Grocer Northcote, 263 High St (Sat 5 Dec, 2pm)" }
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "The Book Grocer Northcote, 263 High St", event: "Rally", date: "2026-12-05", time: "14:00" }
     ],
     sources: [
         { name: "r/AusUnions – RAFFWU rally poster: Rally to support locked-out Book Grocer workers", url: "https://www.reddit.com/r/AusUnions/s/ets5NqQC9g" }
@@ -81,11 +81,11 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-03",
     description: "Palm Beach Ferries crew shut down services again with strike action on the afternoon of Thursday 3 December, including the Ettalong and Basin service (duration not stated), followed by a rally and press conference with community representatives at Ettalong Wharf at 5pm. A Central Coast commuter pays almost $5,000 a year more than on Sydney Harbour ferries, and crew are paid about 30% less. The MUA wants the services brought into public ownership or, failing that, the Opal Card extended to Ettalong and Basin, so passengers get the same weekly fare cap and workers the same pay. It is calling on the NRMA and NSW Government decision makers to act, and says the campaign will escalate unless the issue is resolved.",
     locations: [
-        { city: "Ettalong Beach", state: "NSW", lat: SYD["Ettalong Wharf"][0], lng: SYD["Ettalong Wharf"][1], name: "Ettalong Wharf (rally and press conference, 5pm)" },
+        { city: "Ettalong Beach", state: "NSW", lat: SYD["Ettalong Wharf"][0], lng: SYD["Ettalong Wharf"][1], name: "Ettalong Wharf", event: "Rally and press conference", date: "2026-12-03", time: "17:00" },
         { city: "Palm Beach", state: "NSW", lat: SYD.PalmBeach[0], lng: SYD.PalmBeach[1], name: "Palm Beach Wharf" }
     ],
     sources: [
-        { name: "MUA via Medianet – Palm Beach Ferries shut down again by strike action as union campaign escalates", url: "https://newshub.medianet.com.au/2026/12/palm-beach-ferries-shut-down-again-by-strike-action-as-union-campaign-escalates/185111/" }
+        { name: "MUA via Medianet – Palm Beach Ferries shut down again by strike action as union campaign escalates", url: "https://newshub.medianet.com.au/2026/12/palm-beach-ferries-shut-down-again-by-strike-action-as-union-campaign-escalates/185111/", archive: "https://web.archive.org/web/20261209150306/https://newshub.medianet.com.au/2026/12/palm-beach-ferries-shut-down-again-by-strike-action-as-union-campaign-escalates/185111/" }
     ],
     tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership", "stoppage"]
 },
@@ -103,7 +103,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-02",
     description: "Hundreds of United Workers Union members who work as school support staff in WA public schools marched at Wellington Square in Perth on 2 December, calling on the WA Government to make a fair pay offer. Support staff are supporting growing numbers of students with complex medical and physical needs, managing increasingly challenging behaviours and facing violence and aggression at work, but their pay and classifications have not kept up. The government has yet to table an offer. Members are demanding fair pay, safe staffing and recognition of their skilled work, and say they are ready to take action if a fair offer doesn't come.",
     locations: [
-        { city: "Perth", state: "WA", lat: PER["Wellington Square"][0], lng: PER["Wellington Square"][1], name: "Wellington Square, East Perth" }
+        { city: "Perth", state: "WA", lat: PER["Wellington Square"][0], lng: PER["Wellington Square"][1], name: "Wellington Square, East Perth", event: "March", date: "2026-12-02" }
     ],
     sources: [
         { name: "United Workers Union (Facebook) – Hundreds of members march at Wellington Square, Perth", url: "https://www.facebook.com/UnitedWorkersOz/posts/hundreds-of-united-workers-union-members-marched-at-wellington-square-in-perth-t/1477166701258097/" }
@@ -124,8 +124,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-02",
     description: "27 workers have been locked out by The Book Grocer, a business with fewer than 50 staff in total. Locked-out RAFFWU members are planning a read-in and picnic out the front of the Tullamarine warehouse on Friday 4 December and a bigger rally at the Northcote store on Saturday 5 December, pending confirmation from their organiser. Details will be posted on RAFFWU's social media.",
     locations: [
-        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "Read-in / picnic – The Book Grocer warehouse, Tullamarine (Fri 4 Dec)" },
-        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally – The Book Grocer Northcote (Sat 5 Dec)" }
+        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "The Book Grocer warehouse, Tullamarine", event: "Read-in / picnic", date: "2026-12-04" },
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "The Book Grocer Northcote", event: "Rally", date: "2026-12-05" }
     ],
     sources: [
         { name: "r/AusUnions – comment from a locked-out Book Grocer worker", url: "https://www.reddit.com/r/AusUnions/s/4CyRX8HYkT" }
@@ -151,7 +151,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bondi Junction", state: "NSW", lat: SYD["Transdev John Holland Bondi Junction"][0], lng: SYD["Transdev John Holland Bondi Junction"][1], name: "Region 9 – Transdev John Holland" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "transport", "buses", "RTBU", "in-principle agreement"]
 },
@@ -172,7 +172,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian public health services" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "MSAV", "resolved", "win"]
 },
@@ -193,7 +193,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Border Express, Queensland" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "transport", "TWU", "Border Express", "resolved", "win"]
 },
@@ -214,7 +214,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Border Express, Queensland" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "transport", "TWU", "Border Express", "resolved", "win"]
 },
@@ -235,7 +235,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["Sydney Airport"]
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "aviation", "certis", "TWU", "UWU", "resolved", "win"]
 },
@@ -256,7 +256,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Teaching Health Clinics (site not named)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "VAHPA", "allied health", "stoppage"]
 },
@@ -277,7 +277,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Morwell", state: "VIC", lat: VIC["Bega Morwell"][0], lng: VIC["Bega Morwell"][1], name: "Bega, Morwell" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "food", "manufacturing", "UWU", "Bega", "strike"]
 },
@@ -298,7 +298,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["Cleanaway Dandenong"]
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "waste", "TWU", "Cleanaway", "strike"]
 },
@@ -321,7 +321,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Perth", state: "WA", lat: CITY_COORDS["Perth"][0], lng: CITY_COORDS["Perth"][1], name: "K&S, Western Australia (site not named)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "logistics", "transport", "TWU", "K&S", "SCT", "strike"]
 },
@@ -342,7 +342,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Nathan", state: "QLD", lat: UNI["Griffith"][0], lng: UNI["Griffith"][1], name: "Griffith University" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "Griffith"]
 },
@@ -363,7 +363,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Victoria Square, Adelaide" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "education", "IEU", "Catholic schools", "rally"]
 },
@@ -384,7 +384,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bathurst", state: "NSW", lat: HOSP["NSW"]["Bathurst Base"][0], lng: HOSP["NSW"]["Bathurst Base"][1], name: "Bathurst Hospital" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "HSU", "Downer", "cleaners", "staffing"]
 },
@@ -405,7 +405,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Parkville", state: "VIC", lat: VIC["Orygen Parkville"][0], lng: VIC["Orygen Parkville"][1], name: "Orygen, Parkville" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "mental health", "HACSU", "Orygen", "headspace"]
 },
@@ -426,7 +426,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hobart", state: "TAS", lat: CITY_COORDS["Hobart"][0], lng: CITY_COORDS["Hobart"][1], name: "Child Safety and Youth Justice, southern Tasmania" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "public sector", "HACSU", "child safety", "youth justice", "Tasmania"]
 },
@@ -447,7 +447,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Laverton North", state: "VIC", lat: VIC["Nufarm Laverton North"][0], lng: VIC["Nufarm Laverton North"][1], name: "Nufarm, Laverton North" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "manufacturing", "ETU", "Nufarm"]
 },
@@ -468,8 +468,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["Launceston Reception Prison"]
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "Pulse Tasmania – Prison officers walk off the job over safety fears at new Risdon unit", url: "https://pulsetasmania.com.au/news/prison-officers-walk-off-the-job-over-safety-fears-at-new-risdon-unit/" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Pulse Tasmania – Prison officers walk off the job over safety fears at new Risdon unit", url: "https://pulsetasmania.com.au/news/prison-officers-walk-off-the-job-over-safety-fears-at-new-risdon-unit/", archive: "https://web.archive.org/web/20261204125638/https://pulsetasmania.com.au/news/prison-officers-walk-off-the-job-over-safety-fears-at-new-risdon-unit/" }
     ],
     tags: ["labour union", "detention", "corrections", "CPSU", "UWU", "Tasmania"]
 },
@@ -490,7 +490,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Prospect Vale", state: "TAS", lat: TAS["Country Club Tasmania"][0], lng: TAS["Country Club Tasmania"][1], name: "Country Club Tasmania, Prospect Vale" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "hospitality", "CEPU", "Tasmania", "strike"]
 },
@@ -511,7 +511,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["BP Refinery Kwinana"]
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "energy", "AMWU", "CFMEU", "UGL", "BP"]
 },
@@ -532,7 +532,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Bureau Veritas, South Australia (site not named)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "mining", "AMWU", "Bureau Veritas", "laboratory"]
 },
@@ -553,7 +553,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Rocklea", state: "QLD", lat: QLD["BOC Rocklea"][0], lng: QLD["BOC Rocklea"][1], name: "BOC, Rocklea" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "manufacturing", "AMWU", "BOC"]
 },
@@ -574,7 +574,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Acrow, Hunter (site not named)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "construction", "AMWU", "CFMEU", "Acrow", "pay parity"]
 },
@@ -596,7 +596,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "National Pharmacies (Vic)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "retail", "pharmacy", "Professionals Australia", "strike"]
 },
@@ -618,8 +618,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Geelong", state: "VIC", lat: UNI["Deakin Waurn Ponds"][0], lng: UNI["Deakin Waurn Ponds"][1], name: "Deakin University (Waurn Ponds Campus)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "Geelong Advertiser – Deakin University unveils voluntary redundancy timeline as staff strike", url: "https://www.geelongadvertiser.com.au/news/geelong/deakin-university-unveils-voluntary-redundancy-timeline-as-staff-strike-over-pay-and-conditions/news-story/6c7db4f088427eda68e877ac69655477" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Geelong Advertiser – Deakin University unveils voluntary redundancy timeline as staff strike", url: "https://www.geelongadvertiser.com.au/news/geelong/deakin-university-unveils-voluntary-redundancy-timeline-as-staff-strike-over-pay-and-conditions/news-story/6c7db4f088427eda68e877ac69655477", archive: "https://web.archive.org/web/20261209150306/https://www.geelongadvertiser.com.au/nocookies?a=A.flavipes" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "Deakin", "redundancies"]
 },
@@ -641,8 +641,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Churchill", state: "VIC", lat: UNI["Federation Gippsland"][0], lng: UNI["Federation Gippsland"][1], name: "Federation University Gippsland campus" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "NTEU – Fed Uni industrial action update 16 November", url: "https://www.nteu.au/News_Articles/Local_News/VIC/Fed_Uni/industrial_action_update_16.11.2026.aspx" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "NTEU – Fed Uni industrial action update 16 November", url: "https://www.nteu.au/News_Articles/Local_News/VIC/Fed_Uni/industrial_action_update_16.11.2026.aspx", archive: "https://web.archive.org/web/20261209150525/https://www.nteu.au/News_Articles/Local_News/VIC/Fed_Uni/industrial_action_update_16.11.2026.aspx" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "Federation University", "stoppage"]
 },
@@ -663,9 +663,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Royal Hobart Hospital (statewide public sector nurses)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "Premier of Tasmania – Second wage offer put to Tasmanian nurses and midwives", url: "https://www.premier.tas.gov.au/latest-news/2026/november/second-wage-offer-put-to-tasmanian-nurses-and-midwives" },
-        { name: "Pulse Tasmania – Nurses union credits industrial action for improved pay offer", url: "https://pulsetasmania.com.au/news/nurses-union-credits-industrial-action-for-improved-pay-offer/" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Premier of Tasmania – Second wage offer put to Tasmanian nurses and midwives", url: "https://www.premier.tas.gov.au/latest-news/2026/november/second-wage-offer-put-to-tasmanian-nurses-and-midwives", archive: "https://web.archive.org/web/20261209150442/https://www.premier.tas.gov.au/latest-news/2026/november/second-wage-offer-put-to-tasmanian-nurses-and-midwives" },
+        { name: "Pulse Tasmania – Nurses union credits industrial action for improved pay offer", url: "https://pulsetasmania.com.au/news/nurses-union-credits-industrial-action-for-improved-pay-offer/", archive: "https://web.archive.org/web/20261209150444/https://pulsetasmania.com.au/news/nurses-union-credits-industrial-action-for-improved-pay-offer/" }
     ],
     tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "Tasmania", "offer"]
 },
@@ -690,7 +690,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "Tasmania", "stoppage"]
 },
@@ -714,7 +714,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hurstville", state: "NSW", lat: NSW["Hurstville Private Hospital"][0], lng: NSW["Hurstville Private Hospital"][1], name: "Hurstville Private Hospital" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "work bans"]
 },
@@ -743,8 +743,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hurstville", state: "NSW", lat: NSW["Hurstville Private Hospital"][0], lng: NSW["Hurstville Private Hospital"][1], name: "Hurstville Private Hospital (18 Nov)" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "The Lamp – On strike: Hunter private nurses rally for ratios and fair pay", url: "https://thelamp.com.au/specialities/privatesector/on-strike-hunter-private-nurses-rally-for-ratios-and-fair-pay/" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "The Lamp – On strike: Hunter private nurses rally for ratios and fair pay", url: "https://thelamp.com.au/specialities/privatesector/on-strike-hunter-private-nurses-rally-for-ratios-and-fair-pay/", archive: "https://web.archive.org/web/20261209150723/https://thelamp.com.au/pay-conditions/on-strike-hunter-private-nurses-rally-for-ratios-and-fair-pay/" }
     ],
     tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "ratios", "stoppage"]
 },
@@ -762,11 +762,11 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-02",
     description: "Together members in Queensland's Youth Justice and Child Safety services walked off at midday on 29 October and rallied outside Parliament House, their longest stopwork since 2018. They want action on workforce shortages and excessive workloads, and better pay and conditions. The union was in conciliation with the state government in the QIRC at the time.",
     locations: [
-        SPECIFIC["Queensland Parliament"]
+        { ...SPECIFIC["Queensland Parliament"], event: "Walk-off and rally", date: "2026-10-29", time: "12:00" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "ABC News – Queensland child safety workers strike (29 October 2026)", url: "https://www.abc.net.au/news/2026-10-29/queensland-child-safety-workers-strike/107309876" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "ABC News – Queensland child safety workers strike (29 October 2026)", url: "https://www.abc.net.au/news/2026-10-29/queensland-child-safety-workers-strike/107309876", archive: "https://web.archive.org/web/20261207065932/https://www.abc.net.au/news/2026-10-29/queensland-child-safety-workers-strike/107309876" }
     ],
     tags: ["labour union", "public sector", "Together", "child safety", "youth justice", "Queensland"]
 },
@@ -787,7 +787,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bundall", state: "QLD", lat: QLD["Gold Coast City Council"][0], lng: QLD["Gold Coast City Council"][1], name: "Gold Coast City Council, Evandale" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
     ],
     tags: ["labour union", "local government", "Gold Coast", "council", "stoppage"]
 },
@@ -808,7 +808,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bundall", state: "QLD", lat: QLD["Gold Coast City Council"][0], lng: QLD["Gold Coast City Council"][1], name: "Gold Coast City Council, Evandale" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
         { name: "Gold Coast Bulletin – Thousands of Gold Coast council staff threaten strike over wage freeze dispute", url: "https://www.goldcoastbulletin.com.au/news/council/thousands-of-gold-coast-council-staff-threaten-strike-over-wage-freeze-dispute/news-story/52f71d14bbdca42fa995f3e6df849930" }
     ],
     tags: ["labour union", "local government", "Gold Coast", "council", "strike", "lockout threat"]
@@ -830,9 +830,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["ACT public schools"]
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "Region Canberra – Union tells Canberra's teachers to vote no on latest offer", url: "https://region.com.au/union-tells-canberras-teachers-to-vote-no-on-latest-offer-despite-significant-improvements/1016157/" },
-        { name: "Canberra Times – ACT teachers reject 9 per cent pay offer as strike risks loom", url: "https://www.canberratimes.com.au/story/9392217/act-teachers-reject-9-per-cent-pay-offer-as-strike-risks-loom/" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Region Canberra – Union tells Canberra's teachers to vote no on latest offer", url: "https://region.com.au/union-tells-canberras-teachers-to-vote-no-on-latest-offer-despite-significant-improvements/1016157/", archive: "https://web.archive.org/web/20261118085206/https://region.com.au/union-tells-canberras-teachers-to-vote-no-on-latest-offer-despite-significant-improvements/1016157/" },
+        { name: "Canberra Times – ACT teachers reject 9 per cent pay offer as strike risks loom", url: "https://www.canberratimes.com.au/story/9392217/act-teachers-reject-9-per-cent-pay-offer-as-strike-risks-loom/", archive: "https://web.archive.org/web/20261117112525/https://www.canberratimes.com.au/story/9392217/act-teachers-reject-9-per-cent-pay-offer-as-strike-risks-loom/" }
     ],
     tags: ["labour union", "education", "AEU", "teachers", "ACT", "ballot"]
 },
@@ -850,15 +850,15 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-12-01",
     description: "Book Grocer owner Karl Slotte locked out RAFFWU members at the Bourke Street, Spencer Street and Northcote stores in Melbourne and the Tullamarine warehouse from Friday night, 20 November, telling them at 8pm that they were barred from work and would not be paid. RAFFWU says it is the first lockout in Australian retail. The union links it to members' 16 November notice of protected industrial action, which included wearing union stickers and handing out leaflets. RAFFWU covers 80% of the workforce, including half the warehouse. Workers have been bargaining since May for their first enterprise agreement, and Slotte has rejected their claims five times. They want secure jobs, including permanent roles for casuals who have worked there up to 10 years; a safe workplace, including protection from working in over-35-degree heat without proper air-conditioning; to be able to take their 10-minute breaks in stores staffed by one person; and protection from unfair treatment. Members held a snap rally outside the shuttered Northcote store on Saturday 21 November and a protest picnic outside the Tullamarine warehouse on Tuesday 24 November, and RAFFWU has launched a strike fund. RAFFWU secretary Loukas Kakogiannis called Book Grocer 'the worst union-busting employer in the retail sector'.",
     locations: [
-        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "Rally - The Book Grocer Northcote" },
-        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "Protest Picnic - The Book Grocer warehouse, Tullamarine" },
+        { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "The Book Grocer Northcote", event: "Snap rally", date: "2026-11-21", time: "13:30" },
+        { city: "Tullamarine", state: "VIC", lat: MELB["Book Grocer Tullamarine Warehouse"][0], lng: MELB["Book Grocer Tullamarine Warehouse"][1], name: "The Book Grocer warehouse, Tullamarine", event: "Protest picnic", date: "2026-11-24" },
         { city: "Melbourne", state: "VIC", lat: MELB["Book Grocer Bourke Street"][0], lng: MELB["Book Grocer Bourke Street"][1], name: "The Book Grocer Bourke Street" },
         { city: "Melbourne", state: "VIC", lat: MELB["Book Grocer Spencer Street"][0], lng: MELB["Book Grocer Spencer Street"][1], name: "The Book Grocer Spencer Street" },
 
     ],
     sources: [
-        { name: "Green Left – RAFFWU members locked out of work, rally against union-busting Book Grocer", url: "https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer" },
-        { name: "Solidarity – Nothing is Grocer than a lockout", url: "https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/" },
+        { name: "Green Left – RAFFWU members locked out of work, rally against union-busting Book Grocer", url: "https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer", archive: "https://web.archive.org/web/20261209151142/https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer" },
+        { name: "Solidarity – Nothing is Grocer than a lockout", url: "https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/", archive: "https://web.archive.org/web/20261209151043/https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/" },
         { name: "r/AusUnions – Book Grocer workers locked out, rally today (RAFFWU snap rally poster)", url: "https://www.reddit.com/r/AusUnions/comments/1y1e4jh/book_grocer_workers_locked_out_rally_today_vic/" }
     ],
     tags: ["labour union", "supporters wanted", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally", "union-busting"]
@@ -995,7 +995,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "HACSU – HACSU nurse members reject government's offer", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/nursing-archive/hacsu_nurse_members_reject_governments_offer.aspx" },
-        { name: "HACSU – HACSU nurses escalate work bans as government fails to return to bargaining table", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx" }
+        { name: "HACSU – HACSU nurses escalate work bans as government fails to return to bargaining table", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx", archive: "https://web.archive.org/web/20261202023523/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx" }
     ],
     tags: ["labour union", "healthcare", "HACSU", "nurses", "Tasmania", "work bans"]
 },
@@ -1016,7 +1016,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Wellington Clinics, Royal Hobart Hospital" }
     ],
     sources: [
-        { name: "HACSU – Nurses stop work and march on Health Secretary's office as jobs remain under threat", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/nurses_stop_work_and_march_on_health_secretarys_office.aspx" }
+        { name: "HACSU – Nurses stop work and march on Health Secretary's office as jobs remain under threat", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/nurses_stop_work_and_march_on_health_secretarys_office.aspx", archive: "https://web.archive.org/web/20261203132925/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/nurses_stop_work_and_march_on_health_secretarys_office.aspx" }
     ],
     tags: ["labour union", "healthcare", "HACSU", "nurses", "job security", "fixed-term contracts"]
 },
@@ -1037,7 +1037,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "New Norfolk", state: "TAS", lat: TAS["Corumbene aged care"][0], lng: TAS["Corumbene aged care"][1], name: "Corumbene aged care, New Norfolk" }
     ],
     sources: [
-        { name: "HACSU – Corumbene workers escalate industrial action over leave inequality", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/corumbene_workers_escalate_industrial_action_over_leave_inequality.aspx" }
+        { name: "HACSU – Corumbene workers escalate industrial action over leave inequality", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/corumbene_workers_escalate_industrial_action_over_leave_inequality.aspx", archive: "https://web.archive.org/web/20261204232938/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/corumbene_workers_escalate_industrial_action_over_leave_inequality.aspx" }
     ],
     tags: ["labour union", "healthcare", "aged care", "HACSU", "parental leave", "Tasmania"]
 },
@@ -1058,7 +1058,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "New Norfolk", state: "TAS", lat: TAS["Corumbene aged care"][0], lng: TAS["Corumbene aged care"][1], name: "Corumbene aged care, New Norfolk" }
     ],
     sources: [
-        { name: "HACSU – Historic strike by Corumbene workers over unfair leave entitlements", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/historic_strike_by_corumbene_workers_over_unfair_leave_entitlements.aspx" }
+        { name: "HACSU – Historic strike by Corumbene workers over unfair leave entitlements", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/historic_strike_by_corumbene_workers_over_unfair_leave_entitlements.aspx", archive: "https://web.archive.org/web/20261205083156/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/historic_strike_by_corumbene_workers_over_unfair_leave_entitlements.aspx" }
     ],
     tags: ["labour union", "healthcare", "aged care", "HACSU", "parental leave", "Tasmania"]
 },
@@ -1079,7 +1079,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Palm Beach", state: "NSW", lat: SYD.PalmBeach[0], lng: SYD.PalmBeach[1], name: "Palm Beach Wharf" }
     ],
     sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
         { name: "MUA – Workers on Palm Beach Ferries take strike action", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx" }
     ],
     tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership"]
@@ -1098,10 +1098,11 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-11-30",
     description: "IEU NSW/ACT members, preschool staff and families held a series of rallies outside the offices of state Labor MPs against planned funding cuts to community preschools, including Cessnock and Lismore on 29 October, western Sydney, Nowra on 6 November and Queanbeyan on 13 November. At the same time, IEU preschool members pressed their case for fair pay at the Fair Work Commission. On 16 November, after three weeks of rallies, the IEU said the NSW Government had announced that community preschools would not face funding cuts over the next two years, giving around 700 preschools a lifeline.",
     locations: [
-        { city: "Cessnock", state: "NSW", lat: NSW["Office of Clayton Barr MP"][0], lng: NSW["Office of Clayton Barr MP"][1], name: "Office of Clayton Barr MP, Cessnock" },
-        { city: "Lismore", state: "NSW", lat: CITY_COORDS["Lismore"][0], lng: CITY_COORDS["Lismore"][1], name: "Lismore rally" },
-        { city: "Nowra", state: "NSW", lat: NSW["Office of Liza Butler MP"][0], lng: NSW["Office of Liza Butler MP"][1], name: "Office of Liza Butler MP, Nowra" },
-        { city: "Queanbeyan", state: "NSW", lat: NSW["Office of Steve Whan MP"][0], lng: NSW["Office of Steve Whan MP"][1], name: "Office of Steve Whan MP, Queanbeyan" }
+        { city: "Cessnock", state: "NSW", lat: NSW["Office of Clayton Barr MP"][0], lng: NSW["Office of Clayton Barr MP"][1], name: "Office of Clayton Barr MP, 118 Vincent St, Cessnock", event: "Rally", date: "2026-10-29", time: "09:00", endTime: "09:30" },
+        { city: "Lismore", state: "NSW", lat: NSW["Office of Janelle Saffin MP"][0], lng: NSW["Office of Janelle Saffin MP"][1], name: "Office of Janelle Saffin MP, 55 Carrington St, Lismore", event: "Rally and march", date: "2026-10-29", time: "09:00", endTime: "09:30" },
+        { city: "St Marys", state: "NSW", lat: NSW["Office of Prue Car MP"][0], lng: NSW["Office of Prue Car MP"][1], name: "Office of Deputy Premier Prue Car MP, 154 Queen St, St Marys", event: "Rally", date: "2026-10-30", time: "09:00" },
+        { city: "Nowra", state: "NSW", lat: NSW["Office of Liza Butler MP"][0], lng: NSW["Office of Liza Butler MP"][1], name: "Office of Liza Butler MP, 1/57 Plunkett St, Nowra", event: "Rally", date: "2026-11-06", time: "09:00" },
+        { city: "Queanbeyan", state: "NSW", lat: NSW["Office of Steve Whan MP"][0], lng: NSW["Office of Steve Whan MP"][1], name: "Office of Steve Whan MP, 213 Crawford St, Queanbeyan", event: "Rally", date: "2026-11-13", time: "09:00" }
     ],
     sources: [
         { name: "IEU NSW/ACT (Bluesky) – Rallies in Cessnock and Lismore", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u" },
@@ -1129,7 +1130,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Churchill", state: "VIC", lat: UNI["Federation Gippsland"][0], lng: UNI["Federation Gippsland"][1], name: "Federation University Gippsland campus" }
     ],
     sources: [
-        { name: "ABC News – Federation University staff take industrial action as management walks back arts cuts", url: "https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274" },
+        { name: "ABC News – Federation University staff take industrial action as management walks back arts cuts", url: "https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274", archive: "https://web.archive.org/web/20261111181723/https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274" },
         { name: "NTEU Victoria (Bluesky) – Fed Uni staff taking strike action for 24 hours on 9 November", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzjvcnefbc2t" },
         { name: "NTEU Victoria (Bluesky) – Staff at Federation University on strike today", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzth22iies2a" }
     ],
@@ -1170,10 +1171,10 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-11-30",
     description: "NTEU WA urged members across all WA branches to join a snap rally outside State Parliament at 1pm on Wednesday 21 October against a proposed university merger.",
     locations: [
-        { city: "Perth", state: "WA", lat: PER["Parliament House"][0], lng: PER["Parliament House"][1], name: "Parliament House, Perth" }
+        { city: "Perth", state: "WA", lat: PER["Parliament House"][0], lng: PER["Parliament House"][1], name: "Parliament House, Perth", event: "Snap rally", date: "2026-10-21", time: "13:00" }
     ],
     sources: [
-        { name: "NTEU WA (Bluesky) – Snap rally against the proposed university merger", url: "https://bsky.app/profile/nteuwa.bsky.social/post/3my6xze4ft22s" }
+        { name: "NTEU WA (Bluesky) – Snap rally against the proposed university merger", url: "https://bsky.app/profile/nteuwa.bsky.social/post/3my6xze4ft22s", archive: "https://web.archive.org/web/20261019015010/https://bsky.app/profile/nteuwa.bsky.social/post/3my6xze4ft22s" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "merger", "rally"]
 },
@@ -1217,7 +1218,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "ARTC – Statement on protected industrial action (26 November 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" },
-        { name: "ABC News – NSW regional and interstate trains disrupted after Fair Work Commission delays decision", url: "https://abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948" },
+        { name: "ABC News – NSW regional and interstate trains disrupted after Fair Work Commission delays decision", url: "https://abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948", archive: "https://web.archive.org/web/20261207020934/https://www.abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948" },
         { name: "HCAMag – NSW rail enterprise bargaining dispute ends as Fair Work steps in", url: "https://hcamag.com/au/news/general/nsw-rail-enterprise-bargaining-dispute-ends-as-fair-work-steps-in/599049" },
         { name: "Railway Supply – Fair Work Commission pauses ARTC union action in NSW for three months", url: "https://railway.supply/fair-work-commission-pauses-artc-union-action-in-nsw-for-three-months" }
     ],
@@ -1414,9 +1415,11 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     adddate: "2026-11-30",
     description: "Thousands of Victorian public sector doctors and allied health professionals walked off the job on Thursday 1 October. Allied health workers in VAHPA held their third 24-hour statewide strike of the year with a rally from 11:30am, while ASMOF doctors held a statewide stoppage from 1:30pm to 5:30pm and rallied outside Parliament House, with emergency departments excluded and staffing kept at weekend levels. Doctors had received no offer despite their agreement expiring in February, and are calling for action on fatigue and patient safety. The day after the stoppage, ASMOF put an interim offer to doctors, which they rejected.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Parliament House, Melbourne" }
+        { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Parliament House, Melbourne", event: "ASMOF doctors' stoppage and rally", date: "2026-10-01", time: "13:30", endTime: "17:30" },
+        { ...SPECIFIC["Royal Women's Hospital"], event: "VAHPA rally", date: "2026-10-01", time: "11:30" }
     ],
     sources: [
+        { name: "Disputes Report – 30 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-30-september" },
         { name: "Medianet – Striking doctors call on Carroll Government to urgently address fatigue, protect patient safety", url: "https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/" },
         { name: "WSWS – Striking health workers speak out against Victorian Labor government's real wage cuts", url: "https://www.wsws.org/en/articles/2026/10/08/jqya-o08.html" },
         { name: "WSWS – Victorian doctors reject sellout interim pay offer", url: "https://www.wsws.org/en/articles/2026/10/10/vffe-o10.html" }
@@ -2747,7 +2750,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         title: "Victorian Public Hospital Doctors Strike",
         adddate: "2026-09-09",
         union: "ASMOF Vic",
-        state: "Vic",
+        state: "VIC",
         industry: "Healthcare",
         type: "strike",
         startDate: "2026-08-20",
@@ -3100,7 +3103,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         description: "24-hour stop work planned for 11/9. Rally at 6pm at Hamer Hall same day (Friday the 11th) outside Hamer Hall. following stoppages on 3,4,5 September. Picket line at Hamer Hall. Concert by Macy Gray may be disrupted.",
         locations: [
             { city: "Melbourne", lat: MELB["Arts Centre"][0], lng: MELB["Arts Centre"][1], name: "Arts Centre Melbourne" },
-            { city: "Melbourne", lat: CITY_COORDS["Hamer Hall"][0], lng: CITY_COORDS["Hamer Hall"][1], name: "Hamer Hall" },
+            { city: "Melbourne", lat: CITY_COORDS["Hamer Hall"][0], lng: CITY_COORDS["Hamer Hall"][1], name: "Hamer Hall", event: "Rally and picket", date: "2026-09-11", time: "18:00" },
             { city: "Melbourne", lat: CITY_COORDS["Melbourne Town Hall"][0], lng: CITY_COORDS["Melbourne Town Hall"][1], name: "Melbourne Town Hall" }
         ],
         sources: [
@@ -3270,9 +3273,11 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         workers: null,
         description: "Workers to walk off job and rally at Scope Head Office, Hawthorn over pay and accessible transport cuts.",
         locations: [
-            { city: "Hawthorn", lat: CITY_COORDS["Hawthorn"][0], lng: CITY_COORDS["Hawthorn"][1], name: "Scope Head Office" }
+            { city: "Hawthorn", lat: CITY_COORDS["Hawthorn"][0], lng: CITY_COORDS["Hawthorn"][1], name: "Scope Head Office, 109 Burwood Rd, Hawthorn", event: "Walk-off and rally", date: "2026-09-11", time: "12:30", endTime: "14:00" }
         ],
         sources: [
+            { name: "Scope – Protected industrial action notice", url: "https://www.scopeaust.org.au/news/protected-industrial-action" },
+            { name: "Megaphone – Hands off our buses, hands off our homes (rally details)", url: "https://www.megaphone.org.au/events/hands-off-our-buses-hands-off-our-homes" },
             { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
@@ -3401,9 +3406,10 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         workers: null,
         description: "Rally outside Premier's office in Niddrie. Demands 25% pay increase over 3 years. No pay rise for ~5 years.",
         locations: [
-            { city: "Niddrie", lat: CITY_COORDS["Niddrie"][0], lng: CITY_COORDS["Niddrie"][1], name: "Premier's Electorate Office" }
+            { city: "Niddrie", lat: CITY_COORDS["Niddrie"][0], lng: CITY_COORDS["Niddrie"][1], name: "Premier's Electorate Office, Keilor Rd, Niddrie", event: "Rally", date: "2026-09-07", time: "10:00" }
         ],
         sources: [
+            { name: "UFU Vic – FRV corporate staff and firefighters are rallying", url: "https://ufuvic.asn.au/frv-corporate-staff-firefighters-are-rallying/" },
             { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
@@ -7462,7 +7468,14 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         state: "VIC",
         description: "For Week 3 of the 'Four Weeks To Fix It Campaign', VAHPA members will be participating in rolling lunchtime rallies. Rallies kicked off on 21 September at the Royal Women's Hospital, and on 22 September at Northern Health and Monash Health. On 23 September rallies took place at the Alfred, Western Health, Austin Health and Bendigo Health. On 24 September, workers will rally at Grampians Health.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: HOSP.VIC["Royal Melbourne"][0], lng: HOSP.VIC["Royal Melbourne"][1], name: "Various hospitals" }
+            { ...SPECIFIC["Royal Women's Hospital"], event: "Lunchtime rally", date: "2026-09-21" },
+            { ...SPECIFIC["Northern Health"], event: "Lunchtime rally", date: "2026-09-22" },
+            { ...SPECIFIC["Monash Medical Centre"], name: "Monash Health (Monash Medical Centre)", event: "Lunchtime rally", date: "2026-09-22" },
+            { ...SPECIFIC["The Alfred"], event: "Lunchtime rally", date: "2026-09-23" },
+            { ...SPECIFIC["Footscray Hospital"], name: "Western Health (Footscray Hospital)", event: "Lunchtime rally", date: "2026-09-23" },
+            { ...SPECIFIC["Austin Hospital"], name: "Austin Health (Austin Hospital)", event: "Lunchtime rally", date: "2026-09-23" },
+            { ...SPECIFIC["Bendigo Hospital"], name: "Bendigo Health (Bendigo Hospital)", event: "Lunchtime rally", date: "2026-09-23" },
+            { ...SPECIFIC["Ballarat Base Hospital"], name: "Grampians Health (Ballarat Base Hospital)", event: "Lunchtime rally", date: "2026-09-24" }
         ],
         sources: [
             { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
@@ -7588,7 +7601,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "SA",
     description: "Nurses to hold a planned demonstration on February 5th, rallying at Parliament House before marching to SA Health at Hindmarsh Square. The ANMF wrote to the state government on 10 December outlining an acceptable offer and requested a response by 22 December. The government requested an extension until 23 January, which the ANMF agreed to. The due date has now passed and the ANMF has not received a response.",
     locations: [
-        { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House / SA Health" }
+        { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House, North Terrace, then march to SA Health, Hindmarsh Square", event: "March for Respect", date: "2026-02-05", time: "13:00", endTime: "14:30" }
     ],
     sources: [
         { name: "Disputes Report - 28 January 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-january" }
@@ -8620,7 +8633,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "WA",
     description: "On 2 October, WA firefighters marched through the streets of Perth as part of their industrial campaign for a new EBA. Negotiations for the EBA have been underway since last October, with the union participating in over 20 bargaining meetings. Firies are fighting for an increase to their base rate as well as a comprehensive health and wellness program and other improvements to conditions. A key issue is a large shortfall in firefighters, with the gaps being plugged with overtime.",
     locations: [
-        { city: "Perth", state: "WA", lat: PER["Forrest Place"][0], lng: PER["Forrest Place"][1], name: "Perth CBD" }
+        { city: "Perth", state: "WA", lat: PER["Forrest Place"][0], lng: PER["Forrest Place"][1], name: "Forrest Chase to Parliament House, Perth", event: "Morning march", date: "2025-10-02" }
     ],
     sources: [
         { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
@@ -8660,7 +8673,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "VIC",
     description: "On 2 October, security guards employed by MSS who work at Homes Victoria sites and public hospitals rallied and marched in Melbourne before delivering letters demanding action from the government. The security guards earn up to $500 less per fortnight than other security guards, and have to deal with complex situations and increased levels of violence. Workers want decent wages and to be listened to about OHS issues. While guards are employed by MSS, they are working in the public system - it has just been contracted out by the government.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne CBD" }
+        { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy Housing Office"][0], lng: VIC["Fitzroy Housing Office"][1], name: "Fitzroy Housing Office, 90 Brunswick St, then march to Parliament", event: "Rally and march", date: "2025-10-02", time: "16:30" }
     ],
     sources: [
         { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
@@ -9289,7 +9302,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         state: "NSW",
         description: "Doctors rallied at the Royal Newcastle Centre in response to a leaked email where a hospital administrator called junior doctors 'clinical marshmallows'. Junior Doctors in NSW last year won a class action against the NSW Government in relation to unpaid overtime with NSW Health paying out $230 million. Award negotiations have stalled.",
         locations: [
-            { city: "Newcastle", state: "NSW", lat: SPECIFIC["Royal Newcastle Centre"].lat, lng: SPECIFIC["Royal Newcastle Centre"].lng, name: "Royal Newcastle Centre" }
+            { city: "Newcastle", state: "NSW", lat: SPECIFIC["Royal Newcastle Centre"].lat, lng: SPECIFIC["Royal Newcastle Centre"].lng, name: "Royal Newcastle Centre (main entrance), John Hunter Hospital", event: "Rally", date: "2025-02-06", time: "11:00" }
         ],
         sources: [
             { name: "Disputes Report - 5 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-february" }
@@ -9393,7 +9406,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         state: "TAS",
         description: "Nurses and healthcare workers rallied outside Launceston General Hospital in response to the lack of air conditioning in the hospital. Portable air-conditioners, cold face washers and icy poles were being rolled out by management - viewed as insufficient by unions. Unions are calling for urgent action from the government to ensure a safe environment for workers and patients.",
         locations: [
-            { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
+            { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital", event: "Rally", date: "2025-02-05" },
         ],
         sources: [
             { name: "Disputes Report - 5 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-february" }
@@ -10262,7 +10275,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         state: "QLD",
         description: "Public school teachers in Queensland are holding a rally to call on the government to value teachers. The rally was held on Tuesday 24 June at 5pm at Parliament House in Brisbane. Teachers are frustrated with the Crisafulli Government's commitment to 'nation leading' wages and addressing the teacher shortage crisis, but no indication from the government of any greater wage increase than the blanket offer to the public sector of 3% in 2025 and 2.5% in 2026 and 2027.",
         locations: [
-            { city: "Brisbane", state: "QLD", lat: QLD["Parliament"][0], lng: QLD["Parliament"][1], name: "Parliament House" }
+            { city: "Brisbane", state: "QLD", lat: QLD["Parliament"][0], lng: QLD["Parliament"][1], name: "Parliament House", event: "Rally", date: "2025-06-24", time: "17:00" }
         ],
         sources: [
             { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
@@ -10346,7 +10359,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         state: "VIC",
         description: "AEU members rallied outside the Victorian Education Minister Ben Carroll's office. The rally is in response to the government's decision to 'strip $2.4 billion out of public schools by pushing back its commitment to fully fund the Gonski reforms by three years.' The 2025-26 Victorian state budget has made Victoria's public schools the lowest funded, and its teachers the lowest paid in the country.",
         locations: [
-            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Education Minister's Office"].lat, lng: SPECIFIC["Education Minister's Office"].lng, name: "Education Minister's Office" }
+            { city: "Melbourne", state: "VIC", lat: SPECIFIC["Education Minister's Office"].lat, lng: SPECIFIC["Education Minister's Office"].lng, name: "Education Minister's Office", event: "Rally", date: "2025-06-19" }
         ],
         sources: [
             { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
@@ -10790,7 +10803,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         workers: null, 
         state: "WA", 
         description: "CFMEU running a rally in support of negotiations for the 2027 EBA. Start time: 13:00, End time:  14:00 Rally open to all",
-        locations: [{ city: "Perth", state: "WA", lat: LIB["WA State"][0], lng: LIB["WA State"][1], name: "WA State Library" }], 
+        locations: [{ city: "Perth", state: "WA", lat: LIB["WA State"][0], lng: LIB["WA State"][1], name: "WA State Library", event: "Rally", date: "2026-10-15", time: "13:00", endTime: "14:00" }], 
         sources: [{ name: "Tip off", url: "mailto:schmilly@proton.me" }],
         tags: ["labour union","rally", "protest", "supporters wanted"]                     
     },
@@ -10808,7 +10821,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "WA",
     description: "A coalition of anti-war, Palestine solidarity and community groups has called a major demonstration against the Land Forces International Land Defence Exposition 2026, to be held at the Perth Convention & Exhibition Centre from 6–8 October. The protest is scheduled for 5:00 PM on 6 October at Yagan Square in the Perth CBD. Land Forces is described by organisers as \"the region's premier national and regional security event for the land defence sector\" and is expected to attract more than 20,000 weapons company executives, politicians and military personnel from around the world, with over 650 exhibitors including Lockheed Martin, Elbit Systems, BAE Systems, Anduril and Northrop Grumman. Organisers are protesting against the military-industrial complex, defence spending at the expense of climate action and public services, the WA government's push to make defence the state's second-largest industry (including a proposed missile manufacturing hub in Collie), AUKUS and the US alliance, and Land Forces exhibitors accused of aiding Israel's actions in Gaza. The WA government has allocated $11.5 million in the 2026–27 state budget for security and passed the Land Forces (Special Powers) Bill 2026, giving WA Police additional powers including checkpoints, stop-and-search and exclusion zones across a significant section of Perth's CBD from 1–10 October.",
     locations: [
-        { city: "Perth", state: "WA", lat: PER["Yagan Square"][0], lng: PER["Yagan Square"][1], name: "Yagan Square" },
+        { city: "Perth", state: "WA", lat: PER["Yagan Square"][0], lng: PER["Yagan Square"][1], name: "Yagan Square", event: "Protest", date: "2026-10-06", time: "17:00" },
     ],
     sources: [
         { name: "Green Left — Protest Landforces 2026", url: "https://www.greenleft.org.au/2026-10/event/protest-landforces-2026" },
@@ -10834,7 +10847,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "VIC",
     description: "Rally of workers and community to protest against Melton City Council's decision to exit aged care services. Council voted in a confidential session on 22 June 2026 to cease delivering aged care services under the federal government's new Support at Home program, effective 30 June 2027. Workers and the ASU were not notified of the decision until more than three weeks later. Approximately 80 dedicated workers are at risk — many of whom are women and part-time employees. The ASU has taken the matter to the Fair Work Commission, alleging Council breached its industrial obligation to consult with affected workers. The FWC has since ordered Council to produce documents which appear to indicate a catastrophic governance failure: the report provided to Councillors before the vote was misleading and contained information Council knew to be incorrect. Aged Care Minister Sam Rae wrote to Council prior to the vote advising that the concerns used to justify the exit were being addressed by the federal government, and has since confirmed an extension of the Commonwealth Home Support Program.  Petition at megaphone.org.au/petitions/save-melton-aged-care.",
     locations: [
-        { city: "Melton", state: "VIC", lat: VIC["Melton Civic Centre"][0], lng: VIC["Melton Civic Centre"][1], name: "Melton Civic Centre, 232 High St, Melton" }
+        { city: "Melton", state: "VIC", lat: VIC["Melton Civic Centre"][0], lng: VIC["Melton Civic Centre"][1], name: "Melton Civic Centre, 232 High St, Melton", event: "Rally", date: "2026-09-28", time: "17:00" }
     ],
     sources: [
         { name: "Green Left — Save Melton Aged Care Rally", url: "https://www.greenleft.org.au/2026-09/event/save-melton-aged-care-rally" },
@@ -10880,15 +10893,15 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "",
     description: "Nationwide rallies on Sunday 11 October marking three years since the start of Israel's genocide in Gaza. Demands include sanctions on Israel, an end to the two-way arms trade, and support for Red Lines laws in Federal Parliament. ETU Queensland/NT branch executive has endorsed the action, with members of most other unions will be participating in solidarity.",
     locations: [
-        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "King George Square, Magan-djin/Brisbane" },
-        { city: "Sydney", state: "NSW", lat: CITY_COORDS["Sydney"][0], lng: CITY_COORDS["Sydney"][1], name: "Hyde Park North, Gadigal/Sydney" },
-        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "State Library, Naarm/Melbourne" },
-        { city: "Adelaide", state: "SA", lat: ADL["Parliament"][0], lng: ADL["Parliament"][1], name: "Parliament House North Terrace, Kaurna Yerta/Adelaide" },
-        { city: "Perth", state: "WA", lat: PER["Forrest Place"][0], lng: PER["Forrest Place"][1], name: "Forrest Place, Boorloo/Perth" },
-        { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Garema Place, Canberra" },
-        { city: "Hobart", state: "TAS", lat: CITY_COORDS["Hobart"][0], lng: CITY_COORDS["Hobart"][1], name: "1 Davey St, Nipaluna/Hobart" },
-        { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Civic Park, Muloobinba/Newcastle" },
-        { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "The Esplanade North, Gimuy/Cairns" }
+        { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "King George Square, Magan-djin/Brisbane", event: "Rally", date: "2026-10-11" },
+        { city: "Sydney", state: "NSW", lat: CITY_COORDS["Sydney"][0], lng: CITY_COORDS["Sydney"][1], name: "Hyde Park North, Gadigal/Sydney", event: "Rally", date: "2026-10-11" },
+        { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "State Library, Naarm/Melbourne", event: "Rally", date: "2026-10-11" },
+        { city: "Adelaide", state: "SA", lat: ADL["Parliament"][0], lng: ADL["Parliament"][1], name: "Parliament House North Terrace, Kaurna Yerta/Adelaide", event: "Rally", date: "2026-10-11" },
+        { city: "Perth", state: "WA", lat: PER["Forrest Place"][0], lng: PER["Forrest Place"][1], name: "Forrest Place, Boorloo/Perth", event: "Rally", date: "2026-10-11" },
+        { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Garema Place, Canberra", event: "Rally", date: "2026-10-11" },
+        { city: "Hobart", state: "TAS", lat: CITY_COORDS["Hobart"][0], lng: CITY_COORDS["Hobart"][1], name: "1 Davey St, Nipaluna/Hobart", event: "Rally", date: "2026-10-11" },
+        { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Civic Park, Muloobinba/Newcastle", event: "Rally", date: "2026-10-11" },
+        { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "The Esplanade North, Gimuy/Cairns", event: "Rally", date: "2026-10-11" }
     ],
     sources: [
         { name: "Facebook — Justice for Palestine Magan-djin", url: "https://www.facebook.com/justiceforpalestinebrisbane/posts/global-day-for-gaza-palestine-3-years-of-genocide-resistance-sunday-11th-october/1482872460552617/" },
@@ -11275,7 +11288,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "VIC",
     description: "IEU members at Overnewton Anglican Community College took industrial campaign action during the school's annual Presentation Night on 6 October. Teachers wore campaign T-shirts and distributed flyers to parents. Workers are seeking competitive wages, clear classifications for Education Support staff and workload limits for teachers.",
     locations: [
-        { city: "Melbourne", state: "VIC", lat: MELB["Overnewton College"][0], lng: MELB["Overnewton College"][1], name: "Overnewton Anglican Community College" }
+        { city: "Melbourne", state: "VIC", lat: MELB["Overnewton College"][0], lng: MELB["Overnewton College"][1], name: "Overnewton Anglican Community College", event: "Campaign action at Presentation Night", date: "2026-10-06" }
     ],
     sources: [
         { name: "Disputes Report - 14th October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-october" }
@@ -11423,7 +11436,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     state: "ACT",
     description: "Members of ASMOF, CFMEU, CPSU and Professionals Australia struck for 2 hours on 29 October and rallied outside the Legislative Assembly from 10:30–11:30am, after rejecting the ACT Government's offer in September. AEU members held rolling stoppages at public schools the previous week and have threatened a 24-hour strike this term if no decent offer emerges. On 23 October, the ANMF ACT Branch Council endorsed an Extraordinary Resolution condemning the Government's failure to bargain genuinely.",
     locations: [
-        { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Legislative Assembly, Canberra ACT" }
+        { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Legislative Assembly, Canberra ACT", event: "Rally", date: "2026-10-29", time: "10:30", endTime: "11:30" }
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
@@ -11862,6 +11875,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     id: 9233,
     actionId: "virgin-asu",
     title: "Virgin Australia Airport Staff Hold Stoppages at Four Airports",
+    adddate: "2026-12-01",
     union: "ASU",
     industry: "Aviation",
     type: "stoppage",
@@ -12683,6 +12697,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     id: 9119,
     actionId: "npt-vau",
     title: "NPT Workers Vote Against Agreement, Industrial Action Continues",
+    adddate: "2026-12-02",
     union: "VAU",
     industry: "Healthcare",
     type: "ballotpass",

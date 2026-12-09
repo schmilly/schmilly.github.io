@@ -1,0 +1,10 @@
+#!/bin/sh
+# Struggle Map pre-commit hook: runs the same checks as GitHub before each commit.
+# Install once from the repo root:
+#   cp StruggleMap/scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Skip in an emergency with: git commit --no-verify
+
+if git diff --cached --name-only | grep -q '^StruggleMap/'; then
+    node StruggleMap/scripts/validate.js || exit 1
+    node StruggleMap/scripts/check-site.js || exit 1
+fi

@@ -1236,7 +1236,7 @@ html[data-theme="light"] .list-count {
     color: var(--tl-color); border: 1px solid var(--tl-color); border-radius: 999px;
     padding: 1px 7px; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .4px;
 }
-.tl-badge { background: var(--accent); color: var(--bg-panel); border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.tl-badge { background: var(--accent); color: var(--on-accent, #fff); border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
 .tl-union { color: var(--text-really-muted); }
 .tl-union::before { content: "· "; }
 .tl-title { font-weight: 700; font-size: 13.5px; color: var(--text-heading); line-height: 1.35; }
@@ -1260,3 +1260,285 @@ html[data-theme="light"] .list-count {
     .tl-dot { width: 24px; height: 24px; font-size: 12px; }
     .tl::before { left: 11px; }
 }
+
+/* Wayback Machine copies of sources */
+.archive-link { margin-left: 6px; font-size: 10.5px; color: var(--text-really-muted); text-decoration: none; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.archive-link::before, .tl-archive::before { content: "⟲ "; }
+.archive-link:hover, .tl-archive:hover { color: var(--accent); border-color: var(--accent); }
+.tl-src { display: inline-flex; max-width: 100%; min-width: 0; }
+.tl-src .tl-source:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tl-archive { font-size: 10.5px; color: var(--text-really-muted); text-decoration: none; white-space: nowrap; border: 1px solid var(--border); border-left: 0; border-radius: 0 6px 6px 0; padding: 2px 6px; }
+
+/* ─── Globe view (js/globe.js) ─── */
+#globe {
+    position: absolute;
+    inset: 0;
+    z-index: 450; /* above the Leaflet map, below the title, legend and toggles */
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 10%, var(--bg-dark)) 0%, var(--bg-dark) 70%);
+}
+#globe[hidden] { display: none; }
+#globe.is-loading::after {
+    content: "Loading globe…";
+    position: absolute; inset: 0; display: grid; place-items: center;
+    color: var(--text-muted); font-size: 13px; letter-spacing: .5px;
+}
+.globe-error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); font-size: 13px; padding: 20px; text-align: center; }
+
+/* Map | Satellite switch and the Globe button, top right of the map */
+.map-view-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.basemap-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-panel);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+.basemap-switch button {
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: 600 12px/1 var(--font-sans, inherit);
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.basemap-switch button:hover { color: var(--text-primary); }
+.basemap-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); }
+.basemap-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.globe-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font: 600 12px/1 var(--font-sans, inherit);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+.globe-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.globe-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.globe-toggle[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
+/* Leave room for MapLibre's zoom/compass buttons under the toggle */
+body.globe-active #globe .maplibregl-ctrl-top-right { top: 52px; }
+
+.globe-marker {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7));
+}
+.globe-marker:hover { transform: scale(1.25); }
+.globe-cluster {
+    border-radius: 50%;
+    border: 1px solid var(--map-border);
+    background: var(--map-background);
+    color: var(--text-primary);
+    font: 700 13px/1 var(--font-sans, inherit);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+.globe-cluster:hover { border-color: var(--accent); }
+
+.globe-popup-wrap .maplibregl-popup-content {
+    background: var(--bg-panel); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+}
+.globe-popup-wrap .maplibregl-popup-tip { border-top-color: var(--bg-panel); border-bottom-color: var(--bg-panel); }
+.globe-popup-wrap .maplibregl-popup-close-button { color: var(--text-muted); }
+.globe-popup { text-align: center; font-size: 12px; line-height: 1.4; }
+.globe-popup strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--text-heading); }
+.globe-popup-muted { color: var(--text-muted); font-size: 11px; }
+.globe-popup .btn { margin-top: 8px; }
+#globe .maplibregl-ctrl-attrib { background: var(--bg-panel); color: var(--text-muted); }
+#globe .maplibregl-ctrl-attrib a { color: var(--text-muted); }
+
+@media (max-width: 480px) {
+    .map-view-controls { top: 10px; right: 10px; gap: 6px; }
+    .globe-toggle { padding: 7px 10px; }
+    .basemap-switch button { padding: 6px 8px; }
+}
+body.globe-active #map { visibility: hidden; }
+
+/* ─── Map tiles per theme ───
+   --map-tiles picks Esri's light or dark grey tiles; --map-tile-filter tints them to
+   match the theme. Only the themed map is tinted, never the satellite view. */
+:root, html[data-theme="dark"] {
+    --map-tiles: dark;
+    --map-tile-filter: sepia(.35) hue-rotate(215deg) saturate(1.6) brightness(.95);
+}
+html[data-theme="light"] {
+    --map-tiles: light;
+    --map-tile-filter: sepia(.06) hue-rotate(310deg) saturate(1.1);
+}
+html[data-theme="y2k"] {
+    --map-tiles: light;
+    --map-tile-filter: grayscale(.4) sepia(.15) hue-rotate(170deg) brightness(.9) contrast(1.05);
+}
+html[data-theme="metro"] {
+    --map-tiles: light;
+    --map-tile-filter: sepia(.3) hue-rotate(175deg) saturate(1.8) brightness(.97);
+}
+html[data-theme="aero"] {
+    --map-tiles: dark;
+    --map-tile-filter: sepia(.5) hue-rotate(180deg) saturate(2.2) brightness(1.05);
+}
+html[data-theme="fluent"] {
+    --on-accent: #00253a;
+    --map-tiles: dark;
+    --map-tile-filter: none;
+}
+html[data-theme="liquid"] {
+    --on-accent: #0b1018;
+    --map-tiles: dark;
+    --map-tile-filter: sepia(.45) hue-rotate(150deg) saturate(1.7);
+}
+.leaflet-layer.sm-tiles-themed,
+#globe.is-themed .maplibregl-canvas { filter: var(--map-tile-filter, none); }
+
+/* ─── Earlier locations of the selected dispute (greyed out) ─── */
+.previous-location-marker {
+    filter: grayscale(1);
+    opacity: .8;
+}
+.previous-location-marker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed #c9c9c9;
+    border-radius: 50%;
+    background: rgba(40, 40, 40, .55); /* readable on satellite imagery too */
+    z-index: -1;
+    pointer-events: none;
+}
+.previous-location-marker:hover { opacity: .9; }
+.prev-loc-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--text-muted); margin-bottom: 2px; font-weight: 700;
+}
+
+/* ─── Timeline: supporters wanted + locations ─── */
+.tl-supporters {
+    background: var(--supporters-accent); color: var(--supporters-on, #1a1a1a);
+    border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .4px;
+}
+.tl-is-supporters .tl-card { box-shadow: inset 0 0 0 1px var(--supporters-accent); }
+.tl-is-supporters:not(.tl-latest) .tl-card { background: var(--supporters-bg); }
+.tl-locations {
+    display: flex; gap: 5px; align-items: flex-start;
+    font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4;
+}
+.tl-locations svg { flex: 0 0 auto; margin-top: 2px; }
+.tl-loc-sep { opacity: .6; }
+.tl-loc-more { color: var(--text-really-muted); }
+
+/* ─── Selected dispute chip (bottom left of the map) ─── */
+.selection-chip {
+    position: absolute;
+    left: 16px;
+    bottom: 44px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(620px, calc(100% - 270px)); /* leave room for the legend */
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font-size: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+}
+.selection-chip[hidden] { display: none; }
+.selection-chip-title {
+    background: none; border: 0; padding: 0; color: var(--text-heading); font: 700 12.5px/1.2 var(--font-sans, inherit);
+    cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: left;
+}
+.selection-chip-title:hover { text-decoration: underline; }
+.selection-chip-key { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); white-space: nowrap; font-size: 11px; }
+.selection-chip-key .key-now, .selection-chip-key .key-prev { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.selection-chip-key .key-now { border: 2px solid var(--accent); }
+.selection-chip-key .key-prev { border: 1.5px dashed var(--text-muted); opacity: .8; }
+.selection-chip-clear {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--bg-elevated, transparent); color: var(--text-primary); cursor: pointer;
+}
+.selection-chip-clear:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 700px) {
+    .selection-chip { bottom: 12px; gap: 6px; max-width: calc(100% - 24px); }
+    .selection-chip-key { display: none; }
+}
+
+/* Keep the selected dispute's markers above the globe's cluster circles */
+#globe .maplibregl-marker.related-location-marker { z-index: 3; }
+#globe .maplibregl-marker.previous-location-marker { z-index: 2; }
+html[data-theme="light"] { --supporters-on: #fff; }
+
+/* ─── Location names link to the maps app ─── */
+.location-entry { padding: 2px 0; }
+.loc-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.loc-link:hover { color: var(--accent); text-decoration-style: solid; }
+.tl-loc-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.tl-loc-link:hover { color: var(--accent); text-decoration-style: solid; }
+
+/* ─── Event times: "When" block, list chip, timeline, popups ─── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.when-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.when-row {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+.when-row.is-now, .when-row.is-today { border-color: var(--supporters-accent); background: var(--supporters-bg); }
+.when-row.is-soon { border-color: var(--accent); }
+.when-row.is-past { opacity: .75; }
+.when-cal {
+    flex: 0 0 auto; width: 48px; text-align: center; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg-panel); line-height: 1.05;
+}
+.when-cal-dow { display: block; background: var(--accent); color: var(--on-accent, #fff); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; padding: 2px 0; }
+.when-cal-day { display: block; font-size: 19px; font-weight: 800; color: var(--text-heading); padding-top: 3px; }
+.when-cal-mon { display: block; font-size: 10px; text-transform: uppercase; color: var(--text-muted); padding-bottom: 4px; }
+.when-body { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.when-time { font-size: 16px; font-weight: 800; color: var(--text-heading); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.when-tz { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.when-status {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
+    padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted);
+}
+.when-row.is-now .when-status, .when-row.is-today .when-status { background: var(--supporters-accent); color: var(--supporters-on, #1a1a1a); border-color: transparent; }
+.when-row.is-soon .when-status { color: var(--accent); border-color: var(--accent); }
+.when-what { font-size: 13px; color: var(--text-primary); }
+
+.meta-tag.when-tag { display: inline-flex; align-items: center; gap: 4px; }
+.meta-tag.when-tag.is-soon { color: var(--accent); }
+.meta-tag.when-tag.is-today, .meta-tag.when-tag.is-now { background: var(--supporters-accent); color: var(--supporters-on, #1a1a1a); font-weight: 700; }
+.meta-tag.when-tag.is-past { opacity: .8; }
+
+.tl-events { display: grid; gap: 4px; margin: 6px 0 2px; }
+.tl-event { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--text-primary); }
+.tl-when {
+    display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 11.5px;
+    color: var(--text-heading); background: color-mix(in srgb, var(--tl-color, var(--accent)) 18%, transparent);
+    border-radius: 6px; padding: 2px 7px; white-space: nowrap;
+}
+.tl-event.is-today .tl-when, .tl-event.is-now .tl-when { background: var(--supporters-accent); color: var(--supporters-on, #1a1a1a); }
+.tl-event-status { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--accent); }
+
+.popup-when { margin: 4px 0; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.popup-when-status { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+.popup-when.is-today .popup-when-status, .popup-when.is-now .popup-when-status { color: var(--supporters-accent); }

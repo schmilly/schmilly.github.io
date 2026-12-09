@@ -383,6 +383,8 @@ const VIC = {
     "Thornbury": [-37.75519146696384, 144.9986849416703],
     // Added 8 Dec 2026
     "Fitzroy": [-37.7987, 144.9784],
+    // Added 10 Dec 2026
+    "Fitzroy Housing Office": [-37.8049, 144.9786],
     // Moved here from data.js, 1 Dec 2026
     "Nestle Broadford": [-37.200, 145.050],
     "Crown Equipment Wodonga": [-36.120, 146.890],
@@ -393,6 +395,9 @@ const VIC = {
 }
 
 const NSW = {
+    // Added 10 Dec 2026
+    "Office of Prue Car MP": [-33.7620, 150.7742],
+    "Office of Janelle Saffin MP": [-28.8090, 153.2770],
     // Moved here from data.js, 1 Dec 2026
     "Office of Clayton Barr MP": [-32.8340, 151.3560],
     "Office of Liza Butler MP": [-34.8800, 150.6000],
