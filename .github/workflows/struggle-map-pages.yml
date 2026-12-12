@@ -1,0 +1,48 @@
+name: Struggle Map dispute pages
+
+# Rebuilds StruggleMap/d/<actionId>/index.html (one small page per dispute, used by
+# /d/<actionId>/ links and their link previews) whenever the data changes, and
+# commits them back. It pushes to main, so `git pull` before your next local commit.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "StruggleMap/js/data.js"
+      - "StruggleMap/js/locations.js"
+      - "StruggleMap/scripts/build-dispute-pages.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: struggle-map-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build dispute pages
+        run: node StruggleMap/scripts/build-dispute-pages.js
+
+      - name: Commit changed pages
+        run: |
+          if [ -z "$(git status --porcelain -- StruggleMap/d)" ]; then
+            echo "Dispute pages already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A StruggleMap/d
+          git commit -m "Rebuild Struggle Map dispute pages"
+          git pull --rebase
+          git push

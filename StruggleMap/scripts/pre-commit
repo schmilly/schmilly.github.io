@@ -7,4 +7,6 @@
 if git diff --cached --name-only | grep -q '^StruggleMap/'; then
     node StruggleMap/scripts/validate.js || exit 1
     node StruggleMap/scripts/check-site.js || exit 1
+    # Keep the /d/<actionId>/ dispute pages in step with the data
+    node StruggleMap/scripts/build-dispute-pages.js && git add -A StruggleMap/d
 fi

@@ -895,9 +895,7 @@ function syncSidebarToggle() {
         updateMarkerHighlights();
         updateEventList();
         if (window.StruggleGlobe) window.StruggleGlobe.clearSelection();
-        if (window.location.hash && window.history && window.history.replaceState) {
-            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-        }
+        clearUrlForAction();
     }
 
     // Closing the details keeps the dispute selected, so its locations stay on the map.
@@ -1067,8 +1065,48 @@ function syncSidebarToggle() {
         selectAction(actionId);
     };
 
+    // ─── Dispute links: /d/<actionId>/ ───
+    // Each dispute's link is <site>/d/<actionId>/. Old #<actionId> links still work and are
+    // rewritten to the /d/ form. Opening /d/… directly needs the host to serve a page for it:
+    // the generated d/<actionId>/index.html stubs (scripts/build-dispute-pages.js) or 404.html
+    // send the browser to #<actionId>, and this script swaps the address back to /d/….
+    const APP_BASE = (() => {
+        const p = window.location.pathname;
+        const m = /^(.*\/)d\/[^/]+\/?$/.exec(p);
+        return m ? m[1] : p.replace(/[^/]*$/, '');
+    })();
+
     function actionUrl(actionId) {
-        return `#${encodeURIComponent(actionId)}`;
+        return `${APP_BASE}d/${encodeURIComponent(actionId)}/`;
+    }
+
+    function actionIdFromUrl() {
+        const m = /\/d\/([^/]+)\/?$/.exec(window.location.pathname);
+        const raw = m ? m[1] : window.location.hash.slice(1);
+        if (!raw) return '';
+        try { return decodeURIComponent(raw); } catch (e) { return ''; }
+    }
+
+    // Put a dispute's link in the address bar without reloading. Falls back to #id where
+    // the History API won't take a path (e.g. opening the files straight from disk).
+    function setUrlForAction(actionId, push = true) {
+        const target = actionUrl(actionId) + window.location.search;
+        if (window.location.pathname + window.location.search === target && !window.location.hash) return;
+        try {
+            window.history[push ? 'pushState' : 'replaceState']({ actionId }, '', target);
+        } catch (e) {
+            if (window.location.hash !== '#' + encodeURIComponent(actionId)) window.location.hash = encodeURIComponent(actionId);
+        }
+    }
+
+    function clearUrlForAction() {
+        const target = APP_BASE + window.location.search;
+        if (window.location.pathname + window.location.search + window.location.hash === target) return;
+        try {
+            window.history.replaceState({}, '', target);
+        } catch (e) {
+            if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        }
     }
 
     function selectAction(actionId, updateUrl = true) {
@@ -1078,9 +1116,7 @@ function syncSidebarToggle() {
         selectedActionId = actionId;
         document.body.classList.add('has-selection'); // fades every other marker (see CSS)
         updateMarkerHighlights();
-        if (updateUrl && window.location.hash !== actionUrl(actionId)) {
-            window.location.hash = encodeURIComponent(actionId);
-        }
+        if (updateUrl) setUrlForAction(actionId);
         updateEventList();
         openDetailModal(actionId);
         if (window.StruggleGlobe) window.StruggleGlobe.focus(actionId);
@@ -1102,16 +1138,13 @@ function syncSidebarToggle() {
         }
     }
 
+    // Open the dispute named in the address (/d/<id>/ or an old #<id> link).
     function selectActionFromHash() {
-        if (!window.location.hash) return;
-
-        let actionId;
-        try {
-            actionId = decodeURIComponent(window.location.hash.slice(1));
-        } catch (error) {
-            return;
-        }
-        selectAction(actionId, false);
+        const actionId = actionIdFromUrl();
+        if (!actionId) { clearSelection(); return; }
+        if (!groupedActions.some(a => a.actionId === actionId)) return;
+        if (actionId !== selectedActionId) selectAction(actionId, false);
+        if (window.location.hash) setUrlForAction(actionId, false); // #id → /d/id/
     }
 
     // ─── Filters in the URL ───
@@ -1496,7 +1529,7 @@ ${latest.tags ? latest.tags.map(t => {
     };
 
     function shareUrl(actionId) {
-        return window.location.origin + window.location.pathname + actionUrl(actionId);
+        return window.location.origin + actionUrl(actionId);
     }
 
     // "Nationally" across three or more states; otherwise the states, or the one place
@@ -2040,6 +2073,7 @@ function toggleFilters() {
     // ─── UI Event Binding ───
     function bindUIEvents() {
         window.addEventListener('hashchange', selectActionFromHash);
+        window.addEventListener('popstate', selectActionFromHash); // back/forward between disputes
 
         eventListEl.addEventListener('click', (event) => {
             const item = event.target.closest('.event-item');
@@ -2054,7 +2088,11 @@ function toggleFilters() {
                 return;
             }
 
-            if (event.target.closest('.event-link')) return;
+            if (event.target.closest('.event-link')) {
+                // A plain click opens the dispute here; ctrl/cmd-click or "copy link" still get the real link.
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
+                event.preventDefault();
+            }
             selectAction(item.dataset.actionId);
         });
 

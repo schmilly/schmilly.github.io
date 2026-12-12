@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struggle Map</title>
+<script>
+    // Dispute links look like /d/<actionId>/. If the host has no page for one (for example a
+    // dispute added since the pages were last built), send it to the map as #<actionId>; the
+    // map opens the dispute and puts /d/<actionId>/ back in the address bar.
+    (function () {
+        var m = /^(.*\/)d\/([^\/]+)\/?$/.exec(location.pathname);
+        if (m) location.replace(m[1] + location.search + '#' + m[2]);
+    })();
+</script>
+<style>
+    body { font-family: system-ui, sans-serif; background: #1a1a1a; color: #eee; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    a { color: #8c8bff; }
+</style>
+</head>
+<body>
+<p>Page not found. <a href="/">Go to Struggle Map</a></p>
+</body>
+</html>

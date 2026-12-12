@@ -30,10 +30,11 @@ Run from the repo root (Node 18+, no installs needed):
 
 - `node StruggleMap/scripts/validate.js`: checks data.js and locations.js (duplicate IDs, unknown fields or types, bad dates and times, missing locations). `--verbose` lists every warning.
 - `node StruggleMap/scripts/check-site.js`: checks every script parses and every local link on the pages exists.
+- `node StruggleMap/scripts/build-dispute-pages.js`: writes `StruggleMap/d/<actionId>/index.html` for every dispute, so links like `/d/twu-centurion-2026/` work and show the dispute's title in link previews. Old `/#<actionId>` links are redirected to these.
 - `node StruggleMap/scripts/archive-sources.js`: saves source links to the Wayback Machine and records them as `archive:` on each source. Safe to re-run.
 - Optional pre-commit hook: `cp StruggleMap/scripts/pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit`
 
-GitHub runs the first two on every push (`.github/workflows/struggle-map-checks.yml`). A weekly job archives new sources and commits them back (`struggle-map-archive.yml`), so `git pull` before committing after it runs.
+GitHub rebuilds the dispute pages whenever data.js changes (`struggle-map-pages.yml`), and runs the first two checks on every push (`.github/workflows/struggle-map-checks.yml`). A weekly job archives new sources and commits them back (`struggle-map-archive.yml`), so `git pull` before committing after it runs.
 
 ## Australia Net 2PP Chart
 
