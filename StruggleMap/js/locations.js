@@ -1157,6 +1157,51 @@ const VEOLIA_LOCATIONS = [
 const VEOLIA_TWU_EASTERN_SITES = VEOLIA_LOCATIONS.filter(l =>
     !l.office && ["NSW", "QLD", "VIC", "TAS"].includes(l.state));
 
+// Centurion Transport Co. — sites from centurion.net.au/contact (Dec 2026). "(approx.)" = suburb-level coords.
+const CENTURION_LOCATIONS = [
+    // WA
+    { city: "Perth Airport", state: "WA", lat: -31.94000, lng: 115.96700, name: "Centurion Head Office", address: "13 Yagine Close, Perth Airport (approx.)", office: true },
+    { city: "Perth Airport", state: "WA", lat: -31.94000, lng: 115.96700, name: "Centurion Perth Depot", address: "13 Yagine Close, Perth Airport (approx.)" },
+    { city: "Kewdale", state: "WA", lat: -31.97800, lng: 115.95100, name: "Centurion Kewdale Depot", address: "6 Mackay St (approx.)" },
+    { city: "Albany", state: "WA", lat: -34.95599, lng: 117.88916, name: "Centurion Albany Depot", address: "13-21 Mallard Rd" },
+    { city: "Broome", state: "WA", lat: -17.96500, lng: 122.23000, name: "Centurion Broome Depot", address: "5 De Castilla St, Minyirr (approx.)" },
+    { city: "Carnarvon", state: "WA", lat: -24.88246, lng: 113.69874, name: "Centurion Carnarvon Depot", address: "50 Harbour Rd" },
+    { city: "Bunbury", state: "WA", lat: -33.35849, lng: 115.66144, name: "Centurion Bunbury Depot", address: "8 Palmer Cres" },
+    { city: "Kalgoorlie", state: "WA", lat: -30.77876, lng: 121.42688, name: "Centurion Kalgoorlie Depot", address: "Lot 8 Craig Rd, West Kalgoorlie" },
+    { city: "Karratha", state: "WA", lat: -20.75546, lng: 116.76873, name: "Centurion Karratha Depot", address: "107 Exploration Dr, Gap Ridge" },
+    { city: "Kununurra", state: "WA", lat: -15.78174, lng: 128.73579, name: "Centurion Kununurra Depot", address: "31 Bandicoot Dr" },
+    { city: "Newman", state: "WA", lat: -23.37279, lng: 119.73138, name: "Centurion Newman Depot", address: "47 Woodstock St" },
+    { city: "Port Hedland", state: "WA", lat: -20.36998, lng: 118.58948, name: "Centurion Port Hedland Depot", address: "2-4 Sandhill St, Wedgefield" },
+    { city: "Tom Price", state: "WA", lat: -22.69384, lng: 117.79534, name: "Centurion Tom Price Depot", address: "Lot 12 Tom Price Railway Rd" },
+    // QLD
+    { city: "Brisbane", state: "QLD", lat: -27.58300, lng: 152.95000, name: "Centurion Brisbane Depot", address: "514 Boundary Rd, Richlands (approx.)" },
+    { city: "Emerald", state: "QLD", lat: -23.50468, lng: 148.15126, name: "Centurion Emerald Depot", address: "11 Industrial Dr" },
+    { city: "Gladstone", state: "QLD", lat: -23.87958, lng: 151.27597, name: "Centurion Gladstone Depot", address: "6 Soppa St, Toolooa" },
+    { city: "Gladstone", state: "QLD", lat: -23.84267, lng: 151.25584, name: "Centurion Gladstone DG Office", address: "100 Goondoon St", office: true },
+    { city: "Mackay", state: "QLD", lat: -21.18300, lng: 149.16700, name: "Centurion Mackay Depot", address: "428 Milton St, Paget (approx.)" },
+    { city: "Rockhampton", state: "QLD", lat: -23.33211, lng: 150.50309, name: "Centurion Rockhampton Depot 1", address: "4 Waurn St, Kawana" },
+    { city: "Rockhampton", state: "QLD", lat: -23.34616, lng: 150.50715, name: "Centurion Rockhampton Depot 2", address: "18 Power St, Kawana" },
+    { city: "Townsville", state: "QLD", lat: -19.35000, lng: 146.75000, name: "Centurion Townsville Depot", address: "2 Penelope Rd, Stuart (approx.)" },
+    { city: "Mount Isa", state: "QLD", lat: -20.72600, lng: 139.49400, name: "Centurion Mount Isa Depot", address: "23-25 Northridge Rd (approx.)" },
+    { city: "Cloncurry", state: "QLD", lat: -20.70400, lng: 140.50500, name: "Centurion Cloncurry Depot", address: "Lot 4/5 Sir Hudson Fysh Dr (approx.)" },
+    { city: "Yarwun", state: "QLD", lat: -23.85000, lng: 151.20000, name: "Centurion Yarwun Depot", address: "cnr Quarry Rd & Calliope River Rd, West Stowe (approx.)" },
+    { city: "Helidon", state: "QLD", lat: -27.55000, lng: 152.13300, name: "Centurion Helidon Depot", address: "414 Airforce Rd (approx.)" },
+    { city: "Gracemere", state: "QLD", lat: -23.43300, lng: 150.45000, name: "Centurion Gracemere Depot", address: "Lot 102 Douglas St (approx.)" },
+    // NT
+    { city: "Darwin", state: "NT", lat: -12.50000, lng: 130.90000, name: "Centurion Darwin Depot", address: "15 Dawson St, East Arm (approx.)" },
+    { city: "Alice Springs", state: "NT", lat: -23.70000, lng: 133.88000, name: "Centurion Alice Springs Depot", address: "23 Ghan Rd, Ciccone (approx.)" },
+    { city: "Alice Springs", state: "NT", lat: -23.71000, lng: 133.87500, name: "Centurion Alice Springs 2nd Branch", address: "285 Stuart Hwy (approx.)" },
+    // SA
+    { city: "Adelaide", state: "SA", lat: -34.85000, lng: 138.55000, name: "Centurion Adelaide Depot", address: "563 Grand Junction Rd, Wingfield (approx.)" },
+    // VIC
+    { city: "Melbourne", state: "VIC", lat: -37.68300, lng: 144.95000, name: "Centurion Melbourne Depot", address: "7-11 Somerton Park Dr, Campbellfield (approx.)" },
+    { city: "Wangaratta", state: "VIC", lat: -36.36632, lng: 146.31187, name: "Centurion Wangaratta Depot", address: "12 Newman St" },
+    { city: "Melbourne", state: "VIC", lat: -37.83300, lng: 144.97200, name: "Centurion Melbourne Corporate Office", address: "Level 8, 390 St Kilda Rd (approx.)", office: true },
+    // NSW
+    { city: "Newcastle", state: "NSW", lat: -32.85000, lng: 151.75000, name: "Centurion Newcastle Depot", address: "26 Sandpiper Cl, Kooragang (approx.)" },
+];
+const CENTURION_SITES = CENTURION_LOCATIONS.filter(l => !l.office);
+
 // Export globally
 window.CITY_COORDS = CITY_COORDS;
 window.VICLoc = VICLoc;
@@ -1185,6 +1230,8 @@ window.LIB = LIB;
 window.SPECIFIC = SPECIFIC;
 window.VEOLIA_LOCATIONS = VEOLIA_LOCATIONS;
 window.VEOLIA_TWU_EASTERN_SITES = VEOLIA_TWU_EASTERN_SITES;
+window.CENTURION_LOCATIONS = CENTURION_LOCATIONS;
+window.CENTURION_SITES = CENTURION_SITES;
 
 // Make variables accessible to the CSV utility
 /* Object.assign(window, {

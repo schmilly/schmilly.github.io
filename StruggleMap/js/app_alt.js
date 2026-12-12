@@ -474,15 +474,54 @@ function syncSidebarToggle() {
     }
     const CLOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
 
+    // Pick one status for a group of schedule items: happening now beats today beats upcoming beats finished.
+    function groupStatus(items) {
+        const sts = items.map(scheduleStatus);
+        return sts.find(s => s.key === 'now') || sts.find(s => s.key === 'today')
+            || sts.find(s => s.key === 'soon') || sts[0];
+    }
+
     // The "When" block in the details panel.
+    // Items on the same day share one card. Inside a card, places with the same event and
+    // local times share one line, so a nationwide strike at 30 depots is one card, not 30.
     function scheduleHtml(entry) {
         const items = getSchedule(entry);
         if (!items.length) return '';
+        const days = [];
+        items.forEach(it => {
+            let d = days.find(x => x.date === it.date);
+            if (!d) days.push(d = { date: it.date, slots: [] });
+            const key = `${it.time}|${it.endTime}|${it.event}`;
+            let slot = d.slots.find(x => x.key === key);
+            if (!slot) d.slots.push(slot = { key, time: it.time, endTime: it.endTime, event: it.event, items: [] });
+            slot.items.push(it);
+        });
+        const MAX_SHOWN = 4;
         return `<div class="detail-section when-section"><div class="detail-label">When</div>
-            <ul class="when-list">${items.map(it => {
-            const st = scheduleStatus(it);
-            const day = new Date(it.date + 'T00:00:00');
-            const place = it.loc ? locLinkHtml(it.loc, escapeHtml(it.loc.name || it.loc.city || '')) : '';
+            <ul class="when-list">${days.map(d => {
+            const dayItems = d.slots.flatMap(s => s.items);
+            const st = groupStatus(dayItems);
+            const day = new Date(d.date + 'T00:00:00');
+            const slotsHtml = d.slots.map(slot => {
+                const zones = [...new Set(slot.items.map(it => tzAbbr(it.tz, it.start)).filter(Boolean))];
+                const slotSt = d.slots.length > 1 ? groupStatus(slot.items) : null;
+                const places = slot.items.filter(it => it.loc)
+                    .map(it => locLinkHtml(it.loc, escapeHtml(it.loc.name || it.loc.city || '')));
+                const local = zones.length > 1 ? ' local time' : '';
+                let placesHtml = '';
+                if (places.length === 1) placesHtml = places[0];
+                else if (places.length > 1) {
+                    const li = (h, i) => `<li${i >= MAX_SHOWN ? ' class="when-place-hidden" hidden' : ''}>${h}</li>`;
+                    placesHtml = `<span class="when-count">${places.length} locations</span>
+                        <ul class="when-places">${places.map(li).join('')}</ul>${places.length > MAX_SHOWN
+                            ? `<button type="button" class="when-places-toggle" aria-expanded="false" data-more="${places.length - MAX_SHOWN}">Show all ${places.length}</button>` : ''}`;
+                }
+                return `<div class="when-slot">
+                    <div class="when-time">${slot.time ? `${formatClock(slot.time)}${slot.endTime ? ` – ${formatClock(slot.endTime)}` : ''}${local} <span class="when-tz">${zones.join(' · ')}</span>` : 'Time not announced'}
+                        ${slotSt ? `<span class="when-status">${slotSt.label}</span>` : ''}</div>
+                    <div class="when-what">${slot.event ? `<strong>${escapeHtml(slot.event)}</strong>${places.length === 1 ? ' · ' : ''}` : ''}${placesHtml}</div>
+                </div>`;
+            }).join('');
             return `<li class="when-row is-${st.key}">
                 <div class="when-cal" aria-hidden="true">
                     <span class="when-cal-dow">${day.toLocaleDateString('en-AU', { weekday: 'short' })}</span>
@@ -490,13 +529,25 @@ function syncSidebarToggle() {
                     <span class="when-cal-mon">${day.toLocaleDateString('en-AU', { month: 'short' })}</span>
                 </div>
                 <div class="when-body">
-                    <div class="when-time">${it.time ? `${formatClock(it.time)}${it.endTime ? ` – ${formatClock(it.endTime)}` : ''} <span class="when-tz">${tzAbbr(it.tz, it.start)}</span>` : 'Time not announced'}
-                        <span class="when-status">${st.label}</span></div>
-                    <div class="when-what">${it.event ? `<strong>${escapeHtml(it.event)}</strong>${place ? ' · ' : ''}` : ''}${place}</div>
-                    <span class="sr-only">${escapeHtml(scheduleWhen(it))}</span>
+                    ${d.slots.length === 1 ? '' : `<div class="when-daystatus"><span class="when-status">${st.label}</span></div>`}
+                    ${d.slots.length === 1 ? slotsHtml.replace('</div>', ` <span class="when-status">${st.label}</span></div>`) : slotsHtml}
+                    <span class="sr-only">${escapeHtml(dayItems.map(it => scheduleWhen(it)).filter((v, i, a) => a.indexOf(v) === i).join('; '))}</span>
                 </div>
             </li>`;
         }).join('')}</ul></div>`;
+    }
+
+    // Wire up "Show all" buttons in a rendered When block.
+    function bindScheduleToggles(root) {
+        if (!root) return;
+        root.querySelectorAll('.when-places-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                btn.parentElement.querySelectorAll('.when-place-hidden').forEach(li => { li.hidden = open; });
+                btn.setAttribute('aria-expanded', String(!open));
+                btn.textContent = open ? `Show all ${btn.parentElement.querySelectorAll('.when-places li').length}` : 'Show fewer';
+            });
+        });
     }
 
     // Small "🕑 Sat 5 Dec, 2pm" chip for the event list.
@@ -505,7 +556,8 @@ function syncSidebarToggle() {
         if (!items.length) return '';
         const it = nextScheduleItem(entry) || items[items.length - 1];
         const st = scheduleStatus(it);
-        const more = items.length > 1 ? ` +${items.length - 1}` : '';
+        const otherDays = new Set(items.map(x => x.date)).size - 1;
+        const more = otherDays > 0 ? ` +${otherDays} day${otherDays > 1 ? 's' : ''}` : '';
         return `<span class="meta-tag when-tag is-${st.key}" title="${escapeHtml(`${it.event ? it.event + ': ' : ''}${scheduleWhen(it)}${st.key === 'past' ? ' (finished)' : ''}`)}">${CLOCK_SVG} ${st.key === 'now' ? 'Now · ' : ''}${escapeHtml(scheduleWhen(it, false))}${more}</span>`;
     }
 
@@ -1897,6 +1949,7 @@ ${latest.tags ? latest.tags.map(t => {
         });
         setupSharePanel(action);
         bindTimeline(detailModalContent);
+        bindScheduleToggles(detailModalContent);
         const locationsToggle = detailModalContent.querySelector('.locations-toggle');
         if (locationsToggle) {
             locationsToggle.addEventListener('click', () => {
