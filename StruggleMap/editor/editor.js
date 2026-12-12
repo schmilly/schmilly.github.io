@@ -1,4096 +1,2036 @@
-/* ================================================================
-Strike Data Editor v8
-Add key at top of object
-Delete keys / array entries / table rows
-Change lat/lng ref to different variable (autocomplete)
-Convert leaf to variable reference (autocomplete)
-Generic schema from all entries for new-entry template
-Workers quick-set for strike data
-Editable source view + localStorage cache
-================================================================ */
-const FILES = ['locations.js', 'data.js'];
-const CACHE_KEY = 'strike-editor-cache-v1';
-const state = {
-  locationFilter: null,
-  files: {}, runtime: {}, trees: {},
-  usages: {}, usageCounts: {},
-  selection: null,
-  search: '',
-  evalError: null,
-  expandedRows: new Set(),
-  detailsOpen: new Map(),
-  viewScroll: 0,
-  usageFilter: null,
-  viewMode: 'edit',
-  highlightLine: null,
-  colFilters: {},
-  coordMode: 'all',
-  sort: null,
-  filterPopover: null,
-  selectedRows: new Set(),
-  bulkCol: null,
-  schemaCache: new Map(),   // arrayPath -> [keys]
-  focusRow: null,
+/* =====================================================================
+   Struggle Map · Data Editor (v9 rebuild)
+
+   Edits js/data.js and js/locations.js in place, keeping their formatting:
+   every change is a small text splice at the exact spot in the file (found
+   with the acorn parser), so untouched entries, comments and references
+   like MELB["Book Grocer Northcote"][0] are left exactly as they are.
+
+   Views: Entries (list + form), Disputes, Locations, Problems, Source.
+   ===================================================================== */
+'use strict';
+
+/* ─── Constants ───────────────────────────────────────────────────── */
+const FILES = ['data.js', 'locations.js'];
+const CACHE_KEY = 'sm-editor-v2';
+const LAST_PULL_KEY = 'sm-editor-last-pull';
+const SITE = 'https://struggle-map.schmilly.xyz';
+const ROW_H = 52;            // entry list row height (px) for virtual scrolling
+const UNDO_LIMIT = 60;
+
+const TYPES = [
+    ['strike', 'Strike', '⚒'], ['stoppage', 'Stoppage', '✖'], ['action', 'Action', '⚒'],
+    ['lockout', 'Lockout', '⛔'], ['protest', 'Protest', '⚑'], ['update', 'Update', '⚠'],
+    ['resolved', 'Resolved', '✔'], ['ballot', 'Ballot', 'B'], ['ballotpass', 'Ballot passed', 'B✓'],
+    ['ballotfail', 'Ballot failed', 'B✗'], ['scab', 'Scab alert', '⚠'], ['other', 'Other', '?'],
+];
+const TYPE_INFO = Object.fromEntries(TYPES.map(([k, label, icon]) => [k, { label, icon }]));
+const STATES = ['VIC', 'NSW', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'];
+const ENTRY_KEY_ORDER = ['id', 'actionId', 'title', 'union', 'industry', 'type', 'startDate', 'endDate',
+    'workers', 'state', 'adddate', 'description', 'locations', 'sources', 'tags', 'see_also'];
+const ENTRY_KEYS = new Set([...ENTRY_KEY_ORDER, 'startTime', 'endTime']);
+const REQUIRED = ['id', 'actionId', 'title', 'type', 'startDate', 'description', 'sources'];
+const LOC_KEYS = ['city', 'state', 'lat', 'lng', 'name', 'event', 'date', 'time', 'endTime'];
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const HIGHLIGHT_TAG = 'supporters wanted';
+
+/* ─── State ───────────────────────────────────────────────────────── */
+const S = {
+    files: {},          // name -> { source, original, ast, handle }
+    dir: null,          // FileSystemDirectoryHandle (StruggleMap or js folder)
+    origin: '',         // where the data came from, for the banner
+    runtime: {},        // evaluated locations.js globals
+    loc: { vars: [], list: [], byId: new Map(), usage: new Map() },
+    entries: [], arr: null, byId: new Map(), disputes: [], disputeById: new Map(),
+    problems: [], idCounts: new Map(),
+    undo: [], redo: [],
+    tab: 'entries',
+    sel: null,          // selected entry id
+    multi: new Set(),   // multi-selected entry ids
+    f: { q: '', type: '', state: '', dispute: '', flags: new Set(), sort: 'start' },
+    locSel: null, locF: { q: '', v: '', unused: false },
+    dispF: { q: '', status: '' },
+    probF: { level: '' },
+    srcFile: 'data.js',
+    rev: 0,             // bumps on every change to either file
 };
+
+/* ─── Small helpers ───────────────────────────────────────────────── */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": "'" }[c]));
-const cssEsc = s => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/"/g, '\\"');
-function toast(msg, kind = '') {
-  const el = document.createElement('div');
-  el.className = 'toast ' + kind; el.textContent = msg;
-  document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lit = v => (v === null || v === undefined) ? 'null' : typeof v === 'string' ? JSON.stringify(v) : String(v);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtDate = d => {
+    if (!ISO.test(d || '')) return d || '';
+    const [y, m, day] = d.split('-').map(Number);
+    return `${day} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;
+};
+const daysSince = d => ISO.test(d || '') ? Math.floor((Date.now() - Date.parse(d)) / 864e5) : null;
+const round6 = n => +(+n).toFixed(6);
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const typeIcon = t => `<span class="ticon t-${esc(t || 'other')}" title="${esc((TYPE_INFO[t] || TYPE_INFO.other).label)}">${(TYPE_INFO[t] || TYPE_INFO.other).icon}</span>`;
+const isIdent = s => /^[A-Za-z_$][\w$]*$/.test(s);
+const normTag = t => String(t).trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+
+function toast(msg, kind = '', ms = 2800) {
+    const el = document.createElement('div');
+    el.className = 'toast ' + kind;
+    el.textContent = msg;
+    $('#toasts').appendChild(el);
+    setTimeout(() => el.classList.add('out'), ms);
+    setTimeout(() => el.remove(), ms + 400);
 }
-/* ================================================================
-LINE INDEX
-================================================================ */
-function buildLineIndex(src) {
-  const starts = [0];
-  for (let i = 0; i < src.length; i++) if (src.charCodeAt(i) === 10) starts.push(i + 1);
-  return starts;
+
+function lineCol(src, pos) {
+    let line = 1, last = 0;
+    for (let i = src.indexOf('\n'); i !== -1 && i < pos; i = src.indexOf('\n', i + 1)) { line++; last = i + 1; }
+    return { line, col: pos - last };
 }
-function lineOf(li, pos) {
-  let lo = 0, hi = li.length - 1;
-  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (li[m] <= pos) lo = m; else hi = m - 1; }
-  return lo + 1;
+function lineStart(src, pos) { return src.lastIndexOf('\n', pos - 1) + 1; }
+function indentAt(src, pos) { const ls = lineStart(src, pos); return /^[ \t]*/.exec(src.slice(ls, pos))[0]; }
+
+/* ─── Parsing & evaluation ────────────────────────────────────────── */
+function parse(src) { return acorn.parse(src, { ecmaVersion: 2022, sourceType: 'script', ranges: false }); }
+
+function propKey(p) {
+    if (p.type !== 'Property') return null;
+    if (!p.computed && p.key.type === 'Identifier') return p.key.name;
+    if (p.key.type === 'Literal') return String(p.key.value);
+    return null;
 }
-/* ================================================================
-USAGE COLLECTION
-================================================================ */
-function collectUsages(fileName, ast, source, lineIndex) {
-  const usages = [];
-  const isUsage = (node, parent) => {
-    if (node.type !== 'Identifier') return false;
-    if (!parent) return true;
-    if (parent.type === 'MemberExpression' && parent.property === node && !parent.computed) return false;
-    if (parent.type === 'Property') {
-      if (parent.shorthand) return true;
-      if (parent.key === node && !parent.computed) return false;
-    }
-    if (parent.type === 'VariableDeclarator' && parent.id === node) return false;
-    if ((parent.type === 'FunctionDeclaration' || parent.type === 'FunctionExpression'
-      || parent.type === 'ArrowFunctionExpression') && parent.params?.includes(node)) return false;
-    if (parent.type === 'LabeledStatement' && parent.label === node) return false;
-    return true;
-  };
-  const resolveChain = (node) => {
+function topVars(ast) {
+    const out = [];
+    for (const st of ast.body) if (st.type === 'VariableDeclaration')
+        for (const d of st.declarations) if (d.id.type === 'Identifier' && d.init) out.push({ name: d.id.name, node: d.init });
+    return out;
+}
+// Member chain → { root, parts:[{v, node, computed}] } or null
+function chainOf(node) {
     const parts = [];
     let cur = node;
-    while (cur.type === 'MemberExpression') {
-      if (cur.computed) {
-        if (cur.property.type === 'Literal') parts.unshift(cur.property.value);
-        else parts.unshift('');
-      } else parts.unshift(cur.property.name);
-      cur = cur.object;
+    while (cur && cur.type === 'MemberExpression') {
+        if (cur.computed) {
+            if (cur.property.type !== 'Literal') return null;
+            parts.unshift({ v: String(cur.property.value), node: cur.property, computed: true });
+        } else parts.unshift({ v: cur.property.name, node: cur.property, computed: false });
+        cur = cur.object;
     }
-    if (cur.type === 'Identifier') return { root: cur, path: parts };
-    return null;
-  };
-  const extractLabel = (objNode) => {
-    if (!objNode || objNode.type !== 'ObjectExpression') return null;
-    for (const want of ['id', 'actionId', 'title', 'name']) {
-      for (const p of objNode.properties) {
-        if (p.type !== 'Property') continue;
-        let key;
-        if (!p.computed && p.key.type === 'Identifier') key = p.key.name;
-        else if (!p.computed && p.key.type === 'Literal') key = p.key.value;
-        if (key === want && p.value.type === 'Literal') return { key: want, value: p.value.value };
-      }
-    }
-    return null;
-  };
-  const walk = (node, parent, ctx) => {
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) { node.forEach(n => walk(n, parent, ctx)); return; }
-    if (!node.type) return;
-    if (node.type === 'MemberExpression') {
-      const chain = resolveChain(node);
-      if (chain) {
-        const line = lineOf(lineIndex, chain.root.start);
-        usages.push({
-          name: chain.root.name, path: chain.path,
-          file: fileName, line,
-          col: chain.root.start - (lineIndex[line - 1] || 0),
-          varName: ctx.varName, arrayIndex: ctx.arrayIndex,
-          recordLabel: ctx.recordLabel, pos: chain.root.start,
-        });
-        let cur = node;
-        while (cur.type === 'MemberExpression') {
-          if (cur.computed) walk(cur.property, cur, ctx);
-          cur = cur.object;
+    return cur && cur.type === 'Identifier' ? { root: cur.name, parts } : null;
+}
+
+const exprCache = new Map();
+function evalText(text) {
+    if (exprCache.has(text)) return exprCache.get(text);
+    let v;
+    try {
+        const names = Object.keys(S.runtime).filter(isIdent);
+        v = new Function(...names, `return (${text});`)(...names.map(n => S.runtime[n]));
+    } catch (e) { v = undefined; }
+    exprCache.set(text, v);
+    return v;
+}
+// Value of an AST node: literals directly, references looked up in locations.js.
+function evalNode(node, src) {
+    if (!node) return undefined;
+    switch (node.type) {
+        case 'Literal': return node.regex ? src.slice(node.start, node.end) : node.value;
+        case 'TemplateLiteral': return node.expressions.length ? evalText(src.slice(node.start, node.end)) : node.quasis.map(q => q.value.cooked).join('');
+        case 'UnaryExpression':
+            if (node.argument.type === 'Literal' && typeof node.argument.value === 'number')
+                return node.operator === '-' ? -node.argument.value : +node.argument.value;
+            return evalText(src.slice(node.start, node.end));
+        case 'ArrayExpression': return node.elements.map(e => e ? evalNode(e, src) : null);
+        case 'ObjectExpression': {
+            const o = {};
+            for (const p of node.properties) {
+                if (p.type === 'SpreadElement') Object.assign(o, evalNode(p.argument, src) || {});
+                else { const k = propKey(p); if (k != null) o[k] = evalNode(p.value, src); }
+            }
+            return o;
         }
-        return;
-      }
+        case 'Identifier': return node.name === 'undefined' ? undefined : S.runtime[node.name];
+        case 'MemberExpression': {
+            const ch = chainOf(node);
+            if (ch && ch.root in S.runtime) {
+                let v = S.runtime[ch.root];
+                for (const p of ch.parts) v = v == null ? undefined : v[p.v];
+                return v;
+            }
+            return evalText(src.slice(node.start, node.end));
+        }
+        default: return evalText(src.slice(node.start, node.end));
     }
-    if (node.type === 'Identifier' && isUsage(node, parent)) {
-      const line = lineOf(lineIndex, node.start);
-      usages.push({
-        name: node.name, path: [],
-        file: fileName, line,
-        col: node.start - (lineIndex[line - 1] || 0),
-        varName: ctx.varName, arrayIndex: ctx.arrayIndex,
-        recordLabel: ctx.recordLabel, pos: node.start,
-      });
+}
+// How many entries use a locations.js place (lat and lng refs count once).
+function usesCount(id) { const u = S.loc.usage.get(id); return u ? new Set(u.map(x => x.entry)).size : 0; }
+const isNumLit = n => n && (n.type === 'Literal' && typeof n.value === 'number'
+    || n.type === 'UnaryExpression' && n.argument.type === 'Literal' && typeof n.argument.value === 'number');
+
+/* ─── Models ──────────────────────────────────────────────────────── */
+function buildLocations() {
+    const f = S.files['locations.js'];
+    S.runtime = {}; exprCache.clear();
+    S.loc = { vars: [], list: [], byId: new Map(), usage: new Map() };
+    if (!f) return;
+    const vars = topVars(f.ast);
+    try {
+        const names = vars.map(v => v.name).filter(isIdent);
+        S.runtime = new Function('window', 'self', 'globalThis', `${f.source}\n;return {${names.join(',')}};`)({}, {}, {});
+    } catch (e) { console.warn('locations.js evaluation failed', e); }
+    const src = f.source;
+    for (const v of vars) {
+        if (v.node.type !== 'ObjectExpression') continue;
+        S.loc.vars.push(v.name);
+        const walk = (obj, path) => {
+            for (const p of obj.properties) {
+                const k = propKey(p);
+                if (k == null) continue;
+                const val = p.value;
+                const item = {
+                    varName: v.name, path: [...path, k], key: k, prop: p, parent: obj,
+                    line: lineCol(src, p.start).line,
+                };
+                if (val.type === 'ArrayExpression' && val.elements.length === 2 && val.elements.every(isNumLit)) {
+                    Object.assign(item, { form: 'array', lat: evalNode(val.elements[0], src), lng: evalNode(val.elements[1], src) });
+                } else if (val.type === 'ObjectExpression' && val.properties.some(q => propKey(q) === 'lat')) {
+                    const o = evalNode(val, src);
+                    Object.assign(item, { form: 'object', lat: o.lat, lng: o.lng, name: o.name || '', city: o.city || '', state: o.state || '' });
+                } else if (val.type === 'ObjectExpression' && path.length === 0) {
+                    walk(val, [k]);   // one level of nesting, e.g. HOSP.VIC["…"]
+                    continue;
+                } else continue;
+                item.id = [v.name, ...item.path].join('|');
+                item.ref = v.name + item.path.map(x => `[${JSON.stringify(x)}]`).join('');
+                S.loc.list.push(item);
+                S.loc.byId.set(item.id, item);
+            }
+        };
+        walk(v.node, []);
     }
-    if (node.type === 'ArrayExpression') {
-      node.elements.forEach((el, i) => {
-        if (!el) return;
-        walk(el, node, {
-          ...ctx,
-          arrayIndex: ctx.arrayIndex == null ? i : ctx.arrayIndex,
-          recordLabel: ctx.recordLabel || extractLabel(el),
-        });
-      });
-      return;
+}
+
+// Which locations.js entry a lat/lng reference points at (or null).
+function locIdOfNode(node) {
+    const ch = chainOf(node);
+    if (!ch || !S.loc.vars.includes(ch.root)) return null;
+    const parts = ch.parts.map(p => p.v);
+    if (['0', '1', 'lat', 'lng'].includes(parts[parts.length - 1])) parts.pop();
+    const id = [ch.root, ...parts].join('|');
+    return S.loc.byId.has(id) ? { id, chain: ch, depth: parts.length } : null;
+}
+function locIdOfText(text) {
+    try { return locIdOfNode(acorn.parseExpressionAt(text, 0, { ecmaVersion: 2022 })); } catch (e) { return null; }
+}
+
+function locModel(node, src) {
+    if (node.type === 'SpreadElement') {
+        // e.g. ...AIRPORT_ARRAY or ...CENTURION_SITES.map(…): kept as written, values expanded for checks.
+        const items = evalText(src.slice(node.argument.start, node.argument.end));
+        return { raw: src.slice(node.start, node.end), spread: true, dirty: false, extra: [], items: Array.isArray(items) ? items : [], name: '', city: '' };
     }
-    if (node.type === 'Property') {
-      if (node.computed) walk(node.key, node, ctx);
-      walk(node.value, node, ctx);
-      return;
+    const m = { raw: src.slice(node.start, node.end), dirty: false, base: null, extra: [] };
+    for (const k of LOC_KEYS) m[k] = '';
+    m.lat = m.lng = null; m.latExpr = m.lngExpr = null;
+    const props = [];
+    if (node.type === 'ObjectExpression') {
+        for (const p of node.properties) {
+            if (p.type === 'SpreadElement') m.base = src.slice(p.argument.start, p.argument.end);
+            else props.push(p);
+        }
+    } else m.base = m.raw;
+    if (m.base) {
+        const b = evalText(m.base);
+        if (Array.isArray(b)) { m.lat = b[0]; m.lng = b[1]; m.latExpr = m.base + '[0]'; m.lngExpr = m.base + '[1]'; }
+        else if (b && typeof b === 'object') {
+            for (const k of ['city', 'state', 'name']) m[k] = b[k] || '';
+            m.lat = b.lat; m.lng = b.lng; m.latExpr = m.base + '.lat'; m.lngExpr = m.base + '.lng';
+        }
     }
-    for (const key in node) {
-      if (key === 'start' || key === 'end' || key === 'loc' || key === 'range') continue;
-      const child = node[key];
-      if (child && typeof child === 'object') walk(child, node, ctx);
+    for (const p of props) {
+        const k = propKey(p);
+        if (k === 'lat' || k === 'lng') {
+            m[k] = evalNode(p.value, src);
+            m[k + 'Expr'] = isNumLit(p.value) ? null : src.slice(p.value.start, p.value.end);
+        } else if (LOC_KEYS.includes(k)) m[k] = evalNode(p.value, src) ?? '';
+        else m.extra.push({ key: k, text: src.slice(p.value.start, p.value.end) });
     }
-  };
-  for (const stmt of ast.body) {
-    if (stmt.type === 'VariableDeclaration') {
-      for (const d of stmt.declarations) if (d.init) walk(d.init, null, { varName: d.id.name });
-    } else walk(stmt, null, { varName: '(top-level)' });
-  }
-  return usages;
+    m.locId = m.latExpr ? (locIdOfText(m.latExpr) || {}).id || null : null;
+    m.rawCoords = m.latExpr == null && m.lat != null;
+    return m;
 }
-function pathMatches(usagePath, targetPath) {
-  if (usagePath.length < targetPath.length) return false;
-  for (let i = 0; i < targetPath.length; i++) {
-    if (usagePath[i] === '' || targetPath[i] === '') continue;
-    if (usagePath[i] !== targetPath[i]) return false;
-  }
-  return true;
+function genLoc(m) {
+    if (!m.dirty) return m.raw;
+    const parts = [];
+    if (m.city) parts.push(`city: ${lit(m.city)}`);
+    if (m.state) parts.push(`state: ${lit(m.state)}`);
+    parts.push(`lat: ${m.latExpr ?? lit(round6(m.lat ?? 0))}`);
+    parts.push(`lng: ${m.lngExpr ?? lit(round6(m.lng ?? 0))}`);
+    parts.push(`name: ${lit(m.name || m.city || '')}`);
+    for (const k of ['event', 'date', 'time', 'endTime']) if (m[k]) parts.push(`${k}: ${lit(m[k])}`);
+    for (const x of m.extra) parts.push(`${isIdent(x.key) ? x.key : JSON.stringify(x.key)}: ${x.text}`);
+    return `{ ${parts.join(', ')} }`;
 }
-function getUsagesForPath(varName, path) {
-  const list = state.usages[varName] || [];
-  if (!path || !path.length) return list;
-  return list.filter(u => pathMatches(u.path, path));
-}
-/* ================================================================
-FILE PARSING
-================================================================ */
-function parseSource(text) {
-  const ast = acorn.parse(text, { ecmaVersion: 2022, sourceType: 'script' });
-  const vars = [];
-  for (const stmt of ast.body) {
-    if (stmt.type === 'VariableDeclaration') {
-      for (const d of stmt.declarations) {
-        if (d.id.type === 'Identifier' && d.init) vars.push({ name: d.id.name, node: d.init });
-      }
-    }
-  }
-  return { ast, vars };
-}
-function loadFileText(name, text, handle) {
-  let parsed;
-  try { parsed = parseSource(text); }
-  catch (e) { toast(`Parse error in ${name}: ${e.message}`, 'err'); return false; }
-  state.files[name] = {
-    name, source: text, lines: text.split('\n'),
-    ast: parsed.ast, vars: parsed.vars,
-    handle: handle || null,
-    lineIndex: buildLineIndex(text),
-  };
-  return true;
-}
-async function handleFiles(fileList) {
-  for (const f of fileList) loadFileText(f.name, await f.text(), null);
-  rebuildAll();
-}
-/* ================================================================
-COMMIT EDIT
-================================================================ */
-function commitEdit(fileName, splices) {
-  const file = state.files[fileName];
-  if (!file) return false;
-  if (!splices.length) return false;
-  const sorted = [...splices].sort((a, b) => b.start - a.start);
-  let newSource = file.source;
-  for (const s of sorted) {
-    if (s.start < 0 || s.end > newSource.length || s.start > s.end) {
-      toast('Edit offset out of range — reload the page.', 'err');
-      return false;
-    }
-    newSource = newSource.slice(0, s.start) + s.text + newSource.slice(s.end);
-  }
-  let parsed;
-  try { parsed = parseSource(newSource); }
-  catch (e) {
-    toast('Edit would break ' + fileName + ': ' + e.message, 'err');
-    return false;
-  }
-  file.source = newSource;
-  file.ast = parsed.ast;
-  file.vars = parsed.vars;
-  file.lineIndex = buildLineIndex(newSource);
-  file.lines = newSource.split('\n');
-  saveToCache();
-  return true;
-}
-/* ================================================================
-AST -> TREE
-================================================================ */
-function buildTree(node, value, source, file) {
-  const t = node.type;
-  if (t === 'Literal' || t === 'TemplateLiteral' ||
-    (t === 'UnaryExpression' && (node.operator === '-' || node.operator === '+'))) {
-    return { kind: 'leaf', node, value, source, file };
-  }
-  if (t === 'ArrayExpression') {
-    const children = (node.elements || []).map((el, i) => {
-      if (!el) return { kind: 'hole', index: i };
-      const v = Array.isArray(value) ? value[i] : undefined;
-      return buildTree(el, v, source, file);
-    });
-    return { kind: 'array', node, value, children, source, file };
-  }
-  if (t === 'ObjectExpression') {
-    const children = [];
+function srcModel(node, src) {
+    const m = { raw: src.slice(node.start, node.end), dirty: false, name: '', url: '', archive: '', extra: [] };
+    if (node.type !== 'ObjectExpression') { m.opaque = true; return m; }
     for (const p of node.properties) {
-      if (p.type !== 'Property') continue;
-      let key;
-      if (!p.computed && p.key.type === 'Identifier') key = p.key.name;
-      else if (!p.computed && p.key.type === 'Literal') key = p.key.value;
-      else key = null;
-      const v = (value && typeof value === 'object') ? value[key] : undefined;
-      children.push({ key: key ?? '?', keyNode: p.key, value: buildTree(p.value, v, source, file) });
+        const k = propKey(p);
+        if (['name', 'url', 'archive'].includes(k) && p.value.type === 'Literal') m[k] = p.value.value ?? '';
+        else if (k) m.extra.push({ key: k, text: src.slice(p.value.start, p.value.end) });
     }
-    return { kind: 'object', node, value, children, source, file };
-  }
-  return { kind: 'ref', node, value, source, file, text: source.slice(node.start, node.end) };
+    return m;
 }
-/* ================================================================
-PATH-BASED LEAF LOOKUP (so DOM handlers survive tree rebuilds)
-================================================================ */
-function getLeafByPath(path) {
-  const sep = path.indexOf('::');
-  if (sep < 0) return null;
-  const file = path.slice(0, sep);
-  let rest = path.slice(sep + 2);
-  let varEnd = rest.length;
-  const dotIdx = rest.indexOf('.');
-  const bracketIdx = rest.indexOf('[');
-  if (dotIdx >= 0) varEnd = Math.min(varEnd, dotIdx);
-  if (bracketIdx >= 0) varEnd = Math.min(varEnd, bracketIdx);
-  const varName = rest.slice(0, varEnd);
-  rest = rest.slice(varEnd);
-  let tree = state.trees[file + '::' + varName];
-  if (!tree) return null;
-  let i = 0;
-  while (i < rest.length) {
-    const ch = rest[i];
-    if (ch === '[') {
-      const close = rest.indexOf(']', i);
-      if (close < 0) return null;
-      const idx = parseInt(rest.slice(i + 1, close), 10);
-      if (tree.kind !== 'array' || !tree.children[idx]) return null;
-      tree = tree.children[idx];
-      i = close + 1;
-    } else if (ch === '.') {
-      let j = i + 1;
-      while (j < rest.length && rest[j] !== '.' && rest[j] !== '[') j++;
-      const key = rest.slice(i + 1, j);
-      if (tree.kind !== 'object') return null;
-      const child = tree.children.find(c => c.key === key);
-      if (!child) return null;
-      tree = child.value;
-      i = j;
-    } else return null;
-  }
-  return tree;
+function genSrc(m) {
+    if (!m.dirty) return m.raw;
+    const parts = [`name: ${lit(m.name || '')}`, `url: ${lit(m.url || '')}`];
+    if (m.archive) parts.push(`archive: ${lit(m.archive)}`);
+    for (const x of m.extra) parts.push(`${isIdent(x.key) ? x.key : JSON.stringify(x.key)}: ${x.text}`);
+    return `{ ${parts.join(', ')} }`;
 }
 
-function updateLeafDOM(path, leaf) {
-  const wrap = document.querySelector(`[data-leaf-path="${cssEsc(path)}"]`);
-  if (!wrap) return false;
-  const input = wrap.querySelector('input, select');
-  if (!input) return false;
-  const v = leaf.value;
-  if (input.tagName === 'SELECT') {
-    input.value = String(v);
-  } else if (input.type === 'date') {
-    const iso = v == null ? '' : String(v);
-    const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    input.value = m ? `${m[1]}-${m[2]}-${m[3]}` : '';
-  } else if (input.type === 'number') {
-    input.value = (v === null || v === undefined) ? '' : String(v);
-  } else {
-    input.value = v === undefined ? '' : String(v);
-  }
-  return true;
-}
-
-/* Find a sibling array with the same key that has objects, to derive
-   a schema for empty arrays (e.g. sources:[] on a fresh entry). */
-function findSiblingArraySchema(parentArray, keyName) {
-  if (!parentArray || parentArray.kind !== 'array') return null;
-  for (const sibling of parentArray.children) {
-    if (sibling.kind !== 'object') continue;
-    const kv = sibling.children.find(c => c.key === keyName);
-    if (!kv || kv.value.kind !== 'array') continue;
-    const nonHole = kv.value.children.filter(c => c.kind !== 'hole');
-    if (nonHole.some(c => c.kind === 'object')) return kv.value;
-  }
-  return null;
-}
-
-/* ================================================================
-COORD HELPERS
-================================================================ */
-const LAT_KEYS = new Set(['lat', 'latitude']);
-const LNG_KEYS = new Set(['lng', 'lon', 'long', 'longitude']);
-function findCoordNodes(rootNode) {
-  const lats = [], lngs = [];
-  const walk = (node) => {
-    if (!node || typeof node !== 'object') return;
-    if (node.kind === 'object') {
-      for (const child of node.children) {
-        const k = String(child.key).toLowerCase();
-        if (LAT_KEYS.has(k)) lats.push(child.value);
-        else if (LNG_KEYS.has(k)) lngs.push(child.value);
-        walk(child.value);
-      }
-    } else if (node.kind === 'array') {
-      for (const c of node.children) walk(c);
-    }
-  };
-  walk(rootNode);
-  return { lats, lngs };
-}
-function classifyCoordRecord(rec) {
-  const { lats, lngs } = findCoordNodes(rec);
-  if (lats.length || lngs.length) {
-    const anyRef = [...lats, ...lngs].some(n => n.kind === 'ref');
-    return anyRef ? 'ref' : 'raw';
-  }
-  for (const child of rec.children || []) {
-    if ((child.key === 'locations' || child.key === 'location') && child.value.kind === 'ref') {
-      return 'ref';
-    }
-  }
-  return null;
-}
-/* ================================================================
-EVALUATION / REBUILD
-================================================================ */
-function rebuildAll(opts = {}) {
-  const present = FILES.filter(n => state.files[n]);
-  if (!present.length) {
-    state.runtime = {}; state.trees = {}; state.usages = {}; state.usageCounts = {};
-    state.evalError = null; state.schemaCache.clear();
-    renderSidebar(); renderMain(); updateStatus();
-    return;
-  }
-  const body = $('#mainBody');
-  state.viewScroll = body ? body.scrollTop : 0;
-  document.querySelectorAll('details[data-path]').forEach(d => {
-    state.detailsOpen.set(d.dataset.path, d.open);
-  });
-  const combined = present.map(n => `/* ==== ${n} ==== */\n${state.files[n].source}`).join('\n;\n');
-  const sandbox = {};
-  state.evalError = null;
-  let evalFailed = false;
-  try { new Function('window', 'self', 'globalThis', combined)(sandbox, sandbox, sandbox); }
-  catch (e) {
-    state.evalError = e.message;
-    console.error(e);
-    evalFailed = true;
-  }
-  if (!evalFailed) state.runtime = sandbox;
-
-  // Rebuild trees — on eval failure reuse last known runtime values
-  state.trees = {};
-  for (const name of present) {
-    const f = state.files[name];
-    for (const v of f.vars) {
-      const val = evalFailed ? (state.runtime?.[v.name]) : sandbox[v.name];
-      state.trees[name + '::' + v.name] = buildTree(v.node, val, f.source, name);
-    }
-  }
-
-  if (!evalFailed && !opts.skipUsages) {
-    state.usages = {};
-    for (const name of present) {
-      const f = state.files[name];
-      const list = collectUsages(name, f.ast, f.source, f.lineIndex);
-      for (const u of list) (state.usages[u.name] ||= []).push(u);
-    }
-    state.usageCounts = {};
-    for (const [varName, list] of Object.entries(state.usages)) {
-      const files = {};
-      for (const u of list) files[u.file] = (files[u.file] || 0) + 1;
-      state.usageCounts[varName] = { total: list.length, files };
-    }
-  }
-
-  state.schemaCache.clear();
-  if (!opts.skipSidebar) renderSidebar();
-  if (!opts.skipMain)    renderMain();
-  updateStatus();
-}
-function updateStatus() {
-  const loaded = Object.keys(state.files);
-  const banner = $('#banner');
-  if (state.evalError) {
-    banner.textContent = '⚠ Evaluation error: ' + state.evalError;
-    banner.classList.remove('hidden');
-  } else banner.classList.add('hidden');
-  if (!loaded.length) {
-    $('#status').textContent = 'No files loaded';
-    $('#saveBtn').disabled = true; $('#saveAsBtn').disabled = true;
-    return;
-  }
-  const varCount = loaded.reduce((a, n) => a + state.files[n].vars.length, 0);
-  const usageTotal = Object.values(state.usageCounts).reduce((a, c) => a + c.total, 0);
-  $('#status').textContent = `${loaded.length} file(s) · ${varCount} variables · ${usageTotal} usages`;
-  $('#saveBtn').disabled = !Object.values(state.files).some(f => f.handle);
-  $('#saveAsBtn').disabled = false;
-}
-/* ================================================================
-CACHE (localStorage)
-================================================================ */
-function saveToCache() {
-  const data = {};
-  for (const name of FILES) {
-    if (state.files[name]) data[name] = state.files[name].source;
-  }
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { }
-}
-function loadFromCache() {
-  const raw = localStorage.getItem(CACHE_KEY);
-  if (!raw) return false;
-  try {
-    const data = JSON.parse(raw);
-    let loaded = 0;
-    for (const [name, source] of Object.entries(data)) {
-      if (loadFileText(name, source, null)) loaded++;
-    }
-    if (loaded) { rebuildAll(); return true; }
-  } catch { }
-  return false;
-}
-function clearCache() {
-  localStorage.removeItem(CACHE_KEY);
-  toast('Cache cleared', 'ok');
-  renderCacheBanner();
-}
-function renderCacheBanner() {
-  let banner = $('#cacheBanner');
-  const hasCache = !!localStorage.getItem(CACHE_KEY);
-  const last = getLastPull();
-  if (!hasCache && !last) {
-    if (banner) banner.remove();
-    return;
-  }
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'cacheBanner';
-    banner.className = 'cache-banner';
-    document.body.insertBefore(banner, document.querySelector('.app') || document.body.firstChild);
-  }
-  banner.innerHTML = '';
-
-  if (last) {
-    const when = new Date(last.at).toLocaleString();
-    const sizes = Object.entries(last.sizes || {})
-      .map(([n, s]) => `${n} (${(s / 1024).toFixed(1)} kB)`)
-      .join(' · ');
-    const lbl = document.createElement('span');
-    lbl.textContent = `🌐 Last pulled ${when} — ${sizes}`;
-    banner.appendChild(lbl);
-    const spacer = document.createElement('span'); spacer.className = 'spacer';
-    banner.appendChild(spacer);
-    const refresh = document.createElement('button');
-    refresh.textContent = 'Pull again';
-    refresh.onclick = () => pullFromRemote();
-    banner.appendChild(refresh);
-  } else {
-    const lbl = document.createElement('span');
-    lbl.textContent = '💾 Cached data available in browser';
-    banner.appendChild(lbl);
-    const spacer = document.createElement('span'); spacer.className = 'spacer';
-    banner.appendChild(spacer);
-  }
-
-  if (hasCache) {
-    const loadBtn = document.createElement('button');
-    loadBtn.textContent = 'Load from cache';
-    loadBtn.onclick = () => {
-      if (loadFromCache()) toast('Loaded from cache', 'ok');
-      else toast('Cache was empty', '');
-    };
-    const clrBtn = document.createElement('button');
-    clrBtn.textContent = 'Clear cache';
-    clrBtn.onclick = () => {
-      if (confirm('Clear cached data? This cannot be undone.')) {
-        localStorage.removeItem(CACHE_KEY);
-        localStorage.removeItem('strike-editor-last-pull');
-        clearCache();
-        renderCacheBanner();
-      }
-    };
-    banner.appendChild(loadBtn);
-    banner.appendChild(clrBtn);
-  }
-}
-/* ================================================================
-SIDEBAR
-================================================================ */
-function renderSidebar() {
-  const sb = $('#sidebar'); sb.innerHTML = '';
-  const loaded = Object.keys(state.files);
-  if (!loaded.length) {
-    sb.innerHTML = `<div style="padding:16px;color:var(--muted);font-size:12px">Load files to see variables.</div>`;
-    return;
-  }
-  for (const name of FILES) {
-    const f = state.files[name];
-    const group = document.createElement('div'); group.className = 'file-group';
-    const head = document.createElement('div'); head.className = 'file-header';
-    head.innerHTML = `<span class="dot ${f ? '' : 'off'}"></span>${esc(name)}`;
-    group.appendChild(head);
-    if (!f) {
-      const d = document.createElement('div'); d.className = 'var-item';
-      d.style.color = 'var(--muted)'; d.style.cursor = 'default'; d.textContent = 'not loaded';
-      group.appendChild(d);
-    } else {
-      const sorted = [...f.vars].sort((a, b) =>
-        (state.usageCounts[b.name]?.total || 0) - (state.usageCounts[a.name]?.total || 0));
-      for (const v of sorted) {
-        const val = state.runtime[v.name];
-        const item = document.createElement('div'); item.className = 'var-item';
-        if (state.selection && state.selection.file === name && state.selection.name === v.name)
-          item.classList.add('active');
-        let size = '';
-        if (Array.isArray(val)) size = `${val.length}`;
-        else if (val && typeof val === 'object') size = `${Object.keys(val).length}`;
-        const counts = state.usageCounts[v.name];
-        const total = counts?.total || 0;
-        const usedElsewhere = counts ? Object.keys(counts.files).some(fn => fn !== name) : false;
-        const usageClass = total === 0 ? 'uses-zero' : (usedElsewhere ? 'uses-other' : 'uses-self');
-        item.innerHTML = `<span class="var-name">${esc(v.name)}</span> <span class="var-meta"> ${size ? `<span class="count">${size}</span>` : ''} <span class="uses-badge ${usageClass}">${total}</span> </span>`;
-        item.onclick = () => {
-          state.selection = { file: name, name: v.name };
-          state.usageFilter = null; state.viewMode = 'edit';
-          state.colFilters = {}; state.coordMode = 'all'; state.sort = null;
-          state.locationFilter = null;
-          state.selectedRows = new Set(); state.bulkCol = null;
-          renderSidebar(); renderMain();
-          updateUrl('push');
-        };
-        group.appendChild(item);
-      }
-    }
-    sb.appendChild(group);
-  }
-}
-/* ================================================================
-MAIN RENDER
-================================================================ */
-function renderMain() {
-  const body = $('#mainBody'); body.innerHTML = '';
-  closeFilterPopover(); closeAutocomplete();
-  $$('#viewToggle button').forEach(b => b.classList.toggle('active', b.dataset.view === state.viewMode));
-  if (!state.selection) {
-    $('#mainTitle').textContent = '—';
-    $('#mainBadge').textContent = '';
-    $('#usesChip').classList.add('hidden');
-    $('#addEntryBtn').classList.add('hidden');
-    $('#coordMode').classList.add('hidden');
-    body.innerHTML = `<div class="empty"> <h2>${Object.keys(state.files).length ? 'Select a variable' : 'No files loaded'}</h2> <p>${Object.keys(state.files).length ? 'Pick something from the sidebar.' : 'Load <code>locations.js</code> and <code>data.js</code> to get started.'}</p> </div>`;
-    return;
-  }
-  const { file, name } = state.selection;
-  if (state.viewMode === 'source') {
-    $('#mainTitle').textContent = name;
-    $('#mainBadge').textContent = `${file} · source view (editable)`;
-    $('#usesChip').classList.add('hidden');
-    $('#addEntryBtn').classList.add('hidden');
-    $('#coordMode').classList.add('hidden');
-    body.appendChild(renderSourceView(file));
-    return;
-  }
-  const tree = state.trees[file + '::' + name];
-  if (!tree) { body.innerHTML = `<div class="empty"><h2>Not found</h2></div>`; return; }
-  const val = tree.value;
-  const typeStr = Array.isArray(val) ? `Array(${val.length})`
-    : val === null ? 'null'
-      : (typeof val === 'object' ? `Object(${Object.keys(val).length})` : typeof val);
-  $('#mainTitle').textContent = name;
-  $('#mainBadge').textContent = `${file} · ${typeStr}`;
-  const isObjArr = tree.kind === 'array' && isObjectArray(tree);
-  const addBtn = $('#addEntryBtn');
-  if (isObjArr) {
-    addBtn.classList.remove('hidden');
-    addBtn.onclick = () => addArrayEntry(tree, file + '::' + name);
-  } else addBtn.classList.add('hidden');
-  const hasCoords = isObjArr && tree.children.some(c =>
-    c.kind === 'object' && classifyCoordRecord(c) !== null);
-  $('#coordMode').classList.toggle('hidden', !hasCoords);
-  if (hasCoords) {
-    $$('#coordMode button').forEach(b => {
-      b.classList.toggle('active', b.dataset.mode === state.coordMode);
-      b.onclick = () => { state.coordMode = b.dataset.mode; renderMain(); };
-    });
-  }
-  const usage = state.usageCounts[name];
-  const chip = $('#usesChip');
-  if (usage && usage.total > 0) {
-    chip.classList.remove('hidden');
-    $('#usesChipCount').textContent = usage.total;
-    chip.onclick = () => {
-      const panel = $('.usages-panel');
-      if (panel) { panel.open = !panel.open; if (panel.open) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-    };
-  } else chip.classList.add('hidden');
-  body.appendChild(renderUsagesPanel(name, file));
-  const wrap = document.createElement('div');
-  body.appendChild(wrap);
-  const ctx = { varName: name, logicPath: [] };
-  if (isObjArr) {
-    const tableWrap = document.createElement('div');
-    tableWrap.id = 'recordTableContainer';
-    tableWrap.dataset.treePath = file + '::' + name;
-    tableWrap.appendChild(renderRecordTable(tree, file + '::' + name, ctx));
-    wrap.appendChild(tableWrap);
-  } else {
-    wrap.appendChild(renderNode(tree, file + '::' + name, 0, ctx));
-  }
-  requestAnimationFrame(() => { body.scrollTop = state.viewScroll; });
-}
-function isObjectArray(node) {
-  if (node.kind !== 'array' || !node.children.length) return false;
-  let objs = 0, total = 0;
-  for (const c of node.children) {
-    if (c.kind === 'hole') continue;
-    total++;
-    if (c.kind === 'object' && c.children.length > 0) objs++;
-  }
-  return total > 0 && objs === total;
-}
-/* ================================================================
-SOURCE VIEW (editable)
-================================================================ */
-function renderSourceView(file) {
-  const f = state.files[file];
-  const wrap = document.createElement('div');
-  wrap.className = 'source-editor-wrap';
-  const toolbar = document.createElement('div');
-  toolbar.className = 'source-toolbar';
-  const saveBtn = document.createElement('button');
-  saveBtn.className = 'primary';
-  saveBtn.textContent = '💾 Save source';
-  saveBtn.title = 'Parse and re-render (Ctrl/Cmd+S)';
-  const revertBtn = document.createElement('button');
-  revertBtn.textContent = '↺ Revert';
-  revertBtn.title = 'Discard unsaved changes in editor';
-  const fileSaveBtn = document.createElement('button');
-  fileSaveBtn.textContent = '💾 Save to disk';
-  fileSaveBtn.disabled = !f.handle;
-  fileSaveBtn.onclick = async () => {
-    try {
-      const w = await f.handle.createWritable();
-      await w.write(ta.value); await w.close();
-      toast('Saved to disk', 'ok');
-    } catch (e) { toast('Save failed: ' + e.message, 'err'); }
-  };
-  const status = document.createElement('span');
-  status.className = 'source-status';
-  const updateStatus = () => {
-    const lines = ta.value.split('\n').length;
-    const dirty = ta.value !== f.source;
-    status.textContent = `${lines} lines · ${ta.value.length} chars${dirty ? ' · unsaved' : ''}`;
-    status.style.color = dirty ? 'var(--warn)' : 'var(--muted)';
-  };
-  saveBtn.onclick = () => {
-    const newText = ta.value;
-    if (newText === f.source) { toast('No changes', ''); return; }
-    try { parseSource(newText); }
-    catch (e) { toast('Parse error: ' + e.message, 'err'); return; }
-    f.source = newText;
-    f.lines = newText.split('\n');
-    f.lineIndex = buildLineIndex(newText);
-    const parsed = parseSource(newText);
-    f.ast = parsed.ast;
-    f.vars = parsed.vars;
-    saveToCache();
-    rebuildAll();
-    toast('Source saved & re-rendered', 'ok');
-  };
-  revertBtn.onclick = () => {
-    ta.value = f.source;
-    updateStatus();
-    toast('Reverted to last saved', '');
-  };
-  toolbar.appendChild(saveBtn);
-  toolbar.appendChild(revertBtn);
-  if (f.handle) toolbar.appendChild(fileSaveBtn);
-  toolbar.appendChild(status);
-  const ta = document.createElement('textarea');
-  ta.className = 'source-editor';
-  ta.value = f.source;
-  ta.spellcheck = false;
-  ta.autocapitalize = 'off';
-  ta.oninput = updateStatus;
-  ta.onkeydown = (e) => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      const s = ta.selectionStart, end = ta.selectionEnd;
-      ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(end);
-      ta.selectionStart = ta.selectionEnd = s + 2;
-      updateStatus();
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-      e.preventDefault();
-      saveBtn.click();
-    }
-  };
-  updateStatus();
-  wrap.appendChild(toolbar);
-  wrap.appendChild(ta);
-  requestAnimationFrame(() => ta.focus());
-  return wrap;
-}
-/* ================================================================
-USAGES PANEL
-================================================================ */
-function renderUsagesPanel(name, ownFile) {
-  const panel = document.createElement('details');
-  panel.className = 'usages-panel';
-  const pathFilter = state.usageFilter?.path || [];
-  const list = pathFilter.length ? getUsagesForPath(name, pathFilter) : (state.usages[name] || []);
-  const fullList = state.usages[name] || [];
-  panel.open = list.length > 0 && list.length <= 5;
-  const sum = document.createElement('summary');
-  if (!fullList.length) {
-    sum.innerHTML = `<span class="uses-zero-label">No usages found in the loaded files</span>`;
-    panel.appendChild(sum); panel.open = false;
-    return panel;
-  }
-  const groups = new Map();
-  for (const u of list) {
-    const key = u.file + '::' + u.varName;
-    if (!groups.has(key)) groups.set(key, { file: u.file, varName: u.varName, items: [] });
-    groups.get(key).items.push(u);
-  }
-  const byFile = {};
-  for (const u of list) byFile[u.file] = (byFile[u.file] || 0) + 1;
-  const chipHtml = Object.entries(byFile).map(([f, c]) =>
-    `<span class="uses-chip${f === ownFile ? ' uses-chip-self' : ''}">${esc(f)}<em>${c}</em></span>`).join('');
-  const pathChip = pathFilter.length
-    ? `<span class="path-filter" id="clearPathFilter">${esc(pathFilter.join('.'))} ✕</span>` : '';
-  sum.innerHTML = `<span class="uses-count">${list.length}${pathFilter.length ? '/' + fullList.length : ''}</span> <span class="uses-summary-text">uses of <code>${esc(name)}</code> ${pathChip}</span> <span class="uses-chips">${chipHtml}</span> <span class="uses-hint">click a line to jump</span>`;
-  panel.appendChild(sum);
-  setTimeout(() => {
-    const clr = $('#clearPathFilter');
-    if (clr) clr.onclick = (e) => {
-      e.stopPropagation(); e.preventDefault();
-      state.usageFilter = null; renderMain();
-    };
-  });
-  const bodyEl = document.createElement('div'); bodyEl.className = 'uses-body';
-  const groupList = [...groups.values()].sort((a, b) => {
-    if (a.file !== b.file) {
-      if (a.file === ownFile) return 1;
-      if (b.file === ownFile) return -1;
-      return a.file.localeCompare(b.file);
-    }
-    return b.items.length - a.items.length;
-  });
-  for (const g of groupList) {
-    const group = document.createElement('div'); group.className = 'uses-group';
-    const heading = document.createElement('button');
-    heading.type = 'button'; heading.className = 'uses-heading';
-    heading.innerHTML = `<code>${esc(g.varName)}</code><span class="uses-file">${esc(g.file)}</span><span class="uses-count-sm">${g.items.length}</span>`;
-    group.appendChild(heading);
-    const seen = new Set();
-    const uniq = [];
-    for (const u of g.items) {
-      const k = u.line + ':' + u.col;
-      if (seen.has(k)) continue;
-      seen.add(k); uniq.push(u);
-    }
-    uniq.sort((a, b) => a.line - b.line);
-    const lines = document.createElement('div'); lines.className = 'uses-lines';
-    const MAX = 12;
-    for (const u of uniq.slice(0, MAX)) {
-      const el = document.createElement('div'); el.className = 'uses-line';
-      const snippet = (state.files[u.file]?.lines[u.line - 1] || '').trim();
-      const cut = snippet.length > 140 ? snippet.slice(0, 140) + '…' : snippet;
-      const recLabel = u.recordLabel ? `<span class="uses-record">${esc(u.recordLabel.key)}=${esc(String(u.recordLabel.value))}</span>` : '';
-      const pathLabel = u.path.length ? `<span class="uses-var">.${esc(u.path.join('.'))}</span>` : '';
-      el.innerHTML = `<span class="jump">↗</span><span class="uses-ln">L${u.line}</span>${recLabel}${pathLabel}<span class="uses-snippet"><code>${esc(cut)}</code></span>`;
-      el.onclick = () => jumpToUsage(u);
-      lines.appendChild(el);
-    }
-    if (uniq.length > MAX) {
-      const more = document.createElement('div'); more.className = 'uses-more';
-      more.textContent = `… and ${uniq.length - MAX} more line${uniq.length - MAX === 1 ? '' : 's'} in this group`;
-      lines.appendChild(more);
-    }
-    group.appendChild(lines); bodyEl.appendChild(group);
-  }
-  panel.appendChild(bodyEl);
-  return panel;
-}
-/* ================================================================
-NODE RENDERING
-================================================================ */
-function renderNode(node, path, depth, ctx) {
-  if (!node) return document.createElement('span');
-  if (node.kind === 'leaf' || node.kind === 'ref') return renderLeaf(node, path, { ctx });
-  if (node.kind === 'array') return renderArray(node, path, depth, ctx);
-  if (node.kind === 'object') return renderObject(node, path, depth, ctx);
-  if (node.kind === 'hole') { const s = document.createElement('span'); s.textContent = '—'; s.style.color = 'var(--muted)'; return s; }
-  return document.createElement('span');
-}
-function renderLeaf(node, path, opts = {}) {
-  const wrap = document.createElement('div');
-  wrap.className = 'leaf';
-  wrap.dataset.leafPath = path;
-  const v = node.value;
-  const isRef = node.kind === 'ref';
-  const key = opts.key;
-  const parentObj = opts.parentObj;
-  const isHTML = typeof v === 'string' && /<\w+[^>]>/.test(v);
-  const isCoord = isCoordinateKey(key);
-  const coordSibs = isCoord && parentObj ? findCoordSiblings(parentObj, key, node) : null;
-  const isCoordPair = !!coordSibs;
-  if (isRef && (isCoordPair || isCoord)) {
-    const btn = document.createElement('button');
-    btn.className = 'coord-ref';
-    btn.title = 'Click to jump to ' + node.text.split(/[[.]/)[0];
-    const resolvedTxt = (typeof v === 'number') ? v : '';
-    btn.innerHTML = `<span>${esc(node.text)}</span><span class="arrow">→</span>` +
-      (resolvedTxt !== '' ? `<span class="resolved">${resolvedTxt}</span>` : '');
-    btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); navigateToRef(node); };
-    wrap.appendChild(btn);
-    const changeBtn = document.createElement('button');
-    changeBtn.className = 'ref-change';
-    changeBtn.textContent = '↻';
-    changeBtn.title = 'Change to a different variable';
-    changeBtn.onclick = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      showVariableAutocomplete(changeBtn, {
-        placeholder: 'Pick replacement variable…',
-      }, (newVar) => {
-        if (changeRefTarget(node, newVar)) {
-          toast('Ref changed to ' + newVar, 'ok');
+function buildEntries() {
+    const f = S.files['data.js'];
+    S.entries = []; S.arr = null; S.byId = new Map(); S.idCounts = new Map();
+    S.loc.usage = new Map();
+    if (!f) return;
+    const src = f.source;
+    const decl = topVars(f.ast).find(v => v.name === 'STRIKE_DATA');
+    if (!decl || decl.node.type !== 'ArrayExpression') return;
+    S.arr = decl.node;
+    decl.node.elements.forEach((node, idx) => {
+        if (!node || node.type !== 'ObjectExpression') return;
+        const props = new Map();
+        for (const p of node.properties) { const k = propKey(p); if (k != null) props.set(k, p); }
+        const v = {};
+        for (const [k, p] of props) {
+            if (k === 'locations' || k === 'sources') continue;
+            v[k] = evalNode(p.value, src);
         }
-      });
-    };
-    wrap.appendChild(changeBtn);
-    const toRawBtn = document.createElement('button');
-    toRawBtn.className = 'to-ref-btn';
-    toRawBtn.textContent = '→#';
-    toRawBtn.title = 'Convert to raw value';
-    toRawBtn.onclick = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      const cur = typeof v === 'number' ? v : (v === undefined || v === null ? '' : String(v));
-      const newVal = prompt('Enter raw value (number or string):', String(cur));
-      if (newVal === null) return;
-      const n = Number(newVal);
-      const literal = (newVal.trim() !== '' && !Number.isNaN(n)) ? String(n) : JSON.stringify(newVal);
-      if (commitEdit(node.file, [{ start: node.node.start, end: node.node.end, text: literal }])) {
-        toast('Converted to raw value', 'ok');
-      }
-    };
-    wrap.appendChild(toRawBtn);
-    if (isCoordPair) {
-      const mapBtn = document.createElement('button');
-      mapBtn.className = 'icon-btn'; mapBtn.textContent = '📍'; mapBtn.title = 'Pick on map';
-      mapBtn.onclick = () => openMapForLeaf(node, parentObj, key);
-      wrap.appendChild(mapBtn);
-      const extractBtn = document.createElement('button');
-      extractBtn.className = 'icon-btn extract-btn';
-      extractBtn.textContent = '↗loc';
-      extractBtn.title = 'Extract coordinates into a locations array';
-      extractBtn.onclick = (e) => {
-        e.preventDefault(); e.stopPropagation();
-        openExtractLocationDialog(parentObj, { pairIndex: 0 });
-      };
-      wrap.appendChild(extractBtn);
-    }
-    return wrap;
-  }
-  let control;
-  if (v === true || v === false) {
-    control = document.createElement('select');
-    control.innerHTML = `<option value="true">true</option><option value="false">false</option>`;
-    control.value = String(v); control.style.maxWidth = '100px';
-    control.onchange = () => {
-      const leaf = getLeafByPath(path) || node;
-      applyLeafEdit(leaf, control.value, path);
-    };
-  } else if (v === null) {
-    control = document.createElement('input');
-    control.type = 'text'; control.value = 'null'; control.disabled = true;
-    control.style.maxWidth = '120px';
-    } else if (!isRef && isDateKey(key)) {
-    control = document.createElement('input');
-    control.type = 'date';
-    const iso = (v == null) ? '' : String(v);
-    const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    control.value = m ? `${m[1]}-${m[2]}-${m[3]}` : '';
-    control.style.maxWidth = '170px';
-    control.onchange = () => {
-      const leaf = getLeafByPath(path) || node;
-      applyDateEdit(leaf, control.value, path);
-    };
-  } else if (typeof v === 'number') {
-    control = document.createElement('input');
-    control.type = 'number'; control.step = 'any'; control.value = String(v);
-    control.onchange = () => {
-      const leaf = getLeafByPath(path) || node;
-      applyLeafEdit(leaf, control.value, path);
-    };
-  } else {
-    control = document.createElement('input');
-    control.type = 'text'; control.value = v === undefined ? '' : String(v);
-    control.onchange = () => {
-      const leaf = getLeafByPath(path) || node;
-      applyLeafEdit(leaf, control.value, path);
-    };
-  }
-  wrap.appendChild(control);
-  const toRefBtn = document.createElement('button');
-  toRefBtn.className = 'to-ref-btn';
-  toRefBtn.textContent = '→var';
-  toRefBtn.title = 'Convert to a variable reference';
-  toRefBtn.onclick = (e) => {
-    e.preventDefault(); e.stopPropagation();
-    showVariableAutocomplete(toRefBtn, {
-      placeholder: 'Pick variable to reference…',
-    }, (varName) => {
-      if (commitEdit(node.file, [{ start: node.node.start, end: node.node.end, text: varName }])) {
-        toast('Converted to reference: ' + varName, 'ok');
-      }
+        const locNode = props.get('locations')?.value;
+        const srcNode = props.get('sources')?.value;
+        const e = {
+            idx, node, props, v,
+            id: v.id, line: lineCol(src, node.start).line,
+            locs: locNode && locNode.type === 'ArrayExpression' ? locNode.elements.filter(Boolean).map(n => locModel(n, src)) : [],
+            locsOpaque: locNode && locNode.type !== 'ArrayExpression' ? src.slice(locNode.start, locNode.end) : null,
+            srcs: srcNode && srcNode.type === 'ArrayExpression' ? srcNode.elements.filter(Boolean).map(n => srcModel(n, src)) : [],
+            tags: Array.isArray(v.tags) ? v.tags.filter(t => t != null).map(String) : [],
+        };
+        e.title = String(v.title ?? '');
+        e.hay = [v.id, v.actionId, v.title, v.union, v.industry, v.state, v.description, ...e.tags,
+            ...e.locs.flatMap(l => l.spread ? l.items.map(x => `${x?.name || ''} ${x?.city || ''}`) : [`${l.name} ${l.city}`])].join(' ').toLowerCase();
+        S.entries.push(e);
+        S.idCounts.set(e.id, (S.idCounts.get(e.id) || 0) + 1);
+        if (!S.byId.has(e.id)) S.byId.set(e.id, e);
     });
-  };
-  wrap.appendChild(toRefBtn);
-  if (isHTML) {
-    const btn = document.createElement('button');
-    btn.className = 'icon-btn'; btn.textContent = '👁'; btn.title = 'Preview HTML';
-    btn.onclick = () => {
-      const preview = wrap.querySelector('.html-preview') || wrap.querySelector('input');
-      if (preview && preview.tagName === 'INPUT') {
-        const div = document.createElement('div');
-        div.className = 'html-preview'; div.innerHTML = preview.value;
-        preview.replaceWith(div);
-        btn.textContent = '✎'; btn.title = 'Back to edit';
-      } else {
-        const inp = document.createElement('input');
-        inp.type = 'text'; inp.value = String(node.value);
-        inp.onchange = () => {
-          const leaf = getLeafByPath(path) || node;
-          applyLeafEdit(leaf, inp.value, path);
-        };
-        preview.replaceWith(inp);
-        btn.textContent = '👁'; btn.title = 'Preview HTML';
-      }
-    };
-    wrap.appendChild(btn);
-  }
-  if (isCoordPair) {
-    const mapBtn = document.createElement('button');
-    mapBtn.className = 'icon-btn'; mapBtn.textContent = '📍'; mapBtn.title = 'Pick on map';
-    mapBtn.onclick = () => openMapForLeaf(node, parentObj, key);
-    wrap.appendChild(mapBtn);
-    const extractBtn = document.createElement('button');
-    extractBtn.className = 'icon-btn extract-btn';
-    extractBtn.textContent = '↗loc';
-    extractBtn.title = 'Extract coordinates into a locations array';
-    extractBtn.onclick = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      openExtractLocationDialog(parentObj, { varName: opts.ctx && opts.ctx.varName });
-    };
-    wrap.appendChild(extractBtn);
-  }
-  if (isRef) {
-    const tag = document.createElement('span');
-    tag.className = 'ref-tag';
-    tag.textContent = node.text.length > 48 ? node.text.slice(0, 48) + '…' : node.text;
-    tag.title = 'Click to jump to ' + node.text.split(/[[.]/)[0];
-    tag.onclick = (e) => { e.preventDefault(); e.stopPropagation(); navigateToRef(node); };
-    wrap.appendChild(tag);
-    const changeBtn = document.createElement('button');
-    changeBtn.className = 'ref-change';
-    changeBtn.textContent = '↻';
-    changeBtn.title = 'Change to a different variable';
-    changeBtn.onclick = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      showVariableAutocomplete(changeBtn, {
-        placeholder: 'Pick replacement variable…',
-      }, (newVar) => {
-        if (changeRefTarget(node, newVar)) {
-          toast('Ref changed to ' + newVar, 'ok');
-        }
-      });
-    };
-    wrap.appendChild(changeBtn);
-  }
-  return wrap;
-}
-function renderArray(node, path, depth, ctx) {
-  const details = document.createElement('details');
-  details.className = 'container'; details.dataset.path = path;
-  details.open = state.detailsOpen.has(path) ? state.detailsOpen.get(path) : (depth < 2);
-  details.addEventListener('toggle', () => state.detailsOpen.set(path, details.open));
-  const sum = document.createElement('summary');
-  const n = node.children.filter(c => c.kind !== 'hole').length;
-  sum.innerHTML = `<span class="pill">Array(${n})</span>`;
-  {
-    const addBtn = document.createElement('button');
-    addBtn.className = 'arr-add';
-    addBtn.textContent = '+ Add';
-    addBtn.title = 'Add a new entry at the top';
-    addBtn.onclick = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      if (isObjectArray(node)) {
-        addArrayEntry(node, path);
-      } else if (n === 0 && ctx.parentArray && ctx.key) {
-        const sibling = findSiblingArraySchema(ctx.parentArray, ctx.key);
-        if (sibling) addArrayEntry(node, path, sibling);
-        else         addPrimitiveArrayEntry(node, path);
-      } else {
-        addPrimitiveArrayEntry(node, path);
-      }
-    };
-    sum.appendChild(addBtn);
-  }
-  details.appendChild(sum);
-  const body = document.createElement('div'); body.className = 'body';
-  if (n === 0) {
-    const e = document.createElement('div');
-    e.style.cssText = 'color:var(--muted);font-size:12px'; e.textContent = '(empty)';
-    body.appendChild(e);
-  } else {
-    const list = document.createElement('div'); list.className = 'obj';
-    node.children.forEach((child, i) => {
-      if (child.kind === 'hole') return;
-      const row = document.createElement('div'); row.className = 'row';
-      const k = document.createElement('div'); k.className = 'key';
-      k.innerHTML = `<span class="idx">[${i}]</span>`;
-      const del = document.createElement('button');
-      del.className = 'del-btn'; del.textContent = '×';
-      del.title = 'Remove this entry';
-      del.onclick = (e) => {
-        e.stopPropagation();
-        if (confirm(`Remove entry [${i}]?`)) {
-          if (deleteArrayEntry(node, i)) toast('Entry removed', 'ok');
-        }
-      };
-      k.appendChild(del);
-      if (child.kind === 'object' || child.kind === 'array') {
-        const toRefBtn = document.createElement('button');
-        toRefBtn.className = 'to-ref-btn';
-        toRefBtn.textContent = '→var';
-        toRefBtn.title = 'Replace this entry with a variable reference';
-        toRefBtn.onclick = (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          convertNodeToRef(child, toRefBtn);
-        };
-        k.appendChild(toRefBtn);
-      }
-      const childPairs = findCoordPairsInTree(child.value);
-      if (childPairs.length) {
-        const exBtn = document.createElement('button');
-        exBtn.className = 'extract-key-btn';
-        exBtn.textContent = '↗loc';
-        exBtn.title = 'Extract coordinates from this key into a locations array';
-        exBtn.onclick = (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          openExtractLocationDialog(ctx.recordRoot || node, {
-            preferredContainer: child.value,
-          });
-        };
-        k.appendChild(exBtn);
-      }
-      const v = document.createElement('div');
-      v.appendChild(renderNode(child, path + '[' + i + ']', depth + 1,
-        { ...ctx, parentArray: node }));
-      row.appendChild(k); row.appendChild(v);
-      list.appendChild(row);
-    });
-    body.appendChild(list);
-  }
-  details.appendChild(body); return details;
-}
-function renderObject(node, path, depth, ctx) {
-  const details = document.createElement('details');
-  details.className = 'container'; details.dataset.path = path;
-  details.open = state.detailsOpen.has(path) ? state.detailsOpen.get(path) : (depth < 2);
-  details.addEventListener('toggle', () => state.detailsOpen.set(path, details.open));
-  const sum = document.createElement('summary');
-  sum.innerHTML = `<span class="pill">Object(${node.children.length})</span>`;
-  details.appendChild(sum);
-  const body = document.createElement('div'); body.className = 'body';
-  if (depth < 2) {
-    const addRow = document.createElement('div'); addRow.className = 'add-key-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'add-key-label'; lbl.textContent = 'New key';
-    const keyInp = document.createElement('input');
-    keyInp.className = 'key-inp';
-    keyInp.placeholder = 'key name';
-    const typeSel = document.createElement('select');
-    typeSel.className = 'type-inp';
-    typeSel.title = 'Value type';
-    typeSel.innerHTML =
-      `<option value="auto">auto</option>` +
-      `<option value="array">array</option>` +
-      `<option value="object">object</option>`;
-    const valInp = document.createElement('input');
-    valInp.className = 'val-inp';
-    const refreshPlaceholder = () => {
-      const t = typeSel.value;
-      valInp.placeholder =
-        t === 'array' ? 'array items — e.g.  1, 2, 3   or  "a", "b"   (blank = [])' :
-        t === 'object' ? 'object JSON — e.g.  {"lat": -25.5, "lng": 134}   (blank = {})' :
-        'value — e.g. [-37.65, 145.03] or "text" or =COMPANY["Jetstar"]';
-    };
-    refreshPlaceholder();
-    typeSel.onchange = refreshPlaceholder;
-    const addBtn = document.createElement('button');
-    addBtn.className = 'go';
-    addBtn.textContent = '+ Add key';
-    const commit = () => {
-      const k = keyInp.value.trim();
-      const v = valInp.value;
-      if (!k) { toast('Enter a key name', 'err'); return; }
-      if (addObjectKey(node, path, k, v, typeSel.value)) {
-        keyInp.value = ''; valInp.value = '';
-      }
-    };
-    addBtn.onclick = commit;
-    keyInp.onkeydown = (e) => { if (e.key === 'Enter') valInp.focus(); };
-    valInp.onkeydown = (e) => { if (e.key === 'Enter') commit(); };
-    addRow.appendChild(lbl);
-    addRow.appendChild(keyInp);
-    addRow.appendChild(typeSel);
-    addRow.appendChild(valInp);
-    addRow.appendChild(addBtn);
-    body.appendChild(addRow);
-  }
-  const grid = document.createElement('div'); grid.className = 'obj';
-  for (const child of node.children) {
-    const row = document.createElement('div'); row.className = 'row';
-    const k = document.createElement('div'); k.className = 'key';
-    const childPath = [...ctx.logicPath, child.key];
-    const uses = getUsagesForPath(ctx.varName, childPath);
-    const badge = uses.length
-      ? `<span class="path-uses" title="${uses.length} usage(s) of ${child.key}">${uses.length}</span>` : '';
-    k.innerHTML = `<span class="key-name">${esc(child.key)}</span>${badge}`;
-    const pathBtn = k.querySelector('.path-uses');
-    if (pathBtn) {
-      pathBtn.onclick = (e) => {
-        e.stopPropagation();
-        state.usageFilter = { path: childPath };
-        renderMain();
-        const panel = $('.usages-panel'); if (panel) panel.open = true;
-      };
-    }
-    const del = document.createElement('button');
-    del.className = 'del-btn'; del.textContent = '×';
-    del.title = `Remove key "${child.key}"`;
-    del.onclick = (e) => {
-      e.stopPropagation();
-      if (confirm(`Remove key "${child.key}"?`)) {
-        if (deleteObjectKey(node, child.key)) toast(`Removed "${child.key}"`, 'ok');
-      }
-    };
-    k.appendChild(del);
-    if (child.value.kind === 'object' || child.value.kind === 'array') {
-      const toRefBtn = document.createElement('button');
-      toRefBtn.className = 'to-ref-btn';
-      toRefBtn.textContent = '→var';
-      toRefBtn.title = 'Replace this value with a variable reference';
-      toRefBtn.onclick = (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        convertNodeToRef(child.value, toRefBtn);
-      };
-      k.appendChild(toRefBtn);
-    }
-    // Add ↗loc button next to keys whose value is an array with coord pairs
-    const childPairs = findCoordPairsInTree(child.value);
-    if (childPairs.length) {
-      const exBtn = document.createElement('button');
-      exBtn.className = 'extract-key-btn';
-      exBtn.textContent = '↗loc';
-      exBtn.title = 'Extract coordinates from this key into a locations array';
-      exBtn.onclick = (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        openExtractLocationDialog(ctx.recordRoot || node, {
-          preferredContainer: child.value,
-        });
-      };
-      k.appendChild(exBtn);
-    }
-    const v = document.createElement('div');
-    v.appendChild(renderNode(child.value, path + '.' + child.key, depth + 1,
-      { varName: ctx.varName, logicPath: childPath, key: child.key,
-        parentObj: node, parentArray: ctx.parentArray }));
-    row.appendChild(k); row.appendChild(v);
-    grid.appendChild(row);
-  }
-  body.appendChild(grid);
-  details.appendChild(body); return details;
-}
-/* ================================================================
-DELETE OPERATIONS
-================================================================ */
-function deleteObjectKey(objTree, keyName) {
-  const file = state.files[objTree.file];
-  const obj = objTree.node;
-  let targetProp = null;
-  for (const p of obj.properties) {
-    if (p.type !== 'Property') continue;
-    let k;
-    if (!p.computed && p.key.type === 'Identifier') k = p.key.name;
-    else if (!p.computed && p.key.type === 'Literal') k = p.key.value;
-    if (k === keyName) { targetProp = p; break; }
-  }
-  if (!targetProp) return false;
-  let start = targetProp.start;
-  let end = targetProp.end;
-  let postEnd = end;
-  let ateComma = false;
-  while (postEnd < obj.end - 1) {
-    const ch = file.source[postEnd];
-    if (/\s/.test(ch)) postEnd++;
-    else if (ch === ',') { end = postEnd + 1; ateComma = true; break; }
-    else break;
-  }
-  if (!ateComma) {
-    let preStart = start;
-    while (preStart > obj.start + 1) {
-      const ch = file.source[preStart - 1];
-      if (/\s/.test(ch)) preStart--;
-      else if (ch === ',') { start = preStart - 1; break; }
-      else break;
-    }
-  }
-  if (!commitEdit(objTree.file, [{ start, end, text: '' }])) return false;
-  rebuildAll();
-  return true;
-}
-function deleteArrayEntry(arrTree, index) {
-  const file = state.files[arrTree.file];
-  const arr = arrTree.node;
-  const el = arr.elements[index];
-  if (!el) return false;
-  let start = el.start;
-  let end = el.end;
-  let postEnd = end;
-  let ateComma = false;
-  while (postEnd < arr.end - 1) {
-    const ch = file.source[postEnd];
-    if (/\s/.test(ch)) postEnd++;
-    else if (ch === ',') { end = postEnd + 1; ateComma = true; break; }
-    else break;
-  }
-  if (!ateComma) {
-    let preStart = start;
-    while (preStart > arr.start + 1) {
-      const ch = file.source[preStart - 1];
-      if (/\s/.test(ch)) preStart--;
-      else if (ch === ',') { start = preStart - 1; break; }
-      else break;
-    }
-  }
-  if (!commitEdit(arrTree.file, [{ start, end, text: '' }])) return false;
-  rebuildAll();
-  return true;
-}
-function changeRefTarget(node, newVarName) {
-  if (!commitEdit(node.file, [{
-    start: node.node.start, end: node.node.end, text: newVarName,
-  }])) return false;
-  rebuildAll();
-  return true;
-}
-/* ================================================================
-AUTOCOMPLETE DROPDOWN
-================================================================ */
-function showVariableAutocomplete(anchor, options, onSelect) {
-  closeAutocomplete();
-  const pop = document.createElement('div');
-  pop.className = 'ac-pop'; pop.id = 'acPop';
-
-  const header = document.createElement('div');
-  header.className = 'ac-header';
-  const inp = document.createElement('input');
-  inp.type = 'text';
-  inp.placeholder = options.placeholder || 'Search variables…';
-  header.appendChild(inp);
-  pop.appendChild(header);
-
-  const crumb = document.createElement('div');
-  crumb.className = 'ac-crumb';
-  pop.appendChild(crumb);
-
-  const list = document.createElement('div');
-  list.className = 'ac-list';
-  pop.appendChild(list);
-
-  // ---- navigation state ----
-  let curVarName = null;
-  let curVarFile = null;
-  let curPath = [];     // array of string keys / numeric indices
-  let activeIdx = 0;
-
-  const pathStr = (parts = curPath, root = curVarName) => {
-    let s = root;
-    for (const p of parts) {
-      if (typeof p === 'number') s += '[' + p + ']';
-      else if (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(p)) s += '.' + p;
-      else s += '[' + JSON.stringify(p) + ']';
-    }
-    return s;
-  };
-
-  const getNode = () => {
-    if (!curVarName) return null;
-    const tree = state.trees[curVarFile + '::' + curVarName];
-    if (!tree) return null;
-    let node = tree;
-    for (const part of curPath) {
-      if (node.kind === 'object') {
-        const c = node.children.find(x => x.key === part);
-        if (!c) return null;
-        node = c.value;
-      } else if (node.kind === 'array') {
-        if (typeof part !== 'number') return null;
-        const c = node.children[part];
-        if (!c || c.kind === 'hole') return null;
-        node = c;
-      } else return null;
-    }
-    return node;
-  };
-
-  const nodePreview = (n) => {
-    if (!n) return '';
-    if (n.kind === 'leaf' || n.kind === 'ref') return '= ' + summarize(n);
-    if (n.kind === 'array') return 'Array(' + n.children.filter(c => c.kind !== 'hole').length + ')';
-    if (n.kind === 'object') return 'Object(' + n.children.length + ')';
-    return '';
-  };
-
-  const renderCrumb = () => {
-    crumb.innerHTML = '';
-    if (!curVarName) {
-      const span = document.createElement('span');
-      span.className = 'ac-crumb-empty';
-      span.textContent = 'Choose a variable → drill into keys/indices';
-      crumb.appendChild(span);
-      return;
-    }
-    const mkBtn = (label, onClick) => {
-      const b = document.createElement('button');
-      b.className = 'ac-crumb-btn';
-      b.textContent = label;
-      b.onclick = onClick;
-      return b;
-    };
-    crumb.appendChild(mkBtn(curVarName, () => { curPath = []; inp.value = ''; activeIdx = 0; render(); }));
-    curPath.forEach((seg, i) => {
-      const sep = document.createElement('span');
-      sep.className = 'ac-crumb-sep';
-      sep.textContent = '›';
-      crumb.appendChild(sep);
-      crumb.appendChild(mkBtn(String(seg), () => {
-        curPath = curPath.slice(0, i + 1);
-        inp.value = ''; activeIdx = 0;
-        render();
-      }));
-    });
-  };
-
-  const render = () => {
-    renderCrumb();
-    list.innerHTML = '';
-    const filter = inp.value.trim().toLowerCase();
-
-    // ---------- root: list variables ----------
-    if (!curVarName) {
-      const vars = [];
-      for (const fname of FILES) {
-        const f = state.files[fname];
-        if (!f) continue;
-        if (options.fileFilter && !options.fileFilter(fname)) continue;
-        for (const v of f.vars) {
-          vars.push({
-            name: v.name, file: fname,
-            count: state.usageCounts[v.name]?.total || 0,
-          });
-        }
-      }
-      vars.sort((a, b) => {
-        const aLoc = a.file === 'locations.js' ? 0 : 1;
-        const bLoc = b.file === 'locations.js' ? 0 : 1;
-        if (aLoc !== bLoc) return aLoc - bLoc;
-        return b.count - a.count;
-      });
-      const filtered = vars.filter(v =>
-        !filter ||
-        v.name.toLowerCase().includes(filter) ||
-        v.file.toLowerCase().includes(filter));
-      if (!filtered.length) {
-        list.innerHTML = '<div class="ac-empty">No matches</div>';
-        return;
-      }
-      filtered.slice(0, 80).forEach((v, i) => {
-        const item = document.createElement('div');
-        item.className = 'ac-item' + (i === activeIdx ? ' active' : '');
-        item.innerHTML =
-          `<span class="ac-name">${esc(v.name)}</span>` +
-          `<span class="ac-file">${esc(v.file)}</span>` +
-          `<span class="ac-count">${v.count}</span>` +
-          `<span class="ac-drill">›</span>`;
-        item.onclick = () => {
-          curVarName = v.name;
-          curVarFile = v.file;
-          curPath = [];
-          inp.value = '';
-          activeIdx = 0;
-          render();
-        };
-        list.appendChild(item);
-      });
-      return;
-    }
-
-    // ---------- inside a variable ----------
-    const node = getNode();
-    if (!node) {
-      list.innerHTML = '<div class="ac-empty">Node not found</div>';
-      return;
-    }
-
-    const items = [];
-
-    // "Use this path" item (always offered when not at root)
-    {
-      const fullPath = pathStr();
-      items.push({
-        kind: 'use',
-        label: fullPath,
-        preview: nodePreview(node),
-        onClick: () => { onSelect(fullPath, curVarFile); closeAutocomplete(); },
-      });
-    }
-
-    // Children
-    if (node.kind === 'object') {
-      for (const c of node.children) {
-        const keyLabel = String(c.key);
-        if (filter && !keyLabel.toLowerCase().includes(filter)) continue;
-        const childPath = [...curPath, c.key];
-        const childStr = pathStr(childPath);
-        const isContainer = c.value.kind === 'object' || c.value.kind === 'array';
-        items.push({
-          kind: 'child',
-          label: keyLabel,
-          preview: nodePreview(c.value),
-          isContainer,
-          onClick: () => {
-            if (isContainer) {
-              curPath = childPath; inp.value = ''; activeIdx = 0; render();
-            } else {
-              onSelect(childStr, curVarFile); closeAutocomplete();
+    // Location usage (which entries refer to each locations.js place)
+    for (const e of S.entries) {
+        const seen = new Set();
+        const walk = n => {
+            if (!n || typeof n !== 'object') return;
+            if (Array.isArray(n)) { n.forEach(walk); return; }
+            if (n.type === 'MemberExpression' || n.type === 'Identifier') {
+                const hit = n.type === 'MemberExpression' ? locIdOfNode(n) : null;
+                if (hit) {
+                    const leaf = hit.chain.parts[hit.depth - 1];
+                    const list = S.loc.usage.get(hit.id) || [];
+                    list.push({ entry: e, start: leaf.node.start, end: leaf.node.end, computed: leaf.computed });
+                    S.loc.usage.set(hit.id, list);
+                    seen.add(hit.id);
+                    return;
+                }
             }
-          },
-        });
-      }
-    } else if (node.kind === 'array') {
-      node.children.forEach((c, i) => {
-        if (c.kind === 'hole') return;
-        const keyLabel = '[' + i + ']';
-        if (filter && !keyLabel.toLowerCase().includes(filter)) return;
-        const childPath = [...curPath, i];
-        const childStr = pathStr(childPath);
-        const isContainer = c.kind === 'object' || c.kind === 'array';
-        items.push({
-          kind: 'child',
-          label: keyLabel,
-          preview: nodePreview(c),
-          isContainer,
-          onClick: () => {
-            if (isContainer) {
-              curPath = childPath; inp.value = ''; activeIdx = 0; render();
-            } else {
-              onSelect(childStr, curVarFile); closeAutocomplete();
-            }
-          },
-        });
-      });
+            for (const k in n) if (k !== 'start' && k !== 'end' && n[k] && typeof n[k] === 'object') walk(n[k]);
+        };
+        walk(e.node);
     }
+}
 
-    if (items.length === 0) {
-      list.innerHTML = '<div class="ac-empty">No children</div>';
-      return;
+function latestOf(list) {
+    return [...list].sort((a, b) => String(a.v.startDate || '').localeCompare(String(b.v.startDate || ''))
+        || String(a.v.endDate || a.v.startDate || '').localeCompare(String(b.v.endDate || b.v.startDate || ''))
+        || (a.id || 0) - (b.id || 0)).pop();
+}
+function disputeStatus(latest, stale) {
+    const v = latest.v, t = today();
+    if (latest.v.type === 'resolved') return 'resolved';
+    if ((v.startDate || '') > t) return 'upcoming';
+    if (v.endDate) return v.endDate >= t ? 'ongoing' : 'ended';
+    return stale >= 30 ? 'stale' : 'ongoing';
+}
+function buildDisputes() {
+    const g = new Map();
+    for (const e of S.entries) {
+        const k = String(e.v.actionId ?? '');
+        if (!g.has(k)) g.set(k, []);
+        g.get(k).push(e);
     }
+    S.disputes = []; S.disputeById = new Map();
+    for (const [actionId, list] of g) {
+        const latest = latestOf(list);
+        const first = [...list].sort((a, b) => String(a.v.startDate || '').localeCompare(String(b.v.startDate || '')))[0];
+        const stale = !latest.v.endDate ? daysSince(latest.v.startDate) : null;
+        const d = {
+            actionId, entries: list.sort((a, b) => String(b.v.startDate || '').localeCompare(String(a.v.startDate || ''))),
+            latest, first, status: disputeStatus(latest, stale),
+            staleDays: stale,
+        };
+        S.disputes.push(d);
+        S.disputeById.set(actionId, d);
+    }
+}
 
-    items.forEach((it, i) => {
-      const el = document.createElement('div');
-      el.className = 'ac-item'
-        + (i === activeIdx ? ' active' : '')
-        + (it.kind === 'use' ? ' ac-item-use' : '');
-      if (it.kind === 'use') {
-        el.innerHTML =
-          `<span class="ac-use">✓</span>` +
-          `<span class="ac-name">${esc(it.label)}</span>` +
-          `<span class="ac-preview">${esc(it.preview)}</span>`;
-      } else {
-        el.innerHTML =
-          `<span class="ac-name">${esc(it.label)}</span>` +
-          `<span class="ac-preview">${esc(it.preview)}</span>` +
-          (it.isContainer ? '<span class="ac-drill">›</span>' : '');
-      }
-      el.onclick = it.onClick;
-      list.appendChild(el);
+/* ─── Validation (same rules as scripts/validate.js) ─────────────── */
+function checkEntry(e) {
+    const out = [];
+    const v = e.v;
+    const err = (msg, field) => out.push({ level: 'error', msg, field, e });
+    const warn = (msg, field) => out.push({ level: 'warning', msg, field, e });
+    for (const k of e.props.keys()) if (!ENTRY_KEYS.has(k)) {
+        const hint = [...ENTRY_KEYS].find(a => a.toLowerCase() === k.toLowerCase());
+        err(`Unknown field "${k}"${hint ? ` (did you mean "${hint}"?)` : ''}`, k);
+    }
+    for (const k of REQUIRED) if (v[k] === undefined || v[k] === null || v[k] === '') {
+        if (k === 'sources' && e.props.has('sources')) continue;
+        err(`Missing ${k}`, k);
+    }
+    if (!Number.isInteger(v.id)) err('id must be a whole number', 'id');
+    else if (S.idCounts.get(v.id) > 1) err(`Duplicate id ${v.id}`, 'id');
+    if (typeof v.actionId === 'string' && v.actionId && !/^[a-z0-9][a-z0-9-]*$/.test(v.actionId)) warn('actionId should be lower-case-with-dashes', 'actionId');
+    if (v.type && !TYPE_INFO[v.type]) err(`Unknown type "${v.type}"`, 'type');
+    if (v.startDate && !ISO.test(v.startDate)) err('startDate is not YYYY-MM-DD', 'startDate');
+    if (v.endDate && !ISO.test(v.endDate)) err('endDate is not YYYY-MM-DD', 'endDate');
+    if (v.endDate === null || v.endDate === undefined) warn('Use endDate: "" for ongoing, not null', 'endDate');
+    if (ISO.test(v.startDate || '') && ISO.test(v.endDate || '') && v.endDate < v.startDate) err('endDate is before startDate', 'endDate');
+    if (!v.adddate) warn('Missing adddate', 'adddate');
+    else if (!ISO.test(v.adddate)) err('adddate is not YYYY-MM-DD', 'adddate');
+    else if (v.adddate > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) warn('adddate is in the future', 'adddate');
+    if (v.state && !STATES.includes(v.state)) err(`state "${v.state}" is not a standard abbreviation`, 'state');
+    if (v.workers != null && !(Number.isFinite(v.workers) && v.workers >= 0)) err('workers must be a number or empty', 'workers');
+    for (const k of ['startTime', 'endTime']) if (v[k] !== undefined && !HHMM.test(v[k])) err(`${k} should be HH:MM`, k);
+    if (!e.locs.length && !e.locsOpaque) warn('No locations, so it is not on the map', 'locations');
+    const flat = [];
+    for (const l of e.locs) {
+        if (!l.spread) { flat.push(l); continue; }
+        if (!l.items.length) err(`Locations: ${l.raw} doesn't resolve to a list of places`, 'locations');
+        for (const it of l.items) flat.push({ ...it, extra: Object.keys(it || {}).filter(k => !LOC_KEYS.includes(k)).map(key => ({ key })), rawCoords: false, name: it?.name || '' });
+    }
+    flat.forEach((l, i) => {
+        const w = `Location ${i + 1}`;
+        if (!l || typeof l !== 'object') { err(`${w} is not an object`, 'locations'); return; }
+        if (!Number.isFinite(l.lat) || !Number.isFinite(l.lng)) err(`${w}: coordinates don't resolve (missing locations.js key?)`, 'locations');
+        else if (l.lat < -48 || l.lat > -8 || l.lng < 100 || l.lng > 170) warn(`${w}: outside Australia (lat/lng swapped?)`, 'locations');
+        if (l.rawCoords) warn(`${w}: raw coordinates; save the place to locations.js`, 'locations');
+        for (const k of ['time', 'endTime']) if (l[k] && !HHMM.test(l[k])) err(`${w}: ${k} should be HH:MM`, 'locations');
+        if (l.date && !ISO.test(l.date)) err(`${w}: date is not YYYY-MM-DD`, 'locations');
+        else if (l.date && ISO.test(v.startDate || '') && (l.date < v.startDate || (v.endDate && l.date > v.endDate))) warn(`${w}: event date is outside the entry's dates`, 'locations');
+        if (l.endTime && l.time && l.endTime <= l.time) warn(`${w}: end time is not after start time`, 'locations');
+        for (const x of l.extra) warn(`${w}: unknown field "${x.key}"`, 'locations');
+        if (l.state && !STATES.includes(l.state)) warn(`${w}: state "${l.state}" is not a standard abbreviation`, 'locations');
+        if (/\b\d{1,2}(:\d{2})?\s*(am|pm)\b/i.test(l.name || '')) warn(`${w}: time in the name; use the event time fields`, 'locations');
     });
-  };
-
-  render();
-
-  inp.oninput = () => { activeIdx = 0; render(); };
-  inp.onkeydown = (e) => {
-    const items = list.querySelectorAll('.ac-item');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      activeIdx = Math.min(activeIdx + 1, items.length - 1);
-      items.forEach((it, i) => it.classList.toggle('active', i === activeIdx));
-      items[activeIdx]?.scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      activeIdx = Math.max(activeIdx - 1, 0);
-      items.forEach((it, i) => it.classList.toggle('active', i === activeIdx));
-      items[activeIdx]?.scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      items[activeIdx]?.click();
-    } else if (e.key === 'Escape') {
-      closeAutocomplete();
-    } else if (e.key === 'Backspace' && inp.value === '' && curPath.length > 0) {
-      e.preventDefault();
-      curPath = curPath.slice(0, -1);
-      activeIdx = 0;
-      render();
-    }
-  };
-
-  document.body.appendChild(pop);
-  const rect = anchor.getBoundingClientRect();
-  const popRect = pop.getBoundingClientRect();
-  let left = rect.left;
-  let top = rect.bottom + 4;
-  if (left + popRect.width > window.innerWidth - 8) left = window.innerWidth - popRect.width - 8;
-  if (top + popRect.height > window.innerHeight - 8) top = rect.top - popRect.height - 4;
-  pop.style.left = Math.max(8, left) + 'px';
-  pop.style.top = Math.max(8, top) + 'px';
-  setTimeout(() => inp.focus(), 0);
-
-  const onDocClick = (e) => {
-    if (!pop.contains(e.target) && !anchor.contains(e.target)) {
-      closeAutocomplete();
-      document.removeEventListener('mousedown', onDocClick);
-    }
-  };
-  setTimeout(() => document.addEventListener('mousedown', onDocClick), 0);
-}
-
-function closeAutocomplete() {
-  const p = $('#acPop');
-  if (p) p.remove();
-}
-
-function convertNodeToRef(childNode, anchorEl) {
-  if (!childNode || !childNode.node) {
-    toast('Cannot convert this node', 'err');
-    return;
-  }
-  showVariableAutocomplete(anchorEl, {
-    placeholder: 'Pick variable to reference…',
-  }, (varName) => {
-    if (!commitEdit(childNode.file, [{
-      start: childNode.node.start,
-      end: childNode.node.end,
-      text: varName,
-    }])) return;
-    rebuildAll();
-    toast('Replaced with ' + varName, 'ok');
-  });
-}
-/* ================================================================
-SCHEMA (generic template from all entries)
-================================================================ */
-function computeSchema(arrayTree) {
-  const cached = state.schemaCache.get(arrayTree.node.start);
-  if (cached) return cached;
-  const keys = new Set();
-  const keyOrder = [];
-  for (const c of arrayTree.children) {
-    if (c.kind !== 'object') continue;
-    for (const kv of c.children) {
-      if (!keys.has(kv.key)) {
-        keys.add(kv.key);
-        keyOrder.push(kv.key);
-      }
-    }
-  }
-  const priority = PRIORITY_COLS.filter(k => keys.has(k));
-  const rest = keyOrder.filter(k => !PRIORITY_COLS.includes(k));
-  const schema = [...priority, ...rest];
-  state.schemaCache.set(arrayTree.node.start, schema);
-  return schema;
-}
-function renderSchemaBar(arrayTree) {
-  const schema = computeSchema(arrayTree);
-  if (!schema.length) return null;
-  const bar = document.createElement('div');
-  bar.className = 'schema-bar';
-  const lbl = document.createElement('span');
-  lbl.className = 'schema-label';
-  lbl.textContent = `Schema (${schema.length} keys)`;
-  bar.appendChild(lbl);
-  for (const k of schema) {
-    const chip = document.createElement('span');
-    chip.className = 'schema-key';
-    chip.textContent = k;
-    bar.appendChild(chip);
-  }
-  return bar;
-}
-/* ================================================================
-RECORD TABLE
-================================================================ */
-const PRIORITY_COLS = [
-  'id', 'title', 'name', 'union', 'type', 'industry', 'state', 'city',
-  'startDate', 'endDate', 'workers', 'lat', 'lng', 'url', 'actionId', 'adddate'
-];
-function getColValue(rec, col) {
-  if (!rec || rec.kind !== 'object') return undefined;
-  const kv = rec.children.find(c => c.key === col);
-  return kv ? kv.value.value : undefined;
-}
-function compareValues(a, b) {
-  if (a === undefined && b === undefined) return 0;
-  if (a === undefined) return 1;
-  if (b === undefined) return -1;
-  if (a === null && b === null) return 0;
-  if (a === null) return 1;
-  if (b === null) return -1;
-  if (typeof a === 'number' && typeof b === 'number') return a - b;
-  if (typeof a === 'boolean' && typeof b === 'boolean') return (a ? 1 : 0) - (b ? 1 : 0);
-  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
-}
-
-/* ---- fast in-place refresh helpers ---- */
-function refreshRecordTable() {
-  const wrap = $('#recordTableContainer');
-  if (!wrap) { renderMain(); return; }
-  const path = wrap.dataset.treePath;
-  if (!path) { renderMain(); return; }
-  const tree = state.trees[path];
-  if (!tree) { renderMain(); return; }
-  const [, varName] = path.split('::');
-  const ctx = { varName, logicPath: [] };
-  wrap.innerHTML = '';
-  wrap.appendChild(renderRecordTable(tree, path, ctx));
-}
-
-function sortTableInPlace() {
-  const container = $('#recordTableContainer');
-  if (!container || !state.sort) { renderMain(); return; }
-  const table = container.querySelector('table.data');
-  if (!table) { renderMain(); return; }
-  const tbody = table.querySelector('tbody');
-  if (!tbody) { renderMain(); return; }
-  const { col, dir } = state.sort;
-  const mul = dir === 'desc' ? -1 : 1;
-
-  // Pair up row/detail rows so reordering doesn't break linkage.
-  const pairs = [];
-  const kids = [...tbody.children];
-  for (let i = 0; i < kids.length; i++) {
-    const tr = kids[i];
-    if (!tr.classList.contains('row-item')) continue;
-    const next = kids[i + 1];
-    const detail = next && next.classList.contains('detail-row') ? next : null;
-    pairs.push({ tr, detail });
-    if (detail) i++;
-  }
-
-  // Sort using values cached on each <td data-sort-value / data-sort-type>.
-  const selector = `td.cell[data-col="${cssEsc(col)}"]`;
-  pairs.sort((a, b) => {
-    const aTd = a.tr.querySelector(selector);
-    const bTd = b.tr.querySelector(selector);
-    const aType = aTd?.dataset.sortType ?? 'undefined';
-    const bType = bTd?.dataset.sortType ?? 'undefined';
-    const aVal = aTd?.dataset.sortValue ?? '';
-    const bVal = bTd?.dataset.sortValue ?? '';
-
-    if (aType === 'undefined' && bType !== 'undefined') return 1;
-    if (bType === 'undefined' && aType !== 'undefined') return -1;
-    if (aType === 'null' && bType !== 'null') return 1;
-    if (bType === 'null' && aType !== 'null') return -1;
-    if (aType === 'number' && bType === 'number')
-      return mul * (Number(aVal) - Number(bVal));
-    if (aType === 'boolean' && bType === 'boolean')
-      return mul * ((aVal === 'true' ? 1 : 0) - (bVal === 'true' ? 1 : 0));
-    return mul * String(aVal).localeCompare(String(bVal), undefined,
-      { numeric: true, sensitivity: 'base' });
-  });
-
-  const frag = document.createDocumentFragment();
-  for (const { tr, detail } of pairs) {
-    frag.appendChild(tr);
-    if (detail) frag.appendChild(detail);
-  }
-  tbody.innerHTML = '';
-  tbody.appendChild(frag);
-
-  // Update header arrows only.
-  table.querySelectorAll('th .th-label').forEach(label => {
-    const thCol = label.dataset.col;
-    if (!thCol) return;
-    if (thCol === col) {
-      label.classList.add('sorted');
-      label.innerHTML = `${esc(thCol)} <span class="sort-arrow">${dir === 'asc' ? '▲' : '▼'}</span>`;
-    } else {
-      label.classList.remove('sorted');
-      label.innerHTML = esc(thCol);
-    }
-  });
-
-  // Update the note (record counts / sorted-by badge).
-  const note = container.querySelector('.table-note');
-  if (note) {
-    const total = note.dataset.totalRecords;
-    const vis = note.dataset.visibleColsCount;
-    const all = note.dataset.totalColsCount;
-    const filt = note.dataset.filteredCount;
-    note.textContent = `${filt} of ${total} records · showing ${vis} of ${all} columns` +
-      ` · sorted by ${col} ${dir === 'asc' ? '▲' : '▼'}` +
-      (Number(all) > Number(vis) ? ' · expand a row to edit every field' : '');
-  }
-}
-
-function renderRecordTable(node, path, ctx) {
-  const container = document.createElement('div');
-  const schemaBar = renderSchemaBar(node);
-  if (schemaBar) container.appendChild(schemaBar);
-  const bar = document.createElement('div'); bar.className = 'table-actions';
-  const addBtn = document.createElement('button');
-  addBtn.textContent = '+ Add entry';
-  addBtn.title = 'Add new entry using generic schema';
-  addBtn.onclick = () => addArrayEntry(node, path);
-  bar.appendChild(addBtn);
-  const allKeysSet = new Set();
-  for (const c of node.children) {
-    if (c.kind !== 'object') continue;
-    for (const kv of c.children) allKeysSet.add(kv.key);
-  }
-  if (allKeysSet.has('workers')) {
-    const wq = document.createElement('span');
-    wq.className = 'workers-quick';
-    const lbl = document.createElement('label');
-    lbl.textContent = 'Workers:';
-    const inp = document.createElement('input');
-    inp.type = 'number'; inp.min = '0'; inp.step = '1';
-    inp.placeholder = 'set all visible';
-    inp.title = 'Set workers on all visible (or selected) rows';
-    const go = document.createElement('button');
-    go.className = 'go'; go.textContent = 'Apply';
-    go.onclick = () => {
-      const v = inp.value.trim();
-      if (v === '' || Number.isNaN(Number(v))) { toast('Enter a valid number', 'err'); return; }
-      applyWorkersQuick(node, path, Number(v));
-    };
-    inp.onkeydown = (e) => { if (e.key === 'Enter') go.click(); };
-    wq.appendChild(lbl); wq.appendChild(inp); wq.appendChild(go);
-    bar.appendChild(wq);
-  }
-    if (allKeysSet.has('adddate') || state.selectedRows.size > 0) {
-    const aq = document.createElement('span');
-    aq.className = 'workers-quick adddate-quick';
-    const lbl = document.createElement('label');
-    lbl.textContent = 'Add date:';
-    const inp = document.createElement('input');
-    inp.type = 'date';
-    inp.value = todayIso();
-    inp.title = 'Set adddate on all visible (or selected) rows';
-    const go = document.createElement('button');
-    go.className = 'go'; go.textContent = 'Apply';
-    go.onclick = () => {
-      const v = inp.value.trim();
-      if (!v) { toast('Pick a date', 'err'); return; }
-      applyAddDateQuick(node, path, v);
-    };
-    inp.onkeydown = (e) => { if (e.key === 'Enter') go.click(); };
-    aq.appendChild(lbl); aq.appendChild(inp); aq.appendChild(go);
-    bar.appendChild(aq);
-  }
-  const summary = renderActiveFiltersSummary();
-  if (summary) bar.appendChild(summary);
-  container.appendChild(bar);
-  // Location-reference filter dropdown
-  {
-    const refCounts = new Map();
-    for (const rec of node.children) {
-      if (rec.kind !== 'object') continue;
-      for (const r of getRecordLocationRefs(rec)) {
-        refCounts.set(r, (refCounts.get(r) || 0) + 1);
-      }
-    }
-    if (refCounts.size) {
-      const wrap = document.createElement('span');
-      wrap.className = 'loc-filter';
-      const lbl = document.createElement('label');
-      lbl.textContent = 'Location:';
-      const sel = document.createElement('select');
-      const optAll = document.createElement('option');
-      optAll.value = '';
-      optAll.textContent = `All (${node.children.length})`;
-      sel.appendChild(optAll);
-      const sorted = [...refCounts.entries()].sort((a, b) => b[1] - a[1]);
-      for (const [name, cnt] of sorted) {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = `${name} (${cnt})`;
-        if (state.locationFilter === name) opt.selected = true;
-        sel.appendChild(opt);
-      }
-      if (!state.locationFilter) optAll.selected = true;
-      sel.onchange = () => {
-        state.locationFilter = sel.value || null;
-        refreshRecordTable();
-      };
-      wrap.appendChild(lbl); wrap.appendChild(sel);
-      bar.appendChild(wrap);
-    }
-  }
-  const allKeys = [], seen = new Set();
-  for (const c of node.children) {
-    if (c.kind !== 'object') continue;
-    for (const kv of c.children) if (!seen.has(kv.key)) { seen.add(kv.key); allKeys.push(kv.key); }
-  }
-  const cols = [...PRIORITY_COLS.filter(k => seen.has(k)), ...allKeys.filter(k => !PRIORITY_COLS.includes(k))];
-  const visibleCols = cols.slice(0, 10);
-  const filter = state.search.trim().toLowerCase();
-  let records = node.children.map((rec, idx) => ({ rec, idx }));
-  records = records.filter(({ rec }) => {
-    if (rec.kind !== 'object') return false;
-    if (filter && !JSON.stringify(rec.value ?? '').toLowerCase().includes(filter)) return false;
-    if (state.coordMode !== 'all') {
-      const cls = classifyCoordRecord(rec);
-      if (state.coordMode === 'raw' && cls !== 'raw') return false;
-      if (state.coordMode === 'ref' && cls !== 'ref') return false;
-    }
-  if (Object.keys(state.colFilters).length) {
-    for (const [col, filter] of Object.entries(state.colFilters)) {
-      if (!isFilterActive(filter)) continue;
-      const repr = valueRepr(getColValue(rec, col));
-      if (filter.type === 'set') {
-        if (!filter.values.has(repr)) return false;
-      } else if (filter.type === 'contains') {
-        if (!repr.toLowerCase().includes(filter.value.toLowerCase())) return false;
-      } else if (filter.type === 'equals') {
-        if (repr !== filter.value) return false;
-      } else if (filter.type === 'date') {
-        // Substring match handles both "2026-09-10" and "2026-09-10T…"
-        if (!repr.startsWith(filter.value)) return false;
-      }
-    }
-  }
-    return true;
-  });
-  if (state.locationFilter) {
-    records = records.filter(({ rec }) => {
-      const refs = getRecordLocationRefs(rec);
-      return refs.includes(state.locationFilter);
+    if (e.props.has('sources') && !e.srcs.length) warn('No sources', 'sources');
+    const urls = new Set();
+    e.srcs.forEach((s, i) => {
+        if (s.opaque) return;
+        if (!s.url) err(`Source ${i + 1}: missing url`, 'sources');
+        else if (!/^(https?:\/\/|mailto:)/.test(s.url)) err(`Source ${i + 1}: url should start with https://`, 'sources');
+        else if (urls.has(s.url)) warn(`Source ${i + 1}: same url twice`, 'sources');
+        urls.add(s.url);
+        if (s.archive && !/^https:\/\/web\.archive\.org\/web\//.test(s.archive)) warn(`Source ${i + 1}: archive is not a web.archive.org snapshot link`, 'sources');
+        for (const x of s.extra) warn(`Source ${i + 1}: unknown field "${x.key}"`, 'sources');
     });
-  }
-  if (state.sort) {
-    const dir = state.sort.dir === 'desc' ? -1 : 1;
-    records.sort((a, b) => dir * compareValues(
-      getColValue(a.rec, state.sort.col),
-      getColValue(b.rec, state.sort.col),
-    ));
-  }
-  if (state.selectedRows.size > 0) {
-    const bulkBar = document.createElement('div'); bulkBar.className = 'bulk-bar';
-    const cnt = document.createElement('span');
-    cnt.className = 'bulk-count';
-    cnt.textContent = `${state.selectedRows.size} selected`;
-    bulkBar.appendChild(cnt);
-    const colSel = document.createElement('select');
-    colSel.title = 'Column to edit';
-    if (!state.bulkCol || !visibleCols.includes(state.bulkCol)) {
-      state.bulkCol = visibleCols[0];
-    }
-    for (const c of visibleCols) {
-      const opt = document.createElement('option');
-      opt.value = c; opt.textContent = c;
-      if (c === state.bulkCol) opt.selected = true;
-      colSel.appendChild(opt);
-    }
-    colSel.onchange = () => { state.bulkCol = colSel.value; refreshRecordTable(); };
-    bulkBar.appendChild(colSel);
-    const typeHint = getBulkTypeHint(node, path, state.bulkCol);
-    const valInp = document.createElement('input');
-    valInp.className = 'bulk-val';
-    valInp.placeholder =
-      typeHint === 'number' ? 'number (or =expr for a reference)' :
-        typeHint === 'boolean' ? 'true / false' :
-          'new value (or =expr for a reference)';
-    valInp.onkeydown = (e) => { if (e.key === 'Enter') applyBulkEditNow(valInp.value, typeHint); };
-    const goBtn = document.createElement('button');
-    goBtn.className = 'go';
-    goBtn.textContent = 'Apply to selected';
-    goBtn.onclick = () => applyBulkEditNow(valInp.value, typeHint);
-    const clrBtn = document.createElement('button');
-    clrBtn.textContent = 'Clear selection';
-    clrBtn.onclick = () => { state.selectedRows = new Set(); refreshRecordTable(); };
-    const delBtn = document.createElement('button');
-    delBtn.textContent = '🗑 Delete selected';
-    delBtn.style.color = 'var(--err)';
-    delBtn.onclick = () => {
-      if (!confirm(`Delete ${state.selectedRows.size} row(s)? This cannot be undone.`)) return;
-      deleteSelectedRows(node, path);
-    };
-    bulkBar.appendChild(valInp);
-    bulkBar.appendChild(goBtn);
-    bulkBar.appendChild(delBtn);
-    bulkBar.appendChild(clrBtn);
-    const hint = document.createElement('span');
-    hint.className = 'bulk-hint';
-    hint.textContent = typeHint === 'number' ? '(numbers)'
-      : typeHint === 'boolean' ? '(boolean)'
-        : '(text)';
-    bulkBar.appendChild(hint);
-    container.appendChild(bulkBar);
-  }
-  const table = document.createElement('table'); table.className = 'data';
-  const thead = document.createElement('thead');
-  const htr = document.createElement('tr');
-  const selTh = document.createElement('th');
-  selTh.className = 'col-select';
-  const selAll = document.createElement('input');
-  selAll.type = 'checkbox';
-  const visibleRowPaths = records.map(({ idx }) => `${path}[${idx}]`);
-  const selectedVisible = visibleRowPaths.filter(rp => state.selectedRows.has(rp));
-  selAll.checked = visibleRowPaths.length > 0 && selectedVisible.length === visibleRowPaths.length;
-  selAll.indeterminate = selectedVisible.length > 0 && selectedVisible.length < visibleRowPaths.length;
-  selAll.title = 'Select / deselect all visible rows';
-  selAll.onchange = () => {
-    if (selAll.checked) visibleRowPaths.forEach(rp => state.selectedRows.add(rp));
-    else visibleRowPaths.forEach(rp => state.selectedRows.delete(rp));
-    refreshRecordTable();
-  };
-  selTh.appendChild(selAll);
-  htr.appendChild(selTh);
-  const expTh = document.createElement('th'); expTh.style.width = '26px';
-  htr.appendChild(expTh);
-  const delTh = document.createElement('th'); delTh.style.width = '30px';
-  htr.appendChild(delTh);
-  visibleCols.forEach(c => {
-    const th = document.createElement('th');
-    if (isFilterActive(state.colFilters[c])) th.classList.add('filtered');
-    const inner = document.createElement('div'); inner.className = 'th-inner';
-    const label = document.createElement('button');
-    label.className = 'th-label';
-    label.dataset.col = c;
-    const isSorted = state.sort && state.sort.col === c;
-    if (isSorted) label.classList.add('sorted');
-    label.innerHTML = isSorted
-      ? `${esc(c)} <span class="sort-arrow">${state.sort.dir === 'asc' ? '▲' : '▼'}</span>`
-      : esc(c);
-    label.title = 'Click to sort by ' + c;
-    label.onclick = (e) => {
-      e.stopPropagation();
-      if (state.sort && state.sort.col === c) {
-        state.sort = { col: c, dir: state.sort.dir === 'asc' ? 'desc' : 'asc' };
-      } else state.sort = { col: c, dir: 'asc' };
-      sortTableInPlace();
-    };
-    const fbtn = document.createElement('button');
-    fbtn.className = 'filter-btn';
-    const fmode = inferColFilterMode(c);
-    if (fmode === 'checkboxes') fbtn.textContent = '▾';
-    else if (fmode === 'date')  fbtn.textContent = '📅';
-    else                        fbtn.textContent = '🔍';
-    fbtn.title =
-      fmode === 'date' ? `Filter by ${c} (date)`
-      : fmode === 'number' ? `Filter by ${c} (exact value)`
-      : fmode === 'text' ? `Search ${c}`
-      : `Filter by ${c}`;
-    fbtn.onclick = (e) => { e.stopPropagation(); openColFilter(c, node, e.currentTarget); };
-    inner.appendChild(label); inner.appendChild(fbtn);
-    th.appendChild(inner); htr.appendChild(th);
-  });
-  thead.appendChild(htr); table.appendChild(thead);
-  const tbody = document.createElement('tbody'); table.appendChild(tbody);
-  for (const { rec, idx } of records) {
-    const rowPath = `${path}[${idx}]`;
-    const tr = document.createElement('tr');
-    tr.className = 'row-item'; tr.dataset.rowPath = rowPath;
-    if (state.selectedRows.has(rowPath)) tr.classList.add('is-selected');
-    const selTd = document.createElement('td'); selTd.className = 'col-select';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.checked = state.selectedRows.has(rowPath);
-    cb.onchange = () => {
-      if (cb.checked) state.selectedRows.add(rowPath);
-      else state.selectedRows.delete(rowPath);
-      refreshRecordTable();
-    };
-    selTd.appendChild(cb); tr.appendChild(selTd);
-    const tdExp = document.createElement('td');
-    const exp = document.createElement('span'); exp.className = 'expander'; exp.textContent = '▸';
-    tdExp.appendChild(exp); tr.appendChild(tdExp);
-    const tdDel = document.createElement('td'); tdDel.style.textAlign = 'center';
-    const rowDel = document.createElement('button');
-    rowDel.className = 'del-btn'; rowDel.textContent = '🗑';
-    rowDel.title = 'Delete this row';
-    rowDel.onclick = (e) => {
-      e.stopPropagation();
-      if (confirm('Delete this row?')) {
-        if (deleteArrayEntry(node, idx)) toast('Row deleted', 'ok');
-      }
-    };
-    tdDel.appendChild(rowDel); tr.appendChild(tdDel);
-    // Render each cell and cache sort values for fast in-place sorting.
-    for (const col of visibleCols) {
-      const kv = rec.children.find(c => c.key === col);
-      const td = document.createElement('td'); td.className = 'cell';
-      td.dataset.col = col;
-      {
-        const cv = getColValue(rec, col);
-        if (cv === undefined) { td.dataset.sortValue = ''; td.dataset.sortType = 'undefined'; }
-        else if (cv === null) { td.dataset.sortValue = ''; td.dataset.sortType = 'null'; }
-        else if (typeof cv === 'number' || typeof cv === 'boolean') {
-          td.dataset.sortValue = String(cv);
-          td.dataset.sortType = typeof cv;
-        } else {
-          td.dataset.sortValue = String(cv);
-          td.dataset.sortType = 'string';
-        }
-      }
-      if (kv && (kv.value.kind === 'leaf' || kv.value.kind === 'ref')) {
-        td.appendChild(renderLeaf(kv.value, rowPath + '.' + col, { key: col, parentObj: rec, ctx }));
-      } else if (kv && kv.value.kind === 'array') {
-        // Check if this array contains coordinate pairs
-        const pairs = findCoordPairsInTree(kv.value);
-        if (pairs.length) {
-          const wrap = document.createElement('div');
-          wrap.style.display = 'flex';
-          wrap.style.alignItems = 'center';
-          wrap.style.gap = '6px';
-          const s = document.createElement('span'); s.className = 'pill';
-          s.textContent = summarize(kv.value);
-          wrap.appendChild(s);
-          const exBtn = document.createElement('button');
-          exBtn.className = 'extract-row-btn';
-          exBtn.textContent = '↗loc';
-          exBtn.title = 'Extract coordinates from this array into a locations variable';
-          exBtn.onclick = (e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            openExtractLocationDialog(rec, {
-              preferredContainer: kv.value,
-            });
-          };
-          wrap.appendChild(exBtn);
-          td.appendChild(wrap);
-        } else {
-          const s = document.createElement('span'); s.className = 'pill';
-          s.textContent = summarize(kv.value); td.appendChild(s);
-        }
-      } else if (kv) {
-        const s = document.createElement('span'); s.className = 'pill';
-        s.textContent = summarize(kv.value); td.appendChild(s);
-      } else td.innerHTML = `<span style="color:var(--muted)">—</span>`;
-      tr.appendChild(td);
-    }
-    tbody.appendChild(tr);
-    const detailRow = document.createElement('tr');
-    detailRow.className = 'detail-row';
-    detailRow.classList.add('hidden');
-    const detailTd = document.createElement('td');
-    detailTd.colSpan = visibleCols.length + 3;
-    const inner = document.createElement('div'); inner.className = 'detail-inner';
-    detailTd.appendChild(inner); detailRow.appendChild(detailTd);
-    tbody.appendChild(detailRow);
-    let built = false;
-    const openRow = () => {
-      if (!built) {
-        inner.appendChild(renderObject(rec, rowPath, 1, {
-          varName: ctx.varName,
-          logicPath: [idx],
-          recordRoot: rec,
-          parentArray: node,
-        }));
-        built = true;
-      }
-      detailRow.classList.remove('hidden'); exp.classList.add('open');
-      state.expandedRows.add(rowPath);
-      updateUrl('replace');
-    };
-    const closeRow = () => {
-      detailRow.classList.add('hidden'); exp.classList.remove('open');
-      state.expandedRows.delete(rowPath);
-      updateUrl('replace');
-    };
-    exp.onclick = () => detailRow.classList.contains('hidden') ? openRow() : closeRow();
-    if (state.expandedRows.has(rowPath)) openRow();
-  }
-  container.appendChild(table);
-  const note = document.createElement('div'); note.className = 'table-note';
-  note.dataset.totalRecords = String(node.children.length);
-  note.dataset.visibleColsCount = String(visibleCols.length);
-  note.dataset.totalColsCount = String(cols.length);
-  note.dataset.filteredCount = String(records.length);
-  note.textContent = `${records.length} of ${node.children.length} records · showing ${visibleCols.length} of ${cols.length} columns` +
-    (state.sort ? ` · sorted by ${state.sort.col} ${state.sort.dir === 'asc' ? '▲' : '▼'}` : '') +
-    (cols.length > visibleCols.length ? ' · expand a row to edit every field' : '');
-  container.appendChild(note);
-  return container;
-}
-function applyWorkersQuick(arrayTree, arrayPath, value) {
-  const { file } = state.selection;
-  const targets = state.selectedRows.size
-    ? [...state.selectedRows].filter(rp => rp.startsWith(arrayPath + '['))
-    : arrayTree.children.map((_, i) => `${arrayPath}[${i}]`);
-  const splices = [];
-  const seen = new Set();
-  let applied = 0, skipped = 0;
-  for (const rp of targets) {
-    const idx = parseInt(rp.slice(arrayPath.length + 1, -1), 10);
-    const rec = arrayTree.children[idx];
-    if (!rec || rec.kind !== 'object') { skipped++; continue; }
-    const kv = rec.children.find(c => c.key === 'workers');
-    if (!kv) { skipped++; continue; }
-    const leaf = kv.value;
-    if (leaf.kind !== 'leaf' && leaf.kind !== 'ref') { skipped++; continue; }
-    const key = leaf.node.start + ':' + leaf.node.end;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    splices.push({ start: leaf.node.start, end: leaf.node.end, text: String(value) });
-    applied++;
-  }
-  if (!splices.length) { toast('No workers fields to update', 'err'); return; }
-  if (!commitEdit(file, splices)) return;
-  state.selectedRows = new Set();
-  rebuildAll();
-  toast(`Set workers=${value} on ${applied} row${applied === 1 ? '' : 's'}${skipped ? ` (${skipped} skipped)` : ''}`, 'ok');
-}
-function applyAddDateQuick(arrayTree, arrayPath, value) {
-  const { file } = state.selection;
-  const f = state.files[file];
-  if (!f) return;
-  const targets = state.selectedRows.size
-    ? [...state.selectedRows].filter(rp => rp.startsWith(arrayPath + '['))
-    : arrayTree.children.map((_, i) => `${arrayPath}[${i}]`);
-
-  const lit = JSON.stringify(value);
-  const splices = [];
-  const seen = new Set();
-  let updated = 0, inserted = 0, skipped = 0;
-
-  for (const rp of targets) {
-    const idx = parseInt(rp.slice(arrayPath.length + 1, -1), 10);
-    const rec = arrayTree.children[idx];
-    if (!rec || rec.kind !== 'object') { skipped++; continue; }
-    const kv = rec.children.find(c => c.key === 'adddate');
-
-    if (kv) {
-      const leaf = kv.value;
-      if (leaf.kind !== 'leaf' && leaf.kind !== 'ref') { skipped++; continue; }
-      const key = leaf.node.start + ':' + leaf.node.end;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      splices.push({ start: leaf.node.start, end: leaf.node.end, text: lit });
-      updated++;
-    } else {
-      const rn = rec.node;
-      if (!rn || rn.type !== 'ObjectExpression') { skipped++; continue; }
-      // Insert right after `{`, matching the first property's indent.
-      const props = (rn.properties || []).filter(p => p.type === 'Property');
-      let innerIndent;
-      if (props.length) {
-        const firstP = props[0];
-        const lls = f.source.lastIndexOf('\n', firstP.start) + 1;
-        innerIndent = f.source.slice(lls, firstP.start).match(/^\s*/)[0];
-      } else {
-        const ols = f.source.lastIndexOf('\n', rn.start) + 1;
-        const objIndent = f.source.slice(ols, rn.start).match(/^\s*/)[0] || '';
-        innerIndent = objIndent + '    ';
-      }
-      const text = `\n${innerIndent}adddate: ${lit},`;
-      const pos = rn.start + 1;
-      const key = pos + ':ins';
-      if (seen.has(key)) continue;
-      seen.add(key);
-      splices.push({ start: pos, end: pos, text });
-      inserted++;
-    }
-  }
-
-  if (!splices.length) { toast('Nothing to update', 'err'); return; }
-  if (!commitEdit(file, splices)) return;
-  state.selectedRows = new Set();
-  rebuildAll();
-  const bits = [];
-  if (updated)  bits.push(`${updated} updated`);
-  if (inserted) bits.push(`${inserted} inserted`);
-  if (skipped)  bits.push(`${skipped} skipped`);
-  toast(`adddate → ${value} (${bits.join(', ')})`, 'ok');
-}
-function deleteSelectedRows(arrayTree, arrayPath) {
-  const indices = [...state.selectedRows]
-    .filter(rp => rp.startsWith(arrayPath + '['))
-    .map(rp => parseInt(rp.slice(arrayPath.length + 1, -1), 10))
-    .sort((a, b) => b - a);
-  const file = state.files[arrayTree.file];
-  const arr = arrayTree.node;
-  const splices = [];
-  for (const idx of indices) {
-    const el = arr.elements[idx];
-    if (!el) continue;
-    let start = el.start, end = el.end;
-    let postEnd = end, ateComma = false;
-    while (postEnd < arr.end - 1) {
-      const ch = file.source[postEnd];
-      if (/\s/.test(ch)) postEnd++;
-      else if (ch === ',') { end = postEnd + 1; ateComma = true; break; }
-      else break;
-    }
-    if (!ateComma) {
-      let preStart = start;
-      while (preStart > arr.start + 1) {
-        const ch = file.source[preStart - 1];
-        if (/\s/.test(ch)) preStart--;
-        else if (ch === ',') { start = preStart - 1; break; }
-        else break;
-      }
-    }
-    splices.push({ start, end, text: '' });
-  }
-  if (!splices.length) { toast('Nothing to delete', 'err'); return; }
-  if (!commitEdit(arrayTree.file, splices)) return;
-  const n = splices.length;
-  state.selectedRows = new Set();
-  rebuildAll();
-  toast(`Deleted ${n} row${n === 1 ? '' : 's'}`, 'ok');
-}
-function getBulkTypeHint(tree, path, col) {
-  for (const rp of state.selectedRows) {
-    if (!rp.startsWith(path + '[')) continue;
-    const idx = parseInt(rp.slice(path.length + 1, -1), 10);
-    const rec = tree.children[idx];
-    if (!rec || rec.kind !== 'object') continue;
-    const kv = rec.children.find(c => c.key === col);
-    if (!kv) continue;
-    if (kv.value.kind === 'leaf') return typeof kv.value.value;
-    if (kv.value.kind === 'ref') return typeof kv.value.value;
-  }
-  return 'string';
-}
-function applyBulkEditNow(rawInput, typeHint) {
-  if (!state.selectedRows.size) { toast('No rows selected', 'err'); return; }
-  const col = state.bulkCol;
-  if (!col) { toast('Pick a column', 'err'); return; }
-  const raw = (rawInput ?? '').trim();
-  if (raw.startsWith('=')) {
-    const expr = raw.slice(1).trim();
-    if (!expr) { toast('Empty expression', 'err'); return; }
-    try { acorn.parseExpressionAt(expr, 0, { ecmaVersion: 2022 }); }
-    catch (e) { toast('Invalid expression: ' + e.message, 'err'); return; }
-    runBulkSplices(col, () => expr);
-    return;
-  }
-  const literal = serializeAsLiteral(raw, typeHint);
-  if (literal == null) return;
-  runBulkSplices(col, () => literal);
-}
-function serializeAsLiteral(raw, typeHint) {
-  if (typeHint === 'number') {
-    const n = Number(raw);
-    if (raw === '' || Number.isNaN(n)) { toast('Not a valid number', 'err'); return null; }
-    return String(n);
-  }
-  if (typeHint === 'boolean') {
-    return raw === 'true' ? 'true' : raw === 'false' ? 'false' : (() => { toast('Expected true or false', 'err'); return null; })();
-  }
-  return JSON.stringify(raw);
-}
-function runBulkSplices(col, literalGen) {
-  const { file, name } = state.selection;
-  const treePath = file + '::' + name;
-  const tree = state.trees[treePath];
-  if (!tree) return;
-  const splices = [];
-  const seen = new Set();
-  let skipped = 0;
-  for (const rp of state.selectedRows) {
-    if (!rp.startsWith(treePath + '[')) continue;
-    const idx = parseInt(rp.slice(treePath.length + 1, -1), 10);
-    const rec = tree.children[idx];
-    if (!rec || rec.kind !== 'object') { skipped++; continue; }
-    const kv = rec.children.find(c => c.key === col);
-    if (!kv) { skipped++; continue; }
-    const leaf = kv.value;
-    if (leaf.kind !== 'leaf' && leaf.kind !== 'ref') { skipped++; continue; }
-    const key = leaf.node.start + ':' + leaf.node.end;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    splices.push({
-      start: leaf.node.start,
-      end: leaf.node.end,
-      text: literalGen(),
-    });
-  }
-  if (!splices.length) { toast('Nothing to edit in those rows', 'err'); return; }
-  if (!commitEdit(file, splices)) return;
-  const n = splices.length;
-  state.selectedRows = new Set();
-  rebuildAll();
-  toast(`Updated ${col} on ${n} row${n === 1 ? '' : 's'}${skipped ? ` (${skipped} skipped)` : ''}`, 'ok');
-}
-function valueRepr(v) {
-  if (v === undefined) return '';
-  if (v === null) return 'null';
-  if (typeof v === 'string') return v;
-  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
-  return JSON.stringify(v);
-}
-function renderActiveFiltersSummary() {
-  const entries = Object.entries(state.colFilters).filter(([, f]) => isFilterActive(f));
-  const coord = state.coordMode !== 'all';
-  const loc = !!state.locationFilter;
-  if (!entries.length && !coord && !loc) return null;
-  if (!entries.length && !coord) return null;
-
-  const wrap = document.createElement('div'); wrap.className = 'filter-summary';
-  wrap.innerHTML = `<span style="opacity:.7">Filters:</span>`;
-
-  for (const [col, filter] of entries) {
-    const chip = document.createElement('span');
-    chip.className = 'filter-chip';
-    let label;
-    if (filter.type === 'set')           label = `${filter.values.size} value${filter.values.size === 1 ? '' : 's'}`;
-    else if (filter.type === 'contains') label = `~"${filter.value}"`;
-    else if (filter.type === 'equals')   label = `= ${filter.value}`;
-    else if (filter.type === 'date')     label = filter.value;
-    chip.innerHTML = `${esc(col)}: ${esc(label)} <span class="x">×</span>`;
-    chip.querySelector('.x').onclick = () => { delete state.colFilters[col]; refreshRecordTable(); };
-    wrap.appendChild(chip);
-  }
-
-  if (coord) {
-    const chip = document.createElement('span'); chip.className = 'filter-chip';
-    chip.innerHTML = `coords: ${state.coordMode} <span class="x">×</span>`;
-    chip.querySelector('.x').onclick = () => { state.coordMode = 'all'; renderMain(); };
-    wrap.appendChild(chip);
-  }
-  if (state.locationFilter) {
-    const chip = document.createElement('span'); chip.className = 'filter-chip';
-    chip.innerHTML = `location: ${esc(state.locationFilter)} <span class="x">×</span>`;
-    chip.querySelector('.x').onclick = () => { state.locationFilter = null; refreshRecordTable(); };
-    wrap.appendChild(chip);
-  }
-  const clear = document.createElement('button');
-  clear.textContent = 'Clear all';
-  clear.style.fontSize = '11px'; clear.style.padding = '2px 8px';
-  clear.onclick = () => {
-    state.colFilters = {};
-    state.coordMode = 'all';
-    state.locationFilter = null;
-    renderMain();
-  };
-  wrap.appendChild(clear);
-  return wrap;
-}
-function summarize(node) {
-  if (node.kind === 'array') return `Array(${node.children.filter(c => c.kind !== 'hole').length})`;
-  if (node.kind === 'object') return `Object(${node.children.length})`;
-  if (node.kind === 'leaf' || node.kind === 'ref') {
-    const s = node.value === undefined ? '' : String(node.value);
-    return s.length > 40 ? s.slice(0, 40) + '…' : s;
-  }
-  return '…';
-}
-/* ================================================================
-COLUMN FILTER POPOVER
-================================================================ */
-function openColFilter(col, tree, anchorEl) {
-  closeFilterPopover();
-  const mode = inferColFilterMode(col);
-
-  const pop = document.createElement('div');
-  pop.className = 'filter-popover';
-
-  const header = document.createElement('div'); header.className = 'fp-header';
-  const footer = document.createElement('div'); footer.className = 'fp-footer';
-  const clearBtn = document.createElement('button'); clearBtn.textContent = 'Clear';
-  const applyBtn = document.createElement('button');
-  applyBtn.className = 'primary'; applyBtn.textContent = 'Apply';
-  footer.appendChild(clearBtn); footer.appendChild(applyBtn);
-
-  const current = state.colFilters[col];
-  let focusTarget = null;
-
-  const closeAndRender = (f) => {
-    if (isFilterActive(f)) state.colFilters[col] = f;
-    else delete state.colFilters[col];
-    closeFilterPopover();
-    refreshRecordTable();
-  };
-
-  if (mode === 'checkboxes') {
-    /* ----- legacy checkbox list ----- */
-    const values = new Map();
-    for (const rec of tree.children) {
-      if (rec.kind !== 'object') continue;
-      const v = getColValue(rec, col);
-      if (v === undefined) continue;
-      const repr = valueRepr(v);
-      if (repr.length > 120) continue;
-      if (!values.has(repr)) values.set(repr, { count: 0 });
-      values.get(repr).count++;
-    }
-    if (!values.size) { toast('No filterable values in this column'); return; }
-
-    const currentSet = (current && current.type === 'set') ? current.values : new Set();
-    const working = new Set(currentSet);
-    const search = document.createElement('input');
-    search.type = 'text'; search.placeholder = 'Search values…'; search.autofocus = true;
-    header.appendChild(search); pop.appendChild(header);
-
-    const list = document.createElement('div'); list.className = 'fp-list';
-    const sorted = [...values.entries()].sort((a, b) => b[1].count - a[1].count);
-    const renderList = (filterText) => {
-      list.innerHTML = '';
-      const f = filterText.trim().toLowerCase();
-      for (const [repr, meta] of sorted) {
-        if (f && !repr.toLowerCase().includes(f)) continue;
-        const item = document.createElement('label'); item.className = 'fp-item';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.checked = working.has(repr);
-        cb.onchange = () => { if (cb.checked) working.add(repr); else working.delete(repr); };
-        const val = document.createElement('span'); val.className = 'fp-val';
-        val.textContent = repr === '' ? '(empty)' : repr;
-        const count = document.createElement('span'); count.className = 'fp-count';
-        count.textContent = meta.count;
-        item.appendChild(cb); item.appendChild(val); item.appendChild(count);
-        list.appendChild(item);
-      }
-    };
-    renderList('');
-    search.oninput = () => renderList(search.value);
-    pop.appendChild(list); pop.appendChild(footer);
-
-    clearBtn.onclick = () => closeAndRender(null);
-    applyBtn.onclick = () => closeAndRender({ type: 'set', values: working });
-    focusTarget = search;
-
-  } else {
-    /* ----- search / number / date input ----- */
-    let input;
-    if (mode === 'date') {
-      input = document.createElement('input');
-      input.type = 'date';
-      input.title = 'Match records with this date';
-      if (current && current.type === 'date') input.value = current.value;
-    } else if (mode === 'number') {
-      input = document.createElement('input');
-      input.type = 'number'; input.step = 'any';
-      input.placeholder = `Filter ${col} (exact value)…`;
-      if (current && current.type === 'equals') input.value = current.value;
-    } else {
-      input = document.createElement('input');
-      input.type = 'text';
-      input.placeholder = `Search ${col}…`;
-      if (current && current.type === 'contains') input.value = current.value;
-    }
-    input.autofocus = true;
-    header.appendChild(input); pop.appendChild(header); pop.appendChild(footer);
-
-    const commit = () => {
-      const v = input.value.trim();
-      if (!v) { closeAndRender(null); return; }
-      if (mode === 'date')        closeAndRender({ type: 'date',     value: v });
-      else if (mode === 'number') closeAndRender({ type: 'equals',   value: v });
-      else                        closeAndRender({ type: 'contains', value: v });
-    };
-    input.onkeydown = (e) => {
-      if (e.key === 'Enter')  { e.preventDefault(); commit(); }
-      if (e.key === 'Escape') { closeFilterPopover(); }
-    };
-    clearBtn.onclick = () => closeAndRender(null);
-    applyBtn.onclick = commit;
-    focusTarget = input;
-  }
-
-  document.body.appendChild(pop);
-
-  const rect = anchorEl.getBoundingClientRect();
-  const popRect = pop.getBoundingClientRect();
-  let left = rect.left;
-  let top = rect.bottom + 4;
-  if (left + popRect.width > window.innerWidth - 8) left = window.innerWidth - popRect.width - 8;
-  if (top + popRect.height > window.innerHeight - 8) top = rect.top - popRect.height - 4;
-  pop.style.left = Math.max(8, left) + 'px';
-  pop.style.top  = Math.max(8, top)  + 'px';
-  state.filterPopover = pop;
-  setTimeout(() => focusTarget && focusTarget.focus(), 0);
-
-  const onDocClick = (e) => {
-    if (!pop.contains(e.target) && !anchorEl.contains(e.target)) {
-      closeFilterPopover();
-      document.removeEventListener('mousedown', onDocClick);
-    }
-  };
-  setTimeout(() => document.addEventListener('mousedown', onDocClick), 0);
-}
-function closeFilterPopover() {
-  if (state.filterPopover) { state.filterPopover.remove(); state.filterPopover = null; }
-}
-/* ================================================================
-NAVIGATION
-================================================================ */
-function parseRefChain(node) {
-  const parts = [];
-  let cur = node;
-  while (cur.type === 'MemberExpression') {
-    if (cur.computed) {
-      if (cur.property.type === 'Literal') parts.unshift(cur.property.value);
-      else parts.unshift('');
-    } else parts.unshift(cur.property.name);
-    cur = cur.object;
-  }
-  if (cur.type === 'Identifier') return { root: cur.name, parts };
-  return null;
-}
-function findVarFile(name) {
-  for (const fname of Object.keys(state.files)) {
-    if (state.files[fname].vars.some(v => v.name === name)) return fname;
-  }
-  return null;
-}
-function navigateToRef(leafNode) {
-  // leafNode is a tree node ({ kind: 'ref', node: <AST>, file, text, ... })
-  const ast = leafNode && leafNode.node;
-  if (!ast) return;
-  const chain = parseRefChain(ast);
-  if (!chain) {
-    // Fallback: try to grab the root identifier straight from the source text
-    const m = String(leafNode.text || '').match(/^\s*([A-Za-z_$][A-Za-z0-9_$]*)/);
-    if (!m) { toast('Could not parse reference', 'err'); return; }
-    const varFile = findVarFile(m[1]);
-    if (!varFile) { toast('Could not find variable ' + m[1], 'err'); return; }
-    state.selection = { file: varFile, name: m[1] };
-    state.viewMode = 'edit';
-    state.usageFilter = null;
-    state.selectedRows = new Set();
-    state.locationFilter = null;
-    renderSidebar(); renderMain();
-    updateUrl('push');
-    requestAnimationFrame(() => { /* ...existing scroll... */ });
-    return;
-  }
-  const varFile = findVarFile(chain.root);
-  if (!varFile) { toast('Could not find variable ' + chain.root, 'err'); return; }
-  state.selection = { file: varFile, name: chain.root };
-  state.viewMode = 'edit';
-  state.usageFilter = null;
-  state.selectedRows = new Set();
-  state.locationFilter = null;
-  // Build the tree path and open every container along the way
-  let treePath = varFile + '::' + chain.root;
-  const paths = [treePath];
-  for (const p of chain.parts) {
-    if (typeof p === 'number') treePath += '[' + p + ']';
-    else if (p === '') treePath += '[*]';
-    else treePath += '.' + p;
-    paths.push(treePath);
-  }
-  for (let i = 0; i < paths.length - 1; i++) state.detailsOpen.set(paths[i], true);
-  renderSidebar(); renderMain();
-  updateUrl('push');
-  requestAnimationFrame(() => {
-    const target = document.querySelector(`[data-leaf-path="${cssEsc(treePath)}"]`);
-    if (target) {
-      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      target.classList.remove('flash-leaf');
-      void target.offsetWidth;
-      target.classList.add('flash-leaf');
-    } else {
-      const container = document.querySelector(`details[data-path="${cssEsc(treePath)}"]`);
-      if (container) container.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
-  });
-}
-function jumpToUsage(u) {
-  state.selection = { file: u.file, name: u.varName };
-  state.viewMode = 'edit';
-  state.usageFilter = null;
-  state.selectedRows = new Set();
-  state.locationFilter = null;
-  if (u.arrayIndex != null) state.expandedRows.add(`${u.file}::${u.varName}[${u.arrayIndex}]`);
-  state.highlightLine = u.line;
-  renderSidebar(); renderMain();
-  updateUrl('push');
-  requestAnimationFrame(() => {
-    if (u.arrayIndex != null) {
-      const rowPath = `${u.file}::${u.varName}[${u.arrayIndex}]`;
-      const el = document.querySelector(`[data-row-path="${cssEsc(rowPath)}"]`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-        return;
-      }
-    }
-    const srcLine = document.querySelector(`.source-view .line[data-line="${u.line}"]`);
-    if (srcLine) srcLine.scrollIntoView({ block: 'center' });
-  });
-}
-/* ================================================================
-EDITING
-================================================================ */
-function applyLeafEdit(node, raw, path) {
-  const file = state.files[node.file];
-  if (!file) return;
-  const original = node.value;
-  let literal;
-  if (original === null) literal = 'null';
-  else if (typeof original === 'number') {
-    const n = Number(raw);
-    if (raw.trim() === '' || Number.isNaN(n)) { toast('Not a valid number', 'err'); return; }
-    literal = String(n);
-  } else if (typeof original === 'boolean') literal = raw === 'true' ? 'true' : 'false';
-  else literal = JSON.stringify(String(raw));
-  if (file.source.slice(node.node.start, node.node.end) === literal) return;
-  if (!commitEdit(node.file, [{
-    start: node.node.start,
-    end: node.node.end,
-    text: literal,
-  }])) return;
-
-  if (path) {
-    rebuildAll({ skipMain: true, skipSidebar: true, skipUsages: true });
-    if (!state.evalError) {
-      const newLeaf = getLeafByPath(path);
-      if (newLeaf) updateLeafDOM(path, newLeaf);
-    }
-  } else {
-    rebuildAll();
-  }
-}
-function applyDateEdit(node, value, path) {
-  const file = state.files[node.file];
-  if (!file) return;
-  const v = String(value || '').trim();
-  const literal = JSON.stringify(v);           // always a string literal
-  if (file.source.slice(node.node.start, node.node.end) === literal) return;
-  if (!commitEdit(node.file, [{
-    start: node.node.start, end: node.node.end, text: literal,
-  }])) return;
-
-  if (path) {
-    rebuildAll({ skipMain: true, skipSidebar: true, skipUsages: true });
-    if (!state.evalError) {
-      const newLeaf = getLeafByPath(path);
-      if (newLeaf) updateLeafDOM(path, newLeaf);
-    }
-  } else {
-    rebuildAll();
-  }
-}
-function applyCoordEdit(latNode, lngNode, lat, lng) {
-  const fileName = latNode.file;
-  if (lngNode.file !== fileName) {
-    toast('Coordinates are in different files — cannot edit both.', 'err');
-    return;
-  }
-  if (!commitEdit(fileName, [
-    { start: latNode.node.start, end: latNode.node.end, text: String(lat) },
-    { start: lngNode.node.start, end: lngNode.node.end, text: String(lng) },
-  ])) return;
-  rebuildAll();
-}
-function isCoordinateKey(key) {
-  if (!key) return false;
-  const k = String(key).toLowerCase();
-  return LAT_KEYS.has(k) || LNG_KEYS.has(k);
-}
-
-/* Columns that should use a search-style filter instead of a checkbox list */
-const SEARCH_FILTER_COLS = new Set([
-  'id', 'actionId', 'title', 'name', 'city', 'url', 'description',
-  'workers', 'startDate', 'endDate', 'adddate',
-]);
-
-function inferColFilterMode(col) {
-  if (isDateKey(col)) return 'date';
-  const k = String(col).toLowerCase();
-  if (k === 'workers' || /(count|number|amount|total|size|index)$/.test(k))
-    return 'number';
-  if (SEARCH_FILTER_COLS.has(col) || k === 'id' ) return 'text';
-  return 'checkboxes';
-}
-
-function isFilterActive(f) {
-  if (!f) return false;
-  if (f.type === 'set')      return !!(f.values && f.values.size);
-  if (f.type === 'contains') return !!f.value;
-  if (f.type === 'equals')   return !!f.value;
-  if (f.type === 'date')     return !!f.value;
-  return false;
-}
-function isDateKey(key) {
-  if (!key) return false;
-  return /date/i.test(String(key));
-}
-function todayIso() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-function findCoordSiblings(parentObj, currentKey, currentNode) {
-  if (!parentObj) return null;
-  const myLower = String(currentKey).toLowerCase();
-  const isLat = LAT_KEYS.has(myLower);
-  const isLng = LNG_KEYS.has(myLower);
-  if (!isLat && !isLng) return null;
-  const targetKeys = isLat ? LNG_KEYS : LAT_KEYS;
-  for (const child of parentObj.children) {
-    if (targetKeys.has(String(child.key).toLowerCase())) {
-      return isLat
-        ? { latNode: currentNode, lngNode: child.value, latKey: currentKey, lngKey: child.key }
-        : { latNode: child.value, lngNode: currentNode, latKey: child.key, lngKey: currentKey };
-    }
-  }
-  return null;
-}
-/* ================================================================
-ADD ARRAY ENTRY (schema-based + primitive fallback)
-================================================================ */
-/* Shift expanded/selected/details paths so they still point at the
-   same logical record after a new entry is prepended to `arrayPath`. */
-function shiftIndicesAfterPrepend(arrayPath, count = 1) {
-  const prefix = arrayPath + '[';
-  const remapSet = (set) => {
-    const out = new Set();
-    for (const item of set) {
-      if (item.startsWith(prefix)) {
-        const rest = item.slice(prefix.length);
-        const m = rest.match(/^(\d+)(.*)$/);
-        if (m) {
-          out.add(prefix + (parseInt(m[1], 10) + count) + m[2]);
-          continue;
-        }
-      }
-      out.add(item);
-    }
     return out;
-  };
-  state.expandedRows = remapSet(state.expandedRows);
-  state.selectedRows = remapSet(state.selectedRows);
-  const newDetails = new Map();
-  for (const [k, v] of state.detailsOpen) {
-    if (k.startsWith(prefix)) {
-      const rest = k.slice(prefix.length);
-      const m = rest.match(/^(\d+)(.*)$/);
-      if (m) {
-        newDetails.set(prefix + (parseInt(m[1], 10) + count) + m[2], v);
-        continue;
-      }
+}
+function buildProblems() {
+    S.problems = [];
+    for (const e of S.entries) { e.problems = checkEntry(e); S.problems.push(...e.problems); }
+    // Dispute-level checks, attached to the dispute's newest entry
+    const caseMap = new Map();
+    for (const d of S.disputes) {
+        const inds = [...new Set(d.entries.map(x => x.v.industry).filter(Boolean))];
+        const add = msg => { const p = { level: 'warning', msg, field: 'industry', e: d.latest }; d.latest.problems.push(p); S.problems.push(p); };
+        if (inds.length > 1) add(`Dispute uses ${inds.length} industries: ${inds.join(', ')}`);
+        const k = d.actionId.toLowerCase();
+        if (caseMap.has(k)) add(`actionIds "${d.actionId}" and "${caseMap.get(k)}" differ only by case`);
+        caseMap.set(k, d.actionId);
     }
-    newDetails.set(k, v);
-  }
-  state.detailsOpen = newDetails;
 }
 
-function addArrayEntry(arrayTree, arrayPath, siblingArrayTree) {
-  const file = state.files[arrayTree.file];
-  if (!file) return;
-
-  const sourceTree = siblingArrayTree || arrayTree;
-  const schema = computeSchema(sourceTree);
-  if (!schema.length) {
-    return addPrimitiveArrayEntry(arrayTree, arrayPath);
-  }
-
-  const arr = arrayTree.node;
-  const first = arr.elements.find(el => el);
-  const refChild = sourceTree.children.find(c => c.kind === 'object' && c.node);
-  const nextId = computeNextId(arr.elements);
-
-  let insertAt, text;
-
-  if (first) {
-    // Prepend before the current first element.
-    const between = file.source.slice(arr.start, first.start);
-    const multiline = /\n/.test(between);
-    if (multiline) {
-      const lls = file.source.lastIndexOf('\n', first.start) + 1;
-      const indent = file.source.slice(lls, first.start).match(/^\s*/)[0];
-      const entryText = buildEntryTemplateFromSchema(schema, refChild?.node || null, indent, nextId);
-      text = `${entryText},\n${indent}`;
-    } else {
-      const entryText = buildEntryTemplateFromSchema(schema, refChild?.node || null, '', nextId);
-      text = `${entryText}, `;
-    }
-    insertAt = first.start;
-  } else {
-    const lls = file.source.lastIndexOf('\n', arr.start) + 1;
-    const baseIndent = file.source.slice(lls, arr.start).match(/^\s*/)[0] || '';
-    const innerIndent = baseIndent + '    ';
-    const entryText = buildEntryTemplateFromSchema(schema, refChild?.node || null, innerIndent, nextId);
-    text = `\n${innerIndent}${entryText}\n${baseIndent}`;
-    insertAt = arr.start + 1;
-  }
-
-  if (!commitEdit(arrayTree.file, [{ start: insertAt, end: insertAt, text }])) return;
-
-  // Shift existing state so expansions stay attached to the same records.
-  shiftIndicesAfterPrepend(arrayPath);
-  // Open the new entry so it's visible immediately.
-  state.expandedRows.add(`${arrayPath}[0]`);
-  state.detailsOpen.set(arrayPath, true);
-
-  rebuildAll();
-  toast('Entry added at top', 'ok');
-
-  requestAnimationFrame(() => {
-    const newPath = `${arrayPath}[0]`;
-    let el = document.querySelector(`[data-row-path="${cssEsc(newPath)}"]`)
-          || document.querySelector(`details[data-path="${cssEsc(newPath)}"]`);
-    if (el) {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      el.classList.remove('flash', 'flash-leaf');
-      void el.offsetWidth;
-      el.classList.add(el.classList.contains('row-item') ? 'flash' : 'flash-leaf');
-    }
-  });
+function rebuild(which = FILES) {
+    if (which.includes('locations.js')) buildLocations();
+    buildEntries();
+    buildDisputes();
+    buildProblems();
 }
 
-function addPrimitiveArrayEntry(arrayTree, arrayPath) {
-  const file = state.files[arrayTree.file];
-  if (!file) return;
-  const arr = arrayTree.node;
-
-  const first = arr.elements.find(el => el);
-
-  // Infer the literal kind from siblings so we don't drop a "" among numbers.
-  let literal = '""';
-  if (first && first.type === 'Literal') {
-    if (typeof first.value === 'number')       literal = '0';
-    else if (typeof first.value === 'boolean') literal = 'false';
-    else if (first.value === null)             literal = 'null';
-  } else if (first && first.type === 'Identifier') {
-    literal = 'null';
-  }
-
-  if (first) {
-    // Prepend.
-    const between = file.source.slice(arr.start, first.start);
-    const multiline = /\n/.test(between);
-    let text;
-    if (multiline) {
-      const lls = file.source.lastIndexOf('\n', first.start) + 1;
-      const indent = file.source.slice(lls, first.start).match(/^\s*/)[0];
-      text = `${literal},\n${indent}`;
-    } else {
-      text = `${literal}, `;
-    }
-    if (!commitEdit(arrayTree.file, [{ start: first.start, end: first.start, text }])) return;
-  } else {
-    // Empty array — replace the region between `[` and `]`
-    const lls = file.source.lastIndexOf('\n', arr.start) + 1;
-    const baseIndent = file.source.slice(lls, arr.start).match(/^\s*/)[0] || '';
-    const innerIndent = baseIndent + '    ';
-    const text = `\n${innerIndent}${literal}\n${baseIndent}`;
-    if (!commitEdit(arrayTree.file, [{ start: arr.start + 1, end: arr.end - 1, text }])) return;
-  }
-
-  shiftIndicesAfterPrepend(arrayPath);
-  state.detailsOpen.set(arrayPath, true);
-  rebuildAll();
-  toast('Element added at top', 'ok');
-  requestAnimationFrame(() => {
-    const el = document.querySelector(`[data-leaf-path="${cssEsc(arrayPath + '[0]')}"]`);
-    if (el) {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      el.classList.remove('flash-leaf'); void el.offsetWidth; el.classList.add('flash-leaf');
-    }
-  });
-}
-function computeNextId(elements) {
-  let max = 0;
-  for (const el of elements) {
-    if (!el || el.type !== 'ObjectExpression') continue;
-    for (const p of el.properties) {
-      if (p.type !== 'Property') continue;
-      let key;
-      if (!p.computed && p.key.type === 'Identifier') key = p.key.name;
-      else if (!p.computed && p.key.type === 'Literal') key = p.key.value;
-      if (key === 'id' && p.value.type === 'Literal' && typeof p.value.value === 'number' && p.value.value > max)
-        max = p.value.value;
-    }
-  }
-  return max + 1;
-}
-function buildEntryTemplateFromSchema(schema, refObj, indent, nextId) {
-  const inner = indent + '    ';
-  const lines = ['{'];
-  const existingDefaults = new Map();
-  if (refObj && refObj.type === 'ObjectExpression') {
-    for (const p of refObj.properties) {
-      if (p.type !== 'Property') continue;
-      let k;
-      if (!p.computed && p.key.type === 'Identifier') k = p.key.name;
-      else if (!p.computed && p.key.type === 'Literal') k = p.key.value;
-      else continue;
-      existingDefaults.set(k, p.value);
-    }
-  }
-  for (const key of schema) {
-    const keyRepr = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
-    let def;
-    if (key === 'adddate') {
-      def = JSON.stringify(todayIso());
-    } else {
-      const refNode = existingDefaults.get(key);
-      def = refNode ? defaultForValue(refNode, key, nextId)
-                    : defaultForUnknownKey(key, nextId);
-    }
-    lines.push(`${inner}${keyRepr}: ${def},`);
-  }
-  lines.push(`${indent}}`);
-  return lines.join('\n');
-}
-function defaultForUnknownKey(key, nextId) {
-  const k = key.toLowerCase();
-  if (k === 'id') return String(nextId ?? 0);
-  if (k === 'adddate') return JSON.stringify(todayIso());
-  if (LAT_KEYS.has(k) || LNG_KEYS.has(k)) return '0';
-  if (k === 'workers') return '0';
-  if (k.endsWith('date') || k === 'startdate' || k === 'enddate') return '""';
-  if (k === 'url') return '""';
-  return 'null';
-}
-function buildEntryTemplate(objNode, indent, nextId) {
-  const inner = indent + '    ';
-  const lines = ['{'];
-  for (const p of objNode.properties) {
-    if (p.type !== 'Property') continue;
-    let key;
-    if (!p.computed && p.key.type === 'Identifier') key = p.key.name;
-    else if (!p.computed && p.key.type === 'Literal') key = p.key.value;
-    else continue;
-    const keyRepr = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
-    const def = defaultForValue(p.value, key, nextId);
-    lines.push(`${inner}${keyRepr}: ${def},`);
-  }
-  lines.push(`${indent}}`);
-  return lines.join('\n');
-}
-function defaultForValue(node, key, nextId) {
-  if (node.type === 'ArrayExpression') return '[]';
-  if (node.type === 'ObjectExpression') return '{}';
-  if (node.type === 'Identifier' || node.type === 'MemberExpression' || node.type === 'CallExpression') {
-    if (isCoordinateKey(key)) return '0';
-    return 'null';
-  }
-  if (node.type === 'Literal') {
-    const v = node.value;
-    if (typeof v === 'number') return key === 'id' ? String(nextId ?? 0) : '0';
-    if (typeof v === 'string') return '""';
-    if (typeof v === 'boolean') return 'false';
-    if (v === null) return 'null';
-  }
-  if (node.type === 'UnaryExpression' && node.operator === '-') return '0';
-  return 'null';
-}
-/* ================================================================
-ADD OBJECT KEY
-================================================================ */
-function parseUserValue(str) {
-  const s = str.trim();
-  if (!s) return null;
-  try { return JSON.parse(s); } catch { }
-  if (s === 'true') return true;
-  if (s === 'false') return false;
-  if (s === 'null') return null;
-  if (/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(s)) return Number(s);
-  return s;
-}
-function jsLiteral(v, indent) {
-  if (v === null) return 'null';
-  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '0';
-  if (typeof v === 'boolean') return v ? 'true' : 'false';
-  if (typeof v === 'string') return JSON.stringify(v);
-  if (Array.isArray(v)) {
-    if (!v.length) return '[]';
-    const inner = indent + '    ';
-    const allSimple = v.every(x => x === null || typeof x === 'number' || typeof x === 'boolean' || typeof x === 'string');
-    if (allSimple) return '[' + v.map(x => jsLiteral(x, indent)).join(', ') + ']';
-    return '[\n' + v.map(x => inner + jsLiteral(x, inner)).join(',\n') + '\n' + indent + ']';
-  }
-  if (typeof v === 'object') {
-    const keys = Object.keys(v);
-    if (!keys.length) return '{}';
-    const inner = indent + '    ';
-    const keyRepr = k => /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(k) ? k : JSON.stringify(k);
-    return '{\n' + keys.map(k => inner + keyRepr(k) + ': ' + jsLiteral(v[k], inner)).join(',\n') + '\n' + indent + '}';
-  }
-  return 'null';
-}
-function addObjectKey(objTree, objPath, keyName, rawValue, type) {
-  const file = state.files[objTree.file];
-  if (!file) return false;
-  const obj = objTree.node;
-  for (const child of objTree.children) {
-    if (child.key === keyName) {
-      toast(`Key "${keyName}" already exists`, 'err');
-      return false;
-    }
-  }
-
-  // Work out indent up front — needed for pretty-printed arrays/objects.
-  const props = obj.properties.filter(p => p.type === 'Property');
-  let indent;
-  if (props.length) {
-    const lastP = props[props.length - 1];
-    const lls = file.source.lastIndexOf('\n', lastP.start) + 1;
-    indent = file.source.slice(lls, lastP.start).match(/^\s*/)[0];
-  } else {
-    const ols = file.source.lastIndexOf('\n', obj.start) + 1;
-    indent = (file.source.slice(ols, obj.start).match(/^\s*/)[0] || '') + '     ';
-  }
-
-  let valueText;
-  const raw = (rawValue ?? '').trim();
-  type = type || 'auto';
-
-  if (type === 'array') {
-    if (!raw) valueText = '[]';
-    else {
-      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
-      valueText = jsLiteral(parts.map(parseUserValue), indent);
-    }
-  } else if (type === 'object') {
-    if (!raw) valueText = '{}';
-    else {
-      try {
-        valueText = jsLiteral(JSON.parse(raw), indent);
-      } catch (e) {
-        toast('Object value is not valid JSON: ' + e.message, 'err');
-        return false;
-      }
-    }
-  } else if (raw.startsWith('=')) {
-    const expr = raw.slice(1).trim();
-    if (!expr) { toast('Empty expression', 'err'); return false; }
-    try { acorn.parseExpressionAt(expr, 0, { ecmaVersion: 2022 }); }
-    catch (e) { toast('Invalid expression: ' + e.message, 'err'); return false; }
-    valueText = expr;
-  } else {
-    const v = parseUserValue(raw);
-    valueText = jsLiteral(v, indent);
-  }
-
-  const keyRepr = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(keyName)
-    ? keyName : JSON.stringify(keyName);
-
-  if (props.length === 0) {
-    const ols = file.source.lastIndexOf('\n', obj.start) + 1;
-    const objIndent = file.source.slice(ols, obj.start).match(/^\s*/)[0] || '';
-    const innerIndent = objIndent + '    ';
-    const text = `\n${innerIndent}${keyRepr}: ${valueText}\n${objIndent}`;
-    if (!commitEdit(objTree.file, [{
-      start: obj.start + 1, end: obj.end - 1, text,
-    }])) return false;
-  } else {
-    const ols = file.source.lastIndexOf('\n', obj.start) + 1;
-    const objIndent = file.source.slice(ols, obj.start).match(/^\s*/)[0] || '';
-    const innerIndent = objIndent + '    ';
-    const text = `\n${innerIndent}${keyRepr}: ${valueText},`;
-    if (!commitEdit(objTree.file, [{
-      start: obj.start + 1, end: obj.start + 1, text,
-    }])) return false;
-  }
-
-  rebuildAll();
-  toast(`Added "${keyName}" (${type})`, 'ok');
-  const newPath = objPath + '.' + keyName;
-  requestAnimationFrame(() => {
-    const el = document.querySelector(`[data-leaf-path="${cssEsc(newPath)}"]`);
-    if (el) {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      el.classList.remove('flash-leaf'); void el.offsetWidth; el.classList.add('flash-leaf');
-    } else {
-      const c = document.querySelector(`details[data-path="${cssEsc(newPath)}"]`);
-      if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
-  });
-  return true;
-}
-/* ================================================================
-MAP
-================================================================ */
-let mapPicker = null;
-function openMapForLeaf(node, parentObj, key) {
-  const sibs = findCoordSiblings(parentObj, key, node);
-  if (!sibs) { toast('No matching coordinate found', 'err'); return; }
-  const lat = Number(sibs.latNode.value);
-  const lng = Number(sibs.lngNode.value);
-  const fallback = { lat: -25.5, lng: 134.0 };
-  const startLat = isFinite(lat) && lat !== 0 ? lat : fallback.lat;
-  const startLng = isFinite(lng) && lng !== 0 ? lng : fallback.lng;
-  const hadValidCoords = isFinite(lat) && isFinite(lng) && lat !== 0 && lng !== 0;
-  const modal = $('#mapModal');
-  const container = $('#mapContainer');
-  modal.classList.remove('hidden');
-  if (mapPicker) { mapPicker.remove(); mapPicker = null; }
-  container.innerHTML = '';
-  const map = L.map(container, { zoomControl: true, worldCopyJump: true })
-    .setView([startLat, startLng], hadValidCoords ? 13 : 4);
-  const tiles = L.tileLayer(
-    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    { subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap contributors © CARTO', crossOrigin: true }
-  );
-  tiles.addTo(map);
-  let tileErrors = 0, tileOk = 0, errMsgEl = null;
-  tiles.on('tileload', () => { tileOk++; });
-  tiles.on('tileerror', () => {
-    tileErrors++;
-    if (tileErrors >= 4 && tileOk === 0 && !errMsgEl) {
-      errMsgEl = document.createElement('div');
-      errMsgEl.className = 'map-error';
-      errMsgEl.textContent = 'Map tiles failed to load. You can still click the map to set coordinates.';
-      container.appendChild(errMsgEl);
-    }
-  });
-  const marker = L.marker([startLat, startLng], { draggable: true }).addTo(map);
-  const updateReadout = (la, ln) => { $('#mapReadout').textContent = `${la.toFixed(6)}, ${ln.toFixed(6)}`; };
-  updateReadout(startLat, startLng);
-  map.on('click', (e) => { marker.setLatLng(e.latlng); updateReadout(e.latlng.lat, e.latlng.lng); });
-  marker.on('dragend', () => { const ll = marker.getLatLng(); updateReadout(ll.lat, ll.lng); });
-  const saveBtn = $('#mapSaveBtn');
-  const cancelBtn = $('#mapCancelBtn');
-  const backdrop = $('#mapBackdrop');
-  const close = () => {
-    modal.classList.add('hidden');
-    if (mapPicker) { mapPicker.remove(); mapPicker = null; }
-    container.innerHTML = '';
-    saveBtn.onclick = null; cancelBtn.onclick = null; backdrop.onclick = null;
-  };
-  saveBtn.onclick = () => {
-    const ll = marker.getLatLng();
-    applyCoordEdit(sibs.latNode, sibs.lngNode, +ll.lat.toFixed(7), +ll.lng.toFixed(7));
-    close(); toast('Coordinates updated', 'ok');
-  };
-  cancelBtn.onclick = close;
-  backdrop.onclick = close;
-  mapPicker = map;
-  setTimeout(() => map.invalidateSize(), 60);
-}
-/* ================================================================
-EXTRACT TO LOCATIONS
-================================================================ */
-function getLocationVarNames() {
-  return new Set(collectExtractTargets().map(t => t.varName));
-}
-function getRecordLocationRefs(recTree) {
-  const locationVars = getLocationVarNames();
-  const found = new Set();
-  const walk = (n) => {
-    if (!n) return;
-    if (n.kind === 'ref') {
-      const m = String(n.text).match(/^\s*([A-Za-z_$][A-Za-z0-9_$]*)/);
-      if (m && locationVars.has(m[1])) found.add(m[1]);
-      return;
-    }
-    if (n.kind === 'array') n.children.forEach(walk);
-    else if (n.kind === 'object') n.children.forEach(c => walk(c.value));
-  };
-  walk(recTree);
-  return [...found];
-}
-/* ---- find every {lat,lng} pair anywhere in a tree (descends into loc[]) ---- */
-function findCoordPairsInTree(rootTree) {
-  const results = [];
-  const walk = (node, path) => {
-    if (!node) return;
-    if (node.kind === 'object') {
-      let latLeaf = null, lngLeaf = null;
-      for (const c of node.children) {
-        const k = String(c.key).toLowerCase();
-        if (c.value.kind !== 'leaf' && c.value.kind !== 'ref') continue;
-        if (LAT_KEYS.has(k) && !latLeaf) latLeaf = { key: c.key, leaf: c.value };
-        else if (LNG_KEYS.has(k) && !lngLeaf) lngLeaf = { key: c.key, leaf: c.value };
-      }
-      if (latLeaf && lngLeaf) {
-        results.push({ container: node, latLeaf, lngLeaf, path: path || '(root)' });
-        return;
-      }
-      for (const c of node.children)
-        walk(c.value, path ? path + '.' + c.key : String(c.key));
-    } else if (node.kind === 'array') {
-      node.children.forEach((c, i) =>
-        walk(c, path ? path + '[' + i + ']' : '[' + i + ']'));
-    }
-  };
-  walk(rootTree, '');
-  return results;
-}
-/* ---- targets: any array-of-objects OR object-of-objects (in any loaded file) ---- */
-function collectExtractTargets() {
-  const results = [];
-  for (const fname of Object.keys(state.files)) {
-    const f = state.files[fname];
-    for (const v of f.vars) {
-      const tree = state.trees[fname + '::' + v.name];
-      if (!tree) continue;
-      if (tree.kind === 'array') {
-        const nonHole = tree.children.filter(c => c.kind !== 'hole');
-        if (!nonHole.length) continue;
-        const objCount = nonHole.filter(c => c.kind === 'object').length;
-        if (!objCount) continue;
-        results.push({
-          kind: 'array',
-          file: fname, varName: v.name, tree,
-          size: nonHole.length,
-          hasCoords: nonHole.some(c =>
-            c.kind === 'object' && classifyCoordRecord(c) !== null),
-        });
-      } else if (tree.kind === 'object') {
-        const children = tree.children;
-        if (!children.length) continue;
-        // Check if any child is an object OR an array (for location data like CITY_COORDS)
-        const hasObjects = children.some(c => c.value.kind === 'object');
-        const hasArrays = children.some(c => c.value.kind === 'array');
-        if (!hasObjects && !hasArrays) continue;
-        results.push({
-          kind: 'object',
-          file: fname, varName: v.name, tree,
-          size: children.length,
-          hasCoords: children.some(c => {
-            if (c.value.kind === 'object') {
-              return classifyCoordRecord(c.value) !== null;
-            } else if (c.value.kind === 'array') {
-              // Check if array contains coordinate pairs
-              return c.value.children.some(item =>
-                item.kind === 'object' && classifyCoordRecord(item) !== null
-              );
-            }
-            return false;
-          }),
-        });
-      }
-    }
-  }
-  results.sort((a, b) => {
-    const aLoc = a.file === 'locations.js' ? 0 : 1;
-    const bLoc = b.file === 'locations.js' ? 0 : 1;
-    if (aLoc !== bLoc) return aLoc - bLoc;
-    if (a.hasCoords !== b.hasCoords) return a.hasCoords ? -1 : 1;
-    if (a.kind !== b.kind) return a.kind === 'array' ? -1 : 1;
-    return b.size - a.size;
-  });
-  return results;
-}
-/* ---- schema of the target (union of all object entries, priority-ordered) ---- */
-function getTargetSchema(target) {
-  const ordered = []; const seen = new Set();
-  const add = (objTree) => {
-    for (const kv of objTree.children) {
-      if (!seen.has(kv.key)) {
-        seen.add(kv.key);
-        ordered.push({ key: kv.key, sample: kv.value });
-      }
-    }
-  };
-  if (target.kind === 'array') {
-    const first = target.tree.children.find(c => c.kind === 'object' && c.children.length);
-    if (first) add(first);
-    for (const c of target.tree.children)
-      if (c.kind === 'object' && c !== first && c.children.length) add(c);
-  } else {
-    const firstKv = target.tree.children.find(c =>
-      c.value.kind === 'object' && c.value.children.length);
-    if (firstKv) add(firstKv.value);
-    for (const c of target.tree.children)
-      if (c.value.kind === 'object' && c !== firstKv && c.value.children.length) add(c.value);
-  }
-  const lower = new Set(ordered.map(k => k.key.toLowerCase()));
-  if (![...lower].some(k => LAT_KEYS.has(k))) ordered.push({ key: 'lat', sample: null });
-  if (![...lower].some(k => LNG_KEYS.has(k))) ordered.push({ key: 'lng', sample: null });
-  const byKey = new Map(ordered.map(o => [o.key, o]));
-  const prioritized = PRIORITY_COLS.map(k => byKey.get(k)).filter(Boolean);
-  const rest = ordered.filter(o => !PRIORITY_COLS.includes(o.key));
-  return [...prioritized, ...rest];
-}
-function computeNextIdInTarget(target) {
-  let max = 0;
-  const scan = (tree) => {
-    for (const kv of tree.children) {
-      if (kv.key === 'id' && typeof kv.value.value === 'number' && kv.value.value > max)
-        max = kv.value.value;
-    }
-  };
-  if (target.kind === 'array') {
-    for (const c of target.tree.children) if (c.kind === 'object') scan(c);
-  } else {
-    for (const c of target.tree.children) if (c.value.kind === 'object') scan(c.value);
-  }
-  return max + 1;
-}
-function inferFieldType(sample) {
-  if (!sample) return 'unknown';
-  const v = sample.value;
-  if (typeof v === 'number') return 'number';
-  if (typeof v === 'boolean') return 'boolean';
-  if (typeof v === 'string') return 'string';
-  return 'unknown';
-}
-function defaultFieldText(key, sample, pair, prefillName, nextId) {
-  const kl = key.toLowerCase();
-  if (LAT_KEYS.has(kl)) return String(pair.latLeaf.leaf.value);
-  if (LNG_KEYS.has(kl)) return String(pair.lngLeaf.leaf.value);
-  if (kl === 'id' && typeof pair.idNext === 'number') return String(nextId);
-  if ((kl === 'name' || kl === 'title') && prefillName) return prefillName;
-  if (sample && (sample.kind === 'leaf' || sample.kind === 'ref')) {
-    const v = sample.value;
-    if (v === null || v === undefined) return '';
-    if (typeof v === 'string') return v;
-    return String(v);
-  }
-  return '';
-}
-function buildEntryFromFields(schema, fieldStates) {
-  const parts = [];
-  for (const { key } of schema) {
-    const st = fieldStates.get(key);
-    if (!st) continue;
-    const raw = st.input.value;
-    let literal;
-    if (st.type === 'number') {
-      const t = raw.trim();
-      const n = Number(t);
-      literal = (t === '' || !Number.isFinite(n)) ? 'null' : String(n);
-    } else if (st.type === 'boolean') {
-      literal = raw === 'true' ? 'true' : 'false';
-    } else if (st.type === 'string') {
-      literal = JSON.stringify(raw);
-    } else {
-      const t = raw.trim();
-      if (t === '') literal = 'null';
-      else if (t === 'true') literal = 'true';
-      else if (t === 'false') literal = 'false';
-      else if (t === 'null') literal = 'null';
-      else if (/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(t)) literal = String(Number(t));
-      else if (t.startsWith('[') || t.startsWith('{') || t.startsWith('"')) {
-        try { JSON.parse(t); literal = t; } catch { literal = JSON.stringify(t); }
-      }
-      else literal = JSON.stringify(t);
-    }
-    const keyRepr = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
-    parts.push(`${keyRepr}: ${literal}`);
-  }
-  return `{ ${parts.join(', ')} }`;
-}
-function planInsertion(target, keyName) {
-  const f = state.files[target.file];
-  if (target.kind === 'array') {
-    const arr = target.tree.node;
-    let last = null;
-    for (let i = arr.elements.length - 1; i >= 0; i--)
-      if (arr.elements[i]) { last = arr.elements[i]; break; }
-    const refPos = last ? last.start : arr.start;
-    const lls = f.source.lastIndexOf('\n', refPos) + 1;
-    const indent = last
-      ? f.source.slice(lls, last.start).match(/^\s*/)[0]
-      : (f.source.slice(lls, arr.start).match(/^\s*/)[0] || '') + '    ';
-    const sep = last ? ',' : '';
-    const insertAt = last ? last.end : arr.start + 1;
-    const newIdx = target.tree.children.filter(c => c.kind !== 'hole').length;
-    return {
-      ref: `${target.varName}[${newIdx}]`,
-      buildSplice: (entryText) => ({
-        start: insertAt, end: insertAt,
-        text: `${sep}\n${indent}${entryText}`,
-      }),
-    };
-  }
-  const obj = target.tree.node;
-  const props = obj.properties.filter(p => p.type === 'Property');
-  const ols = f.source.lastIndexOf('\n', obj.start) + 1;
-  const objIndent = f.source.slice(ols, obj.start).match(/^\s*/)[0] || '';
-  const innerIndent = objIndent + '    ';
-  const key = keyName;
-  const keyRepr = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
-  const ref = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)
-    ? `${target.varName}.${key}`
-    : `${target.varName}[${keyRepr}]`;
-  return {
-    ref,
-    buildSplice: (entryText) => {
-      if (props.length === 0) {
-        return {
-          start: obj.start + 1, end: obj.end - 1,
-          text: `\n${innerIndent}${keyRepr}: ${entryText}\n${objIndent}`,
-        };
-      }
-      return {
-        start: obj.start + 1, end: obj.start + 1,
-        text: `\n${innerIndent}${keyRepr}: ${entryText},`,
-      };
-    },
-  };
-}
-function openExtractLocationDialog(searchRoot, opts = {}) {
-  const pairs = findCoordPairsInTree(searchRoot);
-  if (!pairs.length) { toast('No lat/lng pair found in this record', 'err'); return; }
-  let selectedPair = pairs[0];
-  if (opts.pairIndex != null && pairs[opts.pairIndex]) {
-    selectedPair = pairs[opts.pairIndex];
-  } else if (opts.preferredContainer) {
-    const match = pairs.find(p => p.container === opts.preferredContainer);
-    if (match) selectedPair = match;
-  }
-  const targets = collectExtractTargets();
-  if (!targets.length) {
-    toast('No array/object targets found. Make sure locations.js is loaded and has no eval error.', 'err');
-    return;
-  }
-  let prefillName = '';
-  {
-    const scan = (node) => {
-      if (!node || prefillName) return;
-      if (node.kind === 'object') {
-        for (const c of node.children) {
-          const k = String(c.key).toLowerCase();
-          if ((k === 'name' || k === 'title') && typeof c.value.value === 'string') {
-            prefillName = c.value.value; return;
-          }
-        }
-        for (const c of node.children) scan(c.value);
-      } else if (node.kind === 'array') for (const c of node.children) scan(c);
-    };
-    scan(searchRoot);
-  }
-  const keyPrefill = (prefillName || 'site')
-    .toLowerCase().replace(/[^a-z0-9_]+/g, '').replace(/^_+|_+$/g, '') || 'site';
-  const modal = document.createElement('div'); modal.className = 'modal';
-  const backdrop = document.createElement('div'); backdrop.className = 'modal-backdrop';
-  const content = document.createElement('div');
-  content.className = 'modal-content extract-modal';
-  const header = document.createElement('div'); header.className = 'modal-header';
-  const htitle = document.createElement('strong'); htitle.textContent = 'Extract to locations';
-  header.appendChild(htitle);
-  const sp = document.createElement('div'); sp.className = 'spacer'; sp.style.flex = '1';
-  header.appendChild(sp);
-  const cancelBtn = document.createElement('button'); cancelBtn.textContent = 'Cancel';
-  const applyBtn = document.createElement('button');
-  applyBtn.className = 'primary'; applyBtn.textContent = 'Create & link';
-  header.appendChild(cancelBtn); header.appendChild(applyBtn);
-  content.appendChild(header);
-  const body = document.createElement('div'); body.className = 'extract-body';
-  content.appendChild(body);
-  if (pairs.length > 1) {
-    const row = document.createElement('div'); row.className = 'ex-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'ex-lbl'; lbl.textContent = 'Coordinate pair';
-    const pairSel = document.createElement('select');
-    pairs.forEach((p, i) => {
-      const o = document.createElement('option');
-      o.value = String(i);
-      const la = typeof p.latLeaf.leaf.value === 'number' ? p.latLeaf.leaf.value : '?';
-      const ln = typeof p.lngLeaf.leaf.value === 'number' ? p.lngLeaf.leaf.value : '?';
-      o.textContent = `${p.path} (${la}, ${ln})`;
-      pairSel.appendChild(o);
-    });
-    pairSel.value = String(pairs.indexOf(selectedPair));
-    row.appendChild(lbl); row.appendChild(pairSel);
-    body.appendChild(row);
-    pairSel.onchange = () => {
-      selectedPair = pairs[parseInt(pairSel.value, 10)] || pairs[0];
-      rebuildFields();
-    };
-  }
-  const targetRow = document.createElement('div'); targetRow.className = 'ex-row';
-  const targetLbl = document.createElement('span');
-  targetLbl.className = 'ex-lbl'; targetLbl.textContent = 'Target';
-  const targetSel = document.createElement('select');
-  targets.forEach((t, i) => {
-    const o = document.createElement('option');
-    o.value = String(i);
-    const kindLabel = t.kind === 'array' ? 'array' : 'object';
-    const coordsLabel = t.hasCoords ? ', has coords' : '';
-    const sizeLabel = t.kind === 'array'
-      ? `${t.size} entr${t.size === 1 ? 'y' : 'ies'}`
-      : `${t.size} key${t.size === 1 ? '' : 's'}`;
-    o.textContent = `${t.file} › ${t.varName} [${kindLabel}] (${sizeLabel}${coordsLabel})`;
-    targetSel.appendChild(o);
-  });
-  targetRow.appendChild(targetLbl); targetRow.appendChild(targetSel);
-  body.appendChild(targetRow);
-  const keyRow = document.createElement('div'); keyRow.className = 'ex-row';
-  const keyLbl = document.createElement('span');
-  keyLbl.className = 'ex-lbl'; keyLbl.textContent = 'Key name';
-  const keyInp = document.createElement('input');
-  keyInp.type = 'text'; keyInp.placeholder = 'e.g. site_melbourne';
-  keyRow.appendChild(keyLbl); keyRow.appendChild(keyInp);
-  body.appendChild(keyRow);
-  const fieldsWrap = document.createElement('div'); fieldsWrap.className = 'ex-fields';
-  body.appendChild(fieldsWrap);
-  const readout = document.createElement('div'); readout.className = 'ex-readout';
-  body.appendChild(readout);
-  const modes = document.createElement('div'); modes.className = 'ex-modes';
-  const r1 = document.createElement('label');
-  const r1i = document.createElement('input');
-  r1i.type = 'radio'; r1i.name = 'extractMode'; r1i.value = 'leaves'; r1i.checked = true;
-  const r1s = document.createElement('span');
-  r1.appendChild(r1i); r1.appendChild(r1s);
-  const r2 = document.createElement('label');
-  const r2i = document.createElement('input');
-  r2i.type = 'radio'; r2i.name = 'extractMode'; r2i.value = 'container';
-  const r2s = document.createElement('span');
-  r2.appendChild(r2i); r2.appendChild(r2s);
-  modes.appendChild(r1); modes.appendChild(r2);
-  body.appendChild(modes);
-  const preview = document.createElement('pre'); preview.className = 'ex-preview';
-  body.appendChild(preview);
-  modal.appendChild(backdrop); modal.appendChild(content);
-  document.body.appendChild(modal);
-  let schema = [];
-  let fieldStates = new Map();
-  const rebuildFields = () => {
-    const t = targets[parseInt(targetSel.value, 10)];
-    if (!t) return;
-    const isObj = t.kind === 'object';
-    keyRow.style.display = isObj ? '' : 'none';
-    if (isObj && keyInp.value.trim() === '') keyInp.value = keyPrefill;
-    schema = getTargetSchema(t);
-    fieldStates = new Map();
-    const pair = selectedPair;
-    const nextId = computeNextIdInTarget(t);
-    fieldsWrap.innerHTML = '';
-    for (const { key, sample } of schema) {
-      const type = inferFieldType(sample);
-      const row = document.createElement('div'); row.className = 'ex-field';
-      const kEl = document.createElement('div'); kEl.className = 'ex-field-key';
-      kEl.innerHTML = `${esc(key)}<span class="ex-type">${type === 'unknown' ? '' : type}</span>`;
-      row.appendChild(kEl);
-      let input;
-      if (type === 'boolean') {
-        input = document.createElement('select');
-        input.innerHTML = `<option value="true">true</option><option value="false">false</option>`;
-      } else if (type === 'number') {
-        input = document.createElement('input');
-        input.type = 'number'; input.step = 'any';
-      } else {
-        input = document.createElement('input');
-        input.type = 'text';
-      }
-      const kl = key.toLowerCase();
-      const isLat = LAT_KEYS.has(kl);
-      const isLng = LNG_KEYS.has(kl);
-      const isId = kl === 'id';
-      const isName = (kl === 'name' || kl === 'title');
-      let def = defaultFieldText(key, sample, pair, prefillName, nextId);
-      if (type === 'boolean' && def !== 'true' && def !== 'false') def = 'false';
-      input.value = def;
-      if (isLat || isLng || isId || isName) {
-        const badge = document.createElement('span');
-        badge.className = 'ex-field-badge';
-        badge.textContent = isLat ? 'from lat' : isLng ? 'from lng' : isId ? 'next id' : 'from name';
-        row.appendChild(input); row.appendChild(badge);
-      } else {
-        row.appendChild(input);
-      }
-      if (isId) {
-        input.addEventListener('input', () => { });
-      }
-      input.addEventListener('input', refresh);
-      input.addEventListener('change', refresh);
-      fieldsWrap.appendChild(row);
-      fieldStates.set(key, { type, input });
-    }
-    keyInp.oninput = () => { refresh(); };
-    refresh();
-  };
-  const refresh = () => {
-    const t = targets[parseInt(targetSel.value, 10)];
-    if (!t) return;
-    const latVal = selectedPair.latLeaf.leaf.value;
-    const lngVal = selectedPair.lngLeaf.leaf.value;
-    readout.textContent = `From ${selectedPair.path}: lat ${latVal} · lng ${lngVal}`;
-    if (typeof latVal !== 'number' || typeof lngVal !== 'number') {
-      preview.textContent = 'Coordinates must be numeric to extract.';
-      return;
-    }
-    const isObj = t.kind === 'object';
-    const keyName = isObj ? keyInp.value.trim() : null;
-    if (isObj && !keyName) {
-      preview.textContent = 'Enter a key name for the new location.';
-      return;
-    }
-    const entryText = buildEntryFromFields(schema, fieldStates);
-    const plan = planInsertion(t, keyName);
-    const mode = modal.querySelector('input[name=extractMode]:checked').value;
-    const dest = isObj
-      ? `${t.file} › ${t.varName}  as key  "${keyName}"`
-      : `${t.file} › ${t.varName}  (new entry)`;
-    if (mode === 'container') {
-      r1s.textContent = `Replace lat/lng values with references`;
-      r2s.textContent = `Replace the containing object  (${selectedPair.path} → ${plan.ref})`;
-      preview.textContent =
-        `Insert into ${dest}:\n  ${entryText}\n\n` +
-        `Replace inside ${selectedPair.path}:\n  → ${plan.ref}`;
-    } else {
-      r1s.textContent = `Replace lat/lng values with references  (${selectedPair.latLeaf.key} → ${plan.ref}.lat, ${selectedPair.lngLeaf.key} → ${plan.ref}.lng)`;
-      r2s.textContent = `Replace the containing object  (${selectedPair.path} → ${plan.ref})`;
-      preview.textContent =
-        `Insert into ${dest}:\n  ${entryText}\n\n` +
-        `Replace inside ${selectedPair.path}:\n` +
-        `  ${selectedPair.latLeaf.key}: → ${plan.ref}.lat\n` +
-        `  ${selectedPair.lngLeaf.key}: → ${plan.ref}.lng`;
-    }
-  };
-  targetSel.onchange = () => { rebuildFields(); };
-  r1i.onchange = refresh;
-  r2i.onchange = refresh;
-  rebuildFields();
-  const close = () => modal.remove();
-  cancelBtn.onclick = close;
-  backdrop.onclick = close;
-  applyBtn.onclick = () => {
-    const t = targets[parseInt(targetSel.value, 10)]; if (!t) return;
-    const isObj = t.kind === 'object';
-    const keyName = isObj ? keyInp.value.trim() : null;
-    if (isObj && !keyName) { toast('Enter a key name', 'err'); return; }
-    if (isObj) {
-      for (const p of t.tree.node.properties) {
-        if (p.type !== 'Property') continue;
-        let pk;
-        if (!p.computed && p.key.type === 'Identifier') pk = p.key.name;
-        else if (!p.computed && p.key.type === 'Literal') pk = p.key.value;
-        if (pk === keyName) { toast(`Key "${keyName}" already exists in ${t.varName}`, 'err'); return; }
-      }
-    }
-    const entryText = buildEntryFromFields(schema, fieldStates);
-    const plan = planInsertion(t, keyName);
-    const targetSplice = plan.buildSplice(entryText);
-    const mode = modal.querySelector('input[name=extractMode]:checked').value;
-    const sourceFile = selectedPair.container.file;
-    const targetFile = t.file;
-    const sourceSplices = mode === 'container'
-      ? [{
-        start: selectedPair.container.node.start,
-        end: selectedPair.container.node.end,
-        text: plan.ref
-      }]
-      : [
-        {
-          start: selectedPair.latLeaf.leaf.node.start,
-          end: selectedPair.latLeaf.leaf.node.end,
-          text: `${plan.ref}.lat`
-        },
-        {
-          start: selectedPair.lngLeaf.leaf.node.start,
-          end: selectedPair.lngLeaf.leaf.node.end,
-          text: `${plan.ref}.lng`
-        },
-      ];
-    let ok = true;
-    if (sourceFile === targetFile) {
-      ok = commitEdit(sourceFile, [targetSplice, ...sourceSplices]);
-    } else {
-      ok = commitEdit(targetFile, [targetSplice]);
-      if (ok) ok = commitEdit(sourceFile, sourceSplices);
-    }
-    if (!ok) return;
-    close();
-    rebuildAll();
-    toast(`Extracted ${selectedPair.path} → ${plan.ref}`, 'ok');
-  };
+/* ─── Editing: splices, commit, undo ─────────────────────────────── */
+function applySplices(src, splices) {
+    const sorted = [...splices].sort((a, b) => b.start - a.start);
+    for (let i = 1; i < sorted.length; i++) if (sorted[i].end > sorted[i - 1].start) throw new Error('Overlapping edits');
+    for (const s of sorted) src = src.slice(0, s.start) + s.text + src.slice(s.end);
+    return src;
 }
 
-
-/* ================================================================
-SAVE / DOWNLOAD / WIRING
-================================================================ */
-async function saveAll() {
-  let saved = 0;
-  for (const name of FILES) {
-    const f = state.files[name];
-    if (!f || !f.handle) continue;
+// changes: { 'data.js': [splices], 'locations.js': [splices] } or { 'data.js': {source} }
+function commit(label, changes, opts = {}) {
+    const next = {};
     try {
-      const w = await f.handle.createWritable();
-      await w.write(f.source); await w.close();
-      saved++;
-    } catch (e) { toast(`Save failed for ${name}: ${e.message}`, 'err'); }
-  }
-  if (saved) toast(`Saved ${saved} file(s)`, 'ok');
-  else toast('No writable handles — use "Download copies"', '');
-}
-function downloadAll() {
-  for (const name of FILES) {
-    const f = state.files[name]; if (!f) continue;
-    const blob = new Blob([f.source], { type: 'text/javascript' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
-  toast('Downloaded', 'ok');
-}
-async function openWithPicker() {
-  if (!window.showOpenFilePicker) {
-    toast('Direct file access unavailable — using classic picker. Use "Download copies" to save.');
-    $('#fileInput').click(); return;
-  }
-  try {
-    const handles = await window.showOpenFilePicker({
-      multiple: true,
-      types: [{ description: 'JavaScript', accept: { 'text/javascript': ['.js'] } }],
-    });
-    for (const h of handles) {
-      const f = await h.getFile();
-      loadFileText(f.name, await f.text(), h);
-    }
-    rebuildAll();
-  } catch (e) { if (e.name !== 'AbortError') toast(e.message, 'err'); }
-}
-$('#openBtn').onclick = openWithPicker;
-$('#saveBtn').onclick = saveAll;
-$('#saveAsBtn').onclick = downloadAll;
-$('#fileInput').onchange = e => { handleFiles(e.target.files); e.target.value = ''; };
-
-/* Search box — debounced so typing doesn't rebuild the whole app. */
-let _searchTimer;
-$('#searchBox').oninput = e => {
-  state.search = e.target.value;
-  clearTimeout(_searchTimer);
-  _searchTimer = setTimeout(() => {
-    if ($('#recordTableContainer')) refreshRecordTable();
-    else renderMain();
-  }, 120);
-};
-
-$$('#viewToggle button').forEach(b => b.onclick = () => { state.viewMode = b.dataset.view; renderMain(); });
-$('#pullBtn')?.addEventListener('click', () => pullFromRemote());
-$('#pullCustomBtn')?.addEventListener('click', promptCustomPull);
-window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', async e => {
-  e.preventDefault();
-  if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
-});
-window.addEventListener('scroll', closeFilterPopover, true);
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (!$('#mapModal').classList.contains('hidden')) $('#mapCancelBtn').click();
-    else { closeFilterPopover(); closeAutocomplete(); }
-  }
-});
-// Boot: try cache first, then render banner
-
-/* ================================================================
-DEEP-LINK ROUTING
-================================================================ */
-let _suppressHash = false;
-
-function serializeState() {
-  if (!state.selection) return '';
-  const p = new URLSearchParams();
-  p.set('file', state.selection.file);
-  p.set('var', state.selection.name);
-  if (state.viewMode === 'source') p.set('view', 'source');
-  const prefix = state.selection.file + '::' + state.selection.name;
-  if (state.focusRow && state.focusRow.startsWith(prefix + '[')) {
-    const m = state.focusRow.match(/\[(\d+)\]$/);
-    if (m && state.focusRow === prefix + '[' + m[1] + ']') p.set('row', m[1]);
-  }
-  return p.toString();
-}
-
-function updateUrl(mode) {
-  if (_suppressHash) return;
-  const h = serializeState();
-  const target = location.pathname + location.search + (h ? '#' + h : '');
-  const current = location.pathname + location.search + location.hash;
-  if (target === current) return;
-  try {
-    if (mode === 'replace') history.replaceState(null, '', target);
-    else history.pushState(null, '', target);
-  } catch { /* ignore */ }
-}
-
-function parseAndApplyHash() {
-  const raw = location.hash.replace(/^#/, '');
-  if (!raw) return false;
-
-  // Canonical form already applied — nothing to do.
-  if (raw === serializeState()) return true;
-
-  // Bare anchor: #my-action-id → look up entry by actionId.
-  if (!raw.includes('=')) {
-    const ok = navigateToActionId(decodeURIComponent(raw));
-    if (ok) updateUrl('replace');
-    return ok;
-  }
-
-  const p = new URLSearchParams(raw);
-  const file = p.get('file');
-  const name = p.get('var');
-  if (!file || !name) return false;
-  const treeKey = file + '::' + name;
-  if (!state.files[file] || !state.trees[treeKey]) return false;
-
-  _suppressHash = true;
-  try {
-    state.selection = { file, name };
-    state.viewMode = p.get('view') === 'source' ? 'source' : 'edit';
-    state.usageFilter = null;
-    state.selectedRows = new Set();
-    state.locationFilter = null;
-    state.focusRow = null;
-
-    const row = p.get('row');
-    if (row != null) {
-      const rp = `${treeKey}[${row}]`;
-      state.focusRow = rp;
-      state.expandedRows.add(rp);
-    }
-
-    renderSidebar();
-    renderMain();
-
-    requestAnimationFrame(() => {
-      if (state.focusRow) {
-        const el = document.querySelector(`[data-row-path="${cssEsc(state.focusRow)}"]`);
-        if (el) {
-          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+        for (const [name, ch] of Object.entries(changes)) {
+            if (!S.files[name]) throw new Error(`${name} is not loaded`);
+            const src = Array.isArray(ch) ? applySplices(S.files[name].source, ch.filter(Boolean)) : ch.source;
+            next[name] = { source: src, ast: parse(src) };
         }
-      }
-    });
-  } finally {
-    _suppressHash = false;
-  }
-  return true;
-}
-
-function navigateToActionId(actionId) {
-  for (const fname of Object.keys(state.files)) {
-    const f = state.files[fname];
-    for (const v of f.vars) {
-      const tree = state.trees[fname + '::' + v.name];
-      if (!tree || tree.kind !== 'array') continue;
-      for (let i = 0; i < tree.children.length; i++) {
-        const c = tree.children[i];
-        if (!c || c.kind !== 'object') continue;
-        const idF = c.children.find(x => x.key === 'actionId');
-        if (idF && String(idF.value.value) === String(actionId)) {
-          _suppressHash = true;
-          try {
-            state.selection = { file: fname, name: v.name };
-            state.viewMode = 'edit';
-            state.usageFilter = null;
-            state.selectedRows = new Set();
-            state.locationFilter = null;
-            state.focusRow = `${fname}::${v.name}[${i}]`;
-            state.expandedRows.add(state.focusRow);
-            renderSidebar();
-            renderMain();
-            requestAnimationFrame(() => {
-              const el = document.querySelector(`[data-row-path="${cssEsc(state.focusRow)}"]`);
-              if (el) {
-                el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-              }
-            });
-          } finally {
-            _suppressHash = false;
-          }
-          return true;
-        }
-      }
-    }
-  }
-  toast('No entry with actionId "' + actionId + '"', 'err');
-  return false;
-}
-window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', async e => {
-  e.preventDefault();
-  if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
-});
-window.addEventListener('scroll', closeFilterPopover, true);
-
-window.addEventListener('hashchange', () => { parseAndApplyHash(); });
-window.addEventListener('popstate', () => { parseAndApplyHash(); });
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (!$('#mapModal').classList.contains('hidden')) $('#mapCancelBtn').click();
-    else { closeFilterPopover(); closeAutocomplete(); }
-  }
-  // Alt+Left / Alt+Right also work as Back/Forward in most browsers.
-});
-
-renderCacheBanner();
-const hadCache = loadFromCache();
-if (!hadCache) rebuildAll();
-// Deep-link on first load (after files exist).
-if (location.hash) parseAndApplyHash();
-
-// Copy-link button
-$('#linkBtn')?.addEventListener('click', async () => {
-  if (!state.selection) { toast('Select a variable first'); return; }
-  updateUrl('replace');
-  try {
-    await navigator.clipboard.writeText(location.href);
-    toast('Link copied to clipboard', 'ok');
-  } catch {
-    prompt('Copy this link:', location.href);
-  }
-});
-
-/* ================================================================
-REMOTE PULL — fetch live data from struggle-map.schmilly.xyz
-================================================================ */
-const REMOTE_SOURCES = {
-  'data.js':      '/js/data.js',
-  'locations.js': '/js/locations.js',
-};
-
-let _remoteAbort = null;
-
-async function pullFromRemote(opts = {}) {
-  const urls = opts.urls || REMOTE_SOURCES;
-  const names = Object.keys(urls);
-  const btn = $('#pullBtn');
-  const originalLabel = btn ? btn.textContent : '';
-
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Pulling…'; }
-  if (_remoteAbort) _remoteAbort.abort();
-  _remoteAbort = new AbortController();
-
-  const results = {};
-  const errors = [];
-
-  for (const name of names) {
-    try {
-      const resp = await fetch(urls[name], {
-        cache: 'no-store',
-        signal: _remoteAbort.signal,
-      });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
-      const text = await resp.text();
-      if (!text || text.length < 10) throw new Error('Empty response');
-      results[name] = text;
     } catch (e) {
-      if (e.name === 'AbortError') return;
-      errors.push(`${name}: ${e.message}`);
+        toast(`Couldn't apply "${label}": ${e.message}`, 'err', 5000);
+        console.error(e);
+        return false;
     }
-  }
+    const before = {};
+    for (const name of Object.keys(next)) {
+        if (next[name].source === S.files[name].source) { delete next[name]; continue; }
+        before[name] = S.files[name].source;
+    }
+    if (!Object.keys(next).length) return true;
+    S.undo.push({ label, files: before, sel: S.sel });
+    if (S.undo.length > UNDO_LIMIT) S.undo.shift();
+    S.redo = [];
+    for (const [name, n] of Object.entries(next)) Object.assign(S.files[name], n);
+    S.rev++;
+    rebuild(Object.keys(next));
+    if (opts.select !== undefined) S.sel = opts.select;
+    saveCache();
+    render();
+    return true;
+}
+function undoRedo(from, to, verb) {
+    const step = from.pop();
+    if (!step) return;
+    const back = { label: step.label, files: {}, sel: S.sel };
+    for (const [name, src] of Object.entries(step.files)) {
+        back.files[name] = S.files[name].source;
+        S.files[name].source = src;
+        S.files[name].ast = parse(src);
+    }
+    to.push(back);
+    S.rev++;
+    rebuild(Object.keys(step.files));
+    if (step.sel !== undefined && S.byId.has(step.sel)) S.sel = step.sel;
+    saveCache();
+    render();
+    toast(`${verb}: ${step.label}`);
+}
+const undo = () => undoRedo(S.undo, S.redo, 'Undid');
+const redo = () => undoRedo(S.redo, S.undo, 'Redid');
 
-  if (btn) { btn.disabled = false; btn.textContent = originalLabel; }
+/* Property-level splices on an object literal, keeping the file's layout. */
+function propSplice(name, obj, key, text, order = ENTRY_KEY_ORDER) {
+    const src = S.files[name].source;
+    const props = obj.properties;
+    const idx = props.findIndex(p => propKey(p) === key);
+    if (text == null) return idx < 0 ? null : removeAt(src, props, idx);
+    if (idx >= 0) return { start: props[idx].value.start, end: props[idx].value.end, text };
+    const keyText = isIdent(key) ? key : JSON.stringify(key);
+    const multiline = src.slice(obj.start, obj.end).includes('\n');
+    if (!props.length) return { start: obj.start + 1, end: obj.start + 1, text: multiline ? `\n${keyText}: ${text}\n` : ` ${keyText}: ${text} ` };
+    const rank = k => { const i = order.indexOf(k); return i < 0 ? 999 : i; };
+    let anchor = -1;
+    for (let i = 0; i < props.length; i++) if (rank(propKey(props[i])) <= rank(key)) anchor = i;
+    if (anchor < 0) {  // goes first
+        const p = props[0];
+        const sep = multiline ? `\n${indentAt(src, p.start)}` : ' ';
+        return { start: p.start, end: p.start, text: `${keyText}: ${text},${sep}` };
+    }
+    const a = props[anchor];
+    const sep = multiline ? `\n${indentAt(src, a.start)}` : ' ';
+    const comma = /^\s*,/.exec(src.slice(a.end));
+    if (comma) return { start: a.end + comma[0].length, end: a.end + comma[0].length, text: `${sep}${keyText}: ${text},` };
+    return { start: a.end, end: a.end, text: `,${sep}${keyText}: ${text}` };
+}
+function removeAt(src, list, idx) {
+    const p = list[idx];
+    if (idx < list.length - 1) return { start: p.start, end: list[idx + 1].start, text: '' };
+    if (idx > 0) return { start: list[idx - 1].end, end: p.end, text: '' };
+    const comma = /^\s*,/.exec(src.slice(p.end));
+    return { start: p.start, end: p.end + (comma ? comma[0].length : 0), text: '' };
+}
+function arrayText(items, propIndent, multiline) {
+    if (!items.length) return '[]';
+    if (!multiline) return `[${items.join(', ')}]`;
+    const inner = propIndent + '    ';
+    return `[\n${items.map(t => inner + t).join(',\n')}\n${propIndent}]`;
+}
+function entryPropIndent(e) {
+    const src = S.files['data.js'].source;
+    const p = e.node.properties[0];
+    return p ? indentAt(src, p.start) : '';
+}
+function setEntryProp(e, key, text) { return propSplice('data.js', e.node, key, text); }
+function locsSplice(e, models) {
+    return setEntryProp(e, 'locations', arrayText(models.map(genLoc), entryPropIndent(e), true));
+}
+function srcsSplice(e, models) {
+    return setEntryProp(e, 'sources', arrayText(models.map(genSrc), entryPropIndent(e), true));
+}
+function tagsSplice(e, tags) {
+    return setEntryProp(e, 'tags', arrayText(tags.map(t => lit(t)), '', false));
+}
 
-  if (!Object.keys(results).length) {
-    toast('Pull failed — ' + errors.join('; '), 'err');
-    showPullErrorDialog(errors);
-    return;
-  }
+// New entries continue from the newest ids (the top of the file), not the odd large ones.
+function nextId() {
+    let max = 0;
+    const recent = [...S.entries].sort((a, b) => a.idx - b.idx).slice(0, 25);
+    for (const e of recent) if (Number.isInteger(e.id) && e.id > max) max = e.id;
+    let n = max + 1;
+    while (S.idCounts.has(n)) n++;
+    return n;
+}
+function entryText(fields) {
+    const lines = [];
+    for (const k of ENTRY_KEY_ORDER) {
+        if (!(k in fields)) continue;
+        const v = fields[k];
+        if (k === 'locations') lines.push(`locations: ${arrayText(v.map(genLoc), '', true)}`);
+        else if (k === 'sources') lines.push(`sources: ${arrayText(v.map(genSrc), '', true)}`);
+        else if (k === 'tags') lines.push(`tags: ${arrayText(v.map(t => lit(t)), '', false)}`);
+        else lines.push(`${k}: ${lit(v)}`);
+    }
+    return `{\n${lines.join(',\n')}\n}`;
+}
+function insertEntrySplice(text) {
+    return { start: S.arr.start + 1, end: S.arr.start + 1, text: `\n${text},` };
+}
+function deleteEntrySplices(entries) {
+    const els = S.arr.elements;
+    const idxs = new Set(entries.map(e => e.idx));
+    // Remove runs from the end so ranges never overlap.
+    const out = [];
+    const src = S.files['data.js'].source;
+    [...idxs].sort((a, b) => b - a).forEach(i => out.push(removeAt(src, els, i)));
+    // Adjacent deletions can overlap at shared boundaries; merge them.
+    out.sort((a, b) => a.start - b.start);
+    const merged = [];
+    for (const s of out) {
+        const last = merged[merged.length - 1];
+        if (last && s.start <= last.end) last.end = Math.max(last.end, s.end);
+        else merged.push({ ...s });
+    }
+    return merged;
+}
+function cloneModel(m) { return { ...m, extra: [...(m.extra || [])] }; }
 
-  // Load each fetched file into the editor (replacing any current version).
-  let loaded = 0;
-  for (const [name, text] of Object.entries(results)) {
-    if (loadFileText(name, text, null)) loaded++;
-  }
+/* ─── Files: open, save, cache ───────────────────────────────────── */
+function loadText(name, text, handle, origin) {
+    let ast;
+    try { ast = parse(text); } catch (e) { toast(`${name} has a syntax error: ${e.message}`, 'err', 6000); return false; }
+    S.files[name] = { source: text, original: text, ast, handle: handle || null };
+    S.rev++;
+    if (origin) S.origin = origin;
+    return true;
+}
+function afterLoad(msg) {
+    S.undo = []; S.redo = [];
+    rebuild();
+    if (S.sel != null && !S.byId.has(S.sel)) S.sel = null;
+    saveCache();
+    applyHash();
+    render();
+    if (msg) toast(msg, 'ok');
+}
 
-  rebuildAll();
-  saveToCache();
-  toast(
-    `Pulled ${loaded} file(s) from live site` +
-    (errors.length ? ` · ${errors.length} failed` : ''),
-    'ok'
-  );
-
-  // Persist the remote URL + timestamp so we can show "last pulled".
-  try {
-    localStorage.setItem('strike-editor-last-pull', JSON.stringify({
-      at: Date.now(),
-      urls,
-      sizes: Object.fromEntries(
-        Object.entries(results).map(([n, t]) => [n, t.length])
-      ),
+async function openFolder() {
+    if (!window.showDirectoryPicker) { toast('This browser cannot open folders. Use Chrome or Edge, or "Open files…".', 'err', 5000); return; }
+    let dir;
+    try { dir = await window.showDirectoryPicker({ id: 'struggle-map', mode: 'readwrite' }); }
+    catch (e) { if (e.name !== 'AbortError') toast(e.message, 'err'); return; }
+    await loadFromDir(dir);
+}
+async function jsDirOf(dir) {
+    try { return await dir.getDirectoryHandle('js'); } catch (e) { /* maybe this IS the js folder */ }
+    try { await dir.getFileHandle('data.js'); return dir; } catch (e) { return null; }
+}
+async function loadFromDir(dir) {
+    const js = await jsDirOf(dir);
+    if (!js) { toast('No js/data.js in that folder. Pick the StruggleMap folder.', 'err', 5000); return; }
+    let n = 0;
+    for (const name of FILES) {
+        try {
+            const h = await js.getFileHandle(name);
+            if (loadText(name, await (await h.getFile()).text(), h, `folder “${dir.name}”`)) n++;
+        } catch (e) { toast(`Couldn't read ${name}: ${e.message}`, 'err'); }
+    }
+    S.dir = dir;
+    idbSet('dir', dir).catch(() => { });
+    afterLoad(`Opened ${n} file(s) from “${dir.name}”`);
+}
+async function openFiles() {
+    if (!window.showOpenFilePicker) { $('#fileInput').click(); return; }
+    try {
+        const hs = await window.showOpenFilePicker({ multiple: true, types: [{ description: 'JavaScript', accept: { 'text/javascript': ['.js'] } }] });
+        let n = 0;
+        for (const h of hs) {
+            if (!FILES.includes(h.name)) { toast(`Skipped ${h.name} (expected data.js or locations.js)`); continue; }
+            if (loadText(h.name, await (await h.getFile()).text(), h, 'opened files')) n++;
+        }
+        afterLoad(`Opened ${n} file(s)`);
+    } catch (e) { if (e.name !== 'AbortError') toast(e.message, 'err'); }
+}
+async function loadFileObjects(list) {
+    let n = 0;
+    for (const f of list) {
+        if (!FILES.includes(f.name)) { toast(`Skipped ${f.name}`); continue; }
+        if (loadText(f.name, await f.text(), null, 'dropped files')) n++;
+    }
+    if (n) afterLoad(`Loaded ${n} file(s). Use Download to save them.`);
+}
+async function pull(urls, origin) {
+    const got = {};
+    const errs = [];
+    await Promise.all(FILES.map(async name => {
+        try {
+            const r = await fetch(urls[name], { cache: 'no-store' });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            got[name] = await r.text();
+        } catch (e) { errs.push(`${name}: ${e.message}`); }
     }));
-  } catch {}
-  renderCacheBanner();
+    if (!Object.keys(got).length) { toast(`Couldn't load: ${errs.join('; ')}`, 'err', 6000); return false; }
+    for (const [name, text] of Object.entries(got)) loadText(name, text, null, origin);
+    try { localStorage.setItem(LAST_PULL_KEY, JSON.stringify({ at: Date.now(), urls })); } catch (e) { }
+    afterLoad(`Loaded ${Object.keys(got).length} file(s) from ${origin}${errs.length ? ` (${errs.length} failed)` : ''}`);
+    return true;
+}
+function siteUrls(base) {
+    base = base.replace(/\/$/, '');
+    return { 'data.js': `${base}/js/data.js`, 'locations.js': `${base}/js/locations.js` };
+}
+async function pullSite() {
+    const sameOrigin = /^https?:/.test(location.protocol) && !/github\.io$/.test(location.hostname);
+    const base = sameOrigin ? new URL('..', location.href).href : SITE;
+    return pull(siteUrls(base), sameOrigin ? 'this site' : 'the live site');
+}
+function pullCustom() {
+    const base = prompt('Site address (data is read from <address>/js/data.js and /js/locations.js):', SITE);
+    if (base) pull(siteUrls(base.trim()), base.trim());
 }
 
-function showPullErrorDialog(errors) {
-  const isCors = errors.some(e =>
-    /failed to fetch|networkerror|cors/i.test(e));
-  const msg = isCors
-    ? 'The browser blocked the fetch (likely CORS).\n\n' +
-      'Options:\n' +
-      '  1. Open DevTools → Network, right-click each file → "Save as", then use Open files…\n' +
-      '  2. Ask the host to add `Access-Control-Allow-Origin: *`\n' +
-      '  3. Run the editor from the same origin (e.g. copy it to struggle-map.schmilly.xyz)\n\n' +
-      'Details:\n' + errors.join('\n')
-    : errors.join('\n');
-  console.warn('[pull] errors', errors);
-  // Non-blocking: toast + console, plus an alert for visibility.
-  setTimeout(() => alert(msg), 50);
+const changedFiles = () => FILES.filter(n => S.files[n] && S.files[n].source !== S.files[n].original);
+async function ensureWritable(handle) {
+    if (!handle.queryPermission) return true;
+    if (await handle.queryPermission({ mode: 'readwrite' }) === 'granted') return true;
+    return await handle.requestPermission({ mode: 'readwrite' }) === 'granted';
+}
+async function save() {
+    const names = changedFiles();
+    if (!names.length) { toast('Nothing to save'); return; }
+    const missing = names.filter(n => !S.files[n].handle);
+    if (missing.length) {
+        toast(`${missing.join(', ')} weren't opened from your computer, so they can't be saved in place. Downloading instead.`, '', 5000);
+        download(missing);
+    }
+    let ok = 0;
+    for (const n of names.filter(x => S.files[x].handle)) {
+        const f = S.files[n];
+        try {
+            if (!await ensureWritable(f.handle)) throw new Error('permission denied');
+            const w = await f.handle.createWritable();
+            await w.write(f.source); await w.close();
+            f.original = f.source; ok++; S.rev++;
+        } catch (e) { toast(`Saving ${n} failed: ${e.message}`, 'err', 6000); }
+    }
+    if (ok) { if (!changedFiles().length) bannerNote = null; toast(`Saved ${ok} file(s)`, 'ok'); saveCache(); render(); }
+}
+function download(names = FILES.filter(n => S.files[n])) {
+    for (const n of names) {
+        const url = URL.createObjectURL(new Blob([S.files[n].source], { type: 'text/javascript' }));
+        const a = Object.assign(document.createElement('a'), { href: url, download: n });
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
 }
 
-/* Prompt for custom URLs (useful for staging or local dev). */
-function promptCustomPull() {
-  const dataUrl = prompt(
-    'URL for data.js:',
-    REMOTE_SOURCES['data.js']
-  );
-  if (dataUrl === null) return;
-  const locUrl = prompt(
-    'URL for locations.js:',
-    REMOTE_SOURCES['locations.js']
-  );
-  if (locUrl === null) return;
-  const urls = {};
-  if (dataUrl.trim())      urls['data.js']      = dataUrl.trim();
-  if (locUrl.trim())       urls['locations.js'] = locUrl.trim();
-  if (!Object.keys(urls).length) return;
-  pullFromRemote({ urls });
+function saveCache() {
+    try {
+        const files = {};
+        for (const n of FILES) if (S.files[n]) files[n] = { source: S.files[n].source, original: S.files[n].original };
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), origin: S.origin, files }));
+    } catch (e) { /* quota: not fatal */ }
+}
+function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }
+function discardChanges() {
+    if (!confirm('Throw away every unsaved change and go back to the files as they were opened?')) return;
+    const before = {};
+    for (const n of changedFiles()) { before[n] = S.files[n].source; }
+    bannerNote = null;
+    commit('Discard all changes', Object.fromEntries(Object.keys(before).map(n => [n, { source: S.files[n].original }])));
+    closeModal();
 }
 
-/* Show a "last pulled" line in the cache banner. */
-function getLastPull() {
-  try { return JSON.parse(localStorage.getItem('strike-editor-last-pull') || 'null'); }
-  catch { return null; }
+// Folder handle survives reloads in IndexedDB (permission is asked again on use).
+function idb() {
+    return new Promise((res, rej) => {
+        const r = indexedDB.open('sm-editor', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
 }
+async function idbSet(k, v) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function idbGet(k) { const db = await idb(); return new Promise((res, rej) => { const r = db.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function reconnectFolder() {
+    const dir = await idbGet('dir').catch(() => null);
+    if (!dir) return openFolder();
+    try {
+        if (await dir.requestPermission({ mode: 'readwrite' }) !== 'granted') return;
+        const js = await jsDirOf(dir);
+        if (!js) return;
+        // Keep the current (possibly edited) text, just attach the handles.
+        for (const name of FILES) {
+            const h = await js.getFileHandle(name).catch(() => null);
+            if (!h) continue;
+            if (S.files[name]) {
+                const disk = await (await h.getFile()).text();
+                S.files[name].handle = h;
+                if (disk !== S.files[name].original) {
+                    if (S.files[name].source === S.files[name].original) { loadText(name, disk, h); }
+                    else toast(`${name} changed on disk since your edits started; saving will overwrite it.`, '', 6000);
+                }
+            } else loadText(name, await (await h.getFile()).text(), h);
+        }
+        S.dir = dir; S.origin = `folder “${dir.name}”`;
+        rebuild(); render();
+        toast(`Connected to “${dir.name}”. Save writes straight to it.`, 'ok');
+    } catch (e) { toast(e.message, 'err'); }
+}
+
+/* ─── Shell rendering ─────────────────────────────────────────────── */
+function render() {
+    renderTopbar();
+    renderBanner();
+    renderTabs();
+    const v = $('#view');
+    if (!S.files['data.js'] && !S.files['locations.js']) { renderWelcome(v); return; }
+    ({ entries: renderEntries, disputes: renderDisputes, locations: renderLocations, problems: renderProblems, source: renderSource })[S.tab](v);
+    writeHash();
+}
+function renderTopbar() {
+    const chips = FILES.map(n => {
+        const f = S.files[n];
+        if (!f) return `<span class="chip off" title="Not loaded">${n}</span>`;
+        const dirty = f.source !== f.original;
+        const what = n === 'data.js' ? `${S.entries.length} entries` : `${S.loc.list.length} places`;
+        return `<span class="chip ${dirty ? 'dirty' : ''}" title="${f.handle ? 'Saves in place' : 'Read-only copy: use Download'}">${dirty ? '● ' : ''}${n}<small>${what}${f.handle ? '' : ' · copy'}</small></span>`;
+    }).join('');
+    $('#fileChips').innerHTML = chips;
+    const changed = changedFiles();
+    const nChanges = countChanges();
+    $('#changesCount').textContent = nChanges;
+    $('#changesBtn').disabled = !changed.length;
+    $('#saveBtn').disabled = !changed.length;
+    $('#downloadBtn').disabled = !Object.keys(S.files).length;
+    $('#undoBtn').disabled = !S.undo.length;
+    $('#redoBtn').disabled = !S.redo.length;
+    $('#undoBtn').title = S.undo.length ? `Undo: ${S.undo[S.undo.length - 1].label} (Ctrl+Z)` : 'Undo (Ctrl+Z)';
+    $('#redoBtn').title = S.redo.length ? `Redo: ${S.redo[S.redo.length - 1].label} (Ctrl+Shift+Z)` : 'Redo';
+    document.title = (changed.length ? '● ' : '') + 'Struggle Map · Data Editor';
+}
+let bannerNote = null;
+function renderBanner() {
+    const b = $('#banner');
+    const loaded = Object.keys(S.files).length;
+    let html = '';
+    if (bannerNote) html = bannerNote;
+    else if (loaded && FILES.some(n => S.files[n] && !S.files[n].handle) && window.showDirectoryPicker) {
+        html = `Editing a copy from ${esc(S.origin || 'the site')}. <button class="link" data-act="reconnect">Connect your StruggleMap folder</button> to save straight to the files, or use Download.`;
+    }
+    b.innerHTML = html ? `<span>${html}</span><button class="icon-btn small" data-act="banner-close" title="Hide">×</button>` : '';
+    b.classList.toggle('hidden', !html);
+}
+function renderTabs() {
+    $$('#tabs [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === S.tab));
+    const loaded = !!S.files['data.js'];
+    $('#tabCountEntries').textContent = loaded ? S.entries.length : '';
+    $('#tabCountDisputes').textContent = loaded ? S.disputes.length : '';
+    $('#tabCountLocations').textContent = S.files['locations.js'] ? S.loc.list.length : '';
+    const errs = S.problems.filter(p => p.level === 'error').length;
+    const pc = $('#tabCountProblems');
+    pc.textContent = loaded ? (errs ? `${errs} err · ${S.problems.length - errs}` : S.problems.length) : '';
+    pc.classList.toggle('bad', errs > 0);
+}
+function renderWelcome(v) {
+    const cache = readCache();
+    const http = /^https?:/.test(location.protocol);
+    v.innerHTML = `
+    <div class="welcome">
+      <h1>Struggle Map <span>Data Editor</span></h1>
+      <p>Edit <code>js/data.js</code> and <code>js/locations.js</code> without touching code. Changes are spliced into the files in place, so formatting, comments and location references stay as they are.</p>
+      <div class="welcome-actions">
+        ${window.showDirectoryPicker ? `<button class="btn primary big" data-act="open-folder">Open StruggleMap folder<small>Edit and save straight to the files</small></button>` : ''}
+        <button class="btn big" data-act="pull-site">Load from ${http ? 'this site' : 'the live site'}<small>Read the current data, then download or connect a folder to save</small></button>
+        <button class="btn big" data-act="open-files">Open files…<small>data.js and locations.js</small></button>
+      </div>
+      ${cache ? `<div class="card restore"><b>Last session</b> from ${new Date(cache.at).toLocaleString()} (${esc(cache.origin || '')})
+         <button class="btn" data-act="restore-cache">Restore it</button></div>` : ''}
+      <p class="muted">You can also drop data.js and locations.js anywhere on this page.</p>
+    </div>`;
+}
+
+/* ─── Modals ──────────────────────────────────────────────────────── */
+function openModal(html, cls = '') {
+    closeModal();
+    const root = $('#modalRoot');
+    root.innerHTML = `<div class="modal ${cls}"><div class="modal-backdrop" data-act="modal-close"></div><div class="modal-card" role="dialog" aria-modal="true">${html}</div></div>`;
+    const first = root.querySelector('input, select, textarea, button.primary');
+    if (first) setTimeout(() => first.focus(), 30);
+    return root.querySelector('.modal-card');
+}
+function closeModal() {
+    if (mapState.map) { mapState.map.remove(); mapState.map = null; }
+    $('#modalRoot').innerHTML = '';
+}
+
+/* ─── Entries view ────────────────────────────────────────────────── */
+const FLAGS = [
+    ['problems', 'Has problems'], ['errors', 'Errors'], ['raw', 'Raw coords'], ['noloc', 'No location'],
+    ['ongoing', 'Ongoing'], ['upcoming', 'Upcoming'], ['supporters', 'Supporters wanted'], ['noadd', 'No adddate'],
+    ['recent', 'Added last 7 days'],
+];
+function entryMatches(e, f) {
+    const v = e.v;
+    if (f.type && v.type !== f.type) return false;
+    if (f.state) {
+        const st = new Set([v.state, ...e.locs.map(l => l.state)].filter(Boolean));
+        if (!st.has(f.state)) return false;
+    }
+    if (f.dispute && String(v.actionId) !== f.dispute) return false;
+    for (const fl of f.flags) {
+        if (fl === 'problems' && !e.problems.length) return false;
+        if (fl === 'errors' && !e.problems.some(p => p.level === 'error')) return false;
+        if (fl === 'raw' && !e.locs.some(l => l.rawCoords)) return false;
+        if (fl === 'noloc' && (e.locs.length || e.locsOpaque)) return false;
+        if (fl === 'ongoing' && v.endDate) return false;
+        if (fl === 'upcoming' && !(v.startDate > today())) return false;
+        if (fl === 'supporters' && !e.tags.some(t => normTag(t) === HIGHLIGHT_TAG)) return false;
+        if (fl === 'noadd' && v.adddate) return false;
+        if (fl === 'recent' && !(v.adddate && daysSince(v.adddate) <= 7)) return false;
+    }
+    if (f.q) {
+        const q = f.q.toLowerCase().trim();
+        if (/^\d+$/.test(q) && String(v.id) === q) return true;
+        return q.split(/\s+/).every(w => e.hay.includes(w));
+    }
+    return true;
+}
+function sortedEntries() {
+    const list = S.entries.filter(e => entryMatches(e, S.f));
+    const by = {
+        start: (a, b) => String(b.v.startDate || '').localeCompare(String(a.v.startDate || '')) || (b.id || 0) - (a.id || 0),
+        added: (a, b) => String(b.v.adddate || '').localeCompare(String(a.v.adddate || '')) || (b.id || 0) - (a.id || 0),
+        id: (a, b) => (b.id || 0) - (a.id || 0),
+        file: (a, b) => a.idx - b.idx,
+        title: (a, b) => a.title.localeCompare(b.title),
+        problems: (a, b) => b.problems.length - a.problems.length || (b.id || 0) - (a.id || 0),
+    }[S.f.sort] || ((a, b) => a.idx - b.idx);
+    return list.sort(by);
+}
+let listCache = [];
+function renderEntries(v) {
+    if (!S.files['data.js']) { v.innerHTML = `<div class="empty">data.js isn't loaded.</div>`; return; }
+    const keepScroll = $('#entryList')?.scrollTop ?? 0;
+    const keepFocus = rememberFocus();
+    listCache = sortedEntries();
+    const unions = [...new Set(S.entries.map(e => e.v.union).filter(Boolean))].sort();
+    v.innerHTML = `
+    <div class="split">
+      <section class="pane list-pane">
+        <div class="toolbar">
+          <input type="search" id="entrySearch" placeholder="Search title, union, place, tag, id…  ( / )" value="${esc(S.f.q)}" data-focus="entrySearch">
+          <button class="btn primary" data-act="new-entry" title="New entry (Alt+N)">+ New</button>
+        </div>
+        <div class="toolbar wrap">
+          <select id="fType" title="Type"><option value="">All types</option>${TYPES.map(([k, l]) => `<option value="${k}" ${S.f.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          <select id="fState" title="State"><option value="">All states</option>${STATES.map(s => `<option ${S.f.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+          <select id="fSort" title="Sort">
+            ${[['start', 'Newest date'], ['added', 'Recently added'], ['id', 'Highest id'], ['file', 'File order'], ['title', 'Title A–Z'], ['problems', 'Most problems']].map(([k, l]) => `<option value="${k}" ${S.f.sort === k ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+          ${S.f.dispute ? `<span class="pill on">Dispute: ${esc(S.f.dispute)} <button class="x" data-act="clear-dispute" title="Show all">×</button></span>` : ''}
+        </div>
+        <div class="flags">${FLAGS.map(([k, l]) => `<button class="pill ${S.f.flags.has(k) ? 'on' : ''}" data-flag="${k}">${l}</button>`).join('')}</div>
+        <div class="list-head"><label class="chk"><input type="checkbox" id="selAll" ${listCache.length && listCache.every(e => S.multi.has(e.id)) ? 'checked' : ''}> <span>${listCache.length} of ${S.entries.length}</span></label>
+          ${S.multi.size ? `<span class="bulk">${S.multi.size} selected · <button class="link" data-act="bulk-edit">Edit…</button> · <button class="link" data-act="bulk-tag">Add tag…</button> · <button class="link danger" data-act="bulk-delete">Delete</button> · <button class="link" data-act="bulk-clear">Clear</button></span>` : ''}
+        </div>
+        <div class="vlist" id="entryList" tabindex="0"><div class="vlist-spacer" style="height:${listCache.length * ROW_H}px"></div><div class="vlist-rows" id="entryRows"></div></div>
+      </section>
+      <section class="pane form-pane" id="formPane"></section>
+    </div>
+    <datalist id="dlUnions">${unions.map(u => `<option value="${esc(u)}">`).join('')}</datalist>`;
+    const list = $('#entryList');
+    list.scrollTop = keepScroll;
+    list.addEventListener('scroll', () => requestAnimationFrame(drawRows));
+    drawRows();
+    renderForm();
+    restoreFocus(keepFocus);
+}
+function drawRows() {
+    const list = $('#entryList'), rows = $('#entryRows');
+    if (!list || !rows) return;
+    const first = Math.max(0, Math.floor(list.scrollTop / ROW_H) - 6);
+    const last = Math.min(listCache.length, first + Math.ceil(list.clientHeight / ROW_H) + 14);
+    let html = '';
+    for (let i = first; i < last; i++) {
+        const e = listCache[i];
+        const v = e.v;
+        const errs = e.problems.filter(p => p.level === 'error').length;
+        const warns = e.problems.length - errs;
+        const sup = e.tags.some(t => normTag(t) === HIGHLIGHT_TAG);
+        html += `<div class="row ${S.sel === e.id ? 'sel' : ''} ${S.multi.has(e.id) ? 'multi' : ''}" style="top:${i * ROW_H}px" data-id="${esc(e.id)}">
+          <input type="checkbox" class="rowchk" ${S.multi.has(e.id) ? 'checked' : ''} title="Select for bulk edit">
+          ${typeIcon(v.type)}
+          <div class="row-main"><div class="row-title">${esc(e.title || '(untitled)')}</div>
+          <div class="row-meta">#${esc(v.id)} · ${esc(fmtDate(v.startDate))} · ${esc(v.union || '—')}${v.state ? ' · ' + esc(v.state) : ''}${!v.endDate ? ' · <span class="ongoing">ongoing</span>' : ''}</div></div>
+          <div class="row-badges">${sup ? '<span class="b sup" title="Supporters wanted">★</span>' : ''}${e.locs.some(l => l.rawCoords) ? '<span class="b raw" title="Raw coordinates">⌖</span>' : ''}${errs ? `<span class="b err" title="${errs} error(s)">${errs}</span>` : ''}${warns ? `<span class="b warn" title="${warns} warning(s)">${warns}</span>` : ''}</div>
+        </div>`;
+    }
+    rows.innerHTML = html;
+}
+function scrollEntryIntoView(id) {
+    const i = listCache.findIndex(e => e.id === id);
+    const list = $('#entryList');
+    if (i < 0 || !list) return;
+    const top = i * ROW_H;
+    if (top < list.scrollTop || top + ROW_H > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 2 + ROW_H / 2;
+    drawRows();
+}
+function selectEntry(id, opts = {}) {
+    S.sel = id;
+    if (S.tab !== 'entries') { S.tab = 'entries'; render(); }
+    else { drawRows(); renderForm(); writeHash(); }
+    if (opts.scroll !== false) scrollEntryIntoView(id);
+    if (opts.field) setTimeout(() => { const el = $(`[data-field="${opts.field}"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 50);
+}
+
+function rememberFocus() {
+    const a = document.activeElement;
+    if (!a || !a.dataset || !a.dataset.focus) return null;
+    return { key: a.dataset.focus, s: a.selectionStart, e: a.selectionEnd, scroll: $('#formPane')?.scrollTop };
+}
+function restoreFocus(f) {
+    if (!f) return;
+    const el = $(`[data-focus="${CSS.escape(f.key)}"]`);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    try { if (f.s != null) el.setSelectionRange(f.s, f.e); } catch (e) { }
+}
+
+/* ─── Entry form ──────────────────────────────────────────────────── */
+function curEntry() { return S.sel != null ? S.byId.get(S.sel) : null; }
+function renderForm() {
+    const pane = $('#formPane');
+    if (!pane) return;
+    const e = curEntry();
+    const scroll = pane.scrollTop;
+    const focus = rememberFocus();
+    if (!e) {
+        pane.innerHTML = `<div class="empty"><p>Pick an entry on the left, or</p><button class="btn primary" data-act="new-entry">+ Add a new entry</button>
+          <p class="muted small">Tip: use “Add update” on an entry to start a new entry for the same dispute with its details filled in.</p></div>`;
+        return;
+    }
+    const v = e.v;
+    const d = S.disputeById.get(String(v.actionId ?? ''));
+    const dupId = S.idCounts.get(v.id) > 1;
+    const probs = e.problems;
+    const field = (key, label, input, extra = '', cls = '') => `<label class="field ${cls} ${probs.some(p => p.field === key) ? 'has-problem' : ''}" data-field="${key}"><span class="lbl">${label}${extra}</span>${input}</label>`;
+    const txt = (key, val, attrs = '') => `<input type="text" data-k="${key}" data-focus="f-${key}" value="${esc(val ?? '')}" ${attrs}>`;
+    const actionIds = S.disputes.map(x => x.actionId).filter(Boolean);
+    pane.innerHTML = `
+    <div class="form-head">
+      ${typeIcon(v.type)}
+      <div class="fh-main"><h2>${esc(e.title || '(untitled)')}</h2>
+        <div class="muted small">Entry #${esc(v.id)}${dupId ? ' <span class="b err">duplicate id</span>' : ''} · data.js line ${e.line}${v.adddate ? ` · added ${esc(fmtDate(v.adddate))}` : ''}</div></div>
+      <div class="fh-actions">
+        <button class="btn" data-act="add-update" title="New entry for the same dispute, with union, place and details copied">+ Add update</button>
+        <button class="btn" data-act="duplicate" title="Copy this entry">Duplicate</button>
+        <a class="btn" href="${SITE}/d/${encodeURIComponent(v.actionId || '')}/" target="_blank" rel="noopener" title="Open this dispute on the live map">View ↗</a>
+        <button class="btn" data-act="goto-source" title="Show in the Source view">Source</button>
+        <button class="btn danger" data-act="delete-entry">Delete</button>
+      </div>
+    </div>
+    ${probs.length ? `<div class="problems-box">${probs.map(p => `<div class="prob ${p.level}"><span>${p.level === 'error' ? '✖' : '⚠'}</span> ${esc(p.msg)}</div>`).join('')}</div>` : ''}
+    <div class="form-grid">
+      ${field('title', 'Title', txt('title', v.title), '', 'wide')}
+      ${field('actionId', 'Dispute (actionId)', `<input type="text" data-k="actionId" data-focus="f-actionId" list="dlActionIds" value="${esc(v.actionId ?? '')}" spellcheck="false">`,
+        d && d.entries.length > 1 ? ` <button class="link small" data-act="filter-dispute">${d.entries.length} entries</button>` : '', 'span2')}
+      ${field('type', 'Type', `<select data-k="type" data-focus="f-type">${TYPES.map(([k, l, i]) => `<option value="${k}" ${v.type === k ? 'selected' : ''}>${i} ${l}</option>`).join('')}${v.type && !TYPE_INFO[v.type] ? `<option selected value="${esc(v.type)}">${esc(v.type)} (unknown)</option>` : ''}</select>`)}
+      ${field('union', 'Union', `<input type="text" data-k="union" data-focus="f-union" list="dlUnions" value="${esc(v.union ?? '')}">`)}
+      ${field('industry', 'Industry', `<input type="text" data-k="industry" data-focus="f-industry" list="dlIndustries" value="${esc(v.industry ?? '')}">`)}
+      ${field('startDate', 'Start date', `<input type="date" data-k="startDate" data-focus="f-startDate" value="${esc(ISO.test(v.startDate || '') ? v.startDate : '')}">`)}
+      ${field('endDate', 'End date', `<input type="date" data-k="endDate" data-focus="f-endDate" value="${esc(ISO.test(v.endDate || '') ? v.endDate : '')}" ${v.endDate ? '' : 'disabled'}>`,
+        `<span class="spacer"></span><span class="chk small"><input type="checkbox" data-act="toggle-ongoing" ${v.endDate ? '' : 'checked'}> Ongoing</span>`)}
+      ${field('workers', 'Workers', `<input type="number" min="0" step="1" data-k="workers" data-focus="f-workers" value="${v.workers ?? ''}" placeholder="Unknown">`)}
+      ${field('state', 'State', `<select data-k="state" data-focus="f-state"><option value="">—</option>${STATES.map(s => `<option ${v.state === s ? 'selected' : ''}>${s}</option>`).join('')}${v.state && !STATES.includes(v.state) ? `<option selected>${esc(v.state)}</option>` : ''}</select>`)}
+      ${field('adddate', 'Added', `<div class="inline"><input type="date" data-k="adddate" data-focus="f-adddate" value="${esc(ISO.test(v.adddate || '') ? v.adddate : '')}"><button class="btn small" data-act="adddate-today">Today</button></div>`)}
+      ${field('id', 'Id', `<div class="inline"><input type="number" data-k="id" data-focus="f-id" value="${esc(v.id ?? '')}">${dupId ? `<button class="btn small" data-act="fix-id">Use ${nextId()}</button>` : ''}</div>`)}
+      <label class="field wide ${probs.some(p => p.field === 'description') ? 'has-problem' : ''}" data-field="description"><span class="lbl">Description <span class="muted small">${String(v.description || '').length} chars</span></span>
+        <textarea data-k="description" data-focus="f-description" rows="5">${esc(v.description ?? '')}</textarea></label>
+    </div>
+    <datalist id="dlActionIds">${actionIds.map(a => `<option value="${esc(a)}">`).join('')}</datalist>
+    <datalist id="dlIndustries">${[...new Set(S.entries.map(x => x.v.industry).filter(Boolean))].sort().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    ${renderLocsSection(e)}
+    ${renderSrcsSection(e)}
+    ${renderTagsSection(e)}
+    ${renderExtraSection(e)}
+    ${d && d.entries.length > 1 ? renderTimeline(d, e) : ''}`;
+    pane.scrollTop = scroll;
+    restoreFocus(focus);
+    autosize($('textarea[data-k="description"]', pane));
+}
+function autosize(t) { if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(600, t.scrollHeight + 4) + 'px'; }
+
+function renderLocsSection(e) {
+    const probs = e.problems.filter(p => p.field === 'locations');
+    if (e.locsOpaque) return `<section class="fsec" data-field="locations"><h3>Locations</h3><p class="muted">This entry's locations are a single expression (<code>${esc(e.locsOpaque)}</code>). Edit it in the Source view.</p></section>`;
+    return `<section class="fsec ${probs.length ? 'has-problem' : ''}" data-field="locations"><h3>Locations <span class="count">${e.locs.length}</span>
+      <span class="spacer"></span><button class="btn small" data-act="loc-add">+ Add place</button></h3>
+      ${e.locs.map((l, i) => {
+        const item = l.locId ? S.loc.byId.get(l.locId) : null;
+        const badge = item ? `<span class="ref" title="${esc(item.ref)}">${esc(item.varName)}${item.path.length > 1 ? '.' + esc(item.path[0]) : ''} · ${esc(item.key)}</span>`
+            : l.rawCoords ? `<span class="ref raw" title="Coordinates typed into data.js">raw ${l.lat?.toFixed?.(4)}, ${l.lng?.toFixed?.(4)}</span>`
+                : l.latExpr ? `<span class="ref bad" title="${esc(l.latExpr)}">unresolved ref</span>` : '';
+        if (l.spread) return `<div class="loc-card spread" data-i="${i}">
+          <div class="loc-top"><span class="ref" title="${esc(l.raw)}">${esc(l.raw.length > 60 ? l.raw.slice(0, 60) + '…' : l.raw)}</span>
+            <span class="muted small">${l.items.length} places, written as code</span><span class="spacer"></span>
+            <button class="icon-btn small" data-act="loc-up" title="Move up" ${i ? '' : 'disabled'}>↑</button>
+            <button class="icon-btn small" data-act="loc-down" title="Move down" ${i < e.locs.length - 1 ? '' : 'disabled'}>↓</button>
+            <button class="icon-btn small danger" data-act="loc-del" title="Remove">×</button></div>
+          <div class="muted small spread-list">${l.items.slice(0, 12).map(x => esc(x?.name || x?.city || '?')).join(' · ')}${l.items.length > 12 ? ` · +${l.items.length - 12} more` : ''}</div>
+          <div class="muted small">Edit this one in the <button class="link" data-act="goto-source">Source</button> view.</div></div>`;
+        const hasEvent = l.event || l.date || l.time || l.endTime;
+        return `<div class="loc-card" data-i="${i}">
+          <div class="loc-top">${badge}
+            <span class="spacer"></span>
+            <button class="btn small" data-act="loc-pick" title="Choose a place from locations.js">Place…</button>
+            <button class="btn small" data-act="loc-map" title="Pick coordinates on a map">Map…</button>
+            ${l.rawCoords ? `<button class="btn small accent" data-act="loc-save" title="Add these coordinates to locations.js and reference them">Save to locations.js</button>` : ''}
+            <button class="icon-btn small" data-act="loc-up" title="Move up" ${i ? '' : 'disabled'}>↑</button>
+            <button class="icon-btn small" data-act="loc-down" title="Move down" ${i < e.locs.length - 1 ? '' : 'disabled'}>↓</button>
+            <button class="icon-btn small danger" data-act="loc-del" title="Remove">×</button>
+          </div>
+          <div class="loc-grid">
+            <label class="field wide"><span class="lbl">Name shown</span><input type="text" data-l="name" data-focus="l${i}-name" value="${esc(l.name)}"></label>
+            <label class="field"><span class="lbl">City</span><input type="text" data-l="city" data-focus="l${i}-city" value="${esc(l.city)}"></label>
+            <label class="field"><span class="lbl">State</span><select data-l="state" data-focus="l${i}-state"><option value="">—</option>${STATES.map(s => `<option ${l.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+          </div>
+          <details class="loc-event" ${hasEvent ? 'open' : ''}><summary>Event time ${hasEvent ? `<span class="muted small">${esc([l.event, fmtDate(l.date), l.time && l.time + (l.endTime ? '–' + l.endTime : '')].filter(Boolean).join(' · '))}</span>` : '<span class="muted small">for a rally, picket or protest</span>'}</summary>
+            <div class="loc-grid">
+              <label class="field wide"><span class="lbl">Event</span><input type="text" data-l="event" data-focus="l${i}-event" value="${esc(l.event)}" placeholder="Rally, March, Picket…" list="dlEvents"></label>
+              <label class="field"><span class="lbl">Date</span><input type="date" data-l="date" data-focus="l${i}-date" value="${esc(l.date)}"></label>
+              <label class="field"><span class="lbl">Start</span><input type="time" data-l="time" data-focus="l${i}-time" value="${esc(l.time)}"></label>
+              <label class="field"><span class="lbl">End</span><input type="time" data-l="endTime" data-focus="l${i}-endTime" value="${esc(l.endTime)}"></label>
+            </div>
+          </details>
+        </div>`;
+    }).join('')}
+      <datalist id="dlEvents">${['Rally', 'March', 'Picket', 'Protest', 'Rally and march', 'Walk-off and rally', 'Snap rally', 'Community BBQ', 'Read-in / picnic'].map(x => `<option value="${x}">`).join('')}</datalist>
+    </section>`;
+}
+function renderSrcsSection(e) {
+    return `<section class="fsec" data-field="sources"><h3>Sources <span class="count">${e.srcs.length}</span><span class="spacer"></span><button class="btn small" data-act="src-add">+ Add source</button></h3>
+      ${e.srcs.map((s, i) => s.opaque ? `<div class="src-row" data-i="${i}"><code>${esc(s.raw)}</code><button class="icon-btn small danger" data-act="src-del">×</button></div>` : `
+        <div class="src-row" data-i="${i}">
+          <input type="text" class="src-name" data-s="name" data-focus="s${i}-name" value="${esc(s.name)}" placeholder="Name, e.g. ABC News – headline">
+          <input type="url" class="src-url" data-s="url" data-focus="s${i}-url" value="${esc(s.url)}" placeholder="https://…">
+          ${s.url ? `<a class="icon-btn small" href="${esc(s.url)}" target="_blank" rel="noopener" title="Open">↗</a>` : ''}
+          ${s.archive ? `<a class="icon-btn small" href="${esc(s.archive)}" target="_blank" rel="noopener" title="Archived copy">⟲</a>` : ''}
+          <button class="icon-btn small" data-act="src-up" ${i ? '' : 'disabled'} title="Move up">↑</button>
+          <button class="icon-btn small danger" data-act="src-del" title="Remove">×</button>
+        </div>`).join('')}
+      ${!e.srcs.length ? `<p class="muted small">Paste a link into a new source and the name fills itself in from the site.</p>` : ''}
+    </section>`;
+}
+function renderTagsSection(e) {
+    const all = new Map();
+    for (const x of S.entries) for (const t of x.tags) all.set(t, (all.get(t) || 0) + 1);
+    const sup = e.tags.some(t => normTag(t) === HIGHLIGHT_TAG);
+    return `<section class="fsec" data-field="tags"><h3>Tags <span class="count">${e.tags.length}</span><span class="spacer"></span>
+      <button class="btn small ${sup ? 'on' : ''}" data-act="toggle-supporters" title="Highlights the entry on the map">★ Supporters wanted</button></h3>
+      <div class="tags">${e.tags.map((t, i) => `<span class="tag ${normTag(t) === HIGHLIGHT_TAG ? 'sup' : ''}">${esc(t)}<button class="x" data-act="tag-del" data-i="${i}" title="Remove">×</button></span>`).join('')}
+        <input type="text" id="tagInput" data-focus="tagInput" placeholder="Add tag…" list="dlTags"></div>
+      <datalist id="dlTags">${[...all.entries()].sort((a, b) => b[1] - a[1]).slice(0, 300).map(([t]) => `<option value="${esc(t)}">`).join('')}</datalist>
+    </section>`;
+}
+function renderExtraSection(e) {
+    const extra = [...e.props.keys()].filter(k => !ENTRY_KEY_ORDER.includes(k) || k === 'see_also');
+    const src = S.files['data.js'].source;
+    return `<details class="fsec more"><summary>More fields ${extra.length ? `<span class="count">${extra.length}</span>` : ''}</summary>
+      <p class="muted small">Other fields as raw JavaScript (strings need quotes). Useful for <code>see_also</code>, <code>startTime</code>/<code>endTime</code> or fixing odd fields.</p>
+      ${extra.map(k => { const p = e.props.get(k); return `<div class="raw-row" data-key="${esc(k)}"><code class="k">${esc(k)}</code><input type="text" data-raw="${esc(k)}" data-focus="r-${esc(k)}" value="${esc(src.slice(p.value.start, p.value.end))}" spellcheck="false"><button class="icon-btn small danger" data-act="raw-del" title="Remove field">×</button></div>`; }).join('')}
+      <div class="raw-row"><input type="text" id="rawNewKey" placeholder="field" spellcheck="false"><input type="text" id="rawNewVal" placeholder='value, e.g. "14:00"' spellcheck="false"><button class="btn small" data-act="raw-add">Add field</button></div>
+    </details>`;
+}
+function renderTimeline(d, e) {
+    return `<section class="fsec timeline"><h3>Dispute timeline <span class="count">${d.entries.length}</span>
+      <span class="spacer"></span><span class="status s-${d.status}">${d.status}${d.status === 'stale' ? ` · ${d.staleDays}d` : ''}</span></h3>
+      <ol>${d.entries.map(x => `<li class="${x === e ? 'cur' : ''}" data-goto="${esc(x.id)}">${typeIcon(x.v.type)}<span class="tl-date">${esc(fmtDate(x.v.startDate))}</span><span class="tl-title">${esc(x.title)}</span><span class="muted small">#${esc(x.id)}</span></li>`).join('')}</ol>
+    </section>`;
+}
+
+// Read a form control's value as the literal text for data.js
+function fieldText(key, el) {
+    const val = el.value;
+    if (key === 'workers' || key === 'id') return val.trim() === '' ? (key === 'workers' ? 'null' : null) : String(Math.round(+val));
+    return lit(val);
+}
+function onFormChange(ev) {
+    const e = curEntry();
+    if (!e) return;
+    const el = ev.target;
+    if (el.dataset.k) {
+        const key = el.dataset.k;
+        const text = fieldText(key, el);
+        if (text == null) return;
+        if (key === 'id' && +el.value !== e.id && S.idCounts.has(+el.value)) toast(`Id ${el.value} is already used by another entry`, 'err');
+        const old = e.props.get(key);
+        const oldText = old ? S.files['data.js'].source.slice(old.value.start, old.value.end) : null;
+        if (oldText === text) return;
+        const newSel = key === 'id' ? +el.value : S.sel;
+        commit(`Edit ${key} of #${e.id}`, { 'data.js': [setEntryProp(e, key, text)] }, { select: newSel });
+        return;
+    }
+    if (el.dataset.l) {
+        const i = +el.closest('.loc-card').dataset.i;
+        const models = e.locs.map(cloneModel);
+        models[i][el.dataset.l] = el.value;
+        models[i].dirty = true;
+        commit(`Edit location ${i + 1} of #${e.id}`, { 'data.js': [locsSplice(e, models)] });
+        return;
+    }
+    if (el.dataset.s) {
+        const i = +el.closest('.src-row').dataset.i;
+        const models = e.srcs.map(cloneModel);
+        models[i][el.dataset.s] = el.value.trim();
+        if (el.dataset.s === 'url' && !models[i].name && el.value) models[i].name = nameFromUrl(el.value);
+        models[i].dirty = true;
+        commit(`Edit source ${i + 1} of #${e.id}`, { 'data.js': [srcsSplice(e, models)] });
+        return;
+    }
+    if (el.dataset.raw) {
+        const key = el.dataset.raw;
+        try { acorn.parseExpressionAt(el.value, 0, { ecmaVersion: 2022 }); }
+        catch (err) { toast(`${key}: not valid JavaScript (${err.message})`, 'err'); return; }
+        commit(`Edit ${key} of #${e.id}`, { 'data.js': [setEntryProp(e, key, el.value.trim())] });
+    }
+}
+function nameFromUrl(u) {
+    try {
+        const h = new URL(u).hostname.replace(/^www\./, '');
+        const known = { 'abc.net.au': 'ABC News', 'facebook.com': 'Facebook', 'instagram.com': 'Instagram', 'reddit.com': 'Reddit', 'disputesreport.substack.com': 'Disputes Report', 'greenleft.org.au': 'Green Left', 'solidarity.net.au': 'Solidarity', 'wsws.org': 'WSWS', 'fwc.gov.au': 'Fair Work Commission', 'newshub.medianet.com.au': 'Medianet', 'bsky.app': 'Bluesky', 'onnotice.com.au': 'OnNotice', 'theguardian.com': 'The Guardian' };
+        return known[h] || Object.entries(known).find(([k]) => h.endsWith('.' + k))?.[1] || h;
+    } catch (e) { return ''; }
+}
+
+function newEntryFields(base, mode) {
+    const f = { id: nextId() };
+    if (mode === 'update' || mode === 'duplicate') {
+        const v = base.v;
+        Object.assign(f, {
+            actionId: v.actionId ?? '', title: mode === 'duplicate' ? `${v.title} (copy)` : '',
+            union: v.union ?? '', industry: v.industry ?? '', type: mode === 'update' ? 'update' : v.type,
+            startDate: mode === 'update' ? today() : v.startDate ?? '', endDate: mode === 'update' ? '' : v.endDate ?? '',
+            workers: v.workers ?? null,
+        });
+        if (v.state) f.state = v.state;
+        f.adddate = today();
+        f.description = mode === 'duplicate' ? v.description ?? '' : '';
+        // Copy places but not their rally times (those belong to the old entry).
+        f.locations = base.locs.map(l => {
+            const m = cloneModel(l);
+            if (mode === 'update' && (m.event || m.date || m.time || m.endTime)) { m.event = m.date = m.time = m.endTime = ''; m.dirty = true; }
+            return m;
+        });
+        f.sources = mode === 'duplicate' ? base.srcs.map(cloneModel) : [];
+        f.tags = [...base.tags];
+    } else {
+        Object.assign(f, { actionId: '', title: '', union: '', industry: '', type: 'strike', startDate: today(), endDate: '', workers: null, adddate: today(), description: '', locations: [], sources: [], tags: ['labour union'] });
+    }
+    return f;
+}
+function addEntry(mode) {
+    const base = curEntry();
+    if (mode !== 'new' && !base) return;
+    if (!S.arr) { toast('No STRIKE_DATA array in data.js', 'err'); return; }
+    const fields = newEntryFields(base, mode);
+    if (commit(mode === 'new' ? 'New entry' : mode === 'update' ? `Add update to ${base.v.actionId}` : `Duplicate #${base.id}`,
+        { 'data.js': [insertEntrySplice(entryText(fields))] }, { select: fields.id })) {
+        S.f.dispute = ''; render();
+        selectEntry(fields.id);
+        setTimeout(() => { const t = $('[data-k="title"]'); if (t) { t.focus(); t.select(); } }, 60);
+        toast(`Added entry #${fields.id}${mode === 'update' ? ' (fill in the title and what happened)' : ''}`, 'ok');
+    }
+}
+function deleteEntries(list) {
+    if (!list.length) return;
+    const what = list.length === 1 ? `entry #${list[0].id} “${list[0].title}”` : `${list.length} entries`;
+    if (!confirm(`Delete ${what}? You can undo this.`)) return;
+    commit(`Delete ${what}`, { 'data.js': deleteEntrySplices(list) }, { select: null });
+    S.multi.clear(); render();
+}
+
+/* Bulk edit: set one field on every selected entry */
+function bulkEdit() {
+    const ids = [...S.multi];
+    openModal(`
+      <h2>Edit ${ids.length} entries</h2>
+      <label class="field"><span class="lbl">Field</span><select id="bkField">
+        ${['type', 'union', 'industry', 'state', 'actionId', 'adddate', 'endDate', 'workers'].map(k => `<option>${k}</option>`).join('')}</select></label>
+      <label class="field"><span class="lbl">New value</span><input type="text" id="bkVal" placeholder="Leave empty to clear"></label>
+      <p class="muted small">Dates as YYYY-MM-DD. For workers, a number or empty.</p>
+      <div class="modal-actions"><button class="btn" data-act="modal-close">Cancel</button><button class="btn primary" data-act="bulk-apply">Apply to ${ids.length}</button></div>`);
+}
+function bulkApply() {
+    const key = $('#bkField').value, raw = $('#bkVal').value.trim();
+    const text = key === 'workers' ? (raw ? String(Math.round(+raw)) : 'null') : lit(raw);
+    const list = [...S.multi].map(id => S.byId.get(id)).filter(Boolean);
+    closeModal();
+    commit(`Set ${key} on ${list.length} entries`, { 'data.js': list.map(e => setEntryProp(e, key, text)) });
+}
+function bulkTag() {
+    const t = prompt(`Tag to add to ${S.multi.size} entries:`);
+    if (!t) return;
+    const list = [...S.multi].map(id => S.byId.get(id)).filter(e => e && !e.tags.includes(t.trim()));
+    commit(`Tag ${list.length} entries “${t.trim()}”`, { 'data.js': list.map(e => tagsSplice(e, [...e.tags, t.trim()])) });
+}
+
+/* ─── Place picker, map, save-to-locations ───────────────────────── */
+function placeResults(q, limit = 60) {
+    q = q.toLowerCase().trim();
+    const words = q.split(/\s+/).filter(Boolean);
+    const list = S.loc.list.filter(it => {
+        if (!words.length) return true;
+        const hay = `${it.varName} ${it.path.join(' ')} ${it.name || ''} ${it.city || ''} ${it.state || ''}`.toLowerCase();
+        return words.every(w => hay.includes(w));
+    });
+    return list.sort((a, b) => usesCount(b.id) - usesCount(a.id)).slice(0, limit);
+}
+function openPlacePicker(onPick, initial = '') {
+    const card = openModal(`
+      <h2>Choose a place <span class="muted small">from locations.js</span></h2>
+      <input type="search" id="ppSearch" placeholder="Search key, name, city or region (MELB, SYD…)" value="${esc(initial)}" autocomplete="off">
+      <div class="pp-list" id="ppList"></div>
+      <div class="modal-actions"><span class="muted small">Not there? Use “Map…” on the place to set coordinates, then “Save to locations.js”.</span><span class="spacer"></span><button class="btn" data-act="modal-close">Cancel</button></div>`, 'wide');
+    const draw = () => {
+        $('#ppList').innerHTML = placeResults($('#ppSearch').value).map(it => `<button class="pp-item" data-id="${esc(it.id)}">
+          <span class="ref">${esc(it.varName)}${it.path.length > 1 ? '.' + esc(it.path[0]) : ''}</span><b>${esc(it.key)}</b>
+          <span class="muted small">${esc([it.name && it.name !== it.key ? it.name : '', it.city, it.state].filter(Boolean).join(', '))}</span>
+          <span class="spacer"></span><span class="muted small">${usesCount(it.id)} uses</span></button>`).join('') || '<p class="muted">No matches.</p>';
+    };
+    $('#ppSearch').addEventListener('input', debounce(draw, 80));
+    $('#ppList').addEventListener('click', ev => { const b = ev.target.closest('.pp-item'); if (b) { closeModal(); onPick(S.loc.byId.get(b.dataset.id)); } });
+    $('#ppSearch').addEventListener('keydown', ev => { if (ev.key === 'Enter') { const b = $('#ppList .pp-item'); if (b) b.click(); } });
+    draw();
+    return card;
+}
+function applyPlace(m, it) {
+    const latE = it.form === 'array' ? `${it.ref}[0]` : `${it.ref}.lat`;
+    const lngE = it.form === 'array' ? `${it.ref}[1]` : `${it.ref}.lng`;
+    Object.assign(m, { latExpr: latE, lngExpr: lngE, lat: it.lat, lng: it.lng, base: null, dirty: true });
+    if (it.form === 'object') { if (it.city) m.city = it.city; if (it.state) m.state = it.state; if (!m.name) m.name = it.name || it.key; }
+    if (!m.name) m.name = it.key;
+    if (!m.state) m.state = guessState(it);
+    if (!m.city && it.form === 'array') m.city = guessCity(it);
+}
+const VAR_STATE = { MELB: 'VIC', VIC: 'VIC', SYD: 'NSW', NSW: 'NSW', BRIS: 'QLD', QLD: 'QLD', PER: 'WA', WA: 'WA', SA: 'SA', ADL: 'SA', TAS: 'TAS', CAN: 'ACT', ACT: 'ACT', NT: 'NT' };
+const VAR_CITY = { MELB: 'Melbourne', SYD: 'Sydney', BRIS: 'Brisbane', PER: 'Perth', ADL: 'Adelaide', CAN: 'Canberra' };
+function guessState(it) { return VAR_STATE[it.varName] || VAR_STATE[it.path[0]] || it.state || ''; }
+function guessCity(it) { return VAR_CITY[it.varName] || (it.varName === 'CITY_COORDS' ? it.key : ''); }
+
+const mapState = { map: null };
+function openMapPicker({ lat, lng, title = 'Pick coordinates', onPick, onPickPlace }) {
+    const has = Number.isFinite(lat) && Number.isFinite(lng);
+    openModal(`
+      <div class="map-head"><h2>${esc(title)}</h2>
+        <input type="search" id="geoQ" placeholder="Search an address or place (OpenStreetMap)…" autocomplete="off">
+        <button class="btn" data-act="geo-search">Search</button></div>
+      <div class="geo-results" id="geoResults"></div>
+      <div id="pickMap"></div>
+      <div class="modal-actions"><span class="readout" id="mapReadout">${has ? `${round6(lat)}, ${round6(lng)}` : 'Click the map to place the pin'}</span>
+        <label class="chk small"><input type="checkbox" id="mapSat"> Satellite</label>
+        <span class="spacer"></span><span class="muted small">Grey dots are places already in locations.js: click one to use it.</span>
+        <button class="btn" data-act="modal-close">Cancel</button><button class="btn primary" id="mapApply" ${has ? '' : 'disabled'}>Use these coordinates</button></div>`, 'map-modal');
+    const map = L.map('pickMap', { zoomControl: true }).setView(has ? [lat, lng] : [-27, 134], has ? 15 : 4);
+    mapState.map = map;
+    const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
+    $('#mapSat').addEventListener('change', ev => { if (ev.target.checked) { map.removeLayer(street); sat.addTo(map); } else { map.removeLayer(sat); street.addTo(map); } });
+    let pt = has ? [lat, lng] : null;
+    const pin = L.divIcon({ className: 'pin-icon', html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 26] });
+    const marker = L.marker(has ? [lat, lng] : [0, 0], { draggable: true, icon: pin });
+    if (has) marker.addTo(map);
+    const setPt = (la, ln) => {
+        pt = [round6(la), round6(ln)];
+        marker.setLatLng(pt); if (!map.hasLayer(marker)) marker.addTo(map);
+        $('#mapReadout').textContent = `${pt[0]}, ${pt[1]}`;
+        $('#mapApply').disabled = false;
+    };
+    map.on('click', ev => setPt(ev.latlng.lat, ev.latlng.lng));
+    marker.on('dragend', () => { const ll = marker.getLatLng(); setPt(ll.lat, ll.lng); });
+    // Known places as small dots
+    const known = L.layerGroup().addTo(map);
+    const drawKnown = () => {
+        known.clearLayers();
+        if (map.getZoom() < 10) return;
+        const b = map.getBounds();
+        for (const it of S.loc.list) {
+            if (!Number.isFinite(it.lat) || !b.contains([it.lat, it.lng])) continue;
+            L.circleMarker([it.lat, it.lng], { radius: 5, color: '#c7c7d1', weight: 1, fillColor: '#8b8bf5', fillOpacity: 0.8 })
+                .bindTooltip(`${it.varName} · ${it.key}`).on('click', ev => {
+                    L.DomEvent.stopPropagation(ev);
+                    if (onPickPlace && confirm(`Use the existing place “${it.key}” (${it.varName}) instead of raw coordinates?`)) { closeModal(); onPickPlace(it); }
+                    else setPt(it.lat, it.lng);
+                }).addTo(known);
+        }
+    };
+    map.on('moveend', drawKnown); drawKnown();
+    $('#mapApply').addEventListener('click', () => { if (!pt) return; closeModal(); onPick(pt[0], pt[1]); });
+    const search = async () => {
+        const q = $('#geoQ').value.trim();
+        if (!q) return;
+        $('#geoResults').innerHTML = '<span class="muted small">Searching…</span>';
+        try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=au&q=${encodeURIComponent(q)}`, { headers: { 'Accept-Language': 'en' } });
+            const res = await r.json();
+            $('#geoResults').innerHTML = res.length ? res.map(x => `<button class="geo-item" data-lat="${x.lat}" data-lng="${x.lon}">${esc(x.display_name)}</button>`).join('') : '<span class="muted small">Nothing found.</span>';
+        } catch (e) { $('#geoResults').innerHTML = `<span class="muted small">Search failed: ${esc(e.message)}</span>`; }
+    };
+    $('[data-act="geo-search"]').addEventListener('click', search);
+    $('#geoQ').addEventListener('keydown', ev => { if (ev.key === 'Enter') search(); });
+    $('#geoResults').addEventListener('click', ev => {
+        const b = ev.target.closest('.geo-item'); if (!b) return;
+        setPt(+b.dataset.lat, +b.dataset.lng); map.setView(pt, 17);
+    });
+    setTimeout(() => map.invalidateSize(), 60);
+}
+
+function suggestVarFor(m) {
+    const byState = { VIC: 'VIC', NSW: 'NSW', QLD: 'QLD', WA: 'WA', SA: 'SA', TAS: 'TAS', ACT: 'CAN', NT: 'NT' };
+    const city = (m.city || '').toLowerCase();
+    if (/melbourne|fitzroy|carlton|northcote|brunswick|richmond|footscray|tullamarine|dandenong/.test(city) && S.loc.vars.includes('MELB')) return 'MELB';
+    if (/sydney|parramatta/.test(city) && S.loc.vars.includes('SYD')) return 'SYD';
+    if (/brisbane/.test(city) && S.loc.vars.includes('BRIS')) return 'BRIS';
+    if (/perth|fremantle/.test(city) && S.loc.vars.includes('PER')) return 'PER';
+    const v = byState[m.state];
+    return v && S.loc.vars.includes(v) ? v : S.loc.vars.includes('SPECIFIC') ? 'SPECIFIC' : S.loc.vars[0];
+}
+function varForm(varName) {
+    const items = S.loc.list.filter(it => it.varName === varName && it.path.length === 1);
+    const obj = items.filter(it => it.form === 'object').length;
+    return obj > items.length / 2 ? 'object' : 'array';
+}
+// Add a new place to one of locations.js's objects. Returns { splice, item } or null.
+function newPlaceSplice(varName, key, place) {
+    const f = S.files['locations.js'];
+    const decl = topVars(f.ast).find(v => v.name === varName);
+    if (!decl || decl.node.type !== 'ObjectExpression') return null;
+    const obj = decl.node, props = obj.properties, src = f.source;
+    const form = varForm(varName);
+    const lat = round6(place.lat), lng = round6(place.lng);
+    const valText = form === 'object'
+        ? `{ city: ${lit(place.city || '')}, state: ${lit(place.state || '')}, lat: ${lat}, lng: ${lng}, name: ${lit(place.name || key)} }`
+        : `[${lat}, ${lng}]`;
+    const last = props[props.length - 1];
+    const indent = last ? indentAt(src, last.start) : '    ';
+    const stamp = `// Added ${fmtDate(today())}`;
+    const already = src.slice(obj.start, obj.end).includes(stamp);
+    const line = `${already ? '' : `\n${indent}${stamp}`}\n${indent}${JSON.stringify(key)}: ${valText},`;
+    if (!last) return { start: obj.start + 1, end: obj.start + 1, text: line + '\n', form };
+    const comma = /^\s*,/.exec(src.slice(last.end));
+    if (comma) return { start: last.end + comma[0].length, end: last.end + comma[0].length, text: line, form };
+    return { start: last.end, end: last.end, text: ',' + line, form };
+}
+function openSaveToLocations(e, i) {
+    const m = e.locs[i];
+    const varName = suggestVarFor(m);
+    openModal(`
+      <h2>Save place to locations.js</h2>
+      <p class="muted small">Adds these coordinates to locations.js and changes the entry to reference them, so the place can be reused.</p>
+      <div class="form-grid">
+        <label class="field"><span class="lbl">Group</span><select id="slVar">${S.loc.vars.map(v => `<option ${v === varName ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+        <label class="field"><span class="lbl">Key</span><input type="text" id="slKey" value="${esc(m.name || m.city || '')}"></label>
+        <label class="field"><span class="lbl">Coordinates</span><input type="text" id="slCoords" value="${round6(m.lat)}, ${round6(m.lng)}" disabled></label>
+        <label class="field"><span class="lbl">Format</span><input type="text" id="slForm" value="${varForm(varName)} (like the rest of the group)" disabled></label>
+      </div>
+      <div class="modal-actions"><button class="btn" data-act="modal-close">Cancel</button><button class="btn primary" id="slGo">Save and reference it</button></div>`);
+    $('#slVar').addEventListener('change', () => { $('#slForm').value = `${varForm($('#slVar').value)} (like the rest of the group)`; });
+    $('#slGo').addEventListener('click', () => {
+        const v = $('#slVar').value, key = $('#slKey').value.trim();
+        if (!key) { toast('Give it a key', 'err'); return; }
+        if (S.loc.byId.has(`${v}|${key}`)) { toast(`${v} already has “${key}”`, 'err'); return; }
+        const sp = newPlaceSplice(v, key, m);
+        if (!sp) { toast(`Can't add to ${v}`, 'err'); return; }
+        const ref = `${v}[${JSON.stringify(key)}]`;
+        const models = e.locs.map(cloneModel);
+        Object.assign(models[i], { latExpr: sp.form === 'object' ? `${ref}.lat` : `${ref}[0]`, lngExpr: sp.form === 'object' ? `${ref}.lng` : `${ref}[1]`, dirty: true });
+        closeModal();
+        commit(`Save “${key}” to ${v}`, { 'locations.js': [sp], 'data.js': [locsSplice(e, models)] });
+    });
+}
+
+/* ─── Disputes view ───────────────────────────────────────────────── */
+function renderDisputes(v) {
+    const q = S.dispF.q.toLowerCase();
+    const list = S.disputes.filter(d => (!S.dispF.status || d.status === S.dispF.status)
+        && (!q || `${d.actionId} ${d.latest.title} ${d.latest.v.union}`.toLowerCase().includes(q)))
+        .sort((a, b) => String(b.latest.v.startDate || '').localeCompare(String(a.latest.v.startDate || '')));
+    const counts = {};
+    for (const d of S.disputes) counts[d.status] = (counts[d.status] || 0) + 1;
+    const focus = rememberFocus();
+    v.innerHTML = `<section class="pane full">
+      <div class="toolbar"><input type="search" id="dispSearch" data-focus="dispSearch" placeholder="Search disputes…" value="${esc(S.dispF.q)}">
+        ${['', 'ongoing', 'stale', 'upcoming', 'ended', 'resolved'].map(s => `<button class="pill ${S.dispF.status === s ? 'on' : ''}" data-dstatus="${s}">${s || 'All'} ${s ? `<span class="count">${counts[s] || 0}</span>` : ''}</button>`).join('')}
+        <span class="spacer"></span><span class="muted small">${list.length} disputes</span></div>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Latest</th><th>Dispute</th><th>Union</th><th>Entries</th><th>Last update</th><th>Status</th><th></th></tr></thead><tbody>
+      ${list.map(d => `<tr data-dispute="${esc(d.actionId)}">
+        <td>${typeIcon(d.latest.v.type)}</td>
+        <td><div class="t1">${esc(d.latest.title)}</div><div class="muted small mono">${esc(d.actionId || '(no actionId)')}</div></td>
+        <td>${esc(d.latest.v.union || '')}</td><td>${d.entries.length}</td>
+        <td>${esc(fmtDate(d.latest.v.startDate))}</td>
+        <td><span class="status s-${d.status}">${d.status}${d.status === 'stale' ? ` · ${d.staleDays}d` : ''}</span></td>
+        <td class="nowrap"><button class="btn small" data-act="d-open">Entries</button> <button class="btn small" data-act="d-rename" title="Rename or merge into another dispute">Rename…</button> ${d.status === 'stale' || d.status === 'ongoing' ? `<button class="btn small" data-act="d-resolve" title="Add a resolved entry">Resolve…</button>` : ''}</td>
+      </tr>`).join('')}
+      </tbody></table></div></section>`;
+    restoreFocus(focus);
+}
+function renameDispute(actionId) {
+    const d = S.disputeById.get(actionId);
+    const nv = prompt(`New actionId for all ${d.entries.length} entries of “${actionId}”.\nUse an existing actionId to merge the two disputes.`, actionId);
+    if (!nv || nv.trim() === actionId) return;
+    const target = nv.trim();
+    const merge = S.disputeById.has(target);
+    if (merge && !confirm(`“${target}” already exists. Merge ${d.entries.length} entries into it?`)) return;
+    commit(`${merge ? 'Merge' : 'Rename'} ${actionId} → ${target}`, { 'data.js': d.entries.map(e => setEntryProp(e, 'actionId', lit(target))) });
+}
+function resolveDispute(actionId) {
+    const d = S.disputeById.get(actionId);
+    S.sel = d.latest.id;
+    addEntry('update');
+    const e = curEntry();
+    if (!e) return;
+    commit('Mark as resolved', { 'data.js': [setEntryProp(e, 'type', '"resolved"'), setEntryProp(e, 'endDate', lit(today()))] });
+}
+
+/* ─── Locations view ──────────────────────────────────────────────── */
+function renderLocations(v) {
+    if (!S.files['locations.js']) { v.innerHTML = `<div class="empty">locations.js isn't loaded.</div>`; return; }
+    const q = S.locF.q.toLowerCase().trim();
+    const words = q.split(/\s+/).filter(Boolean);
+    const list = S.loc.list.filter(it => (!S.locF.v || it.varName === S.locF.v)
+        && (!S.locF.unused || !usesCount(it.id))
+        && words.every(w => `${it.varName} ${it.path.join(' ')} ${it.name || ''} ${it.city || ''}`.toLowerCase().includes(w)));
+    const focus = rememberFocus();
+    const scroll = $('#locTable')?.scrollTop ?? 0;
+    v.innerHTML = `<div class="split">
+      <section class="pane list-pane">
+        <div class="toolbar"><input type="search" id="locSearch" data-focus="locSearch" placeholder="Search places…" value="${esc(S.locF.q)}">
+          <button class="btn primary" data-act="loc-new">+ New place</button></div>
+        <div class="toolbar"><select id="locVar"><option value="">All groups</option>${S.loc.vars.map(x => `<option ${S.locF.v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+          <button class="pill ${S.locF.unused ? 'on' : ''}" data-act="loc-unused">Unused</button><span class="spacer"></span><span class="muted small">${list.length} places</span></div>
+        <div class="table-wrap" id="locTable"><table class="tbl compact"><thead><tr><th>Group</th><th>Key</th><th>Uses</th></tr></thead><tbody>
+        ${list.slice(0, 1500).map(it => `<tr data-loc="${esc(it.id)}" class="${S.locSel === it.id ? 'sel' : ''}"><td class="mono small">${esc(it.varName)}${it.path.length > 1 ? '.' + esc(it.path[0]) : ''}</td><td>${esc(it.key)}${it.form === 'object' && it.name && it.name !== it.key ? `<div class="muted small">${esc(it.name)}</div>` : ''}</td><td>${usesCount(it.id)}</td></tr>`).join('')}
+        </tbody></table></div>
+      </section>
+      <section class="pane form-pane" id="locPane">${renderLocDetail()}</section></div>`;
+    $('#locTable').scrollTop = scroll;
+    restoreFocus(focus);
+}
+function renderLocDetail() {
+    const it = S.locSel ? S.loc.byId.get(S.locSel) : null;
+    if (!it) return `<div class="empty"><p>Pick a place to edit it, see where it's used, rename it or move its pin.</p></div>`;
+    const uses = S.loc.usage.get(it.id) || [];
+    const usedBy = [...new Map(uses.map(u => [u.entry.id, u.entry])).values()];
+    return `<div class="form-head"><div class="fh-main"><h2>${esc(it.key)}</h2><div class="muted small mono">${esc(it.ref)} · locations.js line ${it.line} · ${it.form} format</div></div>
+      <div class="fh-actions"><button class="btn" data-act="loc-rename">Rename…</button><button class="btn danger" data-act="loc-delete" ${uses.length ? 'disabled title="Still used by entries"' : ''}>Delete</button></div></div>
+      <div class="form-grid">
+        <label class="field"><span class="lbl">Latitude</span><input type="number" step="any" data-lk="lat" data-focus="lk-lat" value="${it.lat}"></label>
+        <label class="field"><span class="lbl">Longitude</span><input type="number" step="any" data-lk="lng" data-focus="lk-lng" value="${it.lng}"></label>
+        ${it.form === 'object' ? `
+        <label class="field wide"><span class="lbl">Name</span><input type="text" data-lk="name" data-focus="lk-name" value="${esc(it.name)}"></label>
+        <label class="field"><span class="lbl">City</span><input type="text" data-lk="city" data-focus="lk-city" value="${esc(it.city)}"></label>
+        <label class="field"><span class="lbl">State</span><select data-lk="state"><option value="">—</option>${STATES.map(s => `<option ${it.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>` : ''}
+      </div>
+      <div class="inline gap"><button class="btn" data-act="loc-move">Move pin on map…</button>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${it.lat}&mlon=${it.lng}#map=17/${it.lat}/${it.lng}">OpenStreetMap ↗</a></div>
+      <section class="fsec"><h3>Used by <span class="count">${usedBy.length}</span></h3>
+        ${usedBy.length ? `<ol class="uses">${usedBy.map(x => `<li data-goto="${esc(x.id)}">${typeIcon(x.v.type)} <span class="tl-date">${esc(fmtDate(x.v.startDate))}</span> ${esc(x.title)} <span class="muted small">#${esc(x.id)}</span></li>`).join('')}</ol>` : '<p class="muted">No entries use this place.</p>'}
+      </section>`;
+}
+function locValueSplices(it, changes) {
+    const f = S.files['locations.js'];
+    const val = it.prop.value;
+    if (it.form === 'array') {
+        const sp = [];
+        if ('lat' in changes) sp.push({ start: val.elements[0].start, end: val.elements[0].end, text: String(round6(changes.lat)) });
+        if ('lng' in changes) sp.push({ start: val.elements[1].start, end: val.elements[1].end, text: String(round6(changes.lng)) });
+        return sp;
+    }
+    return Object.entries(changes).map(([k, v]) => propSplice('locations.js', val, k, typeof v === 'number' ? String(round6(v)) : lit(v), LOC_KEYS));
+}
+function renameLocation(it) {
+    const nk = prompt(`Rename “${it.key}”. Every entry that uses it is updated too.`, it.key);
+    if (!nk || nk.trim() === it.key) return;
+    const key = nk.trim();
+    if (S.loc.byId.has([it.varName, ...it.path.slice(0, -1), key].join('|'))) { toast(`“${key}” already exists in ${it.varName}`, 'err'); return; }
+    const uses = S.loc.usage.get(it.id) || [];
+    const dataSp = uses.map(u => u.computed ? { start: u.start, end: u.end, text: JSON.stringify(key) }
+        : { start: u.start - 1, end: u.end, text: `[${JSON.stringify(key)}]` });
+    const newId = [it.varName, ...it.path.slice(0, -1), key].join('|');
+    if (commit(`Rename place ${it.key} → ${key}`, { 'locations.js': [{ start: it.prop.key.start, end: it.prop.key.end, text: JSON.stringify(key) }], ...(dataSp.length ? { 'data.js': dataSp } : {}) })) {
+        S.locSel = newId; render();
+        toast(`Renamed, and updated ${uses.length} reference(s)`, 'ok');
+    }
+}
+function newPlace() {
+    openMapPicker({
+        title: 'New place: set its position', onPick: (lat, lng) => {
+            const v = S.locF.v || 'SPECIFIC';
+            const key = prompt(`Key for the new place (it goes in ${v}; change the group in the Locations filter first if needed):`);
+            if (!key) return;
+            if (S.loc.byId.has(`${v}|${key.trim()}`)) { toast('That key already exists', 'err'); return; }
+            const sp = newPlaceSplice(v, key.trim(), { lat, lng, name: key.trim(), city: '', state: VAR_STATE[v] || '' });
+            if (sp && commit(`New place ${key}`, { 'locations.js': [sp] })) { S.locSel = `${v}|${key.trim()}`; render(); }
+        },
+    });
+}
+
+/* ─── Problems view ───────────────────────────────────────────────── */
+function renderProblems(v) {
+    const list = S.problems.filter(p => !S.probF.level || p.level === S.probF.level);
+    const byMsg = new Map();
+    for (const p of list) {
+        const k = p.level + '|' + p.msg.replace(/\d+/g, '#').replace(/"[^"]*"/g, '"…"');
+        if (!byMsg.has(k)) byMsg.set(k, []);
+        byMsg.get(k).push(p);
+    }
+    const groups = [...byMsg.values()].sort((a, b) => (a[0].level === 'error' ? 0 : 1) - (b[0].level === 'error' ? 0 : 1) || b.length - a.length);
+    const errs = S.problems.filter(p => p.level === 'error').length;
+    v.innerHTML = `<section class="pane full">
+      <div class="toolbar"><button class="pill ${!S.probF.level ? 'on' : ''}" data-plevel="">All <span class="count">${S.problems.length}</span></button>
+        <button class="pill ${S.probF.level === 'error' ? 'on' : ''}" data-plevel="error">Errors <span class="count">${errs}</span></button>
+        <button class="pill ${S.probF.level === 'warning' ? 'on' : ''}" data-plevel="warning">Warnings <span class="count">${S.problems.length - errs}</span></button>
+        <span class="spacer"></span><span class="muted small">Same checks as <code>scripts/validate.js</code>. Errors fail the GitHub check.</span></div>
+      <div class="problem-groups">${groups.map(g => `<details class="pgroup ${g[0].level}" ${g.length <= 8 || g[0].level === 'error' ? 'open' : ''}>
+        <summary><span class="lvl">${g[0].level === 'error' ? '✖' : '⚠'}</span> ${esc(g[0].msg.replace(/Location \d+/, 'Location'))} <span class="count">${g.length}</span></summary>
+        <ul>${g.slice(0, 300).map(p => `<li data-goto="${esc(p.e.id)}" data-field="${esc(p.field || '')}">${typeIcon(p.e.v.type)} <b>#${esc(p.e.id)}</b> ${esc(p.e.title)} <span class="muted small">${esc(p.msg)}</span></li>`).join('')}</ul>
+      </details>`).join('') || '<div class="empty">No problems found. Nice.</div>'}</div></section>`;
+}
+
+/* ─── Source view ─────────────────────────────────────────────────── */
+let srcJump = null;
+function renderSource(v) {
+    const f = S.files[S.srcFile] || S.files[FILES.find(n => S.files[n])];
+    if (!f) return;
+    const name = S.files[S.srcFile] ? S.srcFile : FILES.find(n => S.files[n]);
+    v.innerHTML = `<section class="pane full source">
+      <div class="toolbar">
+        ${FILES.filter(n => S.files[n]).map(n => `<button class="pill ${n === name ? 'on' : ''}" data-srcfile="${n}">${n}</button>`).join('')}
+        <input type="search" id="srcFind" placeholder="Find (Enter for next)…">
+        <input type="number" id="srcLine" placeholder="Line" min="1" style="width:90px">
+        <span class="spacer"></span><span class="muted small" id="srcPos"></span>
+        <button class="btn" data-act="src-revert">Revert edits here</button>
+        <button class="btn primary" data-act="src-apply">Apply</button></div>
+      <textarea id="srcText" spellcheck="false" wrap="off"></textarea></section>`;
+    const t = $('#srcText');
+    t.value = f.source;
+    const pos = () => { const lc = lineCol(t.value, t.selectionStart); $('#srcPos').textContent = `Line ${lc.line}, col ${lc.col + 1}`; };
+    t.addEventListener('keyup', pos); t.addEventListener('click', pos);
+    $('#srcFind').addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter') return;
+        const q = ev.target.value; if (!q) return;
+        let i = t.value.toLowerCase().indexOf(q.toLowerCase(), t.selectionEnd);
+        if (i < 0) i = t.value.toLowerCase().indexOf(q.toLowerCase());
+        if (i < 0) { toast('Not found'); return; }
+        selectInTextarea(t, i, i + q.length); ev.target.focus(); pos();
+    });
+    $('#srcLine').addEventListener('change', ev => {
+        const n = +ev.target.value; let i = 0;
+        for (let l = 1; l < n && i >= 0; l++) i = t.value.indexOf('\n', i) + 1;
+        selectInTextarea(t, i, t.value.indexOf('\n', i)); pos();
+    });
+    if (srcJump != null) { const j = srcJump; srcJump = null; setTimeout(() => { selectInTextarea(t, j.start, j.end); pos(); }, 30); }
+}
+function selectInTextarea(t, start, end) {
+    t.focus();
+    t.setSelectionRange(start, end);
+    const lines = t.value.slice(0, start).split('\n').length;
+    const lh = parseFloat(getComputedStyle(t).lineHeight) || 18;
+    t.scrollTop = Math.max(0, (lines - 8) * lh);
+}
+
+/* ─── Changes review ──────────────────────────────────────────────── */
+// Entry texts by id, for comparing against the file as it was opened.
+function entryMapFromAst(ast, src) {
+    const m = new Map();
+    const decl = topVars(ast).find(v => v.name === 'STRIKE_DATA');
+    if (!decl) return m;
+    for (const n of decl.node.elements) {
+        if (!n || n.type !== 'ObjectExpression') continue;
+        const idP = n.properties.find(p => propKey(p) === 'id');
+        const titleP = n.properties.find(p => propKey(p) === 'title');
+        const txt = src.slice(n.start, n.end);
+        const id = idP && idP.value.type === 'Literal' ? idP.value.value : txt;
+        m.set(id, { node: n, txt: txt.replace(/\s+/g, ' '), title: titleP?.value.value || '' });
+    }
+    return m;
+}
+function fieldsOf(node, src) {
+    const fields = {};
+    for (const p of node.properties) { const k = propKey(p); if (k) fields[k] = src.slice(p.value.start, p.value.end).replace(/\s+/g, ' '); }
+    return fields;
+}
+const origCache = { src: null, map: null };
+function originalEntries() {
+    const f = S.files['data.js'];
+    if (origCache.src !== f.original) {
+        try { origCache.map = entryMapFromAst(parse(f.original), f.original); } catch (e) { origCache.map = new Map(); }
+        origCache.src = f.original;
+    }
+    return origCache.map;
+}
+let changeCache = { rev: -1, data: null };
+function computeChanges() {
+    if (changeCache.rev === S.rev) return changeCache.data;
+    const f = S.files['data.js'], lf = S.files['locations.js'];
+    const out = { added: [], removed: [], modified: [], places: [] };
+    if (f && f.source !== f.original) {
+        const a = originalEntries(), b = entryMapFromAst(f.ast, f.source);
+        for (const [id, x] of b) {
+            if (!a.has(id)) out.added.push({ id, title: x.title });
+            else if (a.get(id).txt !== x.txt) {
+                const fa = fieldsOf(a.get(id).node, f.original), fb = fieldsOf(x.node, f.source);
+                const diffs = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].filter(k => fa[k] !== fb[k]).map(k => ({ k, from: fa[k], to: fb[k] }));
+                out.modified.push({ id, title: x.title, diffs });
+            }
+        }
+        for (const [id, x] of a) if (!b.has(id)) out.removed.push({ id, title: x.title });
+    }
+    if (lf && lf.source !== lf.original) {
+        const keysOf = src => { const m = new Map(); const re = /^\s*("(?:[^"\\]|\\.)*"|[A-Za-z_$][\w$]*)\s*:\s*(.+?),?\s*$/gm; let mm; while ((mm = re.exec(src))) m.set(mm[1], mm[2]); return m; };
+        const a = keysOf(lf.original), b = keysOf(lf.source);
+        for (const [k, val] of b) if (!a.has(k)) out.places.push({ k, kind: 'added', val }); else if (a.get(k) !== val) out.places.push({ k, kind: 'changed', val, from: a.get(k) });
+        for (const [k, val] of a) if (!b.has(k)) out.places.push({ k, kind: 'removed', val });
+    }
+    changeCache = { rev: S.rev, data: out };
+    return out;
+}
+function countChanges() {
+    if (!changedFiles().length) return 0;
+    const c = computeChanges();
+    return c.added.length + c.removed.length + c.modified.length + c.places.length || 1;
+}
+function openChanges() {
+    const c = computeChanges();
+    const short = s => esc(s == null ? '—' : s.length > 140 ? s.slice(0, 140) + '…' : s);
+    openModal(`<h2>Unsaved changes</h2>
+      <div class="changes">
+      ${c.added.length ? `<h3>Added <span class="count">${c.added.length}</span></h3><ul>${c.added.map(x => `<li class="add" data-goto="${esc(x.id)}">+ #${esc(x.id)} ${esc(x.title)}</li>`).join('')}</ul>` : ''}
+      ${c.modified.length ? `<h3>Changed <span class="count">${c.modified.length}</span></h3><ul>${c.modified.map(x => `<li class="mod" data-goto="${esc(x.id)}">~ #${esc(x.id)} ${esc(x.title)}
+          <div class="diffs">${x.diffs.map(d => `<div><code>${esc(d.k)}</code> <del>${short(d.from)}</del> → <ins>${short(d.to)}</ins></div>`).join('')}</div></li>`).join('')}</ul>` : ''}
+      ${c.removed.length ? `<h3>Deleted <span class="count">${c.removed.length}</span></h3><ul>${c.removed.map(x => `<li class="del">− #${esc(x.id)} ${esc(x.title)}</li>`).join('')}</ul>` : ''}
+      ${c.places.length ? `<h3>Places in locations.js <span class="count">${c.places.length}</span></h3><ul>${c.places.map(x => `<li class="${x.kind === 'added' ? 'add' : x.kind === 'removed' ? 'del' : 'mod'}">${x.kind === 'added' ? '+' : x.kind === 'removed' ? '−' : '~'} <code>${esc(x.k)}</code> <span class="muted small">${short(x.val)}</span></li>`).join('')}</ul>` : ''}
+      ${!c.added.length && !c.modified.length && !c.removed.length && !c.places.length ? '<p class="muted">The files differ from when they were opened (formatting or source edits).</p>' : ''}
+      </div>
+      <div class="modal-actions"><button class="btn danger" data-act="discard">Discard all changes</button><span class="spacer"></span>
+        <button class="btn" data-act="download-changed">Download</button><button class="btn primary" data-act="save">Save</button></div>`, 'wide');
+}
+
+/* ─── Routing (#entry=…, #dispute=…, #tab=…) ─────────────────────── */
+let hashLock = false;
+function writeHash() {
+    if (hashLock) return;
+    const p = new URLSearchParams();
+    if (S.tab !== 'entries') p.set('tab', S.tab);
+    if (S.tab === 'entries' && S.sel != null) p.set('entry', S.sel);
+    if (S.tab === 'entries' && S.f.dispute) p.set('dispute', S.f.dispute);
+    if (S.tab === 'locations' && S.locSel) p.set('place', S.locSel);
+    const h = p.toString();
+    if (location.hash.slice(1) !== h) history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+}
+function applyHash() {
+    const raw = decodeURIComponent(location.hash.slice(1));
+    if (!raw) return;
+    hashLock = true;
+    if (!raw.includes('=')) {   // old style: #actionId
+        const d = S.disputeById.get(raw);
+        if (d) { S.tab = 'entries'; S.f.dispute = raw; S.sel = d.latest.id; }
+    } else {
+        const p = new URLSearchParams(raw);
+        if (p.get('tab')) S.tab = p.get('tab');
+        if (p.get('dispute')) S.f.dispute = p.get('dispute');
+        if (p.get('entry') != null && S.byId.has(+p.get('entry'))) S.sel = +p.get('entry');
+        if (p.get('place')) S.locSel = p.get('place');
+        if (p.get('file')) S.srcFile = p.get('file');
+    }
+    hashLock = false;
+}
+
+/* ─── Events ──────────────────────────────────────────────────────── */
+function act(name, el, ev) {
+    const e = curEntry();
+    switch (name) {
+        case 'open-folder': return openFolder();
+        case 'open-files': return openFiles();
+        case 'pull-site': return pullSite();
+        case 'pull-custom': return pullCustom();
+        case 'reconnect': return reconnectFolder();
+        case 'restore-cache': {
+            const c = readCache(); if (!c) return;
+            for (const [n, x] of Object.entries(c.files)) { loadText(n, x.source, null, c.origin); S.files[n].original = x.original ?? x.source; }
+            afterLoad('Restored your last session');
+            return;
+        }
+        case 'banner-close': bannerNote = null; $('#banner').classList.add('hidden'); return;
+        case 'modal-close': return closeModal();
+        case 'new-entry': return addEntry('new');
+        case 'add-update': return addEntry('update');
+        case 'duplicate': return addEntry('duplicate');
+        case 'delete-entry': return e && deleteEntries([e]);
+        case 'goto-source': if (e) { srcJump = { start: e.node.start, end: e.node.start }; S.srcFile = 'data.js'; S.tab = 'source'; render(); } return;
+        case 'filter-dispute': if (e) { S.f.dispute = String(e.v.actionId); renderEntries($('#view')); } return;
+        case 'clear-dispute': S.f.dispute = ''; renderEntries($('#view')); return;
+        case 'toggle-ongoing': {
+            if (!e) return;
+            const on = el.checked;
+            commit(on ? `Mark #${e.id} ongoing` : `Give #${e.id} an end date`, { 'data.js': [setEntryProp(e, 'endDate', on ? '""' : lit(e.v.startDate || today()))] });
+            return;
+        }
+        case 'adddate-today': return e && commit(`Set adddate of #${e.id}`, { 'data.js': [setEntryProp(e, 'adddate', lit(today()))] });
+        case 'fix-id': { if (!e) return; const n = nextId(); const sp = { start: e.props.get('id').value.start, end: e.props.get('id').value.end, text: String(n) }; commit(`Change duplicate id to ${n}`, { 'data.js': [sp] }, { select: n }); return; }
+        case 'toggle-supporters': {
+            if (!e) return;
+            const has = e.tags.some(t => normTag(t) === HIGHLIGHT_TAG);
+            const tags = has ? e.tags.filter(t => normTag(t) !== HIGHLIGHT_TAG) : [...e.tags, HIGHLIGHT_TAG];
+            commit(`${has ? 'Remove' : 'Add'} supporters wanted`, { 'data.js': [tagsSplice(e, tags)] });
+            return;
+        }
+        case 'tag-del': if (e) { const tags = e.tags.filter((_, i) => i !== +el.dataset.i); commit(`Remove tag “${e.tags[+el.dataset.i]}”`, { 'data.js': [tagsSplice(e, tags)] }); } return;
+        case 'loc-add':
+            if (!e) return;
+            openPlacePicker(it => { const m = { raw: '', dirty: true, extra: [], city: '', state: '', name: '', event: '', date: '', time: '', endTime: '' }; applyPlace(m, it); commit(`Add place to #${e.id}`, { 'data.js': [locsSplice(e, [...e.locs.map(cloneModel), m])] }); });
+            return;
+        case 'loc-pick': case 'loc-map': case 'loc-save': case 'loc-up': case 'loc-down': case 'loc-del': {
+            if (!e) return;
+            const i = +el.closest('.loc-card').dataset.i;
+            const models = e.locs.map(cloneModel);
+            if (name === 'loc-pick') openPlacePicker(it => { applyPlace(models[i], it); commit(`Change place ${i + 1} of #${e.id}`, { 'data.js': [locsSplice(e, models)] }); }, models[i].name);
+            else if (name === 'loc-map') openMapPicker({
+                lat: models[i].lat, lng: models[i].lng, title: `Position of “${models[i].name || 'place'}”`,
+                onPick: (la, ln) => { Object.assign(models[i], { lat: la, lng: ln, latExpr: null, lngExpr: null, dirty: true }); commit(`Set coordinates of place ${i + 1}`, { 'data.js': [locsSplice(e, models)] }); },
+                onPickPlace: it => { applyPlace(models[i], it); commit(`Change place ${i + 1} of #${e.id}`, { 'data.js': [locsSplice(e, models)] }); },
+            });
+            else if (name === 'loc-save') openSaveToLocations(e, i);
+            else if (name === 'loc-del') { models.splice(i, 1); commit(`Remove place ${i + 1} from #${e.id}`, { 'data.js': [locsSplice(e, models)] }); }
+            else { const j = name === 'loc-up' ? i - 1 : i + 1; [models[i], models[j]] = [models[j], models[i]]; commit('Reorder places', { 'data.js': [locsSplice(e, models)] }); }
+            return;
+        }
+        case 'src-add': if (e) { const m = { raw: '', dirty: true, name: '', url: '', archive: '', extra: [] }; commit(`Add source to #${e.id}`, { 'data.js': [srcsSplice(e, [...e.srcs.map(cloneModel), m])] }); setTimeout(() => $(`[data-focus="s${e.srcs.length}-url"]`)?.focus(), 50); } return;
+        case 'src-del': case 'src-up': {
+            if (!e) return;
+            const i = +el.closest('.src-row').dataset.i;
+            const models = e.srcs.map(cloneModel);
+            if (name === 'src-del') models.splice(i, 1); else [models[i - 1], models[i]] = [models[i], models[i - 1]];
+            commit(name === 'src-del' ? `Remove source ${i + 1}` : 'Reorder sources', { 'data.js': [srcsSplice(e, models)] });
+            return;
+        }
+        case 'raw-del': if (e) { const k = el.closest('.raw-row').dataset.key; commit(`Remove ${k} from #${e.id}`, { 'data.js': [setEntryProp(e, k, null)] }); } return;
+        case 'raw-add': {
+            if (!e) return;
+            const k = $('#rawNewKey').value.trim(), val = $('#rawNewVal').value.trim();
+            if (!k || !val) return;
+            try { acorn.parseExpressionAt(val, 0, { ecmaVersion: 2022 }); } catch (err) { toast(`Not valid JavaScript: ${err.message}`, 'err'); return; }
+            commit(`Add ${k} to #${e.id}`, { 'data.js': [setEntryProp(e, k, val)] });
+            return;
+        }
+        case 'bulk-edit': return bulkEdit();
+        case 'bulk-apply': return bulkApply();
+        case 'bulk-tag': return bulkTag();
+        case 'bulk-delete': return deleteEntries([...S.multi].map(id => S.byId.get(id)).filter(Boolean));
+        case 'bulk-clear': S.multi.clear(); renderEntries($('#view')); return;
+        case 'd-open': { const id = el.closest('tr').dataset.dispute; S.f.dispute = id; S.tab = 'entries'; S.sel = S.disputeById.get(id).latest.id; render(); return; }
+        case 'd-rename': return renameDispute(el.closest('tr').dataset.dispute);
+        case 'd-resolve': S.tab = 'entries'; return resolveDispute(el.closest('tr').dataset.dispute);
+        case 'loc-new': return newPlace();
+        case 'loc-unused': S.locF.unused = !S.locF.unused; return renderLocations($('#view'));
+        case 'loc-rename': return renameLocation(S.loc.byId.get(S.locSel));
+        case 'loc-delete': {
+            const it = S.loc.byId.get(S.locSel);
+            if (!it || usesCount(it.id)) return;
+            if (!confirm(`Delete “${it.key}” from ${it.varName}?`)) return;
+            commit(`Delete place ${it.key}`, { 'locations.js': [removeAt(S.files['locations.js'].source, it.parent.properties, it.parent.properties.indexOf(it.prop))] });
+            S.locSel = null; render();
+            return;
+        }
+        case 'loc-move': {
+            const it = S.loc.byId.get(S.locSel);
+            openMapPicker({ lat: it.lat, lng: it.lng, title: `Move “${it.key}”`, onPick: (la, ln) => commit(`Move ${it.key}`, { 'locations.js': locValueSplices(it, { lat: la, lng: ln }) }) });
+            return;
+        }
+        case 'src-apply': {
+            const t = $('#srcText'); const name = S.files[S.srcFile] ? S.srcFile : FILES.find(n => S.files[n]);
+            try { parse(t.value); } catch (err) { toast(`Syntax error: ${err.message}`, 'err', 6000); return; }
+            commit(`Edit ${name} source`, { [name]: { source: t.value } });
+            toast('Applied', 'ok');
+            return;
+        }
+        case 'src-revert': {
+            const name = S.files[S.srcFile] ? S.srcFile : FILES.find(n => S.files[n]);
+            if (S.files[name].source === S.files[name].original || !confirm(`Undo every change to ${name} since it was opened?`)) return;
+            commit(`Revert ${name}`, { [name]: { source: S.files[name].original } });
+            return;
+        }
+        case 'discard': return discardChanges();
+        case 'save': closeModal(); return save();
+        case 'download-changed': return download(changedFiles());
+    }
+}
+
+document.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-act]');
+    if (a && !a.disabled) {
+        if (a.tagName === 'INPUT' && a.type === 'checkbox') { /* handled on change */ }
+        else { ev.preventDefault(); act(a.dataset.act, a, ev); }
+        $('#openMenu').classList.add('hidden');
+        return;
+    }
+    const tab = ev.target.closest('#tabs [data-tab]');
+    if (tab) { S.tab = tab.dataset.tab; render(); return; }
+    if (ev.target.closest('#openMenuBtn')) { const m = $('#openMenu'); m.classList.toggle('hidden'); $('#openMenuBtn').setAttribute('aria-expanded', String(!m.classList.contains('hidden'))); return; }
+    if (!ev.target.closest('.menu-wrap')) $('#openMenu')?.classList.add('hidden');
+    const row = ev.target.closest('#entryRows .row');
+    if (row) {
+        const id = isNaN(+row.dataset.id) ? row.dataset.id : +row.dataset.id;
+        if (ev.target.classList.contains('rowchk') || ev.shiftKey || ev.ctrlKey || ev.metaKey) {
+            if (S.multi.has(id)) S.multi.delete(id); else S.multi.add(id);
+            renderEntries($('#view'));
+        } else selectEntry(id, { scroll: false });
+        return;
+    }
+    const flag = ev.target.closest('[data-flag]');
+    if (flag) { const k = flag.dataset.flag; if (S.f.flags.has(k)) S.f.flags.delete(k); else S.f.flags.add(k); renderEntries($('#view')); return; }
+    const go = ev.target.closest('[data-goto]');
+    if (go) {
+        const id = +go.dataset.goto;
+        const ent = S.byId.get(id);
+        closeModal();
+        if (!ent) return;
+        if (S.f.dispute && String(ent.v.actionId) !== S.f.dispute) S.f.dispute = '';
+        if (!entryMatches(ent, S.f)) { S.f.q = ''; S.f.flags.clear(); S.f.type = ''; S.f.state = ''; }
+        S.sel = id; S.tab = 'entries'; render();
+        scrollEntryIntoView(id);
+        if (go.dataset.field) setTimeout(() => { const el = $(`#formPane [data-field="${go.dataset.field}"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }, 60);
+        return;
+    }
+    const dtr = ev.target.closest('tr[data-dispute]');
+    if (dtr && !ev.target.closest('button')) { const id = dtr.dataset.dispute; S.f.dispute = id; S.tab = 'entries'; S.sel = S.disputeById.get(id).latest.id; render(); return; }
+    const ltr = ev.target.closest('tr[data-loc]');
+    if (ltr) { S.locSel = ltr.dataset.loc; $$('#locTable tr.sel').forEach(r => r.classList.remove('sel')); ltr.classList.add('sel'); $('#locPane').innerHTML = renderLocDetail(); writeHash(); return; }
+    const ds = ev.target.closest('[data-dstatus]');
+    if (ds) { S.dispF.status = ds.dataset.dstatus; renderDisputes($('#view')); return; }
+    const pl = ev.target.closest('[data-plevel]');
+    if (pl) { S.probF.level = pl.dataset.plevel; renderProblems($('#view')); return; }
+    const sf = ev.target.closest('[data-srcfile]');
+    if (sf) { S.srcFile = sf.dataset.srcfile; renderSource($('#view')); return; }
+});
+document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.matches('[data-act="toggle-ongoing"]')) return act('toggle-ongoing', t, ev);
+    if (t.id === 'selAll') { if (t.checked) listCache.forEach(e => S.multi.add(e.id)); else S.multi.clear(); renderEntries($('#view')); return; }
+    if (t.id === 'fType') { S.f.type = t.value; return renderEntries($('#view')); }
+    if (t.id === 'fState') { S.f.state = t.value; return renderEntries($('#view')); }
+    if (t.id === 'fSort') { S.f.sort = t.value; return renderEntries($('#view')); }
+    if (t.id === 'locVar') { S.locF.v = t.value; return renderLocations($('#view')); }
+    if (t.id === 'fileInput') { loadFileObjects([...t.files]); t.value = ''; return; }
+    if (t.id === 'tagInput') return;
+    if (t.dataset.lk) {
+        const it = S.loc.byId.get(S.locSel);
+        if (!it) return;
+        const val = t.dataset.lk === 'lat' || t.dataset.lk === 'lng' ? +t.value : t.value;
+        if ((t.dataset.lk === 'lat' || t.dataset.lk === 'lng') && !Number.isFinite(val)) return;
+        commit(`Edit ${t.dataset.lk} of ${it.key}`, { 'locations.js': locValueSplices(it, { [t.dataset.lk]: val }) });
+        return;
+    }
+    if (t.closest('#formPane')) onFormChange(ev);
+});
+document.addEventListener('input', ev => {
+    const t = ev.target;
+    if (t.id === 'entrySearch') return searchEntries(t.value);
+    if (t.id === 'dispSearch') return searchDisputes(t.value);
+    if (t.id === 'locSearch') return searchLocs(t.value);
+    if (t.matches('textarea[data-k="description"]')) autosize(t);
+});
+const searchEntries = debounce(q => { S.f.q = q; listCache = sortedEntries(); const sp = $('.vlist-spacer'); if (sp) sp.style.height = listCache.length * ROW_H + 'px'; const lh = $('.list-head span'); if (lh) lh.textContent = `${listCache.length} of ${S.entries.length}`; $('#entryList').scrollTop = 0; drawRows(); }, 90);
+const searchDisputes = debounce(q => { S.dispF.q = q; renderDisputes($('#view')); }, 120);
+const searchLocs = debounce(q => { S.locF.q = q; renderLocations($('#view')); }, 120);
+
+document.addEventListener('keydown', ev => {
+    const inField = ev.target.matches('input, textarea, select, [contenteditable]');
+    const mod = ev.ctrlKey || ev.metaKey;
+    if (mod && ev.key.toLowerCase() === 's') { ev.preventDefault(); document.activeElement?.blur?.(); setTimeout(save, 30); return; }
+    if (ev.key === 'Escape') { if ($('#modalRoot').innerHTML) closeModal(); $('#openMenu').classList.add('hidden'); return; }
+    if (ev.target.id === 'tagInput' && ev.key === 'Enter') {
+        const e = curEntry(); const t = ev.target.value.trim();
+        if (e && t && !e.tags.includes(t)) commit(`Add tag “${t}”`, { 'data.js': [tagsSplice(e, [...e.tags, t])] });
+        return;
+    }
+    if (ev.target.matches('input[data-k], input[data-l], input[data-s], input[data-raw], input[data-lk]') && ev.key === 'Enter') { ev.target.blur(); return; }
+    if (mod && ev.key.toLowerCase() === 'z' && !inField) { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
+    if (mod && ev.key.toLowerCase() === 'y' && !inField) { ev.preventDefault(); redo(); return; }
+    if (inField) return;
+    if (ev.key === '/') { const s = $('#entrySearch') || $('#locSearch') || $('#dispSearch'); if (s) { ev.preventDefault(); s.focus(); s.select(); } return; }
+    if (ev.altKey && ev.key.toLowerCase() === 'n') { ev.preventDefault(); if (S.files['data.js']) { S.tab = 'entries'; addEntry('new'); } return; }
+    if (S.tab === 'entries' && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'j' || ev.key === 'k')) {
+        ev.preventDefault();
+        const i = listCache.findIndex(e => e.id === S.sel);
+        const n = listCache[Math.max(0, Math.min(listCache.length - 1, i + (ev.key === 'ArrowDown' || ev.key === 'j' ? 1 : -1)))];
+        if (n) selectEntry(n.id);
+    }
+});
+// Paste a URL into a source's name or url → fill both
+document.addEventListener('paste', ev => {
+    const t = ev.target;
+    if (!t.matches || !t.matches('input[data-s="name"]')) return;
+    const text = ev.clipboardData.getData('text').trim();
+    if (!/^https?:\/\//.test(text)) return;
+    ev.preventDefault();
+    const e = curEntry(); if (!e) return;
+    const i = +t.closest('.src-row').dataset.i;
+    const models = e.srcs.map(cloneModel);
+    models[i].url = text; if (!models[i].name) models[i].name = nameFromUrl(text); models[i].dirty = true;
+    commit('Paste source link', { 'data.js': [srcsSplice(e, models)] });
+});
+$('#undoBtn').addEventListener('click', undo);
+$('#redoBtn').addEventListener('click', redo);
+$('#saveBtn').addEventListener('click', save);
+$('#downloadBtn').addEventListener('click', () => download());
+$('#changesBtn').addEventListener('click', openChanges);
+window.addEventListener('dragover', ev => { ev.preventDefault(); document.body.classList.add('dragging'); });
+window.addEventListener('dragleave', ev => { if (!ev.relatedTarget) document.body.classList.remove('dragging'); });
+window.addEventListener('drop', ev => { ev.preventDefault(); document.body.classList.remove('dragging'); if (ev.dataTransfer.files?.length) loadFileObjects([...ev.dataTransfer.files]); });
+window.addEventListener('resize', debounce(drawRows, 100));
+window.addEventListener('hashchange', () => { applyHash(); render(); });
+window.addEventListener('beforeunload', ev => { if (changedFiles().length && FILES.some(n => S.files[n]?.handle)) { ev.preventDefault(); ev.returnValue = ''; } });
+
+/* ─── Boot ────────────────────────────────────────────────────────── */
+(async function boot() {
+    const cache = readCache();
+    if (cache && Object.keys(cache.files || {}).length) {
+        for (const [n, x] of Object.entries(cache.files)) {
+            if (loadText(n, x.source, null, cache.origin)) S.files[n].original = x.original ?? x.source;
+        }
+        rebuild();
+        applyHash();
+        const dirty = changedFiles().length;
+        if (dirty) bannerNote = `Restored unsaved edits from ${new Date(cache.at).toLocaleString()}. ${window.showDirectoryPicker ? '<button class="link" data-act="reconnect">Connect your StruggleMap folder</button> to save them, or' : ''} use Download. <button class="link" data-act="discard">Discard them</button>`;
+        render();
+    } else if (/^https?:/.test(location.protocol) && !/github\.io$/.test(location.hostname)) {
+        render();
+        await pullSite();
+    } else render();
+})();

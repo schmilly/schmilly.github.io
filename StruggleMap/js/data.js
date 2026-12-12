@@ -26,7 +26,7 @@ tags: ["labour union", "food", "manufacturing", "UWU", "Bega", "strike", "GTLC",
 {
 id: 9306,
 actionId: "twu-centurion-2026",
-title: "TWU Notifies Nationwide Strike at Centurion",
+title: "Nationwide Truckers Strike at Centurion",
 union: "TWU",
 industry: "Transport",
 type: "strike",
@@ -34,7 +34,7 @@ startDate: "2026-12-16",
 endDate: "2026-12-16",
 workers: null,
 adddate: "2026-12-10",
-description: "The TWU has notified protected industrial action by its members at Centurion across the country on Wednesday 16 December 2026, running from 12am to 10:59pm local time, saying members \"have had ENOUGH\" of stalled bargaining for a new enterprise agreement. Bargaining with the transport company has dragged on since at least early 2024, when the union accused Centurion of postponing meetings and failing to hand over information it had promised. The notice does not name specific sites or worker numbers, so the action is shown at all of Centurion's operational depots.",
+description: "The TWU has notified protected industrial action by its members at Centurion across the country on Wednesday 16 December 2026, running from 12am to 10:59pm local time, saying members \"have had ENOUGH\" of stalled bargaining for a new enterprise agreement. Bargaining with the transport company has dragged on since at least early 2024, when the union accused Centurion of postponing meetings and failing to hand over information it had promised. ",
 locations: [
     // Notice names no sites: pinned at every Centurion operational depot (centurion.net.au/contact)
     ...CENTURION_SITES.map(l => ({ ...l, event: "Nationwide strike", date: "2026-12-16", time: "00:00", endTime: "22:59" }))
