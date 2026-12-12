@@ -12,51 +12,42 @@
     <link rel="stylesheet" href="../custom.pico.min.css"/> 
 
 
-    <!-- jQuery library -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     
   </head>
   
   <body>
+  <main>
     <!-- Header -->
     <div class="grid headerBox" style="padding-left: 1em;padding-right: 1em;">
       <div>
         <hgroup>
           <h1>Schmilly's Political Tool</h1>
         </hgroup>
-        <small style="line-height:100%;font-size: 10px;">Map doesn't have any colours? Click <a
-            href="./Parliament.html">here</a> or reload page</small>
+        <small style="line-height:100%;font-size: 10px;">Click a seat on the map or in the chamber to see its numbers</small>
       </div>
       <div>
-        <abr data-tooltip="Comparison of Incumbent Net 2PP rolling average since 2007"><a href="../2PP.html">
+        <abbr data-tooltip="Comparison of Incumbent Net 2PP rolling average since 2004"><a href="../2PP.html">
             Compare Polling Across the Years
-          </a></abr>
+          </a></abbr>
       </div>
       <div>
-        Current Map and Vote data from:
+        Map and vote data:
         <details id="MapDropDown" class="dropdown">
           <summary style="font-size:100%;padding:5px" role="button" class="secondary">
-            <small id="CurrentMap">2022 Election</small>
+            <small id="CurrentMap">2025 Election</small>
           </summary>
-          <ul id="PrefFlowList">
-            <li><a onclick="SetMap('2025_Boundaries.svg','2025_Reps_Layout.svg','2024 Redistribution','M2024')">2024 Redistribution</a></li>
-            <li><a onclick='SetMap("2022_Boundaries.svg","2022_Reps_Layout.svg","2022 Redistribution","M2022")'>2022 Federal Election Map</a></li>
+          <ul>
+            <li><a href="#" onclick="SetMap('M2025');return false;">2025 Election (current term)</a></li>
+            <li><a href="#" onclick="SetMap('M2024');return false;">2024 Redistribution (notional 2022 results, 2022-25 polls)</a></li>
+            <li><a href="#" onclick="SetMap('M2022');return false;">2022 Election (2022-25 polls)</a></li>
           </ul>
         </details>
+        <small id="HolderNote" style="font-size:10px"></small>
       </div>
       <div>
-        <div>
-          <small> This bit is not functional yet, Sorry!</small>
-          <details class="dropdown">
-            <summary style="padding:0; font-size:100%;padding:5px" role="button" class="secondary"><small>2022 House Pref
-                Flows</small></summary>
-            <ul id="PrefFlowList">
-              <li><a>2022 House Pref Flows</a></li>
-              <li><a>2022 Senate Pref Flows</a></li>
-            </ul>
-          </details>
-
-        </div>
+        <small>Preference flows: 2022 House of Reps flows by division (AEC), national flows as a fallback.</small><br>
+        <small id="PollSource" style="font-size:10px"></small>
       </div>
     </div>
     <!-- ./ Header -->
@@ -67,42 +58,22 @@
             <object id=container1>
             </object>
           </div>
-        <input id="zoomin" class="zoom zoomin" type="button" style="width:1%;height:1%; transform: translate(20%) translateY(-150%);" onclick="MapZoom(1)"  id="zoom-in">
-        <input id="zoomout" class="zoom zoomout" type="button" style="width:1%;height:1%; transform: translate(125%) translateY(-150%);" onclick="MapZoom(0)" id="zoom-out">        
-        <input id="zoomrest" class="zoom zoomin" type="button" style="width:1%;height:1%; transform: translate(230%) translateY(-150%);" onclick="MapZoom(-1)"  id="zoom-in">        
-
+        <div role="group" style="width:auto;margin-top:0.3em">
+          <button class="secondary outline" style="padding:2px 10px" onclick="MapZoom(1)" title="Zoom in">+</button>
+          <button class="secondary outline" style="padding:2px 10px" onclick="MapZoom(0)" title="Zoom out">&minus;</button>
+          <button class="secondary outline" style="padding:2px 10px" onclick="MapZoom(-1)" title="Reset zoom">Reset</button>
+        </div>
         </div>
         <div style="width:100%;padding:0.5em">
           <div class="grid">
 
           <div style="padding-bottom:1%;width:100%;height:100%;position: relative; z-index: 1;">
 <div>
-              <button style="padding:2px" onclick="renderParliment(ElectorateList,DataYear)">Render Parliment with Poll</button>
-              Count based on Render (76 Seats needed for Majority):<br>
-              +/- based on 2022 results, not current house composition
+              <button style="padding:2px 8px" onclick="renderParliment(ElectorateList,DataYear)">Render Parliament with Poll</button>
+              <button class="secondary outline" style="padding:2px 8px" onclick="SetupSVG(ElectorateList,true,DataYear);SetupSVG(ElectorateList,false,DataYear);ShowCurrentComposition()">Reset colours</button><br>
+              <small id="SeatCountTitle"></small>
               <div style="width:100%;margin-bottom:1%;overflow:scroll;">
-                <table id="SeatCount">
-                  <tr>
-                    <th> Labor Party</th>
-                    <th> Liberal Party</th>
-                    <th> Liberal National Party</th>
-                    <th> Nationals</th>
-                    <th> Greens</th>
-                    <th> Independent</th>
-                    <th> Center Alliance</th>
-                    <th> Katter Australia Party</th>
-                  </tr>
-                  <tr>
-                    <td>- <br> - </td>
-                    <td>- <br> - </td>
-                    <td>- <br> - </td>
-                  <td>- <br> - </td>
-                  <td>- <br> - </td>
-                  <td>- <br> - </td>
-                  <td>- <br> - </td>
-                  <td>- <br> - </td>
-                </tr>
-              </table>
+                <table id="SeatCount"></table>
             </div>
             <object id=container2>
             </object> 
@@ -120,21 +91,21 @@
                   <td><b>Party:</b> <br> <text id=ElcPrtyIcon>■</text> <text id=ElcPrty></text> <br> </td>
                 </tr>
               </table>
-              <kbd>Primary Vote 2022 Election</kbd>
+              <kbd>Primary Vote <span class="baseYear">2025</span> Election</kbd>
               <div style="margin-right: 1em;">
                 <canvas height="60%" width="100%" style="padding-right: 1em;" id="PrimaryVote">
                 </canvas>
               </div>
-              <kbd>Predicted Primary Vote with Swing</kbd> <small>(uniform swing from 2022) </small> <br> 
+              <kbd>Predicted Primary Vote with Swing</kbd> <small>(swing from <span class="baseYear">2025</span>) </small> <br> 
               <label for="checkbox-1" style="margin-bottom:0;display:inline;font-size:0.875em">
-                <input style="margin:0;" type="checkbox" id="checkbox-1" name="checkbox-1" checked="">
+                <input style="margin:0;" type="checkbox" id="checkbox-1" name="checkbox-1" checked="" onchange="UpdatePollBar()">
                 Consolidate Votes < 2%
               </label> <br>
               <div style="margin-right: 1em;">
                 <canvas height="60%" width="100%" style="padding-right: 1em;" id="PredictedSeatPrimaryVote">
                 </canvas>
               </div>
-          <kbd>Predicted Seat Winner based on Poll/Swing</kbd> <abr data-tooltip="Not been checked yet. Not likely to be accurate. Will be bugs">(In Early Beta Stages)</abr>
+          <kbd>Predicted Seat Winner based on Poll/Swing</kbd> <abbr data-tooltip="Uniform swing + 2022 preference flows - treat it as a rough guide">(Beta)</abbr>
           <div>
           <label for="checkbox-2">
             <input type="checkbox" id="checkbox-2" name="checkbox-2" value="0.00"
@@ -161,7 +132,7 @@
         </div>
       </div>
       <div class="grid" style="padding-bottom:1em">
-<div style="height:100%">
+<div style="height:480px">
             <canvas  id="SmoothCircle">
             </canvas>
           </div>
@@ -171,7 +142,7 @@
               <tr>
                 <th>Poll Date:</th>
                 <th>Polster:</th>
-                <th>Net 2PP (Labor - Liberal):</th>
+                <th>Net 2PP (Labor minus opponent):</th>
               </tr>
               <tr>
                 <td><b id=SelectPollDate>-</b></td>
@@ -179,6 +150,8 @@
                 <td><b id=Pll2PP>-</b> </td>
               </tr>
             </table>
+          <label for="PollSelect" style="margin-bottom:0"><small>Pick a poll (or click a dot on the chart):</small></label>
+          <select id="PollSelect" onchange="SelectPoll(this.value)" style="font-size:0.8em;padding:4px"></select>
           <text>Poll Primary Vote: <br>
           </text>
           <div>
@@ -187,7 +160,7 @@
           </div>
 <div>
           <div class="grid">
-          <b> Swing from 2022 </b> 
+          <b> Swing from <span class="baseYear">2025</span> </b> 
           <label for="checkbox-3">
             <input type="checkbox" id="checkbox-3" name="checkbox-3" onchange="CustomSwingToggle(this)" />
             Custom Swing 
@@ -221,19 +194,18 @@
             <tfoot>
               <tr>
                 <th scope="row" colspan="2">
-                  <abr data-tooltip="Must Total to 0">Swing Total</abr>
+                  <abbr data-tooltip="Must Total to 0">Swing Total</abbr>
                 </th>
                 <td id="SwingSum" class="valid">-0.00</td>
               </tr>
             </tfoot>
-          </table>         </table> 
-          <button onclick="SimulatePrefChart(selected, Winner)" style="width:100%">Apply Swings to Seat</button> 
+          </table>
+          <button onclick="UpdatePollBar()" style="width:100%">Apply Swings to Seat</button> 
           <br><div style="margin-top: 1%;">
-          (Not currently functional, currently only calculates in a Percentage Point mode) 
           <label for="terms" style="margin-top: 2%;margin-left: auto;margin-right: auto;">
-            <abr data-tooltip="Percentage points mean adding the swing to the vote i.e: 2022 result: 30 + 2pp swing = 32 "> Swing with perecentage points</abr>
-            <input type="checkbox" role="switch" id="terms" name="terms">
-            <abr data-tooltip="Percentage swing means a % increase in vote i.e: 2022 result: 30 with 2% swing = 30.6;">Swing with as percentage</abr>
+            <abbr data-tooltip="Percentage points: add the swing to the vote, e.g. 30 + 2 point swing = 32">Swing in percentage points</abbr>
+            <input type="checkbox" role="switch" id="terms" name="terms" onchange="SwingModeChanged(this)">
+            <abbr data-tooltip="Proportional: scale the vote by the party's national change, e.g. national 30 -> 33 (+10%) turns a seat's 30 into 33">Proportional swing</abbr>
           </label>
           </div>
         </div>
@@ -259,8 +231,8 @@
         <article>
           <p style="line-height:100%">
             This enables a more advance break down and lets you set custom preference flows for parties <br>
-            <small><i>Note: Uses 2022 election results for Primary vote; but colours map based on who currently holds seat
-                (e.g: Aston shows as red but Primary vote is from 2022 election)</small></i> <br>
+            <small><i>Note: primary votes come from the election picked in the menu at the top; map colours show who holds the seat.
+                Data is refreshed with <code>python3 wikipull.py update</code>.</i></small> <br>
             <small>Please send any bugs or issues to me on Twitter or via email to <a
                 href="mailto:schmilly@proton.me">schmilly@proton.me</a></small><br>
             <a href="../2PP.html">Polling Average Chart</a>
@@ -274,117 +246,71 @@
           </article>
           <footer><small>
               For Example: <blockquote> <i>
-                  Roy Mogran Poll 26 February – 3 March 2024 - ALP 53.5% vs L/NP 46.5% <br>
+                  Roy Morgan Poll 26 February – 3 March 2024 - ALP 53.5% vs L/NP 46.5% <br>
                   53.5% - 46.5% = 7% Therefore Albo has a net 2PP of + 7% in Latest Poll</i></blockquote>
               Or..<blockquote> <i>
                   Newspoll Poll 17 - 20 August 2017 - ALP 54% vs LNP 46% <br>
-                  46% (LNP goverment @ time) - 54% = -8% Therefore ScoMo had a net 2PP of -8% at the time </i> </blockquote>
+                  46% (LNP goverment @ time) - 54% = -8% Therefore Turnbull had a net 2PP of -8% at the time </i> </blockquote>
             </small></footer>
           <sub> Chart also uses a 100 day rolling average </sub> <br>
         </article>
 
       </div>
     </main>
-  </body>
-</html>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/jszip.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/xlsx.js"></script>
-<script src=" https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js "></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-trendline"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js" integrity="sha512-Hn1w6YiiFw6p6S2lXv6yKeqTk0PLVzeCwWY9n32beuPjQ5HLcvz5l2QsP+KilEr1ws37rCTw3bZpvfvVIeTh0Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
 <script>
-//Header <script>
 var TwoPPBool = false;
-DataYear = "M2022"
-var Filelist = [
-  "2022",
-];
-
-ConsoleLog = document.getElementById("Console")
-
-var Colors = []
-Colors[2022]="#d56f46"
-
-    var DataSets = [];
-
-    var loaded = false;
-
+var CustomSwing = false;
+var DataYear = "M2025";
+var Filelist = ["2025"];
+var ConsoleLog = document.getElementById("Console");
+var Colors = [];
+var DataSets = [];
+var RawData = [];
+var mixedChart, ChartData, SelectedPoll, SelectedPollPos, PollTermInfo, BaselineCount;
 </script>
 <script src="./ParliamentData.js"></script>
-<script src="./SVGFunctions.js"></script>
-<script src="./ParliamentFunc.js"></script>
 <script src="./FirstPref.js"></script>
-<script src="./PrimaryVoteChart.js"></script>
-<script src="./PollChartInteraction.js"></script>
-<script src="../2PPFunctions.js"></script>
-<script src="../2022.js"></script>
-<script src="../AdvanceMode.js"></script>
-<script src="../PageFunctions.js"></script>
-<script src="./Raw_Data.js"></script>
+<script src="./Seats_2025.js"></script>
+<script src="./Members_2025.js"></script>
+<script src="./Polls_2022.js"></script>
+<script src="./Polls_2025.js"></script>
 <script src="./PrefFlowData.js"></script>
+<script src="./ElectorateFlows.js"></script>
+<script src="./Datasets.js"></script>
+<script src="../2PPFunctions.js"></script>
+<script src="../AdvanceMode.js"></script>
+<script src="./ParliamentFunc.js"></script>
+<script src="./SVGFunctions.js"></script>
+<script src="./PollChartInteraction.js"></script>
 <script src="./PrefFlowProcess.js"></script>
-<script src="../ReadBugList.js"></script>
 <script src="./renderParl.js"></script>
 <script src="./CustomSwing.js"></script>
-
+<script src="../ReadBugList.js"></script>
 <script>
-    //Start
-   CustomSwing = false;
-    
-    //Set checked box to blank
-    document.getElementById("checkbox-2").checked = false;
-    document.getElementById("checkbox-3").checked = false;
+  document.getElementById("checkbox-2").checked = false;
+  document.getElementById("checkbox-3").checked = false;
+  document.getElementById("terms").checked = false;
 
-    //Polling Chart
-    Custom2PPgenerateChartData(DataSets, Filelist, false,[0.5,0.5,0.5,0.5]);
-    
-    ChartData = ChartDataCreate(DataSets);
+  FirstPrefData = CreateHorConfig();
+  BarsFirstPref = new Chart(document.getElementById("PrimaryVote"), FirstPrefData);
+  PollPrefData = CreateHorConfig();
+  PollBarFirstPref = new Chart(document.getElementById("PollGPrimaryVote"), PollPrefData);
+  PredictedPrimData = CreateHorConfig();
+  BarPredictedPref = new Chart(document.getElementById("PredictedSeatPrimaryVote"), PredictedPrimData);
+  PredictFinal = CreateHorConfig();
+  FinalPredictPref = new Chart(document.getElementById("PredictedWinner"), PredictFinal);
 
-    ctx = document.getElementById("SmoothCircle");
-    mixedChart = new Chart(ctx, ChartData);
-    
-    ElcPrimVote = document.getElementById("PrimaryVote")
-    FirstPrefData = CreateHorConfig();
-    BarsFirstPref = new Chart(ElcPrimVote,FirstPrefData)
+  for (const key of Object.keys(Swing)) {
+    document.getElementById(key + "swinglabel").style.backgroundColor = PartyColor[key];
+  }
 
-    PollGVote = document.getElementById("PollGPrimaryVote")    
-    PollPrefData = CreateHorConfig();
-    PollBarFirstPref = new Chart(PollGVote,PollPrefData)
-
-    var SelectedPoll
-    var SelectedPollPos
-
-    PredictedSPrimVote = document.getElementById("PredictedSeatPrimaryVote") 
-    PredictedPrimData = CreateHorConfig();
-    BarPredictedPref = new Chart(PredictedSPrimVote,PredictedPrimData)
-
-    PredictedFinal = document.getElementById("PredictedWinner")
-    PredictFinal = CreateHorConfig();
-    FinalPredictPref = new Chart(PredictedFinal,PredictFinal)
-
-    for (const [key, value] of Object.entries(Swing)) {
-      eval("VarColor = PartyColor."+key)
-      document.getElementById(key + "swinglabel").style.backgroundColor =  VarColor 
-    }
-
-    const params = new Proxy(new URLSearchParams(window.location.search), {
-    get: (searchParams, prop) => searchParams.get(prop),
-    });
-    
-
+  var startMap = new URLSearchParams(window.location.search).get("map");
+  SetMap(startMap && MapDatasets["M" + startMap] ? "M" + startMap : DefaultDataset);
 </script>
-<script src="./ElectorateFlows.js"></script>
-<script>
-    if (params.map == "2024"){
-      SetMap('2025_Boundaries.svg',"2025_Reps_Layout.svg",'2024 Redistribution',"M2024")
-      DataYear = "M2024"
-    }
-    else{
-      SetMap("2022_Boundaries.svg","2022_Reps_Layout.svg","2022 Redistribution","M2022")
-      DataYear ="M2022"
-    }
-</script>
-
+</body>
+</html>

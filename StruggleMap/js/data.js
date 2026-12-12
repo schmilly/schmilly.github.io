@@ -3,6 +3,47 @@
 
 const STRIKE_DATA = [
 {
+id: 9307,
+actionId: "bega-morwell-uwu",
+title: "Bega Morwell Workers Back on Strike, Backed by Gippsland Unions",
+union: "UWU Vic",
+industry: "Food",
+type: "strike",
+startDate: "2026-12-03",
+endDate: "2026-12-03",
+workers: null,
+state: "VIC",
+adddate: "2026-12-12",
+description: "UWU members at Bega's Morwell factory were back on the grass on 3 December, joined in support by Gippsland Trades and Labour Council Secretary Steve Dodd, Assistant Secretary Mark Richards and the Victorian Secretary of the Mining and Energy Union. Workers want a 4% pay rise in each of the next three years to keep up with the cost of living, and 10 fully paid sick leave shifts a year that reflect their 12-hour working days.",
+locations: [
+    { city: "Morwell", state: "VIC", lat: VIC["Bega Morwell"][0], lng: VIC["Bega Morwell"][1], name: "Bega, Morwell" }
+],
+sources: [
+    { name: "Facebook – UWU members at Morwell Bega factory back on the grass (3 Dec)", url: "https://www.facebook.com/share/p/1Bkzk7QX95/" }
+],
+tags: ["labour union", "food", "manufacturing", "UWU", "Bega", "strike", "GTLC", "MEU"]
+},
+{
+id: 9306,
+actionId: "twu-centurion-2026",
+title: "TWU Notifies Nationwide Strike at Centurion",
+union: "TWU",
+industry: "Transport",
+type: "strike",
+startDate: "2026-12-16",
+endDate: "2026-12-16",
+workers: null,
+adddate: "2026-12-10",
+description: "The TWU has notified protected industrial action by its members at Centurion across the country on Wednesday 16 December 2026, running from 12am to 10:59pm local time, saying members \"have had ENOUGH\" of stalled bargaining for a new enterprise agreement. Bargaining with the transport company has dragged on since at least early 2024, when the union accused Centurion of postponing meetings and failing to hand over information it had promised. The notice does not say which sites or how many workers are involved.",
+locations: [
+    { city: "Perth", state: "WA", lat: CITY_COORDS["Perth"][0], lng: CITY_COORDS["Perth"][1], name: "Centurion sites nationwide (WA-based company)", event: "Nationwide strike, local time", date: "2026-12-16", time: "00:00", endTime: "22:59" }
+],
+sources: [
+    { name: "TWU (Instagram reel) – Protected industrial action notified at Centurion, nationwide", url: "https://www.instagram.com/reel/Dgw5L1wxTZK/" }
+],
+tags: ["labour union", "transport", "TWU", "Centurion", "trucking", "national strike"]
+},
+{
 id: 9240,
 actionId: "boc-rocklea-amwu",
 title: "BOC Rocklea Workers Take Third Round of Industrial Action",

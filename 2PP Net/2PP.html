@@ -15,7 +15,7 @@
 <header class="container">
     <hgroup>
         <h1>Australia Net 2PP Polling Average</h1>
-        <p>A Chart of Net 2PP rolling averages</p>
+        <p>Incumbent government's net 2PP for every term since 2004 (Day 0 = the election that started the term)</p>
         <a href="./Fed Parliament Mode/Parliament.html">Parliament Mode</a>
     </hgroup>
 </header>
@@ -32,24 +32,23 @@
     </sub>
    <footer><small>
        For Example: <blockquote> <i>
-         Roy Mogran Poll 26 February – 3 March 2024 - ALP 53.5% vs L/NP 46.5% <br>
+         Roy Morgan Poll 26 February – 3 March 2024 - ALP 53.5% vs L/NP 46.5% <br>
          53.5% - 46.5% = 7% Therefore Albo has a net 2PP of + 7% in Latest Poll</i></blockquote>
        Or..<blockquote> <i>
          Newspoll Poll 17 - 20 August 2017 - ALP 54% vs LNP 46% <br>
-         46% (LNP goverment @ time) - 54% = -8% Therefore ScoMo had a net 2PP of -8% at the time </i> </blockquote>
+         46% (LNP goverment @ time) - 54% = -8% Therefore Turnbull had a net 2PP of -8% at the time </i> </blockquote>
      </small></footer>
-     <sub> Chart also uses a 100 day rolling average </sub> <br>
+     <sub> Chart also uses a 100 day rolling average. 2022 and 2025 terms are pulled from Wikipedia with <code>python3 wikipull.py update</code>; the 2025 term only counts polls with a Labor v Coalition 2PP. </sub> <br>
     </article>
 </main>
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/jszip.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/xlsx.js"></script>
-<script src=" https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js "></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js" integrity="sha512-Hn1w6YiiFw6p6S2lXv6yKeqTk0PLVzeCwWY9n32beuPjQ5HLcvz5l2QsP+KilEr1ws37rCTw3bZpvfvVIeTh0Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="./2PPFunctions.js"></script>
+<script src="./2025.js"></script>
 <script src="./2022.js"></script>
 <script src="./2019.js"></script>
 <script src="./2016.js"></script>
@@ -68,17 +67,19 @@
         "2013",
         "2016",
         "2019",
-        "2022"
+        "2022",
+        "2025"
     ];
 
     var Colors = []
-        Colors[2004]="#FFFFFF"
+        Colors[2004]="#8d99ae"
         Colors[2007]="#9C0D38"
         Colors[2010]="#ee2251"
         Colors[2013]="#465fe8"
         Colors[2016]="#3A0CA3"
         Colors[2019]="#39A0ED"
         Colors[2022]="#d56f46"
+        Colors[2025]="#2a9d8f"
 
     var DataSets = [];
     generateChartData(DataSets, Filelist);
@@ -109,12 +110,20 @@
           annotation: {
             annotations: {
               line1: {
-              // Indicates the type of annotation
                 type: 'line',
                 yMin: 0,
                 yMax: 0,
-                borderColor: 'rgb(255, 255, 255)',
+                borderColor: '#C2C7D0',
+                borderWidth: 1.5,
+                },
+              election: {
+                type: 'line',
+                xMin: 0,
+                xMax: 0,
+                borderColor: '#e0a100',
                 borderWidth: 2,
+                label: { display: true, content: 'Election (day 0)', position: 'start',
+                         backgroundColor: '#e0a100', color: '#000', font: { size: 11 } }
                 }
               }
             },

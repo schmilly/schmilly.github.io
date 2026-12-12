@@ -1,14 +1,19 @@
+// Pulls the "Known bugs" section out of the site's README (between the StartParlBug/EndParlBug markers)
+var BugFileURL = '/README.md';
 
-fileURL = '/README.md'
+fetch(BugFileURL)
+  .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+  .then(InsertBugs)
+  .catch(function () { InsertBugs(""); });
 
-fetch(fileURL)
-   .then( r => r.text() )
-   .then( t => InsertBugs(t) )
-
-function InsertBugs(BugText){
-  BugsAft = BugText.split("[comment]: <> (StartParlBug)")
-  Bugs = BugsAft[1].split("[comment]: <> (EndParlBug)")
-	var converter = new showdown.Converter();
-  HTMLInsert = converter.makeHtml(Bugs[0])
-  document.getElementById("BugReportText").innerHTML = HTMLInsert }
-
+function InsertBugs(BugText) {
+  var el = document.getElementById("BugReportText");
+  if (!el) { return; }
+  var parts = BugText.split("[comment]: <> (StartParlBug)");
+  if (parts.length < 2 || typeof showdown === "undefined") {
+    el.innerHTML = "<p><small>Bug list not available.</small></p>";
+    return;
+  }
+  var bugs = parts[1].split("[comment]: <> (EndParlBug)")[0];
+  el.innerHTML = new showdown.Converter().makeHtml(bugs);
+}

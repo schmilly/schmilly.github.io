@@ -925,7 +925,7 @@ var StateIDArray = {
   "SA": "South Australia",
   "ACT": "Australian Capital Territory",
   "Vic": "Victoria",
-  "NT": "Northen Territory"
+  "NT": "Northern Territory"
 };
 
 var MPArray = {"Adelaide":"Steve Georganas",
@@ -1080,3 +1080,44 @@ var MPArray = {"Adelaide":"Steve Georganas",
   "Wide_Bay":"Llew O'Brien",
   "Wills":"Peter Khalil",
   "Wright":"Scott Buchholz"}
+
+// ---------------------------------------------------------------------------
+// Additions for the 2025 election / 2025-2028 term
+// ---------------------------------------------------------------------------
+Object.assign(PartyNameArray, {
+  "UAP": "United Australia Party",
+  "TOP": "Trumpet of Patriots",
+  "CSA": "Community Strong",
+  "FFP": "Family First",
+  "LDP": "Libertarian (formerly Liberal Democrats)",
+  "GRPF": "Gerard Rennick People First",
+  "HMP": "Legalise Cannabis Party",
+  "IMO": "HEART Party",
+  "GAP": "The Great Australian Party",
+  "AUD": "Australian Democrats",
+  "SOPA": "FUSION",
+  "TNL": "The New Liberals",
+  "XEN": "Centre Alliance",
+  "Ind0": "Independent",
+  "Ind00": "Independent"
+});
+Object.assign(PartyColor, {
+  "TOP": "#ffd500",
+  "CSA": "#00a6a6",
+  "FFP": "#1d4f91",
+  "GRPF": "#7a3db8",
+  "HMP": "#2d8a3c",
+  "Ind0": "#C2C7D0",
+  "Ind00": "#C2C7D0"
+});
+Object.assign(PollIDConvert, {
+  "TOP": "UAP",
+  "CYA": "Oth",
+  "CSA": "Oth",
+  "LDP": "Oth"
+});
+
+// Hold on to the hand-made seat holder / MP lists (used for the 2022 + 2024 maps)
+var LegacyHolders = Object.assign({}, Currentelectorateparty);
+var LegacyMPs = Object.assign({}, MPArray);
+var LegacyLocation = Object.assign({}, ElcLocation);

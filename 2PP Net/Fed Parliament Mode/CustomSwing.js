@@ -1,21 +1,20 @@
 function CustomSwingToggle(obj) {
-    PollList.forEach(element => {
-        eval("HTMLElmnt = document.getElementById('" + element + "Swing')")
-        if ($(obj).is(":checked")) {
-            PassValue = HTMLElmnt.firstChild.value
-            HTMLElmnt.innerHTML = '<input onchange="ChangeCustomSwing(this)" autocomplete=off type="number" value="' + PassValue + '" step="0.10"></input>'
-            CustomSwing=true;
-        } else {
-            PassValue = HTMLElmnt.firstChild.value
-            HTMLElmnt.innerHTML = '<input onchange="ChangeCustomSwing(this)" autocomplete=off type="number" value="' + PassValue + '" step="0.10" readonly></input>'
-            CustomSwing=false;
-        }
+    CustomSwing = obj.checked;
+    PollList.forEach(function (element) {
+        var input = document.getElementById(element + "Swing").querySelector("input");
+        input.readOnly = !CustomSwing;
     });
+    if (CustomSwing) {
+        // custom swings apply to every party group separately
+        SwingMerged = [];
+        NationalBase = ComputeBase(RawData[RawData.length - 1] || [], []);
+    }
 }
 
 function ChangeCustomSwing(object) {
-    object.value = Number(object.value).toFixed(2)
-    ParentID = object.parentElement.id.split("Swing")[0]
-    eval("Swing." + ParentID + "=" + object.value)
+    object.value = Number(object.value).toFixed(2);
+    var ParentID = object.parentElement.id.split("Swing")[0];
+    Swing[ParentID] = Number(object.value);
     UpdateSwingTotal(Swing);
+    if (CustomSwing) { UpdatePollBar(); }
 }

@@ -1,297 +1,329 @@
-SmoothCircle.onclick = PollClick; 
+// Poll selection, the polling chart and the swing model.
+//
+// RawData rows (see Polls_<term>.js):
+// [endDate, firm, mode, sample, LaP, ALP, Grn, One, UAP/TOP, Oth(+Ind), Und,
+//  ALP 2PP v L/NP, L/NP 2PP, ALP 2PP v ONP, ONP 2PP, client]   null = not reported
+var TPP_ONP_ALP = 13, TPP_ONP = 14, CLIENT_COL = 15;
+var SwingGroups = ["LaP", "ALP", "Grn", "One", "UAP", "Oth"];
+var SwingMerged = [];       // groups a poll didn't report separately (folded into "Oth")
+var NationalBase = {};      // national baseline share for each swing group
+var PercentageSwing = false;
+var PollColumnLabel = { "LaP": "Liberal/National Coalition", "UAP": "UAP / Trumpet of Patriots", "Oth": "Others (incl. Independents)" };
+
+function isNum(v) {
+  return v !== null && v !== undefined && v !== "" && !isNaN(Number(v));
+}
+
+function daysSinceElection(dateStr) {
+  var d = new Date(dateStr + "T00:00:00");
+  return Math.round((d.getTime() - ElectionDate.getTime()) / 86400000);
+}
+
+// ---------------------------------------------------------------- polling chart
+function BuildPollChartData() {
+  var lnp = [], onp = [];
+  RawData.forEach(function (row, i) {
+    var day = daysSinceElection(row[0]);
+    if (isNum(row[Location.ALP2PP]) && isNum(row[Location.Lib2PP])) {
+      lnp.push([day, (Number(row[Location.ALP2PP]) - Number(row[Location.Lib2PP])) / 100, i]);
+    }
+    if (isNum(row[TPP_ONP_ALP]) && isNum(row[TPP_ONP])) {
+      onp.push([day, (Number(row[TPP_ONP_ALP]) - Number(row[TPP_ONP])) / 100, i]);
+    }
+  });
+  function points(arr, label, color) {
+    var ds = createDataSets(arr, label);
+    ds.label = label;
+    ds.backgroundColor = color;
+    ds.pointRadius = 3;
+    ds.data.forEach(function (p, k) { p.i = arr[k][2]; });
+    return ds;
+  }
+  function mean(arr, label, color) {
+    var ds = createMean(arr.map(function (a) { return [a[0], a[1]]; }), label, color);
+    ds.label = label;
+    return ds;
+  }
+  var sets = [
+    points(lnp, "Labor v Coalition 2PP", "#01aaff"),
+    mean(lnp, "Labor v Coalition (100 day avg)", "#01aaff")
+  ];
+  if (onp.length) {
+    sets.push(points(onp, "Labor v One Nation 2PP", PartyColor.One));
+    sets.push(mean(onp, "Labor v One Nation (100 day avg)", PartyColor.One));
+  }
+  return sets;
+}
+
+function BuildPollChart() {
+  if (typeof mixedChart !== "undefined" && mixedChart) { mixedChart.destroy(); }
+  DataSets = BuildPollChartData();
+  ChartData = ChartDataCreate(DataSets);
+  ChartData.options.plugins.tooltip.callbacks.label = function (context) {
+    var raw = context.raw || {};
+    var row = raw.i !== undefined ? RawData[raw.i] : null;
+    var txt = context.dataset.label + ": " + (context.parsed.y > 0 ? "+" : "") + context.parsed.y + "%";
+    if (row) { txt = row[0] + " " + row[1] + " - " + txt; }
+    return txt;
+  };
+  ChartData.options.plugins.legend = { position: "bottom" };
+  ChartData.options.plugins.annotation = { annotations: EventAnnotations() };
+  mixedChart = new Chart(document.getElementById("SmoothCircle"), ChartData);
+  FillPollSelect();
+}
+
+// Vertical markers for elections + events listed in the Wikipedia polling tables.
+// Event labels show when you hover over the line.
+function EventAnnotations() {
+  var ann = {
+    zero: { type: "line", yMin: 0, yMax: 0, borderColor: "#C2C7D0", borderWidth: 1.25 }
+  };
+  RawData.forEach(function (row, i) {
+    if (row[1] !== "Election") { return; }
+    var day = daysSinceElection(row[0]);
+    ann["election" + i] = {
+      type: "line", xMin: day, xMax: day, borderColor: "#e0a100", borderWidth: 2,
+      label: { display: true, content: row[0].slice(0, 4) + " election", position: "start",
+               backgroundColor: "#e0a100", color: "#000", font: { size: 11 } }
+    };
+  });
+  ((PollTermInfo || {}).events || []).forEach(function (e, i) {
+    var day = daysSinceElection(e.date);
+    var isElection = /by-election|state election|federal election is called/i.test(e.text);
+    ann["event" + i] = {
+      type: "line", xMin: day, xMax: day,
+      borderColor: isElection ? "rgba(224,161,0,0.8)" : "rgba(150,150,150,0.6)",
+      borderWidth: isElection ? 1.5 : 1, borderDash: [4, 4],
+      label: { display: false, content: e.date + ": " + e.text, position: "end",
+               backgroundColor: "rgba(30,30,30,0.85)", font: { size: 11 } },
+      enter: function (ctx) { ctx.element.label.options.display = true; return true; },
+      leave: function (ctx) { ctx.element.label.options.display = false; return true; }
+    };
+  });
+  return ann;
+}
+
+function FillPollSelect() {
+  var sel = document.getElementById("PollSelect");
+  if (!sel) { return; }
+  sel.innerHTML = "";
+  RawData.forEach(function (row, i) {
+    var o = document.createElement("option");
+    o.value = i;
+    var prim = "ALP " + fmt(row[Location.ALP]) + ", L/NP " + fmt(row[Location.LaP]) +
+      ", Grn " + fmt(row[Location.Grn]) + ", ONP " + fmt(row[Location.One]);
+    o.textContent = row[0] + "  " + row[1] + "  (" + prim + ")";
+    sel.appendChild(o);
+  });
+}
+function fmt(v) { return isNum(v) ? Number(v) : "-"; }
+
+document.getElementById("SmoothCircle").onclick = PollClick;
 
 function PollClick(click) {
-  //console.log(click)
-  points = ""
-  try {
-    points = mixedChart.getElementsAtEventForMode(click, 'nearest'
-      , { intersect: true }, false)
-    if (points[0].datasetIndex != 0) { throw new Error("Click on undefined average 2PP") }
+  var points = mixedChart.getElementsAtEventForMode(click, "nearest", { intersect: true }, false);
+  var hit = points.find(function (p) {
+    var d = mixedChart.data.datasets[p.datasetIndex].data[p.index];
+    return d && d.i !== undefined;
+  });
+  if (!hit) {
+    logConsole("Please click on a poll (a dot), or pick one from the list", "error");
+    return;
   }
-  catch {
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br> <b style='color:red'>Error:</b> Please click on a Poll data point")
-    return
-  }
-  ClickonPoll = RawData[points[0].index];
-  PollSelected(ClickonPoll);
+  SelectPoll(mixedChart.data.datasets[hit.datasetIndex].data[hit.index].i);
 }
 
-function PollSelected(ClickonPoll){
-  PartyPref = ClickonPoll[11] - ClickonPoll[12]
-  document.getElementById("SelectPollDate").innerText = ClickonPoll[0]
-  document.getElementById("PllPollster").innerText = ClickonPoll[1]
-  //document.getElementById("PllPrimaryVote").innerText = ClickonPoll[2]
-  if (TwoPPBool) {
-    document.getElementById("Pll2PP").innerText = points[0].element.$context.raw.y.toFixed(2) + "%";
+function SelectPoll(index) {
+  index = Number(index);
+  if (!RawData[index]) { return; }
+  SelectedPollPos = index;
+  PollSelected(RawData[index]);
+  var sel = document.getElementById("PollSelect");
+  if (sel) { sel.value = index; }
+}
+
+function PollSelected(ClickonPoll) {
+  document.getElementById("SelectPollDate").innerText = ClickonPoll[0];
+  var firm = ClickonPoll[1] + (ClickonPoll[CLIENT_COL] ? " (" + ClickonPoll[CLIENT_COL] + ")" : "");
+  document.getElementById("PllPollster").innerText = firm;
+  var tpp = [];
+  if (isNum(ClickonPoll[Location.ALP2PP]) && isNum(ClickonPoll[Location.Lib2PP])) {
+    tpp.push("v L/NP: " + signed(ClickonPoll[Location.ALP2PP] - ClickonPoll[Location.Lib2PP]) + "%");
   }
-  else { document.getElementById("Pll2PP").innerText = PartyPref.toFixed(2) + "%"; }
+  if (isNum(ClickonPoll[TPP_ONP_ALP]) && isNum(ClickonPoll[TPP_ONP])) {
+    tpp.push("v ONP: " + signed(ClickonPoll[TPP_ONP_ALP] - ClickonPoll[TPP_ONP]) + "%");
+  }
+  document.getElementById("Pll2PP").innerText = tpp.length ? tpp.join(" / ") : "not reported";
 
   getPollPrimVote(ClickonPoll, PollBarFirstPref.data);
-  PollBarFirstPref.update()
+  PollBarFirstPref.update();
 
-  SelectedPoll = ClickonPoll
-  SelectedPollPos = points[0].index
-  UpdatePollBar()
-
-  Swing = DefineSwing(SelectedPoll,RawData[RawData.length-1])
-  UpdateSwingTable(Swing)
-}
-
-function UpdateSwingTable(SwingList){
-  SwingSum = 0
-  for (const [key, value] of Object.entries(SwingList)) {
-    document.getElementById(key + "Swing").childNodes[0].value = value.toFixed(2)
-  } 
-  UpdateSwingTotal(SwingList)
-}
-
-function UpdateSwingTotal(SwingList){
-  SwingSum = 0;
-  for (const [key, value] of Object.entries(SwingList)) {
-    SwingSum = SwingSum + value
+  SelectedPoll = ClickonPoll;
+  if (CustomSwing) {
+    // Selecting a poll replaces the custom swing
+    document.getElementById("checkbox-3").checked = false;
+    CustomSwingToggle(document.getElementById("checkbox-3"));
   }
-  docSwingSum = document.getElementById("SwingSum")
+  Swing = DefineSwing(SelectedPoll, RawData[RawData.length - 1]);
+  UpdateSwingTable(Swing);
+  UpdatePollBar();
+}
+function signed(v) { v = Number(v); return (v > 0 ? "+" : "") + v.toFixed(1); }
+
+function UpdateSwingTable(SwingList) {
+  for (const [key, value] of Object.entries(SwingList)) {
+    var cell = document.getElementById(key + "Swing");
+    if (cell && cell.querySelector("input")) { cell.querySelector("input").value = value.toFixed(2); }
+  }
+  UpdateSwingTotal(SwingList);
+}
+
+function UpdateSwingTotal(SwingList) {
+  var SwingSum = 0;
+  for (const [, value] of Object.entries(SwingList)) { SwingSum = SwingSum + Number(value); }
+  var docSwingSum = document.getElementById("SwingSum");
   docSwingSum.innerText = SwingSum.toFixed(2);
-  if (SwingSum.toFixed(2) != 0){
-    docSwingSum.className = "invalid"
-  } 
-  else{
-    docSwingSum.className = "valid"
-  }
+  docSwingSum.className = Math.abs(SwingSum) >= 0.005 ? "invalid" : "valid";
 }
 
-function getPollPrimVote(RawDataEntry,Data){
-  var positionInArray = 0
-  RawDataEntry.forEach((element,index) => {
-      PartyID = RawDataHeaderID[index]
-      if (PartyID != "N/A"){
-        eval("SetPartyName = PartyNameArray." + PartyID)
-        if (SetPartyName != undefined){
-          eval("PartyColored = PartyColor."+ PartyID)
-          Data.datasets[positionInArray] = {
-            label: SetPartyName,
-            data: [element],
-            backgroundColor: PartyColored
-          }
-          positionInArray = positionInArray + 1
-        }
-        else{
-          ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Couldn't find Party with ID " + PartyID)
-        }
-      }  
-  })
-  while(Data.datasets.length > positionInArray){
-    Data.datasets.pop();
+function getPollPrimVote(RawDataEntry, Data) {
+  var positionInArray = 0;
+  RawDataEntry.forEach(function (element, index) {
+    var PartyID = RawDataHeaderID[index];
+    if (!PartyID || PartyID === "N/A" || !isNum(element)) { return; }
+    Data.datasets[positionInArray] = {
+      label: PollColumnLabel[PartyID] || PartyNameArray[PartyID] || PartyID,
+      data: [Number(element)],
+      backgroundColor: PartyColor[PartyID] || PartyColor.Oth
+    };
+    positionInArray = positionInArray + 1;
+  });
+  if (isNum(RawDataEntry[Location.Undecide]) && Number(RawDataEntry[Location.Undecide]) > 0) {
+    Data.datasets[positionInArray++] = { label: "Undecided", data: [Number(RawDataEntry[Location.Undecide])], backgroundColor: "#666" };
   }
-  //console.log(Data)
+  while (Data.datasets.length > positionInArray) { Data.datasets.pop(); }
   return Data;
 }
 
-
-function DefineSwing(Poll,BaseLine){
-  Scaler = Sum(Poll.slice(4,10))/100
-  //Variable to scale based on undecided votes, fill in blanks essentially
-  return Swing = { 
-    "ALP":Poll[Location.ALP]/Scaler - BaseLine[Location.ALP],
-    "LaP":Poll[Location.LaP]/Scaler - BaseLine[Location.LaP],
-    "Grn":Poll[Location.Grn]/Scaler - BaseLine[Location.Grn],
-    "One":Poll[Location.One]/Scaler - BaseLine[Location.One],
-    "UAP":Poll[Location.UAP]/Scaler - BaseLine[Location.UAP],
-    "Oth":Poll[Location.Oth]/Scaler - BaseLine[Location.Oth]
-  }
+// ---------------------------------------------------------------- swing model
+// A party group that either the poll or the baseline doesn't report separately is folded into "Oth",
+// e.g. most 2025-28 polls don't list Trumpet of Patriots.
+function ComputeBase(BaseLine, merged) {
+  var base = {};
+  SwingGroups.forEach(function (g) { base[g] = isNum(BaseLine[Location[g]]) ? Number(BaseLine[Location[g]]) : 0; });
+  merged.forEach(function (g) { base.Oth += base[g]; base[g] = 0; });
+  return base;
 }
 
-function CalculateSeatPrim(Poll,BaseLine,ElcID){
-  DefineSwing(Poll,BaseLine)
-
-  return CalcSeatSwing(Swing,DataYear + "." + ElcID);
+function DefineSwing(Poll, BaseLine) {
+  var merged = SwingGroups.filter(function (g) {
+    return g !== "Oth" && (!isNum(Poll[Location[g]]) || !isNum(BaseLine[Location[g]]));
+  });
+  var poll = {};
+  SwingGroups.forEach(function (g) { poll[g] = isNum(Poll[Location[g]]) ? Number(Poll[Location[g]]) : 0; });
+  merged.forEach(function (g) { poll.Oth += poll[g]; poll[g] = 0; });
+  var total = SwingGroups.reduce(function (s, g) { return s + poll[g]; }, 0);
+  var scaler = total > 0 ? total / 100 : 1;   // spread undecideds / rounding across everyone
+  var base = ComputeBase(BaseLine, merged);
+  var baseTotal = SwingGroups.reduce(function (s, g) { return s + base[g]; }, 0) / 100 || 1;
+  SwingMerged = merged;
+  NationalBase = base;
+  Swing = {};
+  SwingGroups.forEach(function (g) {
+    Swing[g] = merged.indexOf(g) >= 0 ? 0 : poll[g] / scaler - base[g] / baseTotal;
+  });
+  return Swing;
 }
 
-function CalcSeatSwing(Swing,ElcID) {
-    OutputArray = {
-    "label":[],
-    "data":[],
-    "color":[],
-    "ID":[],
+function CalculateSeatPrim(Poll, BaseLine, ElcID) {
+  DefineSwing(Poll, BaseLine);
+  return CalcSeatSwing(Swing, DataYear + "." + ElcID);
+}
+
+function seatGroup(pid) {
+  var g = PollIDConvert[baseParty(pid)] || "Oth";
+  return SwingMerged.indexOf(g) >= 0 ? "Oth" : g;
+}
+
+function CalcSeatSwing(SwingIn, ElcID) {
+  var parts = ElcID.split(".");
+  var year = parts[0], seat = parts.slice(1).join(".");
+  var OutputArray = { label: [], data: [], color: [], ID: [] };
+  var SeatPrim = (FirstPref[year] || {})[seat];
+  if (!SeatPrim) {
+    logConsole("No first preference data for " + seat + " (" + year + ")", "error");
+    return OutputArray;
   }
-  Vote = {
-    "ALP":0.00,
-    "LaP":0.00,
-    "Grn":0.00,
-    "One":0.00,
-    "UAP":0.00,
-    "Oth":0.00
+  if (!NationalBase || !Object.keys(NationalBase).length) {
+    NationalBase = ComputeBase(RawData[RawData.length - 1] || [], SwingMerged);
   }
+  var names = ((window.SeatData || {})[year] || {}).candidates || {};
+  names = names[seat] || {};
 
-  VoteSwing = []
-  SeatPrim = new Array();
-  eval("SeatPrim = FirstPref." + ElcID)
-  var othervote = 0.00;
-  var positionInArray = 0
-  OtherCount = 1;
-  LibNatCount = 0;
-  Total = 0;
-  ContainsOther = false
+  var groupTotal = {};
+  Object.entries(SeatPrim).forEach(function (e) {
+    var g = seatGroup(e[0]);
+    groupTotal[g] = (groupTotal[g] || 0) + Number(e[1]);
+  });
 
-  Object.entries(SeatPrim).forEach((element) => {
-    PartyID = element[0]
-    eval("SwingID = PollIDConvert." + element[0])
-
-    if (SwingID != undefined) {
-      eval("Vote." + SwingID + " = Vote." + SwingID + " + element[1]")
-      //console.log(SwingID + " : " + Vote.Oth)
+  var Total = 0;
+  Object.entries(SeatPrim).forEach(function (e) {
+    var pid = e[0], vote = Number(e[1]), g = seatGroup(pid), sw = Number(SwingIn[g]) || 0;
+    var newVote;
+    if (PercentageSwing && NationalBase[g] > 0) {
+      newVote = vote * Math.max(0, NationalBase[g] + sw) / NationalBase[g];
+    } else {
+      // uniform swing for the group, shared between its candidates in proportion to their vote
+      newVote = vote + sw * (groupTotal[g] > 0 ? vote / groupTotal[g] : 0);
     }
-    else {
-      //ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Couldn't find Party with ID " + element[0])
-      //ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Adding votes of "+ element[1] +  " to other vote")
-      Vote.Oth = Vote.Oth + element[1]
-    }
-
-    if (SwingID == undefined || SwingID == "Oth") {
-      OtherCount = OtherCount + 1
-    }
-    else if (SwingID == "LaP") {
-      LibNatCount = LibNatCount + 1
-    }
-  })
-
-  KeyIDs = Object.keys(Vote)
-  VoteIDs = Object.keys(SeatPrim)
-  for (i = 0; i < KeyIDs.length; i = i + 1) {
-    InPrimVote = false
-    for (x = 0; x < VoteIDs.length; x = x + 1) {
-      eval("CheckID = PollIDConvert." + VoteIDs[x])
-      if (KeyIDs[i] == CheckID) {
-        InPrimVote = true
-        break;
-      }
-    }
+    newVote = Math.max(0, newVote);
+    var label = partyName(pid);
+    if (baseParty(pid) === "Ind" && names[pid]) { label = "Independent (" + names[pid] + ")"; }
+    OutputArray.label.push(label);
+    OutputArray.data.push(newVote);
+    OutputArray.color.push(partyColor(pid));
+    OutputArray.ID.push(pid);
+    Total += newVote;
+  });
+  if (Total > 0) {
+    OutputArray.data = OutputArray.data.map(function (v) { return v * 100 / Total; });
   }
-
-
-
-
-  Object.keys(SeatPrim).forEach((PartyID) => {
-    OtherPos = 0
-    eval("SetPartyName = PartyNameArray." + PartyID)
-    eval("SwingID = PollIDConvert." + PartyID)
-    if (SwingID == undefined) {
-      SwingID = "Oth"
-    }
-    eval("PartyColored = PartyColor." + PartyID)
-    eval("SetPartyName = PartyNameArray." + PartyID)
-    if (SwingID == "Oth") {
-      eval("PartySwing = (Swing." + SwingID + ")/OtherCount")
-      OtherPost = OtherPos + 1
-    }
-    else if (SwingID == "LaP")
-      eval("PartySwing = (Swing." + SwingID + ")/LibNatCount")
-    else
-      eval("PartySwing = Swing." + SwingID)
-    eval("PartyVote = SeatPrim." + PartyID)
-
-    NewPrim = PartyVote + PartySwing
-    SwingOth = Swing.Oth
-    FinalVote = NewPrim
-    if (FinalVote < 0) {
-      SwingOth = SwingOth + FinalVote * (OtherCount / (OtherCount - OtherPos))
-      //Scale based on number of other or other count so can properly apply
-      FinalVote = 0
-    }
-    else if (SetPartyName == undefined) {
-      SetPartyName = PartyID
-      PartyColored = PartyColor.Oth
-      SwingID = "Oth"
-    }
-    if (FinalVote > 0 && SwingID == "Oth") {
-      Vote.Oth = Vote.Oth - PartyVote
-    }
-    if (FinalVote != 0) {
-      if (PartyColored == undefined) {
-        PartyColored = PartyColor.Oth
-      }
-      OutputArray.label[positionInArray] = SetPartyName;
-      OutputArray.data[positionInArray] = FinalVote
-      OutputArray.color[positionInArray] = PartyColored
-      OutputArray.ID[positionInArray] = PartyID
-    }
-    Total = Total + FinalVote
-    VoteSwing.push(FinalVote)
-    positionInArray = positionInArray + 1
-  })
-
-  OtherVote = Vote.Oth + SwingOth / OtherCount
-  if (OtherVote < 0) {
-    OtherVote = OtherVote * -1
-  }
-
-
-  OutputArray.label[positionInArray] = PartyNameArray.Oth;
-  OutputArray.data[positionInArray] = OtherVote
-  OutputArray.color[positionInArray] = PartyColor.Oth
-  OutputArray.ID[positionInArray] = "Oth"
-  Total = Total + OtherVote
-  positionInArray = positionInArray + 1
-
-  if (Total.toFixed(1) != 100) {
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br> <b> Error; </b> Values do not add up to 100: " + VoteSwing)
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Other should be estimated to be:" + (100 - Sum(VoteSwing)))
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Other sum is:" + OtherVote)
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Sums to:" + Total)
-    ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Changing Value to Match")
-    OutputArray.data[positionInArray - 1] = OtherVote + (100 - Sum(VoteSwing))
-  }
-
   return OutputArray;
 }
 
 function ArrayToChartJS(InputArray, Data) {
-  ArrayLength = InputArray.label.length
-  OtherVote = 0;
-  EntryCount = 0;
-  for (x = 0; x < InputArray.label.length; x++) {
-    if (InputArray.data[x] == undefined) {
-      continue
+  var consolidate = document.getElementById("checkbox-1") ? document.getElementById("checkbox-1").checked : true;
+  var OtherVote = 0;
+  var EntryCount = 0;
+  for (var x = 0; x < InputArray.label.length; x++) {
+    var v = Number(InputArray.data[x]);
+    if (isNaN(v)) { continue; }
+    if (consolidate && v < 2) {
+      OtherVote += v;
+      continue;
     }
-    if (InputArray.data[x] < 2 && InputArray.ID[x] != "Oth") {
-      OtherVote = OtherVote + parseFloat(InputArray.data[x])
-    }
-    else {
-      if (InputArray.ID[x] == "Oth") {
-        InputArray.data[x] = parseFloat(InputArray.data[x]) + parseFloat(OtherVote)
-        OtherVote = 0;
-      }
-      Data.datasets[EntryCount] = {
-        label: InputArray.label[x],
-        data: [InputArray.data[x].toFixed(2)],
-        backgroundColor: InputArray.color[x]
-      }
-      EntryCount++
-    }
+    Data.datasets[EntryCount++] = {
+      label: InputArray.label[x],
+      data: [Number(v.toFixed(2))],
+      backgroundColor: InputArray.color[x]
+    };
   }
-  if (OtherVote != 0) {
-    Data.datasets[EntryCount] = {
-      label: PartyNameArray.Oth,
-      data: OtherVote.toFixed(2),
+  if (OtherVote > 0) {
+    Data.datasets[EntryCount++] = {
+      label: PartyNameArray.Oth + " (under 2%)",
+      data: [Number(OtherVote.toFixed(2))],
       backgroundColor: PartyColor.Oth
-    }
-    EntryCount++;
-    OtherVote = 0;
+    };
   }
-
-  while (Data.datasets.length > EntryCount) {
-    Data.datasets.pop();
-  }
-
-  return Data
+  while (Data.datasets.length > EntryCount) { Data.datasets.pop(); }
+  return Data;
 }
 
-function Sum(Array) {
-  SumValue = 0
-  Array.forEach(element => {
-    SumValue = Number(SumValue) + Number(element)
-  });
-  return SumValue
+function Sum(arr) {
+  return arr.reduce(function (s, v) { return s + (isNum(v) ? Number(v) : 0); }, 0);
 }
 
-
+function SwingModeChanged(obj) {
+  PercentageSwing = obj.checked;
+  UpdatePollBar();
+}

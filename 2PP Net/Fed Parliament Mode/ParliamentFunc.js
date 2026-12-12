@@ -25,9 +25,7 @@ function CreateHorConfig(){
     type: 'bar',
     data: InitalDataFirstPRef(),
     options: {
-      layout : {
-        padding: -50
-      },
+
       indexAxis: 'y',
       maintainAspectRatio: false,
       // Elements options apply to all of the options unless overridden in a dataset
@@ -66,34 +64,21 @@ function CreateHorConfig(){
   };
 }
 
-function GetElcFirPref(ElcID,Data){
-  eval("Value = FirstPref." + ElcID)
-  var othervote = 0.00;
-  var postionInArray = 0
-  Object.entries(Value).forEach((element) => {
-    eval("SetPartyName = PartyNameArray." + element[0])
-    if (SetPartyName != undefined){
-      eval("PartyColored = PartyColor."+ element[0])
-    }
-    else{
-      SetPartyName = element[0]
-      PartyColored = PartyColor.Oth
-    }
-    if (PartyColored == undefined){
-        PartyColored = PartyColor.Oth
-    }
-
-      Data.datasets[postionInArray] = {
-        label: SetPartyName,
-        data: [element[1]],
-        backgroundColor: PartyColored
-      }
-      postionInArray = postionInArray + 1
+function GetElcFirPref(ElcID, Data) {
+  var parts = ElcID.split(".");
+  var Value = (FirstPref[parts[0]] || {})[parts[1]] || {};
+  var names = ((((window.SeatData || {})[parts[0]] || {}).candidates) || {})[parts[1]] || {};
+  var postionInArray = 0;
+  Object.entries(Value).forEach(function (element) {
+    var label = partyName(element[0]);
+    if (baseParty(element[0]) === "Ind" && names[element[0]]) { label = "Independent (" + names[element[0]] + ")"; }
+    Data.datasets[postionInArray++] = {
+      label: label,
+      data: [element[1]],
+      backgroundColor: partyColor(element[0])
+    };
   });
-
-  while(Data.datasets.length > postionInArray){
-    Data.datasets.pop();
-  }
+  while (Data.datasets.length > postionInArray) { Data.datasets.pop(); }
   return Data;
 }
 

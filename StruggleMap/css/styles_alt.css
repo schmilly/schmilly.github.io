@@ -1543,3 +1543,22 @@ html[data-theme="light"] { --supporters-on: #fff; }
 .popup-when-status { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
 .popup-when.is-today .popup-when-status, .popup-when.is-now .popup-when-status { color: var(--supporters-accent); }
 #globe .maplibregl-marker.spider-leg { z-index: 4; }
+/* Popups sit above every globe marker, including the spread-out fan */
+#globe .maplibregl-popup { z-index: 10; }
+/* Like Leaflet.markercluster: the bubble fades while its markers are fanned out */
+#globe .globe-cluster.is-spiderfied { opacity: .3 !important; transition: opacity .2s; } /* !important: MapLibre sets marker opacity inline */
+#globe .spider-leg.spider-fading { pointer-events: none; }
+
+/* ─── While a dispute is selected, fade every other marker and bubble ───
+   The selected dispute's markers carry .related-location-marker and its earlier
+   locations .previous-location-marker; everything else drops back.
+   !important because Leaflet.markercluster and MapLibre set marker opacity inline. */
+.leaflet-marker-icon, #globe .maplibregl-marker { transition: opacity .25s ease; }
+body.has-selection .leaflet-marker-icon:not(.related-location-marker):not(.previous-location-marker),
+body.has-selection #globe .maplibregl-marker:not(.related-location-marker):not(.previous-location-marker) {
+    opacity: .15 !important;
+}
+body.has-selection .leaflet-marker-icon:not(.related-location-marker):not(.previous-location-marker):hover,
+body.has-selection #globe .maplibregl-marker:not(.related-location-marker):not(.previous-location-marker):hover {
+    opacity: .6 !important;
+}

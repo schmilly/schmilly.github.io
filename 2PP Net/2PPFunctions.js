@@ -7,7 +7,7 @@ function createDataSets(pairArray, label) {
     //pairArray.sort(sortFunction);
     const dataSet = {
         type: 'bubble',
-        label: label + " (Day, Net 2PP %)",
+        label: TermLabel(label) + " polls",
         data: [],
         pointRadius: 2,
         backgroundColor: Color,
@@ -24,6 +24,15 @@ function createDataSets(pairArray, label) {
 
     return dataSet;
 };
+function TermLabel(label) {
+    // "2022" -> "2022-25 term"; anything else is left alone
+    var n = Number(label);
+    if (Number.isInteger(n) && n > 1900) {
+        var next = { 2004: 2007, 2007: 2010, 2010: 2013, 2013: 2016, 2016: 2019, 2019: 2022, 2022: 2025 }[n];
+        return n + "-" + (next ? String(next).slice(2) : "now") + " term";
+    }
+    return label;
+}
 function SelectColor(label){
     if (Number.isInteger(Number(label))) {
       return Colors[label];
@@ -40,7 +49,7 @@ function createMean(pairsArray, label,Color) {
     pairsArray.sort(sortFunction);
     const returnData = {
         type: 'line',
-        label: label + " Term Rolling Average",
+        label: TermLabel(label) + " average",
         data: [],
         tension: 0.1,
 
@@ -59,9 +68,6 @@ function createMean(pairsArray, label,Color) {
     var AverageArr = [];
 
     for (let i = 0; i < pairsArray.length; i++) {
-        if (i+1 >= pairsArray.length+1 && Number(pairsArray[i][0]) == Number(pairsArray[i + 1][0])) {
-            continue;
-        }
         AverageArr.push(pairsArray[i])
         AverageArr = RemoveUnderValue(AverageArr, pairsArray[i][0], windowSize);
         AverageResult = calculateAverage(AverageArr);
@@ -99,9 +105,6 @@ function createbar(pairsArray, label,Color){
     var AverageArr = [];
 
     for (let i = 0; i < pairsArray.length; i++) {
-        if (i+1 >= pairsArray.length+1 && Number(pairsArray[i][0]) == Number(pairsArray[i + 1][0])) {
-            continue;
-        }
         AverageArr.push(pairsArray[i])
         AverageArr = RemoveUnderValue(AverageArr, pairsArray[i][0], windowSize);
         AverageResult = calculateAverage(AverageArr);
@@ -136,15 +139,14 @@ function calculateAverage(data) {
         sum += Number(data[i][1]);
     }
     // Calculate and return the average
-    returnValue = sum / data.length;
-    return returnValue;
+    return data.length ? sum / data.length : 0;
 }
 
 function RemoveUnderValue(AverageArr, currentValue, windowsize) {
     if (currentValue < windowsize) {
         return AverageArr;
     }
-    if (AverageArr[0][0] < (currentValue - (windowsize))) {
+    if (AverageArr.length && AverageArr[0][0] < (currentValue - (windowsize))) {
         AverageArr.shift();
         AverageArr = RemoveUnderValue(AverageArr, currentValue, windowsize);
     }
@@ -154,8 +156,12 @@ function RemoveUnderValue(AverageArr, currentValue, windowsize) {
 function generateChartData(Dataset, Filelist) {
     ArrayName = ""
     Filelist.forEach(Value => {
-        Dataset.push(createDataSets(eval("Array_" + Value), Value));
-        Dataset.push(createMean(eval("Array_" + Value), Value ));
+        var arr = window["Array_" + Value];
+        if (typeof arr === "undefined") {
+            try { arr = eval("Array_" + Value); } catch (e) { console.warn("No data for " + Value); return; }
+        }
+        Dataset.push(createDataSets(arr, Value));
+        Dataset.push(createMean(arr.slice(), Value));
     });
 
 }

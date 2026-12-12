@@ -1,34 +1,62 @@
-function renderParliment(List,Year) {
-  eval("SeatList = List." + Year)
-  Counts = {
-  "ALP": 0,  "Lib": 0,  "LaP": 0,  "LNP": 0,  "CLP": 0,  "Nat": 0,  "Grn": 0, 
-  "UAP": 0,  "One": 0,  "Oth": 0,  "Ind": 0,  "JLN": 0,  "XEN": 0,  "KAP": 0
+// Seat counts: party ID used for counting ("Ind2" -> "Ind")
+function countParty(id) {
+  return baseParty(id);
+}
+
+function SeatCountTable(Counts, Compare, title) {
+  var order = Object.keys(Counts).filter(function (k) { return Counts[k] > 0; })
+    .sort(function (a, b) { return Counts[b] - Counts[a]; });
+  var top = "", bottom = "";
+  order.forEach(function (p) {
+    top += "<th><span style='color:" + partyColor(p) + "'>&#9632;</span> " + partyName(p) + "</th>";
+    var cell = Counts[p];
+    if (Compare) {
+      var change = Counts[p] - (Compare[p] || 0);
+      cell += " <br><small>(" + (change > 0 ? "+" : "") + change + ")</small>";
+    }
+    bottom += "<td>" + cell + "</td>";
+  });
+  document.getElementById("SeatCount").innerHTML = "<tr>" + top + "</tr><tr>" + bottom + "</tr>";
+  document.getElementById("SeatCountTitle").innerText = title;
+}
+
+// Show the current make-up of the house for the chosen map
+function ShowCurrentComposition() {
+  var Counts = {};
+  (ElectorateList[DataYear] || []).forEach(function (s) {
+    var p = countParty(Currentelectorateparty[s] || "Oth");
+    Counts[p] = (Counts[p] || 0) + 1;
+  });
+  SeatCountTable(Counts, null, "Current seat holders (" + (ElectorateList[DataYear] || []).length + " seats, 76 for a majority)");
+}
+
+function renderParliment(List, Year) {
+  var SeatList = List[Year] || [];
+  if (!CustomSwing && (SelectedPollPos === undefined || !RawData[SelectedPollPos])) {
+    logConsole("Pick a poll or set a custom swing before rendering the parliament", "error");
+    return;
   }
-  SeatList.forEach((Seat) => {
-    //try{
-        Winner = SimulatePrefChart(Seat, Winner);
-    //}
-    //catch{
-      //ConsoleLog.innerHTML = (ConsoleLog.innerHTML + "<br>Error with Electorate: " + Seat)
-      //document.getElementById("SeatCount").innerHTML = "<b>ERROR: Unable to load data, please ensure a swing and poll has been selected</b>"
-    //}
-    //Loop to wait for document to load
-    var SeatMap = document.getElementById("Map").getElementById(Seat)
-    var SeatParl = document.getElementById("Parliament").getElementById(Seat)
-    eval("Counts." + Winner + " = Counts." + Winner + " + 1")
-    eval("SeatColor = PartyColor." + Winner)
-    SeatParl.style.fill = SeatColor; 
-    SeatMap.style.fill = SeatColor;
-  })
-  TopRow = ""
-  BottomRow = ""  
-  Object.entries(Counts).forEach((Elements => {
-      if (Elements[1] > 0){
-      eval("CountPartyName = PartyNameArray." + Elements[0])
-      TopRow = TopRow + "<th> " + CountPartyName + "</th>"
-      eval("Prty2022 = Count2022." + Elements[0])
-      Change = Elements[1] - Prty2022
-      BottomRow = BottomRow + "<td>" + Elements[1] + " <br> (" + ((Change<=0?"":"+") + Change) + ") </td>"
-  }}))
-  document.getElementById("SeatCount").innerHTML = "<tr>" + TopRow + "</tr> <tr>" + BottomRow + "</tr>"
+  var Counts = {};
+  var mapSvg = document.getElementById("Map"), parlSvg = document.getElementById("Parliament");
+  SeatList.forEach(function (Seat) {
+    var p;
+    try {
+      p = PredictSeat(Seat, false);
+    } catch (e) {
+      logConsole("Couldn't predict " + Seat + ": " + e.message, "error");
+    }
+    if (!p) { return; }
+    var Winner = countParty(p.winner);
+    Counts[Winner] = (Counts[Winner] || 0) + 1;
+    var SeatColor = partyColor(Winner);
+    var SeatMap = mapSvg && mapSvg.getElementById(Seat);
+    var SeatParl = parlSvg && parlSvg.getElementById(Seat);
+    if (SeatParl) { SeatParl.style.fill = SeatColor; }
+    if (SeatMap) { SeatMap.style.fill = SeatColor; }
+  });
+  var poll = CustomSwing ? "custom swing" : RawData[SelectedPollPos][1] + " " + RawData[SelectedPollPos][0];
+  SeatCountTable(Counts, BaselineCount,
+    "Predicted seats from " + poll + " (76 for a majority). +/- vs the " + MapDatasets[DataYear].baseYear + " election result");
+  // redraw the selected seat's panel (PredictSeat above didn't touch it)
+  if (selected) { UpdatePollBar(); }
 }

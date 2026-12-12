@@ -112,22 +112,41 @@
     const SPIDER_LINES = 'spider-lines';
     let spider = null; // { clusterKey, markers: [], center }
 
-    function unspiderfy() {
+    // Fold the fan back into its bubble. Animated like Leaflet.markercluster unless
+    // `instant` (used when the markers underneath are about to be rebuilt anyway).
+    function unspiderfy(instant = false) {
         if (!spider) return;
-        spider.markers.forEach(m => m.remove());
-        const hidden = markers.get(spider.clusterKey);
-        if (hidden) hidden.getElement().style.visibility = '';
-        if (map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: [] });
+        const closing = spider;
         spider = null;
+        const finish = () => {
+            closing.markers.forEach(m => m.remove());
+            if (!spider && map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: [] });
+            syncMarkers();
+        };
+        if (instant) { cancelAnimationFrame(closing.raf); finish(); return; }
+        closing.markers.forEach(m => m.getElement().classList.add('spider-fading'));
+        animateSpider(closing, closing.t, 0, finish);
     }
 
-    async function spiderfy(props, coords, clusterKey) {
-        unspiderfy();
-        const leaves = await map.getSource(SOURCE).getClusterLeaves(props.cluster_id, Infinity, 0);
-        if (!leaves.length) return;
-        const centre = map.project(coords);
-        const n = leaves.length;
-        // A circle for a few markers, a spiral for many, as Leaflet.markercluster does.
+    const SPIDER_MS = 200; // Leaflet.markercluster's spiderfy animation length
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    function animateSpider(sp, from, to, done) {
+        cancelAnimationFrame(sp.raf);
+        const start = performance.now();
+        const step = now => {
+            const k = Math.min(1, (now - start) / SPIDER_MS);
+            sp.t = from + (to - from) * easeOut(k);
+            layoutSpider(sp);
+            if (k < 1) sp.raf = requestAnimationFrame(step);
+            else if (done) done();
+        };
+        sp.raf = requestAnimationFrame(step);
+    }
+
+    // Pixel spots around the centre: a circle for a few markers, a spiral for many,
+    // as Leaflet.markercluster does. Recomputed as the view moves, so the fan keeps
+    // its size on screen while you pan, zoom or open a dispute.
+    function spiderSpots(centre, n) {
         const spots = [];
         if (n <= 8) {
             const r = Math.max(34, n * 9);
@@ -135,20 +154,50 @@
                 const a = (2 * Math.PI * i) / n - Math.PI / 2;
                 spots.push([centre.x + r * Math.cos(a), centre.y + r * Math.sin(a)]);
             }
-        } else {
-            // Leaflet.markercluster's spiral (foot separation 28px, start 11px).
-            let len = 11, ang = 0;
-            const out = [];
-            for (let i = n; i >= 0; i--) {
-                if (i < n) out[i] = [centre.x + len * Math.cos(ang), centre.y + len * Math.sin(ang)];
-                ang += 28 / len + i * 0.0005;
-                len += (2 * Math.PI * 5) / ang;
-            }
-            spots.push(...out);
+            return spots;
         }
-        const legs = [];
-        const ms = leaves.map((f, i) => {
-            const ll = map.unproject(spots[i]);
+        let len = 11, ang = 0;
+        for (let i = n; i >= 0; i--) {
+            if (i < n) spots[i] = [centre.x + len * Math.cos(ang), centre.y + len * Math.sin(ang)];
+            ang += 28 / len + i * 0.0005;
+            len += (2 * Math.PI * 5) / ang;
+        }
+        return spots;
+    }
+
+    function layoutSpider(sp = spider) {
+        if (!sp || !sp.markers) return;
+        const t = sp.t == null ? 1 : sp.t;
+        const centre = map.project(sp.center);
+        const spots = spiderSpots(centre, sp.markers.length);
+        const legs = sp.markers.map((m, i) => {
+            const x = centre.x + (spots[i][0] - centre.x) * t;
+            const y = centre.y + (spots[i][1] - centre.y) * t;
+            const ll = map.unproject([x, y]);
+            m.setLngLat(ll);
+            m.getElement().style.opacity = String(Math.min(1, 0.2 + t));
+            return { type: 'Feature', geometry: { type: 'LineString', coordinates: [sp.center, [ll.lng, ll.lat]] }, properties: {} };
+        });
+        if (map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: legs });
+    }
+
+    // Is this spot (lng/lat) where the open fan is centred?
+    function atSpiderCentre(coords) {
+        if (!spider) return false;
+        const a = map.project(spider.center), b = map.project(coords);
+        return Math.hypot(a.x - b.x, a.y - b.y) < 3;
+    }
+
+    function markSpiderSelection() {
+        if (!spider) return;
+        spider.markers.forEach(m => m.getElement().classList.toggle('related-location-marker', m._actionId === selectedId));
+    }
+
+    async function spiderfy(props, coords) {
+        unspiderfy(true);
+        const leaves = await map.getSource(SOURCE).getClusterLeaves(props.cluster_id, Infinity, 0);
+        if (!leaves.length) return;
+        const ms = leaves.map(f => {
             const p = f.properties;
             const el = document.createElement('button');
             el.type = 'button';
@@ -158,14 +207,20 @@
             el.title = action ? `${action.latestEntry.title} (${info.label})` : '';
             el.setAttribute('aria-label', el.title || 'Dispute');
             el.innerHTML = app().getEmojiHtml ? app().getEmojiHtml(p.type, 18) : '●';
-            el.addEventListener('click', ev => { ev.stopPropagation(); showPopup(p.actionId, p.i, [ll.lng, ll.lat]); });
-            legs.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [coords, [ll.lng, ll.lat]] }, properties: {} });
-            return new window.maplibregl.Marker({ element: el }).setLngLat(ll).addTo(map);
+            const m = new window.maplibregl.Marker({ element: el }).setLngLat(coords).addTo(map);
+            m._actionId = p.actionId;
+            el.addEventListener('click', ev => {
+                ev.stopPropagation();
+                const ll = m.getLngLat();
+                showPopup(p.actionId, p.i, [ll.lng, ll.lat]);
+            });
+            return m;
         });
-        if (map.getSource(SPIDER_LINES)) map.getSource(SPIDER_LINES).setData({ type: 'FeatureCollection', features: legs });
-        const clusterM = markers.get(clusterKey);
-        if (clusterM) clusterM.getElement().style.visibility = 'hidden';
-        spider = { clusterKey, markers: ms, center: coords };
+        spider = { markers: ms, center: coords, t: 0 };
+        layoutSpider();
+        markSpiderSelection();
+        syncMarkers();
+        animateSpider(spider, 0, 1); // fan out from the bubble
     }
 
     function clusterMarker(props, coords) {
@@ -187,10 +242,10 @@
                     if (zoom > CLUSTER_MAX_ZOOM || map.getZoom() >= CLUSTER_MAX_ZOOM) {
                         // Zooming won't separate them: spread them out instead.
                         if (map.getZoom() < CLUSTER_MAX_ZOOM - 0.5) {
-                            map.once('moveend', () => spiderfy(props, coords, key));
+                            map.once('moveend', () => spiderfy(props, coords));
                             map.easeTo({ center: coords, zoom: CLUSTER_MAX_ZOOM, duration: 700 });
                         } else {
-                            spiderfy(props, coords, key);
+                            spiderfy(props, coords);
                         }
                     } else {
                         map.easeTo({ center: coords, zoom: Math.min(zoom + 0.5, 16), duration: 700 });
@@ -212,6 +267,8 @@
             const coords = f.geometry.coordinates;
             const [key, m] = f.properties.cluster ? clusterMarker(f.properties, coords) : pointMarker(f.properties, coords);
             if (next.has(key)) continue;
+            // The bubble the fan came out of stays hidden while the fan is open.
+            if (f.properties.cluster) m.getElement().classList.toggle('is-spiderfied', atSpiderCentre(coords));
             next.set(key, m);
             if (!markers.has(key)) m.addTo(map);
         }
@@ -235,7 +292,7 @@
                 <button class="btn" type="button" data-open="${escapeHtml(actionId)}">Details</button>
             </div>`;
         if (popup) popup.remove();
-        popup = new window.maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'globe-popup-wrap' })
+        popup = new window.maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'globe-popup-wrap', focusAfterOpen: false })
             .setLngLat(coords).setHTML(html).addTo(map);
         const btn = popup.getElement().querySelector('[data-open]');
         if (btn) btn.addEventListener('click', () => {
@@ -275,7 +332,6 @@
 
     function refreshSource() {
         if (!map || !map.getSource(SOURCE)) return;
-        unspiderfy();
         markers.forEach(m => m.remove());
         markers.clear();
         markerCache.clear();
@@ -285,9 +341,12 @@
     // Take the selected dispute out of the numbered clusters and show each of its
     // locations as its own highlighted marker.
     function showSelected(action) {
+        markSpiderSelection();
+        const inFan = spider && spider.markers.some(m => m._actionId === action.actionId);
         (action.latestEntry.locations || []).forEach((loc, i) => {
             if (!loc || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return;
             const coords = [loc.lng, loc.lat];
+            if (inFan && atSpiderCentre(coords)) return; // already highlighted in the open fan
             const el = document.createElement('button');
             el.type = 'button';
             el.className = 'globe-marker custom-emoji-marker related-location-marker';
@@ -314,7 +373,7 @@
             el.addEventListener('click', ev => {
                 ev.stopPropagation();
                 if (popup) popup.remove();
-                popup = new window.maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'globe-popup-wrap' })
+                popup = new window.maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'globe-popup-wrap', focusAfterOpen: false })
                     .setLngLat(coords)
                     .setHTML(`<div class="globe-popup">${app().previousPopupHtml ? app().previousPopupHtml(entry, location) : escapeHtml(entry.title)}</div>`)
                     .addTo(map);
@@ -362,9 +421,8 @@
                 id: SPIDER_LINES, type: 'line', source: SPIDER_LINES,
                 paint: { 'line-color': '#9aa0a6', 'line-width': 1.5, 'line-opacity': 0.85 },
             });
-            // Fold the spread-out markers back in when the view changes.
-            map.on('zoomstart', unspiderfy);
-            map.on('dragstart', unspiderfy);
+            // Keep the fan the same size on screen as the view moves.
+            map.on('move', () => layoutSpider());
             // Invisible layer so the source gets tiled and querySourceFeatures works.
             map.addLayer({ id: 'disputes-hit', type: 'circle', source: SOURCE, paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
             map.on('render', syncMarkers);
@@ -434,6 +492,7 @@
         update(list) {
             actions = list || [];
             if (map && map.getSource(SOURCE)) {
+                unspiderfy(true); // filters changed, so the fanned-out markers may be stale
                 refreshSource();
             } else {
                 toGeoJSON(actions);
@@ -447,6 +506,20 @@
             if (!active) return;
             const points = (action.latestEntry.locations || []).filter(l => l && Number.isFinite(l.lat))
                 .concat(previous.map(p => p.location));
+            // Picked from an open fan with nowhere else to show: leave the view (and fan) as it is.
+            if (points.length && points.every(p => atSpiderCentre([p.lng, p.lat]))) {
+                // ...but slide it out from under the details panel if it's hidden there.
+                const panel = document.querySelector('#detail-modal.visible .modal');
+                if (panel) {
+                    const box = container.getBoundingClientRect();
+                    const right = panel.getBoundingClientRect().right - box.left;
+                    const c = map.project(spider.center);
+                    if (right > 0 && right < box.width * 0.75 && c.x < right + 120) {
+                        map.easeTo({ center: spider.center, offset: [right / 2, 0], duration: 700 });
+                    }
+                }
+                return;
+            }
             if (points.length) {
                 // Keep clear of the details panel on the left of the map, if it is open.
                 const panel = document.querySelector('#detail-modal.visible .modal');
@@ -462,6 +535,7 @@
             clearPrevious();
             if (popup) popup.remove();
             if (selectedId) { selectedId = null; refreshSource(); }
+            markSpiderSelection();
         },
         show,
         hide,

@@ -1,111 +1,113 @@
-History = document.getElementById("PrefHistory")
+var History = document.getElementById("PrefHistory");
 
-function PrefrenceFlows(InputArray,PrefTable,DivisonID){
-  History.innerText = ""
+// Party IDs used in the seat data that are spelt differently in the 2022 preference flow tables
+var FlowAlias = { "Ind": "IND", "TOP": "UAP", "LDP": "LDP", "CSA": "IND", "FFP": "AUC", "GRPF": "UAP", "Oth": "IND" };
 
-  PrefrencesAllocating = true;
-  Count = 0
-  while(PrefrencesAllocating){
-
-    MinValue = 100;
-    MinLocation = -1
-    CurrentList = []
-    for (x = 0; x < InputArray.data.length; x++){
-      if (parseFloat(InputArray.data[x]).toFixed(2) >= 50){
-
-        PrefrencesAllocating = false;
-        break;
-      }
-      else{
-        CurrentList.push(x)
-        if(InputArray.data[x] < MinValue){
-          MinValue = InputArray.data[x]
-          MinLocation = x
-        }
-
-      }
-    };
-    if(!PrefrencesAllocating){
-      break
-    }
-    eval("ElimCandidate = PrefTable." + DivisonID + "." + InputArray.ID[MinLocation])
-    if (ElimCandidate == undefined){
-        eval("ElimCandidate = PrefFlows2022House."+ InputArray.ID[MinLocation])
-    }
-    if(ElimCandidate == undefined){
-      ElimCandidate = PrefFlows2022House.Oth
-    }
-    Total = 0;
-    FlowArray = []
-    HoverText = ""
-    for (x = 0; x < CurrentList.length; x++){ 
-      eval("Flow = ElimCandidate." + InputArray.ID[CurrentList[x]])
-      if (Flow != undefined && x != MinLocation){
-        Total = Total + Flow
-        FlowArray.push(Flow)
-      }
-      else FlowArray.push(0) //Maybe change this to grab average value? 
-    }
-    for (x = 0; x < FlowArray.length; x++){
-      PercentageofVote = FlowArray[x]/Total
-      VoteGone = parseFloat(PercentageofVote*MinValue) 
-      InputArray.data[x] = parseFloat(InputArray.data[x]) + VoteGone;
-      if(VoteGone != 0){
-        HoverText = HoverText + (PercentageofVote*100).toFixed(1)  + "% of (" + VoteGone.toFixed(2) + " added) goes to <abr data-tooltip='Current Total:"+ InputArray.data[x].toFixed(2)+"%'><b style='color:" + InputArray.color[x] + "'>" + InputArray.label[x]  + "</b></abr><br>" 
-      } 
-    }
-    Amount = InputArray.data.splice(MinLocation,1)
-    IDElim = InputArray.ID.splice(MinLocation,1)
-    ColorElim = InputArray.color.splice(MinLocation,1)
-    NameElim = InputArray.label.splice(MinLocation,1)
-    Count = Count + 1
-    //Kind of a hackey way to deal with negative values in swings but whatever
-    //Just don't show distribution of votes if negative, but will still take away votes when negative.
-    //Kinda silly but it works
-    if(Amount[0] > 0){
-      History.innerHTML = History.innerHTML + Count + "} <b> Eliminated: </b> <b style='color:"+ColorElim+"'>" + NameElim + "</b> with <i>" + Amount[0].toFixed(2) + "%</i> of votes <footer><small>" + HoverText + "</small></footer>"
-    }
-  }
-  return InputArray
-
+function lookupCI(obj, key) {
+  if (!obj || key === undefined) { return undefined; }
+  if (obj[key] !== undefined) { return obj[key]; }
+  var lk = String(key).toLowerCase();
+  for (var k in obj) { if (k.toLowerCase() === lk) { return obj[k]; } }
+  return undefined;
 }
 
-function SimulatePrefChart(seat,SeatWin){
-  if (CustomSwing){
-    FinalWinData = PrefrenceFlows(CalcSeatSwing(Swing,DataYear + "." + seat),DivisonPrefrences2022House,seat)
-  }
-  else{
-  FinalWinData = PrefrenceFlows(CalculateSeatPrim(
-      RawData[SelectedPollPos],
-      RawData[RawData.length-1],
-      seat),DivisonPrefrences2022House,seat)
-  }
-  ArrayToChartJS(FinalWinData,FinalPredictPref.data)
-  WinnerNum = getHighestValue(FinalWinData.data)
-  SeatWin = FinalWinData.label[WinnerNum]
-  WinnerElement = document.getElementById("Winner")
-  WinnerElement.innerText = FinalWinData.label[WinnerNum]
-  WinnerElement.style.backgroundColor = FinalWinData.color[WinnerNum]
-
-  FinalPredictPref.update()
-  return FinalWinData.ID[WinnerNum]
+// Preference flows out of an eliminated candidate: division table first, then national, then "Oth"
+function flowRowFor(PrefTable, DivisonID, pid) {
+  var b = baseParty(pid);
+  var div = lookupCI(PrefTable, DivisonID);
+  return lookupCI(div, b) || lookupCI(div, FlowAlias[b]) ||
+    lookupCI(PrefFlows2022House, b) || lookupCI(PrefFlows2022House, FlowAlias[b]) ||
+    PrefFlows2022House.Oth;
 }
 
+function flowTo(row, pid) {
+  var b = baseParty(pid);
+  var v = lookupCI(row, b);
+  if (v === undefined) { v = lookupCI(row, FlowAlias[b]); }
+  return Number(v) || 0;
+}
 
-function getHighestValue(arr){
-    if (arr.length === 0) {
-        return -1;
+// Eliminate the lowest candidate and distribute their votes until someone has 50%
+// (or two are left). `record` = write the step-by-step history panel.
+function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
+  if (record !== false) { History.innerHTML = ""; }
+  var Count = 0;
+  while (InputArray.data.length > 2 && Count < 40) {
+    var data = InputArray.data.map(Number);
+    if (data.some(function (v) { return v >= 50; })) { break; }
+    var MinLocation = 0;
+    for (var x = 1; x < data.length; x++) { if (data[x] < data[MinLocation]) { MinLocation = x; } }
+    var MinValue = data[MinLocation];
+
+    var ElimRow = flowRowFor(PrefTable, DivisonID, InputArray.ID[MinLocation]);
+    var FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : flowTo(ElimRow, InputArray.ID[k]); });
+    var Total = FlowArray.reduce(function (s, v) { return s + v; }, 0);
+    if (Total <= 0) {
+      // no flow data for anyone left in the count: split in proportion to their current vote
+      FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : v; });
+      Total = FlowArray.reduce(function (s, v) { return s + v; }, 0) || 1;
     }
-
-    var max = arr[0];
-    var maxIndex = 0;
-
-    for (var i = 1; i < arr.length; i++) {
-        if (parseFloat(arr[i]) > parseFloat(max)) {
-            maxIndex = i;
-            max = arr[i];
-        }
+    var HoverText = "";
+    for (x = 0; x < FlowArray.length; x++) {
+      var share = FlowArray[x] / Total;
+      var VoteGone = share * MinValue;
+      InputArray.data[x] = data[x] + VoteGone;
+      if (VoteGone > 0.005 && record !== false) {
+        HoverText += (share * 100).toFixed(1) + "% (" + VoteGone.toFixed(2) + " added) goes to <b style='color:" +
+          InputArray.color[x] + "'>" + InputArray.label[x] + "</b> (now " + InputArray.data[x].toFixed(2) + "%)<br>";
+      }
     }
+    var Amount = InputArray.data.splice(MinLocation, 1);
+    InputArray.ID.splice(MinLocation, 1);
+    var ColorElim = InputArray.color.splice(MinLocation, 1);
+    var NameElim = InputArray.label.splice(MinLocation, 1);
+    Count = Count + 1;
+    if (record !== false && MinValue > 0) {
+      History.innerHTML += Count + ") <b>Eliminated:</b> <b style='color:" + ColorElim + "'>" + NameElim +
+        "</b> with <i>" + MinValue.toFixed(2) + "%</i> of votes <footer><small>" + HoverText + "</small></footer>";
+    }
+  }
+  return InputArray;
+}
 
-    return maxIndex;
+function SeatPrimaryForCurrentSwing(seat) {
+  if (CustomSwing) {
+    return CalcSeatSwing(Swing, DataYear + "." + seat);
+  }
+  if (SelectedPollPos === undefined || !RawData[SelectedPollPos]) { return null; }
+  return CalculateSeatPrim(RawData[SelectedPollPos], RawData[RawData.length - 1], seat);
+}
+
+// Work out the predicted winner of a seat without touching the page
+function PredictSeat(seat, record) {
+  var prim = SeatPrimaryForCurrentSwing(seat);
+  if (!prim || !prim.data.length) { return null; }
+  var result = PrefrenceFlows(prim, DivisonPrefrences2022House, seat, record);
+  var w = getHighestValue(result.data);
+  return { result: result, winner: result.ID[w], index: w };
+}
+
+// Predict the selected seat and draw it
+function SimulatePrefChart(seat) {
+  var p = PredictSeat(seat, true);
+  if (!p) {
+    logConsole("Pick a poll (or set a custom swing) to predict " + seat);
+    return undefined;
+  }
+  ArrayToChartJS(p.result, FinalPredictPref.data);
+  var WinnerElement = document.getElementById("Winner");
+  WinnerElement.innerText = p.result.label[p.index];
+  WinnerElement.style.backgroundColor = p.result.color[p.index];
+  WinnerElement.style.color = "#000";
+  FinalPredictPref.update();
+  return p.winner;
+}
+
+function getHighestValue(arr) {
+  if (arr.length === 0) { return -1; }
+  var maxIndex = 0;
+  for (var i = 1; i < arr.length; i++) {
+    if (parseFloat(arr[i]) > parseFloat(arr[maxIndex])) { maxIndex = i; }
+  }
+  return maxIndex;
 }

@@ -70,7 +70,7 @@ function ChartDataCreate(DataSets) {
           callbacks: {
 
             label: function(context) {
-              let label = "Date " || '';
+              let label = "Date";
 
               if (label) {
                 label += ': ';
@@ -78,7 +78,7 @@ function ChartDataCreate(DataSets) {
               if (context.parsed.x !== null) {
                 tickDate = new Date(ElectionDateStr);
                 tickDate.setDate(tickDate.getDate() + context.parsed.x)
-                label += tickDate.toLocaleDateString();
+                label += tickDate.toLocaleDateString('en-AU');
               }
               if (context.parsed.y !== null){
                 label += ", Net 2PP: " + context.parsed.y + "%"
@@ -101,7 +101,7 @@ function ChartDataCreate(DataSets) {
           }
         },
         legend: {
-          postition: 'bottom',
+          position: 'bottom',
         },
       },
       maintainAspectRatio: false,
@@ -129,7 +129,7 @@ function ChartDataCreate(DataSets) {
             callback: function(value, index, ticks) {
               tickDate = new Date(ElectionDateStr);
               tickDate.setDate(tickDate.getDate() + value)
-              return tickDate.toLocaleDateString();
+              return tickDate.toLocaleDateString('en-AU');
             },
             major:{
               enabled: true,

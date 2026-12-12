@@ -887,6 +887,7 @@ function syncSidebarToggle() {
     function clearSelection() {
         if (!selectedActionId) return;
         selectedActionId = null;
+        document.body.classList.remove('has-selection');
         regroupSelected();
         clearPreviousLocations();
         hideSelectionChip();
@@ -1075,6 +1076,7 @@ function syncSidebarToggle() {
         if (!action) return;
 
         selectedActionId = actionId;
+        document.body.classList.add('has-selection'); // fades every other marker (see CSS)
         updateMarkerHighlights();
         if (updateUrl && window.location.hash !== actionUrl(actionId)) {
             window.location.hash = encodeURIComponent(actionId);
