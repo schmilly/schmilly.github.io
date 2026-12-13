@@ -61,7 +61,7 @@ locations: [
     { city: "Rocklea", state: "QLD", lat: QLD["BOC Rocklea"][0], lng: QLD["BOC Rocklea"][1], name: "BOC, Rocklea" }
 ],
 sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
 ],
 tags: ["labour union"]
 },
@@ -82,7 +82,7 @@ locations: [
     { city: "Crestmead", state: "QLD", lat: SPECIFIC["Metcash Crestmead DC"].lat, lng: SPECIFIC["Metcash Crestmead DC"].lng, name: "Metcash Crestmead Distribution Centre" }
 ],
 sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
 ],
 tags: ["labour union"]
 },
@@ -102,7 +102,7 @@ locations: [
     { city: "Brigalow", state: "QLD", lat: POWER["Kogan Creek"][0], lng: POWER["Kogan Creek"][1], name: "Kogan Creek Power Station" }
 ],
 sources: [
-        { name: "WattClarity – Impact of industrial action at Kogan Creek Power Station", url: "https://wattclarity.com.au/articles/2026/11/a-look-at-the-impact-of-industrial-action-at-kogan-creek-power-station-starting-five-days-ago-on-november-19th-2026/" }
+        { name: "WattClarity – Impact of industrial action at Kogan Creek Power Station", url: "https://wattclarity.com.au/articles/2026/11/a-look-at-the-impact-of-industrial-action-at-kogan-creek-power-station-starting-five-days-ago-on-november-19th-2026/", archive: "https://web.archive.org/web/20261213073455/https://wattclarity.com.au/articles/2026/11/19nov-kogancreek-industrialaction-starts/" }
 ],
 tags: ["labour union"]
 },
@@ -123,7 +123,7 @@ locations: [
     { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Acrow, Hunter (site not named)" }
 ],
 sources: [
-        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
+        { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" }
 ],
 tags: ["labour union"]
 },
@@ -212,7 +212,7 @@ locations: [
     }
 ],
 sources: [
-        { name: "OnNotice – Nissan Casting: AMWU wins 30 extra days for action", url: "https://onnotice.com.au/news/nissan-casting-amwu-wins-30-extra-days-for-action/" }
+        { name: "OnNotice – Nissan Casting: AMWU wins 30 extra days for action", url: "https://onnotice.com.au/news/nissan-casting-amwu-wins-30-extra-days-for-action/", archive: "https://web.archive.org/web/20261009021407/https://onnotice.com.au/news/nissan-casting-amwu-wins-30-extra-days-for-action/" }
 ],
 tags: ["labour union"]
 },
@@ -232,8 +232,8 @@ locations: [
     { city: "Kooragang Island", lat: CITY_COORDS["Kooragang Island"][0], lng: CITY_COORDS["Kooragang Island"][1], name: "NCIG Terminal" }
 ],
 sources: [
-        { name: "NBN News – Industrial action intensifies", url: "https://www.nbnnews.com.au/2026/09/29/industrial-action-intensifies/" },
-        { name: "Newcastle Herald – Coal loader workers ramp up industrial action in pay fight", url: "https://app.newcastleherald.com.au/story/coal-loader-workers-ramp-up-industrial-action-in-pay-fight/content.html" }
+        { name: "NBN News – Industrial action intensifies", url: "https://www.nbnnews.com.au/2026/09/29/industrial-action-intensifies/", archive: "https://web.archive.org/web/20261008064344/https://www.nbnnews.com.au/2026/09/29/industrial-action-intensifies/" },
+        { name: "Newcastle Herald – Coal loader workers ramp up industrial action in pay fight", url: "https://app.newcastleherald.com.au/story/coal-loader-workers-ramp-up-industrial-action-in-pay-fight/content.html", archive: "https://web.archive.org/web/20261213073827/https://app.newcastleherald.com.au/story/coal-loader-workers-ramp-up-industrial-action-in-pay-fight/content.html" }
 ],
 tags: ["labour union"]
 },
@@ -273,7 +273,7 @@ locations: [
     { city: "Sydney", state: "NSW", lat: SYD["QANTAS"][0], lng: SYD["QANTAS"][1], name: "Qantas" }
 ],
 sources: [
-        { name: "Qantas News Room – Update on long-haul pilot negotiations", url: "https://www.qantasnewsroom.com.au/media-releases/update-on-long-haul-pilot-negotiations/" }
+        { name: "Qantas News Room – Update on long-haul pilot negotiations", url: "https://www.qantasnewsroom.com.au/media-releases/update-on-long-haul-pilot-negotiations/", archive: "https://web.archive.org/web/20261213073914/https://news.qantas.com/" }
 ],
 tags: ["labour union"]
 },
@@ -293,7 +293,7 @@ locations: [
     { city: "Sydney", state: "NSW", lat: SYD["QANTAS"][0], lng: SYD["QANTAS"][1], name: "Qantas" }
 ],
 sources: [
-        { name: "AIPA – Members vote to accept LHEA 11", url: "https://www.aipa.org.au/news/all-news/lhea-update-members-vote-to-accept-lhea-11-29-oct-26/" }
+        { name: "AIPA – Members vote to accept LHEA 11", url: "https://www.aipa.org.au/news/all-news/lhea-update-members-vote-to-accept-lhea-11-29-oct-26/", archive: "https://web.archive.org/web/20261126065617/https://www.aipa.org.au/news/all-news/lhea-update-members-vote-to-accept-lhea-11-29-oct-26/" }
 ],
 tags: ["labour union"]
 },
@@ -418,7 +418,7 @@ locations: [
     { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Various public schools" }
 ],
 sources: [
-        { name: "ANMF Vic – Bargaining updates: school nurses", url: "https://otr.anmfvic.asn.au/articles/bargaining-updates-school-nurses-lumus-imaging-ahpra-and-lifeblood/" }
+        { name: "ANMF Vic – Bargaining updates: school nurses", url: "https://otr.anmfvic.asn.au/articles/bargaining-updates-school-nurses-lumus-imaging-ahpra-and-lifeblood/", archive: "https://web.archive.org/web/20261213074337/https://otr.anmfvic.asn.au/articles/bargaining-updates-school-nurses-lumus-imaging-ahpra-and-lifeblood/" }
 ],
 tags: ["labour union"]
 },
@@ -544,7 +544,7 @@ locations: [
     { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian Parliament" }
 ],
 sources: [
-        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
+        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/", archive: "https://web.archive.org/web/20261213074846/https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
 ],
 tags: ["labour union"]
 },
@@ -565,7 +565,7 @@ locations: [
     { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Victorian public hospitals" }
 ],
 sources: [
-        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
+        { name: "HWU – Statement from the Administrator", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/", archive: "https://web.archive.org/web/20261213074846/https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
 ],
 tags: ["labour union"]
 },
@@ -712,7 +712,7 @@ locations: [
     { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Experience Co" }
 ],
 sources: [
-        { name: "InvestSMART – Experience Co (ASX: EXP)", url: "https://www.investsmart.com.au/shares/asx-exp/experience-co-limited" }
+        { name: "InvestSMART – Experience Co (ASX: EXP)", url: "https://www.investsmart.com.au/shares/asx-exp/experience-co-limited", archive: "https://web.archive.org/web/20190918111522/https://www.investsmart.com.au/shares/asx-exp/experience-co-limited" }
 ],
 tags: ["labour union"]
 },
@@ -817,7 +817,7 @@ locations: [
     { city: "Mudgee", state: "NSW", lat: SPECIFIC["Ulan Underground Mine"].lat, lng: SPECIFIC["Ulan Underground Mine"].lng, name: "Ulan Underground Mine" }
 ],
 sources: [
-        { name: "Medianet – Ulan miners face fourth Christmas without a pay rise", url: "https://newshub.medianet.com.au/2026/12/09/ulan-miners-face-fourth-christmas-without-a-pay-rise/" }
+        { name: "Medianet – Ulan miners face fourth Christmas without a pay rise", url: "https://newshub.medianet.com.au/2026/12/09/ulan-miners-face-fourth-christmas-without-a-pay-rise/", archive: "https://web.archive.org/web/20261213075731/https://newshub.medianet.com.au/2026/12/ulan-miners-face-fourth-christmas-without-a-pay-rise/185987/" }
 ],
 tags: ["labour union"]
 },
@@ -881,7 +881,7 @@ locations: [
     { city: "Melbourne", state: "VIC", lat: SPECIFIC["CSR Yarraville"].lat, lng: SPECIFIC["CSR Yarraville"].lng, name: "CSR Yarraville" }
 ],
 sources: [
-        { name: "CFMEU Vic – Members win complete victory after eight-week strike at CSR", url: "https://vic.cfmeu.org/news/cfmeu-members-win-complete-victory-after-eight-week-strike-at-csr" },
+        { name: "CFMEU Vic – Members win complete victory after eight-week strike at CSR", url: "https://vic.cfmeu.org/news/cfmeu-members-win-complete-victory-after-eight-week-strike-at-csr", archive: "https://web.archive.org/web/20261213075745/https://vic.cfmeu.org/wp-content/uploads/2026/01/CFMEU-Members-Win-Complete-Victory-After-Eight-Week-Strike-at-CSR-.pdf" },
         { name: "AustLII – [2026] FWCA 483", url: "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FWCA/2026/483.html" }
 ],
 tags: ["labour union"]
@@ -966,7 +966,7 @@ locations: [
     { city: "Adelaide", state: "SA", lat: SPECIFIC["SA public hospitals"].lat, lng: SPECIFIC["SA public hospitals"].lng, name: "SA public hospitals" }
 ],
 sources: [
-        { name: "SA Attorney-General's Department – Doctors support new enterprise agreement", url: "https://www.agd.sa.gov.au/news/doctors-support-new-enterprise-agreement" }
+        { name: "SA Attorney-General's Department – Doctors support new enterprise agreement", url: "https://www.agd.sa.gov.au/news/doctors-support-new-enterprise-agreement", archive: "https://web.archive.org/web/20251130201153/https://www.agd.sa.gov.au/news/doctors-support-new-enterprise-agreement" }
 ],
 tags: ["labour union"]
 },
@@ -1158,7 +1158,7 @@ locations: [
     { city: "Bowral", state: "NSW", lat: SPECIFIC["Wingecarribee Shire Council"].lat, lng: SPECIFIC["Wingecarribee Shire Council"].lng, name: "Wingecarribee Shire Council" }
 ],
 sources: [
-        { name: "USU – Wingecarribee Shire Council: member frustration grows and actions escalate", url: "https://www.usu.org.au/news/wingecarribee-shire-council-member-frustration-grows-and-actions-escalate/" }
+        { name: "USU – Wingecarribee Shire Council: member frustration grows and actions escalate", url: "https://www.usu.org.au/news/wingecarribee-shire-council-member-frustration-grows-and-actions-escalate/", archive: "https://web.archive.org/web/20261213080908/https://usu.org.au/wingecarribee-shire-council-member-frustration-grows-and-actions-escalate/" }
 ],
 tags: ["labour union"]
 },
@@ -1305,7 +1305,7 @@ locations: [
     { city: "Sydney", state: "NSW", lat: SPECIFIC["Immigration Detention Centres"].lat, lng: SPECIFIC["Immigration Detention Centres"].lng, name: "Immigration Detention Centres" }
 ],
 sources: [
-        { name: "Federal Court – [2026] FCA 1648", url: "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1648" }
+        { name: "Federal Court – [2026] FCA 1648", url: "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1648", archive: "https://web.archive.org/web/20261213081623/https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1648" }
 ],
 tags: ["labour union"]
 },
@@ -1326,7 +1326,7 @@ locations: [
     { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
 ],
 sources: [
-        { name: "Tasmanian Premier – LGH cooling upgrades to be completed this week", url: "https://www.premier.tas.gov.au/latest-news/2026/december/lgh-cooling-upgrades-to-be-completed-this-week" }
+        { name: "Tasmanian Premier – LGH cooling upgrades to be completed this week", url: "https://www.premier.tas.gov.au/latest-news/2026/december/lgh-cooling-upgrades-to-be-completed-this-week", archive: "https://web.archive.org/web/20261213081516/https://www.premier.tas.gov.au/latest-news/2026/december/lgh-cooling-upgrades-to-be-completed-this-week" }
 ],
 tags: ["labour union"]
 },
@@ -1390,8 +1390,8 @@ locations: [
     { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Forest Fire Management Victoria" }
 ],
 sources: [
-        { name: "Parliament of Victoria – Hansard", url: "https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-2145855009-34754" },
-        { name: "AWU – Forest firefighters win", url: "https://awu.net.au/awu-forest-firefighters-win/" }
+        { name: "Parliament of Victoria – Hansard", url: "https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-2145855009-34754", archive: "https://web.archive.org/web/20261213081834/https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-2145855009-34754" },
+        { name: "AWU – Forest firefighters win", url: "https://awu.net.au/awu-forest-firefighters-win/", archive: "https://web.archive.org/web/20260810113833/https://awu.net.au/awu-forest-firefighters-win/" }
 ],
 tags: ["labour union"]
 },
@@ -1498,7 +1498,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "The Book Grocer Northcote, 263 High St", event: "Rally", date: "2026-12-05", time: "14:00" }
     ],
     sources: [
-        { name: "r/AusUnions – RAFFWU rally poster: Rally to support locked-out Book Grocer workers", url: "https://www.reddit.com/r/AusUnions/s/ets5NqQC9g" }
+        { name: "r/AusUnions – RAFFWU rally poster: Rally to support locked-out Book Grocer workers", url: "https://www.reddit.com/r/AusUnions/s/ets5NqQC9g", archive: "https://web.archive.org/web/20261213081913/https://www.reddit.com/r/AusUnions/comments/1ycjpez/rally_with_locked_out_book_grocer_workers/?solution=0d109faeb4a6c6860d109faeb4a6c686&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c331def06396e7bacb41cb76f44c54532276&jsc_orig_r=&share_id=RphIGfspB8euCCkkZPX8g&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1" }
     ],
     tags: ["labour union", "supporters wanted", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally"]
 },
@@ -1563,7 +1563,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1], name: "The Book Grocer Northcote", event: "Rally", date: "2026-12-05" }
     ],
     sources: [
-        { name: "r/AusUnions – comment from a locked-out Book Grocer worker", url: "https://www.reddit.com/r/AusUnions/s/4CyRX8HYkT" }
+        { name: "r/AusUnions – comment from a locked-out Book Grocer worker", url: "https://www.reddit.com/r/AusUnions/s/4CyRX8HYkT", archive: "https://web.archive.org/web/20261213081933/https://www.reddit.com/r/AusUnions/comments/1yakpam/comment/19tievio8xwx0/?solution=8ba13cb9ca8fa1be8ba13cb9ca8fa1be&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c331783047b68cf64c75f4c558ea81de9448&jsc_orig_r=&share_id=R9e6Gqd75sKrk83sI7_lu&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1" }
     ],
     tags: ["labour union", "retail", "RAFFWU", "lockout", "books", "Book Grocer","supporters wanted", "rally", "read-in"]
 },
@@ -2294,7 +2294,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "Green Left – RAFFWU members locked out of work, rally against union-busting Book Grocer", url: "https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer", archive: "https://web.archive.org/web/20261209151142/https://www.greenleft.org.au/2026/1467/news/raffwu-members-locked-out-work-rally-against-union-busting-book-grocer" },
         { name: "Solidarity – Nothing is Grocer than a lockout", url: "https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/", archive: "https://web.archive.org/web/20261209151043/https://solidarity.net.au/unions/nothing-is-grocer-than-a-lockout/" },
-        { name: "r/AusUnions – Book Grocer workers locked out, rally today (RAFFWU snap rally poster)", url: "https://www.reddit.com/r/AusUnions/comments/1y1e4jh/book_grocer_workers_locked_out_rally_today_vic/" }
+        { name: "r/AusUnions – Book Grocer workers locked out, rally today (RAFFWU snap rally poster)", url: "https://www.reddit.com/r/AusUnions/comments/1y1e4jh/book_grocer_workers_locked_out_rally_today_vic/", archive: "https://web.archive.org/web/20261213081956/https://www.reddit.com/r/AusUnions/comments/1y1e4jh/book_grocer_workers_locked_out_rally_today_vic/?solution=af2c9a7796fa158aaf2c9a7796fa158a&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c331b3500bc759c946d98e03474f62e8b297&jsc_orig_r=" }
     ],
     tags: ["labour union", "supporters wanted", "retail", "RAFFWU", "lockout", "books", "Book Grocer", "rally", "union-busting"]
 },
@@ -2344,7 +2344,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Risdon Vale", state: "TAS", lat: TAS["Risdon Prison Complex"][0], lng: TAS["Risdon Prison Complex"][1], name: "Risdon Prison Complex" }
     ],
     sources: [
-        { name: "UWU – TAS Corrections Officers walk off over prison safety concerns", url: "https://unitedworkers.org.au/media-release/tas-corrections-officers-walk-off-over-prison-safety-concerns/" }
+        { name: "UWU – TAS Corrections Officers walk off over prison safety concerns", url: "https://unitedworkers.org.au/media-release/tas-corrections-officers-walk-off-over-prison-safety-concerns/", archive: "https://web.archive.org/web/20261213082039/https://unitedworkers.org.au/media-release/tas-corrections-officers-walk-off-over-prison-safety-concerns/" }
     ],
     tags: ["labour union", "detention", "corrections", "UWU", "Tasmania", "safety"]
 },
@@ -2366,7 +2366,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ...AIRPORT_ARRAY
     ],
     sources: [
-        { name: "On Notice – Virgin Australia staff walk off job over 8% pay claim", url: "https://onnotice.com.au/news/virgin-australia-staff-walk-off-job-over-8-pay-claim/" }
+        { name: "On Notice – Virgin Australia staff walk off job over 8% pay claim", url: "https://onnotice.com.au/news/virgin-australia-staff-walk-off-job-over-8-pay-claim/", archive: "https://web.archive.org/web/20261213082107/https://onnotice.com.au/news/virgin-australia-staff-walk-off-job-over-8-pay-claim/" }
     ],
     tags: ["labour union", "aviation", "asu", "usu", "virgin-australia", "strike"]
 },
@@ -2387,7 +2387,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Darwin", state: "NT", lat: PORT.Darwin[0], lng: PORT.Darwin[1], name: "Darwin Port" }
     ],
     sources: [
-        { name: "MUA – Darwin Port's CEO headed to the races while threatening workers with union-busting strikebreakers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Darwin_Port's_CEO_headed_to_the_races_while_threatening_workers_with_union-busting_strikebreakers.aspx" }
+        { name: "MUA – Darwin Port's CEO headed to the races while threatening workers with union-busting strikebreakers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Darwin_Port's_CEO_headed_to_the_races_while_threatening_workers_with_union-busting_strikebreakers.aspx", archive: "https://web.archive.org/web/20261213082338/https://www.mua.org.au/MUA/Content/News_Articles/2026/Darwin_Port%27s_CEO_headed_to_the_races_while_threatening_workers_with_union-busting_strikebreakers.aspx" }
     ],
     tags: ["labour union", "ports", "MUA", "AMOU", "strikebreakers", "Darwin"]
 },
@@ -2408,7 +2408,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "West Melbourne", state: "VIC", lat: MELB["DP World West Melbourne"][0], lng: MELB["DP World West Melbourne"][1], name: "DP World Melbourne container terminal" }
     ],
     sources: [
-        { name: "MUA – DP World sacks workplace safety rep for standing up for workers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/dp-world-sacks-workplace-safety-rep.aspx" }
+        { name: "MUA – DP World sacks workplace safety rep for standing up for workers", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/dp-world-sacks-workplace-safety-rep.aspx", archive: "https://web.archive.org/web/20261213082135/https://www.mua.org.au/MUA/Content/News_Articles/2026/dp-world-sacks-workplace-safety-rep.aspx" }
     ],
     tags: ["labour union", "ports", "MUA", "DP World", "health and safety", "victimisation"]
 },
@@ -2429,7 +2429,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hobart", state: "TAS", lat: TAS["Royal Hobart Hospital"][0], lng: TAS["Royal Hobart Hospital"][1], name: "Royal Hobart Hospital (statewide public sector nurses)" }
     ],
     sources: [
-        { name: "HACSU – HACSU nurse members reject government's offer", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/nursing-archive/hacsu_nurse_members_reject_governments_offer.aspx" },
+        { name: "HACSU – HACSU nurse members reject government's offer", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/nursing-archive/hacsu_nurse_members_reject_governments_offer.aspx", archive: "https://web.archive.org/web/20261213082405/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/nursing-archive/hacsu_nurse_members_reject_governments_offer.aspx" },
         { name: "HACSU – HACSU nurses escalate work bans as government fails to return to bargaining table", url: "https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx", archive: "https://web.archive.org/web/20261202023523/https://www.hacsu.org.au/hacsu/content/News__Media___Publications/news_archive/media-releases-archive/hacsu_nurses_escalate_work_bans_as_government_fails_to_%20return_to_bargaining_table.aspx" }
     ],
     tags: ["labour union", "healthcare", "HACSU", "nurses", "Tasmania", "work bans"]
@@ -2515,7 +2515,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report – 2 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december", archive: "https://web.archive.org/web/20261209150245/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-december" },
-        { name: "MUA – Workers on Palm Beach Ferries take strike action", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx" }
+        { name: "MUA – Workers on Palm Beach Ferries take strike action", url: "https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx", archive: "https://web.archive.org/web/20261213082432/https://www.mua.org.au/MUA/Content/News_Articles/2026/Workers_on_Palm_Beach_Ferries_Take_Strike_Action.aspx" }
     ],
     tags: ["labour union", "maritime", "ferries", "pay parity", "MUA", "public ownership"]
 },
@@ -2540,9 +2540,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Queanbeyan", state: "NSW", lat: NSW["Office of Steve Whan MP"][0], lng: NSW["Office of Steve Whan MP"][1], name: "Office of Steve Whan MP, 213 Crawford St, Queanbeyan", event: "Rally", date: "2026-11-13", time: "09:00" }
     ],
     sources: [
-        { name: "IEU NSW/ACT (Bluesky) – Rallies in Cessnock and Lismore", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u" },
-        { name: "IEU NSW/ACT (Bluesky) – Rally underway in Nowra", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3mzlwjjpxvs2d" },
-        { name: "IEU NSW/ACT (Bluesky) – Queanbeyan rally and Fair Work Commission case", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3n25nz7547s2j" },
+        { name: "IEU NSW/ACT (Bluesky) – Rallies in Cessnock and Lismore", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u", archive: "https://web.archive.org/web/20261213082405/https://bsky.app/profile/ieunswact.bsky.social/post/3myxvhh73bc2u" },
+        { name: "IEU NSW/ACT (Bluesky) – Rally underway in Nowra", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3mzlwjjpxvs2d", archive: "https://web.archive.org/web/20261213082509/https://bsky.app/profile/ieunswact.bsky.social/post/3mzlwjjpxvs2d" },
+        { name: "IEU NSW/ACT (Bluesky) – Queanbeyan rally and Fair Work Commission case", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3n25nz7547s2j", archive: "https://web.archive.org/web/20261213082438/https://bsky.app/profile/ieunswact.bsky.social/post/3n25nz7547s2j" },
         { name: "IEU NSW/ACT (Bluesky) – NSW Government announces no funding cuts for community preschools", url: "https://bsky.app/profile/ieunswact.bsky.social/post/3n2ftykkfei2n" }
     ],
     tags: ["labour union", "education", "IEU", "early childhood", "preschools", "rally", "win"]
@@ -2566,8 +2566,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "ABC News – Federation University staff take industrial action as management walks back arts cuts", url: "https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274", archive: "https://web.archive.org/web/20261111181723/https://www.abc.net.au/news/2026-11-10/federation-university-staff-strike-for-24-hours-arts-subjects/107364274" },
-        { name: "NTEU Victoria (Bluesky) – Fed Uni staff taking strike action for 24 hours on 9 November", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzjvcnefbc2t" },
-        { name: "NTEU Victoria (Bluesky) – Staff at Federation University on strike today", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzth22iies2a" }
+        { name: "NTEU Victoria (Bluesky) – Fed Uni staff taking strike action for 24 hours on 9 November", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzjvcnefbc2t", archive: "https://web.archive.org/web/20261213082542/https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzjvcnefbc2t" },
+        { name: "NTEU Victoria (Bluesky) – Staff at Federation University on strike today", url: "https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzth22iies2a", archive: "https://web.archive.org/web/20261213082537/https://bsky.app/profile/nteuvictoria.bsky.social/post/3mzth22iies2a" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "Federation University", "regional"]
 },
@@ -2588,7 +2588,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "St Lucia", state: "QLD", lat: UNI["QLD"][0], lng: UNI["QLD"][1], name: "University of Queensland" }
     ],
     sources: [
-        { name: "Lachlan Clohesy, NTEU National Assistant Secretary (Bluesky)", url: "https://bsky.app/profile/lachlanclohesy.bsky.social/post/3mygxldxnlc2m" }
+        { name: "Lachlan Clohesy, NTEU National Assistant Secretary (Bluesky)", url: "https://bsky.app/profile/lachlanclohesy.bsky.social/post/3mygxldxnlc2m", archive: "https://web.archive.org/web/20261213082604/https://bsky.app/profile/lachlanclohesy.bsky.social/post/3mygxldxnlc2m" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "UQ"]
 },
@@ -2630,7 +2630,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane (FWC hearing; worksites across QLD not named in decision)" }
     ],
     sources: [
-        { name: "On Notice – Stowe and Fredon fail to stop ETU industrial action ballot", url: "https://onnotice.com.au/news/stowe-and-fredon-fail-to-stop-etu-industrial-action-ballot/" }
+        { name: "On Notice – Stowe and Fredon fail to stop ETU industrial action ballot", url: "https://onnotice.com.au/news/stowe-and-fredon-fail-to-stop-etu-industrial-action-ballot/", archive: "https://web.archive.org/web/20261213082616/https://onnotice.com.au/.well-known/sgcaptcha/?r=%2Fnews%2Fstowe-and-fredon-fail-to-stop-etu-industrial-action-ballot%2F&y=ipr:207.241.225.51:1797150375.855" }
     ],
     tags: ["labour union", "construction", "ETU", "ballot", "Stowe", "Fredon", "electrical"]
 },
@@ -2652,10 +2652,10 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Sydney", state: "NSW", lat: SYD["ARTC NSW interstate network"][0], lng: SYD["ARTC NSW interstate network"][1], name: "ARTC NSW interstate network (regional and interstate passenger services)" }
     ],
     sources: [
-        { name: "ARTC – Statement on protected industrial action (26 November 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" },
+        { name: "ARTC – Statement on protected industrial action (26 November 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/", archive: "https://web.archive.org/web/20261213082636/https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" },
         { name: "ABC News – NSW regional and interstate trains disrupted after Fair Work Commission delays decision", url: "https://abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948", archive: "https://web.archive.org/web/20261207020934/https://www.abc.net.au/news/2026-11-26/nsw-passenger-trains-strike-suspended-after-fair-work-hearing/107428948" },
         { name: "HCAMag – NSW rail enterprise bargaining dispute ends as Fair Work steps in", url: "https://hcamag.com/au/news/general/nsw-rail-enterprise-bargaining-dispute-ends-as-fair-work-steps-in/599049" },
-        { name: "Railway Supply – Fair Work Commission pauses ARTC union action in NSW for three months", url: "https://railway.supply/fair-work-commission-pauses-artc-union-action-in-nsw-for-three-months" }
+        { name: "Railway Supply – Fair Work Commission pauses ARTC union action in NSW for three months", url: "https://railway.supply/fair-work-commission-pauses-artc-union-action-in-nsw-for-three-months", archive: "https://web.archive.org/web/20261213082902/https://www.railway.supply/fair-work-commission-pauses-artc-union-action-in-nsw-for-three-months/" }
     ],
     tags: ["labour union", "transport", "rail", "RTBU", "ASU", "ARTC", "FWC", "suspension"]
 },
@@ -2676,7 +2676,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Exmouth", state: "WA", lat: WA["Learmonth Airport"][0], lng: WA["Learmonth Airport"][1], name: "Learmonth Airport, Exmouth (assumed Gascoyne base; not named in FWC decision)" }
     ],
     sources: [
-        { name: "On Notice – PHI Gascoyne staff to vote on industrial action", url: "https://onnotice.com.au/news/phi-gascoyne-staff-to-vote-on-industrial-action/" }
+        { name: "On Notice – PHI Gascoyne staff to vote on industrial action", url: "https://onnotice.com.au/news/phi-gascoyne-staff-to-vote-on-industrial-action/", archive: "https://web.archive.org/web/20261213082907/https://onnotice.com.au/news/phi-gascoyne-staff-to-vote-on-industrial-action/" }
     ],
     tags: ["labour union", "aviation", "AWU", "ALAEA", "ballot", "PHI", "helicopters", "offshore"]
 },
@@ -2718,7 +2718,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Darwin", state: "NT", lat: HOSP["NT"]["Royal Darwin"][0], lng: HOSP["NT"]["Royal Darwin"][1], name: "Royal Darwin Hospital (NT Health facilities territory-wide)" }
     ],
     sources: [
-        { name: "On Notice – NT Health to get up to seven days' notice of ANMF action", url: "https://onnotice.com.au/news/nt-health-to-get-up-to-seven-days-notice-of-anmf-action/" }
+        { name: "On Notice – NT Health to get up to seven days' notice of ANMF action", url: "https://onnotice.com.au/news/nt-health-to-get-up-to-seven-days-notice-of-anmf-action/", archive: "https://web.archive.org/web/20261213083004/https://onnotice.com.au/news/nt-health-to-get-up-to-seven-days-notice-of-anmf-action/" }
     ],
     tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "NT", "ballot"]
 },
@@ -2740,7 +2740,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Sydney", state: "NSW", lat: SYD["ARTC NSW interstate network"][0], lng: SYD["ARTC NSW interstate network"][1], name: "ARTC NSW interstate network" }
     ],
     sources: [
-        { name: "Transport for NSW – Industrial action may affect some NSW TrainLink services", url: "https://transportnsw.info/news/2026/lndustrial-action-may-affect-some-nsw-trainlink-services" }
+        { name: "Transport for NSW – Industrial action may affect some NSW TrainLink services", url: "https://transportnsw.info/news/2026/lndustrial-action-may-affect-some-nsw-trainlink-services", archive: "https://web.archive.org/web/20261113150331/https://transportnsw.info/news/2026/lndustrial-action-may-affect-some-nsw-trainlink-services" }
     ],
     tags: ["labour union", "transport", "rail", "RTBU", "ASU", "ARTC", "NSW TrainLink"]
 },
@@ -2763,9 +2763,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bondi Junction", state: "NSW", lat: SYD["Transdev John Holland Bondi Junction"][0], lng: SYD["Transdev John Holland Bondi Junction"][1], name: "Region 9 – Transdev John Holland (Eastern Suburbs)" }
     ],
     sources: [
-        { name: "Transport for NSW – Bus industrial action may impact your travel across parts of Sydney", url: "https://transportnsw.info/news/2026/bus-industrial-action-may-impact-your-travel-across-parts-of-sydney" },
-        { name: "Transport for NSW – Industrial action affecting bus services in Sydney", url: "https://transportnsw.info/news/2026/industrial-action-affecting-bus-services-in-sydney" },
-        { name: "Transport for NSW – Bus industrial action disruption map (Regions 7, 8, 9)", url: "https://transportnsw.info/document/9051/Bus-industrial-action-Disruption-Map-Regions-7-8-9-Combined.pdf" }
+        { name: "Transport for NSW – Bus industrial action may impact your travel across parts of Sydney", url: "https://transportnsw.info/news/2026/bus-industrial-action-may-impact-your-travel-across-parts-of-sydney", archive: "https://web.archive.org/web/20261104235701/https://transportnsw.info/news/2026/bus-industrial-action-may-impact-your-travel-across-parts-of-sydney" },
+        { name: "Transport for NSW – Industrial action affecting bus services in Sydney", url: "https://transportnsw.info/news/2026/industrial-action-affecting-bus-services-in-sydney", archive: "https://web.archive.org/web/20261113150309/https://transportnsw.info/news/2026/industrial-action-affecting-bus-services-in-sydney" },
+        { name: "Transport for NSW – Bus industrial action disruption map (Regions 7, 8, 9)", url: "https://transportnsw.info/document/9051/Bus-industrial-action-Disruption-Map-Regions-7-8-9-Combined.pdf", archive: "https://web.archive.org/web/20261213082938/https://transportnsw.info/document/9051/Bus-industrial-action-Disruption-Map-Regions-7-8-9-Combined.pdf" }
     ],
     tags: ["labour union", "transport", "buses", "RTBU", "Busways", "Keolis Downer", "Transdev", "work bans"]
 },
@@ -2786,7 +2786,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne (mass meeting venue not stated)" }
     ],
     sources: [
-        { name: "WSWS – Australia: Union pressures council workers to lower wage demand", url: "https://www.wsws.org/en/articles/2026/11/12/uwli-n12.html" }
+        { name: "WSWS – Australia: Union pressures council workers to lower wage demand", url: "https://www.wsws.org/en/articles/2026/11/12/uwli-n12.html", archive: "https://web.archive.org/web/20261117141450/https://www.wsws.org/en/articles/2026/11/12/uwli-n12.html" }
     ],
     tags: ["labour union", "local government", "ASU", "multi-employer bargaining", "councils", "mass meeting"]
 },
@@ -2807,9 +2807,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng: SYD["Airport"][1], name: "Sydney Airport" }
     ],
     sources: [
-        { name: "TWU – Security workers take further strike action at Sydney Airport for job security", url: "https://www.twu.com.au/press/security-workers-take-further-strike-action-at-sydney-airport-for-job-security/" },
-        { name: "AeroCorner – Sydney Airport security screeners will strike again on Friday, in two four-hour blocks", url: "https://aerocorner.com/news/sydney-airport-security-strike-friday-october-16/" },
-        { name: "CAPA – TWU confirms Oct-2026 strike action for Certis security staff at Sydney Kingsford Smith Airport", url: "https://centreforaviation.com/news/twu-confirms-oct-2026-strike-action-for-certis-security-staff-at-sydney-kingsford-smith-airport-1375714" }
+        { name: "TWU – Security workers take further strike action at Sydney Airport for job security", url: "https://www.twu.com.au/press/security-workers-take-further-strike-action-at-sydney-airport-for-job-security/", archive: "https://web.archive.org/web/20261106063022/https://www.twu.com.au/press/security-workers-take-further-strike-action-at-sydney-airport-for-job-security/" },
+        { name: "AeroCorner – Sydney Airport security screeners will strike again on Friday, in two four-hour blocks", url: "https://aerocorner.com/news/sydney-airport-security-strike-friday-october-16/", archive: "https://web.archive.org/web/20261111180918/https://aerocorner.com/news/sydney-airport-security-strike-friday-october-16/" },
+        { name: "CAPA – TWU confirms Oct-2026 strike action for Certis security staff at Sydney Kingsford Smith Airport", url: "https://centreforaviation.com/news/twu-confirms-oct-2026-strike-action-for-certis-security-staff-at-sydney-kingsford-smith-airport-1375714", archive: "https://web.archive.org/web/20261015130155/https://centreforaviation.com/news/twu-confirms-oct-2026-strike-action-for-certis-security-staff-at-sydney-kingsford-smith-airport-1375714" }
     ],
     tags: ["labour union", "aviation", "TWU", "certis", "security", "rostering"]
 },
@@ -2832,7 +2832,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Nathan", state: "QLD", lat: UNI["Griffith"][0], lng: UNI["Griffith"][1], name: "Griffith University" }
     ],
     sources: [
-        { name: "WSWS – Staff at 3 Brisbane universities hold joint stoppage but union limits demands", url: "https://www.wsws.org/en/articles/2026/10/12/mqrx-o12.html" }
+        { name: "WSWS – Staff at 3 Brisbane universities hold joint stoppage but union limits demands", url: "https://www.wsws.org/en/articles/2026/10/12/mqrx-o12.html", archive: "https://web.archive.org/web/20261013013347/https://www.wsws.org/en/articles/2026/10/12/mqrx-o12.html" }
     ],
     tags: ["labour union", "education", "NTEU", "universities", "UQ", "QUT", "Griffith"]
 },
@@ -2854,10 +2854,10 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { ...SPECIFIC["Royal Women's Hospital"], event: "VAHPA rally", date: "2026-10-01", time: "11:30" }
     ],
     sources: [
-        { name: "Disputes Report – 30 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-30-september" },
-        { name: "Medianet – Striking doctors call on Carroll Government to urgently address fatigue, protect patient safety", url: "https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/" },
-        { name: "WSWS – Striking health workers speak out against Victorian Labor government's real wage cuts", url: "https://www.wsws.org/en/articles/2026/10/08/jqya-o08.html" },
-        { name: "WSWS – Victorian doctors reject sellout interim pay offer", url: "https://www.wsws.org/en/articles/2026/10/10/vffe-o10.html" }
+        { name: "Disputes Report – 30 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-30-september", archive: "https://web.archive.org/web/20261003081636/https://disputesreport.substack.com/p/industrial-disputes-and-news-30-september" },
+        { name: "Medianet – Striking doctors call on Carroll Government to urgently address fatigue, protect patient safety", url: "https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/", archive: "https://web.archive.org/web/20261213083029/https://newshub.medianet.com.au/2026/10/striking-doctors-call-on-carroll-government-to-urgently-address-fatigue-protect-patient-safety/174365/" },
+        { name: "WSWS – Striking health workers speak out against Victorian Labor government's real wage cuts", url: "https://www.wsws.org/en/articles/2026/10/08/jqya-o08.html", archive: "https://web.archive.org/web/20261012034215/https://www.wsws.org/en/articles/2026/10/08/jqya-o08.html" },
+        { name: "WSWS – Victorian doctors reject sellout interim pay offer", url: "https://www.wsws.org/en/articles/2026/10/10/vffe-o10.html", archive: "https://web.archive.org/web/20261011184620/https://www.wsws.org/en/articles/2026/10/10/vffe-o10.html" }
     ],
     tags: ["labour union", "healthcare", "ASMOF", "VAHPA", "doctors", "allied health", "Victoria"]
 },
@@ -2878,9 +2878,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Collie", state: "WA", lat: MINE["Premier Coal Collie"][0], lng: MINE["Premier Coal Collie"][1], name: "Premier Coal Mine, Collie" }
     ],
     sources: [
-        { name: "Mining Weekly (Reuters) – Yancoal Australia's Premier Coal workers reject pay deal, set strike action", url: "https://www.miningweekly.com/article/yancoal-australias-premier-coal-workers-reject-pay-deal-set-strike-action-2026-10-02" },
-        { name: "Medianet – Premier Coal workers reject deal and demand fair share", url: "https://newshub.medianet.com.au/?p=174703" },
-        { name: "WSWS – Workers Struggles: Asia, Australia and the Pacific (9 October 2026)", url: "https://www.wsws.org/en/articles/2026/10/09/ycmb-o09.html" }
+        { name: "Mining Weekly (Reuters) – Yancoal Australia's Premier Coal workers reject pay deal, set strike action", url: "https://www.miningweekly.com/article/yancoal-australias-premier-coal-workers-reject-pay-deal-set-strike-action-2026-10-02", archive: "https://web.archive.org/web/20261002080452/https://www.miningweekly.com/article/yancoal-australias-premier-coal-workers-reject-pay-deal-set-strike-action-2026-10-02" },
+        { name: "Medianet – Premier Coal workers reject deal and demand fair share", url: "https://newshub.medianet.com.au/?p=174703", archive: "https://web.archive.org/web/20261213083109/https://newshub.medianet.com.au/2026/10/premier-coal-workers-reject-deal-and-demand-fair-share/174703/" },
+        { name: "WSWS – Workers Struggles: Asia, Australia and the Pacific (9 October 2026)", url: "https://www.wsws.org/en/articles/2026/10/09/ycmb-o09.html", archive: "https://web.archive.org/web/20261012033346/https://www.wsws.org/en/articles/2026/10/09/ycmb-o09.html" }
     ],
     tags: ["labour union", "mining", "MEU", "AMWU", "coal", "Yancoal", "Collie", "redundancy"]
 },
@@ -2925,8 +2925,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "UWU – Metcash Crestmead members stop work for 24 hours (Facebook)", url: "https://www.facebook.com/UnitedWorkersOz/posts/yesterday-united-workers-union-members-at-metcashs-crestmead-distribution-centre/1453878086920292/" },
         { name: "UWU – Metcash Crestmead members walk off the job (LinkedIn)", url: "https://www.linkedin.com/posts/united-workers-union_today-uwu-members-at-metcash-in-crestmead-activity-7524351671934615552-c3d8" },
-        { name: "On Notice – Metcash protected action ballot to proceed after question 17 reworded", url: "https://onnotice.com.au/news/metcash-strike-ballot-to-proceed-after-uwu-reword/" },
-        { name: "UWU – QLD workers paid less than other states for same work", url: "https://unitedworkers.org.au/" },
+        { name: "On Notice – Metcash protected action ballot to proceed after question 17 reworded", url: "https://onnotice.com.au/news/metcash-strike-ballot-to-proceed-after-uwu-reword/", archive: "https://web.archive.org/web/20261213083356/https://onnotice.com.au/news/metcash-strike-ballot-to-proceed-after-uwu-reword/" },
+        { name: "UWU – QLD workers paid less than other states for same work", url: "https://unitedworkers.org.au/", archive: "https://web.archive.org/web/20261208152301/https://unitedworkers.org.au/" },
         { name: "FWC – B2026/1392 Protected Action Ballot Notice of Results (UWU vs Metcash Trading Limited)", url: "https://www.fwc.gov.au/documents/ballot-results/uwu_20261392.pdf" }
     ],
     tags: ["labour union", "logistics", "warehousing", "uwu", "metcash", "pay parity"]
@@ -2948,7 +2948,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "FWC – B2026/1466 PROTECTED ACTION BALLOT NOTICE OF RESULTS (UWU vs Quantem)", url: "https://www.fwc.gov.au/documents/ballot-results/uwu_20261466.pdf" },
-        { name: "The DCN – Strike at Coode Island as dispute escalates", url: "https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates" }
+        { name: "The DCN – Strike at Coode Island as dispute escalates", url: "https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates", archive: "https://web.archive.org/web/20261213083529/https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates" }
     ],
     tags: ["maritime", "uwu", "victoria", "fuel"]
 },
@@ -2971,8 +2971,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "FWC – B2026/1452 PROTECTED ACTION BALLOT NOTICE OF RESULTS (TWU vs Cleanaway)", url: "https://www.fwc.gov.au/documents/ballot-results/twu_20261452.pdf" },
         { name: "FWC – B2026/1453 PROTECTED ACTION BALLOT NOTICE OF RESULTS (TWU vs Cleanaway)", url: "https://www.fwc.gov.au/documents/ballot-results/twu_20261453.pdf" },
-        { name: "On Notice – Cleanaway fails to exclude truck fatigue monitoring from TWU industrial action ballot", url: "https://onnotice.com.au/news/cleanaway-fails-to-exclude-fatigue-monitoring-from-ballot/" },
-        { name: "TWU – Waste workers at deadly waste company Cleanaway vote in favour of industrial action", url: "https://www.twu.com.au/" }
+        { name: "On Notice – Cleanaway fails to exclude truck fatigue monitoring from TWU industrial action ballot", url: "https://onnotice.com.au/news/cleanaway-fails-to-exclude-fatigue-monitoring-from-ballot/", archive: "https://web.archive.org/web/20261213083654/https://onnotice.com.au/news/cleanaway-fails-to-exclude-fatigue-monitoring-from-ballot/" },
+        { name: "TWU – Waste workers at deadly waste company Cleanaway vote in favour of industrial action", url: "https://www.twu.com.au/", archive: "https://web.archive.org/web/20261127222121/https://www.twu.com.au/" }
     ],
     tags: ["waste-management", "twu", "victoria", "safety"]
 },
@@ -2994,7 +2994,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "ASU Facebook – Jetstar agreement voted up", url: "https://www.facebook.com/story.php?story_fbid=1595741785903719&id=100064037379388&rdid=lHPpnsCsC4NcGJAG" },
-        { name: "On Notice – Jetstar workers vote up 5% pay deal after 2.1% offer", url: "https://onnotice.com.au/news/jetstar-workers-vote-up-5-pay-deal-after-2-1-offer/" },
+        { name: "On Notice – Jetstar workers vote up 5% pay deal after 2.1% offer", url: "https://onnotice.com.au/news/jetstar-workers-vote-up-5-pay-deal-after-2-1-offer/", archive: "https://web.archive.org/web/20261213083749/https://onnotice.com.au/news/jetstar-workers-vote-up-5-pay-deal-after-2-1-offer/" },
     ],
     tags: ["aviation", "asu", "jetstar", "resolved", "wages"]
 },
@@ -3015,7 +3015,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "FWC – B2026/1444 Protected Action Ballot Report (NTEU vs ANU)", url: "https://www.fwc.gov.au/documents/ballot-results/nteu_20261444.pdf" },
-        { name: "On Notice – ANU staff to vote on industrial action by 3 November after NTEU wins ballot order", url: "https://onnotice.com.au/news/anu-staff-to-vote-on-industrial-action/" },
+        { name: "On Notice – ANU staff to vote on industrial action by 3 November after NTEU wins ballot order", url: "https://onnotice.com.au/news/anu-staff-to-vote-on-industrial-action/", archive: "https://web.archive.org/web/20261213083817/https://onnotice.com.au/news/anu-staff-to-vote-on-industrial-action-by-3-november/" },
         { name: "NTEU ACT (@NTEUACT) – Members have unanimously endorsed a vote to enable strike action at ANU", url: "https://x.com/NTEUACT" }
     ],
     tags: ["education", "nteu", "act", "job security","ballot","FWC"]
@@ -3078,7 +3078,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "FWC – B2026/1471 Declaration of Result (AMWU vs Asahi Beverages)", url: "https://www.fwc.gov.au/documents/ballot-results/amwu_20261471.pdf" },
-        { name: "On Notice – Asahi Beverages workers to vote on industrial action by 4 November after AMWU wins ballot order", url: "https://onnotice.com.au/news/asahi-beverages-workers-to-vote-on-industrial-action/" }
+        { name: "On Notice – Asahi Beverages workers to vote on industrial action by 4 November after AMWU wins ballot order", url: "https://onnotice.com.au/news/asahi-beverages-workers-to-vote-on-industrial-action/", archive: "https://web.archive.org/web/20261213083955/https://onnotice.com.au/news/asahi-beverages-workers-to-vote-on-industrial-action/" }
     ],
     tags: ["manufacturing", "amwu", "beverages", "ballot","FWC"]
 },
@@ -3099,7 +3099,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "FWC – B2026/1473 PROTECTED ACTION BALLOT NOTICE OF RESULTS (APESMA vs Kogan Creek Power)", url: "https://www.fwc.gov.au/documents/ballot-results/apesma_20261473.pdf" },
-        { name: "Energy News Bulletin – Kogan Creek power station workers to vote on protected action", url: "https://www.energynewsbulletin.net/" }
+        { name: "Energy News Bulletin – Kogan Creek power station workers to vote on protected action", url: "https://www.energynewsbulletin.net/", archive: "https://web.archive.org/web/20261006201519/https://www.energynewsbulletin.net/" }
     ],
     tags: ["energy", "professionals-australia", "queensland", "power station", "ballot","FWC"]
 },
@@ -3163,8 +3163,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         {
             name: "On Notice – Sydney Airport security workers to strike over pay, rosters and AI job security in Certis dispute",            url: "https://onnotice.com.au/news/sydney-airport-security-workers-to-strike-in-certis-dispute/"        },        {
-            name: "TWU – SYDNEY AIRPORT MUST STEP IN: SECURITY WORKERS TAKE FURTHER STRIKE ACTION FOR JOB SECURITY",            url: "https://www.twu.com.au/press/sydney-airport-must-step-in-security-workers-take-further-strike-action-for-job-security/"        },        {
-            name: "The Chronicle – ‘Outrageous’: Airport workers’ ‘frightening’ step",            url: "https://www.thechronicle.com.au/news/breaking-news/security-workers-protest-job-conditions-at-sydney-airport-causing-significant-delays/news-story/691d09c1c836a9abad61781e727e51b2"        },        {
+            name: "TWU – SYDNEY AIRPORT MUST STEP IN: SECURITY WORKERS TAKE FURTHER STRIKE ACTION FOR JOB SECURITY",            url: "https://www.twu.com.au/press/sydney-airport-must-step-in-security-workers-take-further-strike-action-for-job-security/", archive: "https://web.archive.org/web/20261014203848/https://www.twu.com.au/press/sydney-airport-must-step-in-security-workers-take-further-strike-action-for-job-security/"        },        {
+            name: "The Chronicle – ‘Outrageous’: Airport workers’ ‘frightening’ step",            url: "https://www.thechronicle.com.au/news/breaking-news/security-workers-protest-job-conditions-at-sydney-airport-causing-significant-delays/news-story/691d09c1c836a9abad61781e727e51b2", archive: "https://web.archive.org/web/20261213084338/https://www.thechronicle.com.au/news/breaking-news/security-workers-protest-job-conditions-at-sydney-airport-causing-significant-delays/news-story/691d09c1c836a9abad61781e727e51b2?nk=d46e38d542fb9785ea88f2c47a6f3b49-1797151414"        },        {
             name: "UWU – Sydney Airport workers strike, disruptions likely",            url: "https://unitedworkers.org.au/sydney-airport-workers-strike-disruptions-likely/"        }
     ],
     tags: [        "labour union",        "aviation",        "certis",        "uwu",        "twu",        "job security",        "AI",        "rostering"    ]
@@ -3186,7 +3186,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         SPECIFIC["AEMO"]
     ],
     sources: [
-        { name: "ABC News – Claims of 'catastrophic' risks as AEMO pay talks short circuit", url: "https://www.abc.net.au/news/2026-10-30/claims-of-catastrophic-risks-as-aemo-pay-talks-turn-nasty/107290274" }
+        { name: "ABC News – Claims of 'catastrophic' risks as AEMO pay talks short circuit", url: "https://www.abc.net.au/news/2026-10-30/claims-of-catastrophic-risks-as-aemo-pay-talks-turn-nasty/107290274", archive: "https://web.archive.org/web/20261202180456/https://www.abc.net.au/news/2026-10-30/claims-of-catastrophic-risks-as-aemo-pay-talks-turn-nasty/107290274" }
     ],
     tags: ["labour union", "energy", "industrial action", "AEMO", "Professionals Australia", "Fair Work Commission"]
 },
@@ -3208,9 +3208,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ...AIRPORT_ARRAY
     ],
     sources: [
-        { name: "TWU – Virgin workers ready to take strike action after private equity owners siphon billions and refuse to pay it forward", url: "https://www.twu.com.au/press/virgin-workers-ready-to-take-strike-action-after-private-equity-owners-siphon-billions-and-refuse-to-pay-it-forward/" },
+        { name: "TWU – Virgin workers ready to take strike action after private equity owners siphon billions and refuse to pay it forward", url: "https://www.twu.com.au/press/virgin-workers-ready-to-take-strike-action-after-private-equity-owners-siphon-billions-and-refuse-to-pay-it-forward/", archive: "https://web.archive.org/web/20261213084402/https://www.twu.com.au/press/virgin-workers-ready-to-take-strike-action-after-private-equity-owners-siphon-billions-and-refuse-to-pay-it-forward/" },
         { name: "FWC - B2026/1416 PROTECTED ACTION BALLOT NOTICE OF RESULTS (TWU vs Virgin)", url: "https://www.fwc.gov.au/documents/ballot-results/twu_20261416.pdf" },
-                { name: "KarryOn – Virgin Australia staff begin protected action Fri; 98% of cabin crew vote to take action", url: "https://karryon.com.au/" }
+                { name: "KarryOn – Virgin Australia staff begin protected action Fri; 98% of cabin crew vote to take action", url: "https://karryon.com.au/", archive: "https://web.archive.org/web/20261213084525/https://karryon.com.au/" }
     ],
     tags: ["aviation", "twu", "virgin-australia","faaa"],
 },
@@ -3231,7 +3231,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: MELB["Uni"][0], lng: MELB["Uni"][1], name: "University of Melbourne" }
         ],
         sources: [
-            { name: "Green Left - Uni of Melb NTEU strike for sick leave for casuals, safe workloads", url: "https://www.greenleft.org.au/2026/1461/news/uni-melb-nteu-strike-sick-leave-casuals-safe-workloads" }
+            { name: "Green Left - Uni of Melb NTEU strike for sick leave for casuals, safe workloads", url: "https://www.greenleft.org.au/2026/1461/news/uni-melb-nteu-strike-sick-leave-casuals-safe-workloads", archive: "https://web.archive.org/web/20260909184641/https://www.greenleft.org.au/2026/1461/news/uni-melb-nteu-strike-sick-leave-casuals-safe-workloads" }
         ],
         tags: ["labour union","education", ""]
     },
@@ -3254,7 +3254,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ],
         sources: [
             { name: "Reuters - BHP, union talks for Port Hedland iron ore workers to stretch on into next week", url: "https://www.reuters.com/business/world-at-work/bhp-union-talks-port-hedland-iron-ore-workers-stretch-into-next-week-2026-09-08/" },
-            { name: "The DCN - Unions reject BHP's updated Pilbara port offer as dispute intensifies", url: "https://www.thedcn.com.au/news/bhp-tables-updated-offer-as-pilbara-port-dispute-enters-new-phase" }
+            { name: "The DCN - Unions reject BHP's updated Pilbara port offer as dispute intensifies", url: "https://www.thedcn.com.au/news/bhp-tables-updated-offer-as-pilbara-port-dispute-enters-new-phase", archive: "https://web.archive.org/web/20261213084750/https://www.thedcn.com.au/news/bhp-tables-updated-offer-as-pilbara-port-dispute-enters-new-phase" }
         ]
     },
 
@@ -3277,9 +3277,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Washery" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" },
-            { name: "MEU - Peabody locks out Wambo Washery Workers", url: "https://meu.org.au/peabody-locks-out-wambo-washery-workers/" },
-            { name: "MEU - SOLIDARITY WINS: PEABODY WORKERS DEFEAT ENERGY GIANT’S LOCKOUTS AND WIN FAIR DEAL", url: "https://meu.org.au/peabody-wambo-workers-defeat-lockouts-win-fair-deal/" },
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" },
+            { name: "MEU - Peabody locks out Wambo Washery Workers", url: "https://meu.org.au/peabody-locks-out-wambo-washery-workers/", archive: "https://web.archive.org/web/20261213084748/https://meu.org.au/peabody-locks-out-wambo-washery-workers/" },
+            { name: "MEU - SOLIDARITY WINS: PEABODY WORKERS DEFEAT ENERGY GIANT’S LOCKOUTS AND WIN FAIR DEAL", url: "https://meu.org.au/peabody-wambo-workers-defeat-lockouts-win-fair-deal/", archive: "https://web.archive.org/web/20261213084809/https://meu.org.au/peabody-wambo-workers-defeat-lockouts-win-fair-deal/" },
         ]
     },
 
@@ -3306,7 +3306,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: SPECIFIC["ACT Government"].lat, lng: SPECIFIC["ACT Government"].lng, name: "ACT Government" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3328,7 +3328,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Townsville", state: "QLD", lat: REF["Townsville Copper"][0], lng: REF["Townsville Copper"][1], name: "Townsville Copper Refinery" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3350,7 +3350,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ],
         tags: ["labour union","education", "stall", "negotiation", "rally"]
     },
@@ -3373,7 +3373,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Northern Beaches"][0], lng: SYD["Northern Beaches"][1], name: "Northern Beaches" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3396,7 +3396,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Washery" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3418,7 +3418,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian public hospitals and health services" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3440,7 +3440,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: BRIS["Mater Hospital Brisbane"][0], lng: BRIS["Mater Hospital Brisbane"][1], name: "Mater Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3463,7 +3463,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: BRIS["Secure Journeys Brisbane"][0], lng: BRIS["Secure Journeys Brisbane"][1], name: "Brisbane Immigration Detention Centre" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3485,7 +3485,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SA["Service Stream SA"][0], lng: SA["Service Stream SA"][1], name: "Service Stream SA" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3507,7 +3507,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Various locations" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3529,7 +3529,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian Parliament" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3550,7 +3550,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: COMPANY["Alcoa"]["WA"][0], lng: COMPANY["Alcoa"]["WA"][1], name: "Alcoa WA" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3572,7 +3572,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hawthorn", state: "VIC", lat: SPECIFIC["Scope Head Office"].lat, lng: SPECIFIC["Scope Head Office"].lng, name: "Scope Head Office" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3595,7 +3595,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["FedEx"]["MELB"][0], lng: COMPANY["FedEx"]["MELB"][1], name: "FedEx Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3618,7 +3618,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["Pacific National"]["VIC"][0], lng: COMPANY["Pacific National"]["VIC"][1], name: "Pacific National VIC" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3643,7 +3643,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Devonport", state: "TAS", lat: CITY_COORDS["Devonport"][0], lng: CITY_COORDS["Devonport"][1], name: "Devonport Port" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
 
@@ -3665,7 +3665,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Arts Centre Melbourne"].lat, lng: SPECIFIC["Arts Centre Melbourne"].lng, name: "Arts Centre Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
+            { name: "Disputes Report - July 29", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july", archive: "https://web.archive.org/web/20261213084832/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-july" }
         ]
     },
     // ============================================
@@ -3689,7 +3689,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Various Melbourne hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3711,7 +3711,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: VIC["DOT"][0], lng: VIC["DOT"][1], name: "Major artereal roads" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3734,7 +3734,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Hedland", state: "WA", lat: SPECIFIC["BHP Port Hedland"].lat, lng: SPECIFIC["BHP Port Hedland"].lng, name: "BHP Port Hedland" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ],
         tags: ["labour union","stall", "negotiation"]
     },
@@ -3758,7 +3758,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: CAN["ACT Government Analytical Laboratory"][0], lng: CAN["ACT Government Analytical Laboratory"][1], name: "ACT Government Analytical Laboratory" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3781,7 +3781,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Coburg Town Hall"].lat, lng: SPECIFIC["Coburg Town Hall"].lng, name: "Various councils" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3803,7 +3803,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: BRIS["River"][0], lng: BRIS["River"][1], name: "Brisbane River" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3826,7 +3826,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: COMPANY["Arnott's"][0], lng: COMPANY["Arnott's"][1], name: "Arnott's Adelaide" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3849,7 +3849,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Uni"][0], lng: SYD["Uni"][1], name: "University of Sydney" }
         ],
         sources: [
-            { name: "Disputes Report - August 5", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3872,7 +3872,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: MELB["Peter MacCallum Cancer Centre"][0], lng: MELB["Peter MacCallum Cancer Centre"][1], name: "Peter MacCallum Cancer Centre" }
         ],
         sources: [
-            { name: "Disputes Report - August 5", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3894,7 +3894,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3917,7 +3917,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["Pacific National"]["VIC"][0], lng: COMPANY["Pacific National"]["VIC"][1], name: "Pacific National VIC" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3940,7 +3940,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -3963,7 +3963,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ],
         tags: ["labour union","negotiation", "stall", "education"]
     },
@@ -3987,7 +3987,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hawthorn", state: "VIC", lat: SPECIFIC["Scope Head Office"].lat, lng: SPECIFIC["Scope Head Office"].lng, name: "Scope Head Office" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4010,7 +4010,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: MELB["RLA Polymers"][0], lng: MELB["RLA Polymers"][1], name: "RLA Polymers" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4033,7 +4033,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["Airport"][0], lng: PER["Airport"][1], name: "Perth Airport" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4056,7 +4056,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "South Melbourne", state: "VIC", lat: SPECIFIC["Acciona Office"].lat, lng: SPECIFIC["Acciona Office"].lng, name: "Acciona Office" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4081,7 +4081,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Pakenham", state: "VIC", lat: SPECIFIC["Pakenham Depot"].lat, lng: SPECIFIC["Pakenham Depot"].lng, name: "Pakenham Depot" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4104,7 +4104,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Arts Centre Melbourne"].lat, lng: SPECIFIC["Arts Centre Melbourne"].lng, name: "Arts Centre Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4127,7 +4127,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Dandenong", state: "VIC", lat: SPECIFIC["Cleanaway Dandenong"].lat, lng: SPECIFIC["Cleanaway Dandenong"].lng, name: "Cleanaway Dandenong" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4150,7 +4150,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Bendigo", state: "VIC", lat: SPECIFIC["Coliban Water"].lat, lng: SPECIFIC["Coliban Water"].lng, name: "Coliban Water" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ]
     },
 
@@ -4173,7 +4173,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Geelong", state: "VIC", lat: COMPANY["Viva"][0], lng: COMPANY["Viva"][1], name: "Viva Oil Refinery" }
         ],
         sources: [
-            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
+            { name: "Disputes Report - August 5th", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august", archive: "https://web.archive.org/web/20261213084610/https://disputesreport.substack.com/p/industrial-disputes-and-news-5-august" }
         ],
     },
     // === 2 September 2026 Report ===
@@ -4198,7 +4198,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Royal Children's Hospital", lat: CITY_COORDS["Royal Children's Hospital"][0], lng: CITY_COORDS["Royal Children's Hospital"][1], name: "Royal Children's Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
     {
@@ -4219,7 +4219,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Eastern Health Box Hill", lat: CITY_COORDS["Eastern Health Box Hill"][0], lng: CITY_COORDS["Eastern Health Box Hill"][1], name: "Eastern Health Box Hill" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4241,7 +4241,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", lat: CITY_COORDS.Brisbane[0], lng: CITY_COORDS.Brisbane[1], name: "Brisbane River" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4262,7 +4262,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: MELB["Arts Centre"][0], lng: MELB["Arts Centre"][1], name: "Arts Centre Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ],
     },
 
@@ -4283,8 +4283,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", lat: QLD["Rail"][0], lng: QLD["Rail"][1], name: "Queensland Rail Network" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
-            { name: "Wikipedia - 2026 Queensland rail strikes", url: "https://en.wikipedia.org/wiki/2026_Queensland_rail_strikes" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Wikipedia - 2026 Queensland rail strikes", url: "https://en.wikipedia.org/wiki/2026_Queensland_rail_strikes", archive: "https://web.archive.org/web/20261010132305/https://en.wikipedia.org/wiki/2026_Queensland_rail_strikes" },
         ]
     },
 
@@ -4305,7 +4305,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Pakenham", lat: CITY_COORDS["Pakenham"][0], lng: CITY_COORDS["Pakenham"][1], name: "Pakenham East Depot" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4328,7 +4328,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cairns", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Cairns Youth Detention Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4349,7 +4349,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: MELB["Uni"][0], lng: MELB["Uni"][1], name: "University of Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4370,7 +4370,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", lat: SYD["Quay"][0], lng: SYD["Quay"][1], name: "Circular Quay" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4391,7 +4391,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "ACT Government" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4412,7 +4412,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", lat: SYD["Uni"][0], lng: SYD["Uni"][1], name: "University of Sydney" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4433,7 +4433,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Bendigo", lat: CITY_COORDS["Bendigo"][0], lng: CITY_COORDS["Bendigo"][1], name: "Bendigo" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4454,7 +4454,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Kooragang Island", lat: CITY_COORDS["Kooragang Island"][0], lng: CITY_COORDS["Kooragang Island"][1], name: "NCIG Terminal" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4475,7 +4475,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", lat: QLD["Parliament"][0], lng: QLD["Parliament"][1], name: "Parliament House" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4496,7 +4496,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Various parks" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4517,7 +4517,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Hedland", lat: CITY_COORDS["Port Hedland"][0], lng: CITY_COORDS["Port Hedland"][1], name: "Port Hedland" }
         ],
         sources: [
-            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
+            { name: "Disputes Report - 2nd of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september", archive: "https://web.archive.org/web/20261213084939/https://disputesreport.substack.com/p/industrial-disputes-and-news-2-september" },
         ]
     },
 
@@ -4542,7 +4542,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: CITY_COORDS["Melbourne Town Hall"][0], lng: CITY_COORDS["Melbourne Town Hall"][1], name: "Melbourne Town Hall" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ],
         tags: ["labour union","Support Needed!"]
     },
@@ -4564,7 +4564,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", lat: SYD["Quay"][0], lng: SYD["Quay"][1], name: "Circular Quay" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4586,7 +4586,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Bendigo", lat: CITY_COORDS["Bendigo Hospital"][0], lng: CITY_COORDS["Bendigo Hospital"][1], name: "Bendigo Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4607,7 +4607,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane River" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4627,7 +4627,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         <br> <i>The lock out by Fed Ex that followed this action is tracked <a href='#fedex-lock-out-transport-strike'>here</a></i>",
         locations: TWU_TRANSPORT_STRIKE_LOCATIONS,
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4648,7 +4648,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Pakenham", lat: CITY_COORDS["Pakenham"][0], lng: CITY_COORDS["Pakenham"][1], name: "Pakenham East Depot" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4669,7 +4669,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Keilor", lat: MELB["Overnewton College"][0], lng: MELB["Overnewton College"][1], name: "Overnewton College" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4690,7 +4690,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Various Catholic schools" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4711,9 +4711,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hawthorn", lat: CITY_COORDS["Hawthorn"][0], lng: CITY_COORDS["Hawthorn"][1], name: "Scope Head Office, 109 Burwood Rd, Hawthorn", event: "Walk-off and rally", date: "2026-09-11", time: "12:30", endTime: "14:00" }
         ],
         sources: [
-            { name: "Scope – Protected industrial action notice", url: "https://www.scopeaust.org.au/news/protected-industrial-action" },
-            { name: "Megaphone – Hands off our buses, hands off our homes (rally details)", url: "https://www.megaphone.org.au/events/hands-off-our-buses-hands-off-our-homes" },
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Scope – Protected industrial action notice", url: "https://www.scopeaust.org.au/news/protected-industrial-action", archive: "https://web.archive.org/web/20261213084919/https://www.scopeaust.org.au/news/protected-industrial-action" },
+            { name: "Megaphone – Hands off our buses, hands off our homes (rally details)", url: "https://www.megaphone.org.au/events/hands-off-our-buses-hands-off-our-homes", archive: "https://web.archive.org/web/20261213085003/https://www.megaphone.org.au/events/hands-off-our-buses-hands-off-our-homes" },
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4734,7 +4734,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Melbourne", lat: MELB["Quantem"][0], lng: MELB["Quantem"][1], name: "Quantem Terminal" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4755,7 +4755,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", lat: PER["Ocean"][0], lng: PER["Ocean"][1], name: "DOF Base" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4777,7 +4777,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cairns", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Cairns Youth Detention Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4800,7 +4800,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: BRIS["Secure Journeys Brisbane"][0], lng: BRIS["Secure Journeys Brisbane"][1], name: "Brisbane Immigration Detention Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4823,7 +4823,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Dandenong", lat: CITY_COORDS["Dandenong"][0], lng: CITY_COORDS["Dandenong"][1], name: "Greater Dandenong Council" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4845,7 +4845,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ],
         sources: [
             { name: "UFU Vic – FRV corporate staff and firefighters are rallying", url: "https://ufuvic.asn.au/frv-corporate-staff-firefighters-are-rallying/" },
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4866,7 +4866,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: MELB["Port"][0], lng: MELB["Port"][1], name: "Port Melbourne" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4887,7 +4887,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Tuggeranong", lat: CITY_COORDS["Tuggeranong"][0], lng: CITY_COORDS["Tuggeranong"][1], name: "Tuggeranong" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4908,7 +4908,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Various imaging sites" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4929,7 +4929,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Various hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4950,7 +4950,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Various" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4973,7 +4973,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Devonport", lat: CITY_COORDS["Devonport"][0], lng: CITY_COORDS["Devonport"][1], name: "Devonport Port" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
 
@@ -4995,8 +4995,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             ...AIRPORT_ARRAY
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" },
-            { name: "ABC News - Jetstar's profits soar as passengers face more fees and workers push for bigger share", url: "https://www.abc.net.au/news/2026-08-18/jetstar-profits-soar-workers-pay-stalls/107002696" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" },
+            { name: "ABC News - Jetstar's profits soar as passengers face more fees and workers push for bigger share", url: "https://www.abc.net.au/news/2026-08-18/jetstar-profits-soar-workers-pay-stalls/107002696", archive: "https://web.archive.org/web/20261027192224/https://www.abc.net.au/news/2026-08-18/jetstar-profits-soar-workers-pay-stalls/107002696" }
         ]
     },
 
@@ -5017,7 +5017,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Collie", lat: CITY_COORDS["Collie"][0], lng: CITY_COORDS["Collie"][1], name: "Premier Coal Mine" }
         ],
         sources: [
-            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
+            { name: "Disputes Report - 9th of September", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september", archive: "https://web.archive.org/web/20261213084935/https://disputesreport.substack.com/p/industrial-disputes-and-news-9-september" }
         ]
     },
     {
@@ -5984,7 +5984,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ],
         sources: [
             { name: "Disputes Report - July 22", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-july" },
-            { name: "Public school nurses to launch industrial action - ANMF", url: "https://otr.anmfvic.asn.au/articles/public-school-nurses-to-launch-industrial-action/" }
+            { name: "Public school nurses to launch industrial action - ANMF", url: "https://otr.anmfvic.asn.au/articles/public-school-nurses-to-launch-industrial-action/", archive: "https://web.archive.org/web/20260812015333/https://otr.anmfvic.asn.au/articles/public-school-nurses-to-launch-industrial-action/" }
         ]
     },
 
@@ -6606,7 +6606,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6626,7 +6626,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Shepparton", state: "VIC", lat: SPECIFIC["Campbell's Soup Shepparton"].lat, lng: SPECIFIC["Campbell's Soup Shepparton"].lng, name: "Campbell's Soup Shepparton" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6646,7 +6646,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6666,7 +6666,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["Ocean"][0], lng: PER["Ocean"][1], name: "DOF Base" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6686,7 +6686,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Washery" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6706,7 +6706,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: SPECIFIC["ACT Government"].lat, lng: SPECIFIC["ACT Government"].lng, name: "ACT Government" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6727,7 +6727,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Coburg", state: "VIC", lat: SPECIFIC["Merri-bek Council"].lat, lng: SPECIFIC["Merri-bek Council"].lng, name: "Merri-bek Council" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6749,7 +6749,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Macquarie Park", state: "NSW", lat: COMPANY["DXC"]["HQ"][0], lng: COMPANY["DXC"]["HQ"][1], name: "DXC Australia Headquarters" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6769,7 +6769,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Pilbara", state: "WA", lat: SPECIFIC["Mining Area C"].lat, lng: SPECIFIC["Mining Area C"].lng, name: "Mining Area C / South Flank" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6789,7 +6789,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: SPECIFIC["TasWater"].lat, lng: SPECIFIC["TasWater"].lng, name: "TasWater" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6809,7 +6809,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Major construction sites" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6829,7 +6829,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Varanus Island", state: "WA", lat: WA["Varanus Island"][0], lng: WA["Varanus Island"][1], name: "Varanus Island" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6849,7 +6849,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: SPECIFIC["ACT Government"].lat, lng: SPECIFIC["ACT Government"].lng, name: "ACT Government" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6869,7 +6869,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Various Melbourne hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
+            { name: "Disputes Report - 1 July", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-july" }
         ]
     },
     {
@@ -6890,7 +6890,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Melbourne Town Hall"].lat, lng: SPECIFIC["Melbourne Town Hall"].lng, name: "Various metropolitan councils" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -6910,7 +6910,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -6930,7 +6930,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Dalby", state: "QLD", lat: SPECIFIC["Western Downs Council"].lat, lng: SPECIFIC["Western Downs Council"].lng, name: "Western Downs Council" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -6950,7 +6950,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Northern Beaches"][0], lng: SYD["Northern Beaches"][1], name: "Northern Beaches" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -6970,7 +6970,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: HOSP["ACT"]["Canberra"][0], lng: HOSP["ACT"]["Canberra"][1], name: "Canberra Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -6990,7 +6990,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Geelong", state: "VIC", lat: COMPANY["Viva"][0], lng: COMPANY["Viva"][1], name: "Viva Oil Refinery" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7010,7 +7010,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Newcastle", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo Washery" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7030,7 +7030,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Flinders Medical Centre"][0], lng: HOSP["SA"]["Flinders Medical Centre"][1], name: "Flinders Medical Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7050,7 +7050,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["Ocean"][0], lng: PER["Ocean"][1], name: "DOF Base" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7070,7 +7070,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: COMPANY["RACQ"][0], lng: COMPANY["RACQ"][1], name: "RACQ" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7090,7 +7090,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: BRIS["Secure Journeys Brisbane"][0], lng: BRIS["Secure Journeys Brisbane"][1], name: "Brisbane Immigration Detention Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7110,7 +7110,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: VIC["Parks Vic"][0], lng: VIC["Parks Vic"][1], name: "Parks Victoria Board meeting" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7133,7 +7133,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hunter Valley", state: "NSW", lat: MINE["Ravensworth"][0], lng: MINE["Ravensworth"][1], name: "Ravensworth Mine" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7153,7 +7153,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Hedland", state: "WA", lat: SPECIFIC["BHP Port Hedland"].lat, lng: SPECIFIC["BHP Port Hedland"].lng, name: "BHP Port Hedland" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7173,7 +7173,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: COMPANY["Stowe"][0], lng: COMPANY["Stowe"][1], name: "Sydney construction sites" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7192,7 +7192,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Darwin", state: "NT", lat: COMPANY["Ichthys gas field"][0], lng: COMPANY["Ichthys gas field"][1], name: "Ichthys gas facilities" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7212,7 +7212,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: COMPANY["Fleurieu Cranes"][0], lng: COMPANY["Fleurieu Cranes"][1], name: "Fleurieu Cranes" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7232,7 +7232,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Early childhood centres" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7252,7 +7252,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Forest firefighting crews" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7272,7 +7272,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: COMPANY["Stowe"][0], lng: COMPANY["Stowe"][1], name: "Stowe" }
         ],
         sources: [
-            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+            { name: "Disputes Report - 24 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
         ]
     },
     {
@@ -7780,7 +7780,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Darwin", state: "NT", lat: COMPANY["Ichthys gas field"][0], lng: COMPANY["Ichthys gas field"][1], name: "Ichthys gas facilities" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7800,7 +7800,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7820,7 +7820,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: VIC["Parks Vic"][0], lng: VIC["Parks Vic"][1], name: "Parks Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7840,7 +7840,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Catholic schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7860,7 +7860,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: SPECIFIC["Queensland Rail"].lat, lng: SPECIFIC["Queensland Rail"].lng, name: "Queensland Rail Network" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7881,7 +7881,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Macquarie Park", state: "NSW", lat: COMPANY["DXC"]["HQ"][0], lng: COMPANY["DXC"]["HQ"][1], name: "DXC Australia Headquarters" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7901,7 +7901,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Singleton", state: "NSW", lat: MINE["Wambo"][0], lng: MINE["Wambo"][1], name: "Wambo United Joint Venture" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7951,7 +7951,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["Ocean"][0], lng: PER["Ocean"][1], name: "DOF Base" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -7971,7 +7971,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cordalba", state: "QLD", lat: SPECIFIC["Isis Sugar Mill"].lat, lng: SPECIFIC["Isis Sugar Mill"].lng, name: "Isis Sugar Mill" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -8029,7 +8029,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Hedland", state: "WA", lat: SPECIFIC["BHP Port Hedland"].lat, lng: SPECIFIC["BHP Port Hedland"].lng, name: "BHP Port Hedland" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
         ]
     },
     {
@@ -8049,7 +8049,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Victorian public health services" }
         ],
         sources: [
-            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" },
+            { name: "Disputes Report - 3 June", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" },
             { name: "HWU Victoria - Facebook Post June 1", url: "https://www.facebook.com/healthworkersunion/posts/pfbid03434HvJmGbptvL7ww52M3mmxNPPwAfhW7XwEFc9QG6brAyU8cDmrU1UXG5jLnY9PDl" },
         ]
     },
@@ -8070,7 +8070,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Victorian health services" }
         ],
         sources: [
-            { name: "HWU - Statement from the Administrator Charlie Donnelly, 3 June 2026", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
+            { name: "HWU - Statement from the Administrator Charlie Donnelly, 3 June 2026", url: "https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/", archive: "https://web.archive.org/web/20261213074846/https://hwu.org.au/statement-from-the-administrator-charlie-donnelly/" }
         ],
         tags: ["labour union","healthcare"]
     },
@@ -8628,7 +8628,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         ],
         sources: [
             { name: "MUA - QUANTEM DISPUTE UPDATE, 15 September 2026", url: "https://www.facebook.com/reel/904260922550490" },
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ],
         tags: ["labour union","maritime", "mua"]
     },
@@ -8649,7 +8649,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             VICLoc["IEU HQ"],
         ],
         sources: [
-            { name: "IEU Victoria Tasmania - VCEA's latest offer unpacked", url: "https://www.ieuvictas.org.au/news/vceaoffer" }
+            { name: "IEU Victoria Tasmania - VCEA's latest offer unpacked", url: "https://www.ieuvictas.org.au/news/vceaoffer", archive: "https://web.archive.org/web/20261007051525/https://www.ieuvictas.org.au/news/vceaoffer" }
         ],
         tags: ["labour union","education", "ieu"]
     },
@@ -8695,7 +8695,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { name: "National Tribune - Statement From Minister For Transport And Main Roads", url: "https://www.nationaltribune.com.au/statement-from-minister-for-transport-and-main-roads/" },
             { name: "National Tribune - More trains coming as Queensland Rail reaches final in-principle agreements", url: "https://www.nationaltribune.com.au/more-trains-coming-as-queensland-rail-reaches-final-in-principle-agreements/" },
             { name: "ABC News - Queensland Rail and unions reach agreement, ending months-long pay dispute", url: "https://newsapp.abc.net.au/news/2026-09-18/qld-rail-dispute-resolved/107170016" },
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ],
         tags: ["labour union","rail-transport", "amwu", "rtbu", "etu", "tsu"]
     },
@@ -8722,7 +8722,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Dandenong", lat: CITY_COORDS["Dandenong"][0], lng: CITY_COORDS["Dandenong"][1], name: "Greater Dandenong Council" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" },
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" },
             
         ]
     },
@@ -8745,7 +8745,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Burnie", state: "TAS", lat: HOSP["TAS"]["North West Regional"][0], lng: HOSP["TAS"]["North West Regional"][1], name: "North West Regional Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8766,7 +8766,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY.QANTAS.MELB[0], lng: COMPANY.QANTAS.MELB[1], name: "Qantas" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8787,7 +8787,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Hamer Hall"].lat, lng: SPECIFIC["Hamer Hall"].lng, name: "Hamer Hall" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8807,7 +8807,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Port Hedland", state: "WA", lat: SPECIFIC["BHP Port Hedland"].lat, lng: SPECIFIC["BHP Port Hedland"].lng, name: "BHP Port Hedland" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8827,7 +8827,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["ANMF WA"][0], lng: PER["ANMF WA"][1], name: "ANMF WA Office" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8847,7 +8847,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Canberra", state: "ACT", lat: SPECIFIC["ACT public schools"].lat, lng: SPECIFIC["ACT public schools"].lng, name: "ACT public schools" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8866,7 +8866,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["Jetstar"][0], lng: COMPANY["Jetstar"][1], name: "Jetstar HQ" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8886,7 +8886,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng: SYD["Airport"][1], name: "Sydney Airport" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8913,7 +8913,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { ...SPECIFIC["Ballarat Base Hospital"], name: "Grampians Health (Ballarat Base Hospital)", event: "Lunchtime rally", date: "2026-09-24" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8933,7 +8933,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Uni"][0], lng: SYD["Uni"][1], name: "University of Sydney" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8953,7 +8953,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Water"][0], lng: SYD["Water"][1], name: "Sydney Water" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8973,7 +8973,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["AEMO"].lat, lng: SPECIFIC["AEMO"].lng, name: "AEMO" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -8993,7 +8993,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: COMPANY["DP World"][0], lng: COMPANY["DP World"][1], name: "DP World Port Botany" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     {
@@ -9013,7 +9013,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Schools across Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
+            { name: "Disputes Report - 23 September 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september", archive: "https://web.archive.org/web/20261003111202/https://disputesreport.substack.com/p/industrial-disputes-and-news-23-september" }
         ]
     },
     // ============================================
@@ -9163,7 +9163,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Lyell McEwin"][0], lng: HOSP["SA"]["Lyell McEwin"][1], name: "Lyell McEwin Hospital" }
     ],
     sources: [
-        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
+        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february", archive: "https://web.archive.org/web/20260401020430/https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
     ]
 },
 {
@@ -9183,7 +9183,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Perth", state: "WA", lat: SPECIFIC["Curtin University"].lat, lng: SPECIFIC["Curtin University"].lng, name: "Curtin University" }
     ],
     sources: [
-        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
+        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february", archive: "https://web.archive.org/web/20260401020430/https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
     ]
 },
 {
@@ -9203,7 +9203,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Footscray"][0], lng: HOSP["VIC"]["Footscray"][1], name: "Footscray Hospital" }
     ],
     sources: [
-        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
+        { name: "Disputes Report - 18 February 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february", archive: "https://web.archive.org/web/20260401020430/https://disputesreport.substack.com/p/industrial-disputes-and-news-18-february" }
     ]
 },
 
@@ -9225,7 +9225,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Mackay", state: "QLD", lat: CITY_COORDS["Mackay"][0], lng: CITY_COORDS["Mackay"][1], name: "Pacific National QLD" }
     ],
     sources: [
-        { name: "Disputes Report - 11 March 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march" }
+        { name: "Disputes Report - 11 March 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march", archive: "https://web.archive.org/web/20260401013454/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march" }
     ]
 },
 {
@@ -9245,7 +9245,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hobart", state: "TAS", lat: SPECIFIC["Tasmanian Parliament"].lat, lng: SPECIFIC["Tasmanian Parliament"].lng, name: "Tasmanian State Government" }
     ],
     sources: [
-        { name: "Disputes Report - 11 March 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march" }
+        { name: "Disputes Report - 11 March 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march", archive: "https://web.archive.org/web/20260401013454/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-march" }
     ]
 },
 
@@ -9267,7 +9267,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: SPECIFIC["Treasury Gardens"].lat, lng: SPECIFIC["Treasury Gardens"].lng, name: "Treasury Gardens / Parliament House" }
     ],
     sources: [
-        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
+        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april", archive: "https://web.archive.org/web/20260401012223/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
     ]
 },
 {
@@ -9287,7 +9287,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Newcastle", state: "NSW", lat: CITY_COORDS["Newcastle"][0], lng: CITY_COORDS["Newcastle"][1], name: "Aurizon Hunter Rail Line" }
     ],
     sources: [
-        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
+        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april", archive: "https://web.archive.org/web/20260401012223/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
     ]
 },
 {
@@ -9307,7 +9307,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Bendigo", state: "VIC", lat: SPECIFIC["Coliban Water"].lat, lng: SPECIFIC["Coliban Water"].lng, name: "Coliban Water" }
     ],
     sources: [
-        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
+        { name: "Disputes Report - 1 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april", archive: "https://web.archive.org/web/20260401012223/https://disputesreport.substack.com/p/industrial-disputes-and-news-1-april" }
     ]
 },
 
@@ -9329,7 +9329,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Port Hedland", state: "WA", lat: CITY_COORDS["Port Hedland"][0], lng: CITY_COORDS["Port Hedland"][1], name: "BHP Pilbara Operations" }
     ],
     sources: [
-        { name: "Disputes Report - 15 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april" }
+        { name: "Disputes Report - 15 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april", archive: "https://web.archive.org/web/20260414223139/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april" }
     ]
 },
 {
@@ -9349,7 +9349,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: SPECIFIC["Melbourne Town Hall"].lat, lng: SPECIFIC["Melbourne Town Hall"].lng, name: "Various metropolitan Melbourne councils" }
     ],
     sources: [
-        { name: "Disputes Report - 15 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april" }
+        { name: "Disputes Report - 15 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april", archive: "https://web.archive.org/web/20260414223139/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-april" }
     ]
 },
 
@@ -9373,7 +9373,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Broadmeadows", state: "VIC", lat: SPECIFIC["Hume City Council"].lat, lng: SPECIFIC["Hume City Council"].lng, name: "Hume City Council" }
     ],
     sources: [
-        { name: "Disputes Report - 22 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-april" }
+        { name: "Disputes Report - 22 April 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-april", archive: "https://web.archive.org/web/20260421215833/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-april" }
     ]
 },
 
@@ -9395,7 +9395,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: SPECIFIC["Trades Hall"].lat, lng: SPECIFIC["Trades Hall"].lng, name: "Trades Hall / Parliament House" }
     ],
     sources: [
-        { name: "Disputes Report - 6 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may" }
+        { name: "Disputes Report - 6 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may", archive: "https://web.archive.org/web/20260506002906/https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may" }
     ]
 },
 {
@@ -9415,7 +9415,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Various Victorian public health sites" }
     ],
     sources: [
-        { name: "Disputes Report - 6 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may" }
+        { name: "Disputes Report - 6 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may", archive: "https://web.archive.org/web/20260506002906/https://disputesreport.substack.com/p/industrial-disputes-and-news-6-may" }
     ]
 },
 
@@ -9437,7 +9437,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: HOSP["SA"]["Royal Adelaide"][0], lng: HOSP["SA"]["Royal Adelaide"][1], name: "Various public hospitals" }
     ],
     sources: [
-        { name: "Disputes Report - 20 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-20-may" }
+        { name: "Disputes Report - 20 May 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-20-may", archive: "https://web.archive.org/web/20260519223609/https://disputesreport.substack.com/p/industrial-disputes-and-news-20-may" }
     ]
 },
 
@@ -9459,7 +9459,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Darwin", state: "NT", lat: COMPANY["Ichthys gas field"][0], lng: COMPANY["Ichthys gas field"][1], name: "Ichthys gas facilities" }
     ],
     sources: [
-        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
     ]
 },
 {
@@ -9479,7 +9479,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
     ],
     sources: [
-        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
     ]
 },
 {
@@ -9499,7 +9499,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: VIC["Parks Vic"][0], lng: VIC["Parks Vic"][1], name: "Parks Victoria" }
     ],
     sources: [
-        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
     ]
 },
 {
@@ -9519,7 +9519,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         VICLoc["IEU HQ"],
     ],
     sources: [
-        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+        { name: "Disputes Report - 3 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
     ]
 },
 
@@ -9746,7 +9746,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Dalby", state: "QLD", lat: SPECIFIC["Western Downs Council"].lat, lng: SPECIFIC["Western Downs Council"].lng, name: "Western Downs Council" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9766,7 +9766,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Canberra", state: "ACT", lat: HOSP["ACT"]["Canberra"][0], lng: HOSP["ACT"]["Canberra"][1], name: "Canberra Hospital" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9786,7 +9786,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Geelong", state: "VIC", lat: COMPANY["Viva"][0], lng: COMPANY["Viva"][1], name: "Viva Oil Refinery" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9806,7 +9806,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Perth", state: "WA", lat: PER["Ocean"][0], lng: PER["Ocean"][1], name: "DOF Base" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9826,7 +9826,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: COMPANY["RACQ"][0], lng: COMPANY["RACQ"][1], name: "RACQ" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9846,7 +9846,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: BRIS["Secure Journeys Brisbane"][0], lng: BRIS["Secure Journeys Brisbane"][1], name: "Brisbane Immigration Detention Centre" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9868,7 +9868,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Hunter Valley", state: "NSW", lat: MINE["Ravensworth"][0], lng: MINE["Ravensworth"][1], name: "Ravensworth Mine" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9888,7 +9888,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Sydney", state: "NSW", lat: COMPANY["Stowe"][0], lng: COMPANY["Stowe"][1], name: "Sydney construction sites" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9908,7 +9908,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: COMPANY["Fleurieu Cranes"][0], lng: COMPANY["Fleurieu Cranes"][1], name: "Fleurieu Cranes" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 {
@@ -9928,7 +9928,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Forest firefighting crews" }
     ],
     sources: [
-        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
+        { name: "Disputes Report - 24 June 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june", archive: "https://web.archive.org/web/20260716044722/https://disputesreport.substack.com/p/industrial-disputes-and-news-24-june" }
     ]
 },
 
@@ -9950,7 +9950,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Parliament House" }
     ],
     sources: [
-        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
+        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october", archive: "https://web.archive.org/web/20251102153026/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
     ]
 },
 {
@@ -9971,7 +9971,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Geelong", state: "VIC", lat: SPECIFIC["Healthscope Geelong"].lat, lng: SPECIFIC["Healthscope Geelong"].lng, name: "Geelong Clinic" }
     ],
     sources: [
-        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
+        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november", archive: "https://web.archive.org/web/20260108232553/https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
     ]
 },
 {
@@ -9991,7 +9991,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Newcastle", state: "NSW", lat: SPECIFIC["Downer Engineering"].lat, lng: SPECIFIC["Downer Engineering"].lng, name: "Downer Engineering sites" }
     ],
     sources: [
-        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
+        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november", archive: "https://web.archive.org/web/20260108232553/https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
     ]
 },
 {
@@ -10011,7 +10011,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: SPECIFIC["CSR Yarraville"].lat, lng: SPECIFIC["CSR Yarraville"].lng, name: "CSR Yarraville" }
     ],
     sources: [
-        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
+        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november", archive: "https://web.archive.org/web/20260108232553/https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
     ]
 },
 {
@@ -10031,7 +10031,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Sydney", state: "NSW", lat: COMPANY["ABC"]["NSW"][0], lng: COMPANY["ABC"]["NSW"][1], name: "ABC" }
     ],
     sources: [
-        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
+        { name: "Disputes Report - 19 November 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november", archive: "https://web.archive.org/web/20260108232553/https://disputesreport.substack.com/p/industrial-disputes-and-news-19-november" }
     ]
 },
 {
@@ -10051,7 +10051,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Melbourne", state: "VIC", lat: SPECIFIC["Bucher Municipal"].lat, lng: SPECIFIC["Bucher Municipal"].lng, name: "Bucher Municipal" }
     ],
     sources: [
-        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
+        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october", archive: "https://web.archive.org/web/20251102153026/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
     ]
 },
 {
@@ -10071,7 +10071,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Perth", state: "WA", lat: PER["Forrest Place"][0], lng: PER["Forrest Place"][1], name: "Forrest Chase to Parliament House, Perth", event: "Morning march", date: "2025-10-02" }
     ],
     sources: [
-        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
+        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october", archive: "https://web.archive.org/web/20251102153026/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
     ]
 },
 {
@@ -10091,7 +10091,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: SPECIFIC["Aurizon SA"].lat, lng: SPECIFIC["Aurizon SA"].lng, name: "Aurizon SA" }
     ],
     sources: [
-        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
+        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october", archive: "https://web.archive.org/web/20251102153026/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
     ]
 },
 {
@@ -10111,7 +10111,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Fitzroy", state: "VIC", lat: VIC["Fitzroy Housing Office"][0], lng: VIC["Fitzroy Housing Office"][1], name: "Fitzroy Housing Office, 90 Brunswick St, then march to Parliament", event: "Rally and march", date: "2025-10-02", time: "16:30" }
     ],
     sources: [
-        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
+        { name: "Disputes Report - 15 October 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october", archive: "https://web.archive.org/web/20251102153026/https://disputesreport.substack.com/p/industrial-disputes-and-news-15-october" }
     ]
 },
     {
@@ -10152,7 +10152,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SPECIFIC["NSW public hospitals"].lat, lng: SPECIFIC["NSW public hospitals"].lng, name: "NSW public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","healthcare", "asmoF"]
     },
@@ -10173,7 +10173,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Geelong", state: "VIC", lat: SPECIFIC["Infrabuild Wire Mill"].lat, lng: SPECIFIC["Infrabuild Wire Mill"].lng, name: "Infrabuild Wire Mill" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","manufacturing", "awu"]
     },
@@ -10194,7 +10194,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Maryvale", state: "VIC", lat: SPECIFIC["Opal Maryvale Mill"].lat, lng: SPECIFIC["Opal Maryvale Mill"].lng, name: "Opal Maryvale Mill" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","manufacturing", "cfmeu", "lockout"]
     },
@@ -10215,7 +10215,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Maryvale", state: "VIC", lat: SPECIFIC["Opal Maryvale Mill"].lat, lng: SPECIFIC["Opal Maryvale Mill"].lng, name: "Opal Maryvale Mill" }
         ],
         sources: [
-            { name: "Print21 - Feb 19 2026", url: "https://print21.com.au/packaging/lockout-ends-as-maryvale-dispute-over/" }
+            { name: "Print21 - Feb 19 2026", url: "https://print21.com.au/packaging/lockout-ends-as-maryvale-dispute-over/", archive: "https://web.archive.org/web/20251217104031/https://www.print21.com.au/packaging/lockout-ends-as-maryvale-dispute-over" }
         ],
         tags: ["labour union","manufacturing", "cfmeu", "lockout"]
     },
@@ -10236,7 +10236,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SPECIFIC["Sydney Trains"].lat, lng: SPECIFIC["Sydney Trains"].lng, name: "Sydney Trains Network" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","rail-transport", "rtbu", "etu"]
     },
@@ -10257,7 +10257,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["HSU WA"][0], lng: PER["HSU WA"][1], name: "HSU WA Office" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","healthcare", "hsu"]
     },
@@ -10278,8 +10278,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["HSU WA"][0], lng: PER["HSU WA"][1], name: "HSU WA Office" }
     ],
     sources: [
-        { name: "HSUWA — Fifth Offer Accepted", url: "https://hsuwa.com.au/news/hsuwa-fifth-offer-accepted/" },
-        { name: "HSUWA — Union Agreement 2024 Summary of Improvements", url: "https://hsuwa.com.au/wp-content/uploads/2025/03/2024-HSUWA-Union-Agreement-Summary.pdf" }
+        { name: "HSUWA — Fifth Offer Accepted", url: "https://hsuwa.com.au/news/hsuwa-fifth-offer-accepted/", archive: "https://web.archive.org/web/20260510022901/https://hsuwa.com.au/news/hsuwa-fifth-offer-accepted/" },
+        { name: "HSUWA — Union Agreement 2024 Summary of Improvements", url: "https://hsuwa.com.au/wp-content/uploads/2025/03/2024-HSUWA-Union-Agreement-Summary.pdf", archive: "https://web.archive.org/web/20251112090553/https://hsuwa.com.au/wp-content/uploads/2025/03/2024-HSUWA-Union-Agreement-Summary.pdf" }
     ],
     tags: ["labour union","healthcare", "public-sector"]
 },
@@ -10300,7 +10300,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: COMPANY["K AND S"][0], lng: COMPANY["K AND S"][1], name: "K&S Fuels" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","transport", "twu"]
     },
@@ -10321,7 +10321,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Newcastle", state: "NSW", lat: COMPANY["Tomago"][0], lng: COMPANY["Tomago"][1], name: "Tomago Aluminium" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","manufacturing", "awu"]
     },
@@ -10342,7 +10342,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Forest Fire Management Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","emergency-services", "awu"]
     },
@@ -10384,7 +10384,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SPECIFIC["Woolworths DC"].lat, lng: SPECIFIC["Woolworths DC"].lng, name: "Woolworths distribution centres" }
         ],
         sources: [
-            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
+            { name: "Disputes Report - 22 January 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january", archive: "https://web.archive.org/web/20250121210804/https://disputesreport.substack.com/p/industrial-disputes-and-news-22-january" }
         ],
         tags: ["labour union","retail", "uwu"]
     },
@@ -10405,7 +10405,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian kindergartens" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","education", "aeu"]
     },
@@ -10427,7 +10427,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","public-sector", "aeu", "cpsu", "hacsu"]
     },
@@ -10448,7 +10448,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: HOSP["VIC"]["Royal Melbourne"][0], lng: HOSP["VIC"]["Royal Melbourne"][1], name: "Victorian public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","healthcare", "hwu"]
     },
@@ -10467,7 +10467,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         description: "RAFFWU members at Harry Hartog and Berkelouw Books held a 1-hour stoppage and continued work bans. Bosses offered $2.50/hour extra to anyone prepared to scab during the 5-day strike before Christmas. Workers are fighting for a new EBA to replace the expired zombie agreement.",
         locations: RAFFWUBOOKSTORE_LOCATIONS,
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","retail", "raffwu"]
     },
@@ -10486,7 +10486,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     description: "RAFFWU has launched legal action against Berkelouw Books and Harry Hartog after management allegedly stripped shifts from more than 100 workers during protected industrial action in December 2025. ",
     locations: RAFFWUBOOKSTORE_LOCATIONS,
     sources: [
-        { name: "Green Left — RAFFWU takes strike-breaking bookshop owners to court", url: "https://www.greenleft.org.au/2026/1448/news/raffwu-takes-strike-breaking-bookshop-owners-court" },
+        { name: "Green Left — RAFFWU takes strike-breaking bookshop owners to court", url: "https://www.greenleft.org.au/2026/1448/news/raffwu-takes-strike-breaking-bookshop-owners-court", archive: "https://web.archive.org/web/20260420091332/https://www.greenleft.org.au/2026/1448/news/raffwu-takes-strike-breaking-bookshop-owners-court" },
         { name: "RAFFWU — MR RAFFWU TAKES HARRY HARTOG TO COURT", url: "https://raffwu.org.au/mr-raffwu-takes-harryhartog-to-court/" }
     ],
     tags: ["retail", "books", "strike-breaking"]
@@ -10508,7 +10508,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Parliament"].lat, lng: SPECIFIC["SA Parliament"].lng, name: "Adelaide CBD" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","healthcare", "anmf"]
     },
@@ -10529,7 +10529,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: COMPANY["DYNELEC"][0], lng: COMPANY["DYNELEC"][1], name: "Dynelec" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","manufacturing", "etu"]
     },
@@ -10551,7 +10551,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: COMPANY.QANTAS.QLD[0], lng: COMPANY.QANTAS.QLD[1], name: "Qantas" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","aviation", "awu", "amwu", "alaea"]
     },
@@ -10572,7 +10572,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["CSL"]["VIC"][0], lng: COMPANY["CSL"]["VIC"][1], name: "CSL Broadmeadows" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","manufacturing", "amwu", "cpsu", "uwu"]
     },
@@ -10593,7 +10593,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Crown"][0], lng: SYD["Crown"][1], name: "Crown Sydney" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","hospitality", "uwu"]
     },
@@ -10614,7 +10614,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Karratha", state: "WA", lat: SPECIFIC["Pluto 2 LNG"].lat, lng: SPECIFIC["Pluto 2 LNG"].lng, name: "Pluto 2 LNG Project" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","oil-gas", "construction"]
     },
@@ -10635,7 +10635,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "SA public sector" }
         ],
         sources: [
-            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
+            { name: "Disputes Report - 4 February 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february", archive: "https://web.archive.org/web/20260401020012/https://disputesreport.substack.com/p/industrial-disputes-and-news-4-february" }
         ],
         tags: ["labour union","public-sector", "psa"]
     },
@@ -11143,7 +11143,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Vindex Sunshine"].lat, lng: SPECIFIC["Vindex Sunshine"].lng, name: "Vindex Sunshine" }
         ],
         sources: [
-            { name: "Disputes Report - 25 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march" }
+            { name: "Disputes Report - 25 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march", archive: "https://web.archive.org/web/20260401013535/https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march" }
         ],
         tags: ["labour union","manufacturing", "uwu"]
     },
@@ -11163,7 +11163,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng:  SYD["Airport"][1], name: "Swissport" }
         ],
         sources: [
-            { name: "Disputes Report - 25 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march" }
+            { name: "Disputes Report - 25 March 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march", archive: "https://web.archive.org/web/20260401013535/https://disputesreport.substack.com/p/industrial-disputes-and-news-25-march" }
         ],
         tags: ["labour union","aviation", "twu"]
     },
@@ -11184,7 +11184,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: COMPANY["Stowe"][0], lng: COMPANY["Stowe"][1], name: "Stowe" }
         ],
         sources: [
-            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
+            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april", archive: "https://web.archive.org/web/20260428214908/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
         ],
         tags: ["labour union","construction", "etu"]
     },
@@ -11205,7 +11205,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: UNI["TAS"][0], lng: UNI["TAS"][1], name: "University of Tasmania" }
         ],
         sources: [
-            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
+            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april", archive: "https://web.archive.org/web/20260428214908/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
         ],
         tags: ["labour union","education", "nteu"]
     },
@@ -11226,7 +11226,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Darwin", state: "NT", lat: COMPANY["Ichthys gas field"][0], lng: COMPANY["Ichthys gas field"][1], name: "Ichthys LNG" }
         ],
         sources: [
-            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
+            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april", archive: "https://web.archive.org/web/20260428214908/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
         ],
         tags: ["labour union","oil-gas", "awu", "mua"]
     },
@@ -11247,7 +11247,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Ravenhall Correctional Centre"].lat, lng: SPECIFIC["Ravenhall Correctional Centre"].lng, name: "Ravenhall and Fulham Correctional Centres" }
         ],
         sources: [
-            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
+            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april", archive: "https://web.archive.org/web/20260428214908/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
         ],
         tags: ["labour union","Detention", "cpsu"]
     },
@@ -11268,7 +11268,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: SPECIFIC["Tasmanian Parliament"].lat, lng: SPECIFIC["Tasmanian Parliament"].lng, name: "Tasmanian public schools" }
         ],
         sources: [
-            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
+            { name: "Disputes Report - 29 April 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april", archive: "https://web.archive.org/web/20260428214908/https://disputesreport.substack.com/p/industrial-disputes-and-news-29-april" }
         ],
         tags: ["labour union","education", "aeu"]
     },
@@ -11291,7 +11291,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SYD["Northern Beaches"][0], lng: SYD["Northern Beaches"][1], name: "Northern Beaches" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","transport", "amwu"]
     },
@@ -11312,7 +11312,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: COMPANY["St John"]["WA"][0], lng: COMPANY["St John"]["WA"][1], name: "St John's Headquaters" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","emergency-services", "aeawa"]
     },
@@ -11333,7 +11333,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Wagga Wagga", state: "NSW", lat: SPECIFIC["Riverina Water"].lat, lng: SPECIFIC["Riverina Water"].lng, name: "Riverina Water" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","utilities", "usu"]
     },
@@ -11354,7 +11354,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Noosa", state: "QLD", lat: SPECIFIC["Noosa City Council"].lat, lng: SPECIFIC["Noosa City Council"].lng, name: "Noosa City Council" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","local-government", "services-union", "awu"]
     },
@@ -11375,7 +11375,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["DBCA"][0], lng: PER["DBCA"][1], name: "DBCA" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","emergency-services", "awu"]
     },
@@ -11396,7 +11396,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: PORT["Brisbane"][0], lng: PORT["Brisbane"][1], name: "Qube" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","maritime", "cfmeu"]
     },
@@ -11417,7 +11417,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Kiama", state: "NSW", lat: SPECIFIC["Kiama Council"].lat, lng: SPECIFIC["Kiama Council"].lng, name: "Kiama Council" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","local-government", "usu"]
     },
@@ -11438,7 +11438,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["PepsiCo"].lat, lng: SPECIFIC["PepsiCo"].lng, name: "PepsiCo" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","manufacturing", "amwu", "etu", "uwu"]
     },
@@ -11459,7 +11459,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Tolosa Street Mental Health Service"][0], lng: HOSP["TAS"]["Tolosa Street Mental Health Service"][1], name: "Tolosa Street" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "hacsu"]
     },
@@ -11480,7 +11480,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Aurora Healthcare"].lat, lng: SPECIFIC["Aurora Healthcare"].lng, name: "Aurora Healthcare" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "anmf"]
     },
@@ -11501,7 +11501,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "hacsu"]
     },
@@ -11523,7 +11523,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Geelong", state: "VIC", lat: HOSP["VIC"]["Epworth Geelong"][0], lng: HOSP["VIC"]["Epworth Geelong"][1], name: "Epworth Medical Imaging Geelong" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "anmf"]
     },
@@ -11544,7 +11544,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cootamundra", state: "NSW", lat: HOSP["NSW"]["Cootamundra"][0], lng: HOSP["NSW"]["Cootamundra"][1], name: "Cootamundra Hospital" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "hsu"]
     },
@@ -11565,7 +11565,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Barrow Island", state: "WA", lat: SPECIFIC["Barrow Island"].lat, lng: SPECIFIC["Barrow Island"].lng, name: "Barrow Island" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","oil-gas", "etu"]
     },
@@ -11586,7 +11586,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: SPECIFIC["Queensland public hospitals"].lat, lng: SPECIFIC["Queensland public hospitals"].lng, name: "Queensland public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "qnmu"]
     },
@@ -11607,7 +11607,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["SA public hospitals"].lat, lng: SPECIFIC["SA public hospitals"].lng, name: "SA public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "hsu"]
     },
@@ -11628,7 +11628,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["SA Health"].lat, lng: SPECIFIC["SA Health"].lng, name: "SA Health" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "professionals-australia"]
     },
@@ -11649,7 +11649,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Victorian Trades Hall" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "hacsu"]
     },
@@ -11671,7 +11671,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Geelong", state: "VIC", lat: HOSP["VIC"]["Epworth Geelong"][0], lng: HOSP["VIC"]["Epworth Geelong"][1], name: "Epworth Medical Imaging Geelong" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "anmf"]
     },
@@ -11692,7 +11692,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: COMPANY["Getinge"][0], lng: COMPANY["Getinge"][1], name: "Getinge" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","manufacturing", "etu"]
     },
@@ -11713,7 +11713,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: QLD["Parliament"][0], lng: QLD["Parliament"][1], name: "Parliament House", event: "Rally", date: "2025-06-24", time: "17:00" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","education", "qtu"]
     },
@@ -11734,7 +11734,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: SPECIFIC["Queensland Fertility Group"].lat, lng: SPECIFIC["Queensland Fertility Group"].lng, name: "Queensland Fertility Group" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "qnmu"]
     },
@@ -11755,7 +11755,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SPECIFIC["Sydney Trains"].lat, lng: SPECIFIC["Sydney Trains"].lng, name: "Sydney Trains Network" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","rail-transport", "cru", "etu"]
     },
@@ -11776,7 +11776,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Roy Fagan Centre"][0], lng: HOSP["TAS"]["Roy Fagan Centre"][1], name: "Roy Fagan Centre" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","healthcare", "hacsu"]
     },
@@ -11797,7 +11797,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Education Minister's Office"].lat, lng: SPECIFIC["Education Minister's Office"].lng, name: "Education Minister's Office", event: "Rally", date: "2025-06-19" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","education", "aeu"]
     },
@@ -11818,7 +11818,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cooma", state: "NSW", lat: SPECIFIC["Snowy 2.0"].lat, lng: SPECIFIC["Snowy 2.0"].lng, name: "Snowy 2.0 Project" }
         ],
         sources: [
-            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
+            { name: "Disputes Report - 11 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june", archive: "https://web.archive.org/web/20250702195024/https://disputesreport.substack.com/p/industrial-disputes-and-news-11-june" }
         ],
         tags: ["labour union","construction", "awu", "amwu", "cfmeu", "etu", "ppteu"]
     },
@@ -11842,7 +11842,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Mulgrave", state: "VIC", lat: MELB["Crown Equipment Mulgrave"][0], lng: MELB["Crown Equipment Mulgrave"][1], name: "Crown Equipment Mulgrave" }
         ],
         sources: [
-            { name: "Disputes Report - 18 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june" }
+            { name: "Disputes Report - 18 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june", archive: "https://web.archive.org/web/20250702094715/https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june" }
         ],
         tags: ["labour union","manufacturing", "amwu"]
     },
@@ -11863,7 +11863,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["SA public hospitals"].lat, lng: SPECIFIC["SA public hospitals"].lng, name: "SA public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 18 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june" }
+            { name: "Disputes Report - 18 June 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june", archive: "https://web.archive.org/web/20250702094715/https://disputesreport.substack.com/p/industrial-disputes-and-news-18-june" }
         ],
         tags: ["labour union","healthcare", "sasmoa"]
     },
@@ -11884,7 +11884,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: SPECIFIC["Queensland public hospitals"].lat, lng: SPECIFIC["Queensland public hospitals"].lng, name: "Queensland public hospitals" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "uwu"]
     },
@@ -11905,7 +11905,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Healthscope Facilities"].lat, lng: SPECIFIC["Healthscope Facilities"].lng, name: "Healthscope facilities" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "anmf"]
     },
@@ -11926,7 +11926,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Victorian Parliament"].lat, lng: SPECIFIC["Victorian Parliament"].lng, name: "Victorian Parliament" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "hwu"]
     },
@@ -11947,7 +11947,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Kwinana", state: "WA", lat: SPECIFIC["BP Refinery Kwinana"].lat, lng: SPECIFIC["BP Refinery Kwinana"].lng, name: "BP Refinery Kwinana" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","oil-gas", "amwu", "cfmeu", "etu"]
     },
@@ -11968,7 +11968,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Experience Co" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","tourism", "awiu"]
     },
@@ -11989,7 +11989,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: SPECIFIC["Ambulance Victoria"].lat, lng: SPECIFIC["Ambulance Victoria"].lng, name: "Ambulance Victoria" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","emergency-services", "professionals-australia", "uwu"]
     },
@@ -12010,7 +12010,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Melbourne", state: "VIC", lat: COMPANY["CSL"]["VIC"][0], lng: COMPANY["CSL"]["VIC"][1], name: "CSL Broadmeadows" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","manufacturing", "amwu", "cpsu", "uwu"]
     },
@@ -12031,7 +12031,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: SPECIFIC["Tasmanian Parliament"].lat, lng: SPECIFIC["Tasmanian Parliament"].lng, name: "Tasmanian public schools" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","education", "aeu"]
     },
@@ -12052,7 +12052,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Lake Macquarie", state: "NSW", lat: SPECIFIC["Vales Point Power Station"].lat, lng: SPECIFIC["Vales Point Power Station"].lng, name: "Vales Point Power Station" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","energy", "amwu", "cfmeu"]
     },
@@ -12073,7 +12073,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Adelaide", state: "SA", lat: SPECIFIC["SA prisons"].lat, lng: SPECIFIC["SA prisons"].lng, name: "SA prisons" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","Detention", "psa"]
     },
@@ -12094,7 +12094,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Sydney", state: "NSW", lat: SPECIFIC["Progress Rail"].lat, lng: SPECIFIC["Progress Rail"].lng, name: "Progress Rail" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","rail-manufacturing", "amwu"]
     },
@@ -12115,7 +12115,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Hobart", state: "TAS", lat: SPECIFIC["TasRail"].lat, lng: SPECIFIC["TasRail"].lng, name: "TasRail" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","rail-transport", "cepu", "rtbu"]
     },
@@ -12137,7 +12137,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital" },
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","healthcare", "hacsu"]
     },
@@ -12158,7 +12158,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Brisbane", state: "QLD", lat: COMPANY["Urban Utilities"][0], lng: COMPANY["Urban Utilities"][1], name: "Urban Utilities" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","utilities", "services-union"]
     },
@@ -12179,7 +12179,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Pilbara", state: "WA", lat: SPECIFIC["Freo Cranes Pilbara"].lat, lng: SPECIFIC["Freo Cranes Pilbara"].lng, name: "Freo Cranes operations Pilbara" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","construction", "cfmeu"]
     },
@@ -12200,7 +12200,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Mudgee", state: "NSW", lat: SPECIFIC["Ulan Underground Mine"].lat, lng: SPECIFIC["Ulan Underground Mine"].lng, name: "Ulan Underground Mine" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","mining", "meu"]
     },
@@ -12221,7 +12221,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
             { city: "Perth", state: "WA", lat: PER["TK Elev"][0], lng: PER["TK Elev"][1], name: "TK Elevators" }
         ],
         sources: [
-            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
+            { name: "Disputes Report - 14 May 2025", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may", archive: "https://web.archive.org/web/20250702100719/https://disputesreport.substack.com/p/industrial-disputes-and-news-14-may" }
         ],
         tags: ["labour union","manufacturing", "etu"]
     },
@@ -12260,8 +12260,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Green Left — Protest Landforces 2026", url: "https://www.greenleft.org.au/2026-10/event/protest-landforces-2026" },
-        { name: "Red Flag — Protest called against October arms fair in Perth", url: "https://redflag.org.au/article/protest-called-against-october-arms-fair-in-perth/" },
-        { name: "Socialism.com — Protest Land Forces 2026: Money for people and the planet", url: "https://socialism.com/event/protest-land-forces-2026-money-for-people-and-the-planet-not-weapons-and-war-no-warmongers-in-boorloo/" },
+        { name: "Red Flag — Protest called against October arms fair in Perth", url: "https://redflag.org.au/article/protest-called-against-october-arms-fair-in-perth/", archive: "https://web.archive.org/web/20261003162427/https://redflag.org.au/article/protest-called-against-october-arms-fair-in-perth/" },
+        { name: "Socialism.com — Protest Land Forces 2026: Money for people and the planet", url: "https://socialism.com/event/protest-land-forces-2026-money-for-people-and-the-planet-not-weapons-and-war-no-warmongers-in-boorloo/", archive: "https://web.archive.org/web/20260930232251/https://socialism.com/event/protest-land-forces-2026-money-for-people-and-the-planet-not-weapons-and-war-no-warmongers-in-boorloo/" },
         { name: "AllEvents — PROTEST LAND FORCES 2026", url: "https://allevents.in/perth/protest-land-forces-2026/200030608505531" },
         { name: "Defence Connect — WA passes special police powers to protect Land Forces 2026", url: "https://www.defenceconnect.com.au/industry/18877-western-australia-passes-special-police-powers-to-protect-land-forces-2026" },
         { name: "WA Government — Temporary Special Powers in Place for Land Forces 2026", url: "https://www.wa.gov.au/government/announcements/temporary-special-powers-place-land-forces-2026" }
@@ -12288,7 +12288,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { name: "Green Left — Save Melton Aged Care Rally", url: "https://www.greenleft.org.au/2026-09/event/save-melton-aged-care-rally" },
         { name: "ASU Vic/Tas — FWC Orders Melton to Produce Documents Which Appear to Indicate a Catastrophic Governance Failure over Aged Care Exit", url: "https://www.asuvictas.com.au/VICTAS/News/FWC_Orders_Melton_to_Produce_Documents_Which_Appear_to_Indicate_a_Catastrophic_Governance_Failure_ov.aspx" },
         { name: "ASU Vic/Tas — Melton's Disgraceful Decision to Exit Aged Care – Fair Work Dispute Update", url: "https://www.asuvictas.com.au/VICTAS/News/Melton%E2%80%99s_Disgraceful_Decision_to_Exit_Aged_Care.aspx" },
-        { name: "Melton City Council — 2026 Council Meetings Dates", url: "https://www.linkedin.com/company/meltoncitycouncil" }
+        { name: "Melton City Council — 2026 Council Meetings Dates", url: "https://www.linkedin.com/company/meltoncitycouncil", archive: "https://web.archive.org/web/20260904024005/https://www.linkedin.com/company/meltoncitycouncil" }
     ],
     tags: ["labour union","aged-care", "local-government", ]
 },
@@ -12309,7 +12309,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Thornbury", state: "VIC", lat: VIC["Thornbury"][0], lng: VIC["Thornbury"][1], name: "Thornbury, VIC 3071" },
     ],
     sources: [
-        { name: "RAHU — Union Fights Off 11% Rent Increase", url: "https://rahu.org.au/union-fight-off-11-rent-increase/" },
+        { name: "RAHU — Union Fights Off 11% Rent Increase", url: "https://rahu.org.au/union-fight-off-11-rent-increase/", archive: "https://web.archive.org/web/20261003064918/https://rahu.org.au/union-fight-off-11-rent-increase/" },
         { name: "The Guardian (CPA) — Renters win as union fights off 11% rent increase", url: "https://cpa.org.au/renters-win-as-union-fights-off-11-rent-increase/" }
     ],
     tags: ["tenant union", "renters", "win","collective-bargaining", "victoria"]
@@ -12340,7 +12340,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Facebook — Justice for Palestine Magan-djin", url: "https://www.facebook.com/justiceforpalestinebrisbane/posts/global-day-for-gaza-palestine-3-years-of-genocide-resistance-sunday-11th-october/1482872460552617/" },
-        { name: "Green Left — Global Day for Gaza: 3 Years of Genocide and Resistance – Magan-djin", url: "https://www.greenleft.org.au/2026-10/event/global-day-gaza-3-years-genocide-and-resistance-magan-djin" },
+        { name: "Green Left — Global Day for Gaza: 3 Years of Genocide and Resistance – Magan-djin", url: "https://www.greenleft.org.au/2026-10/event/global-day-gaza-3-years-genocide-and-resistance-magan-djin", archive: "https://web.archive.org/web/20261002002935/https://www.greenleft.org.au/2026-10/event/global-day-gaza-3-years-genocide-and-resistance-magan-djin" },
         { name: "Green Left — Global Day for Gaza: 3 Years of Genocide and Resistance – Gadigal Country", url: "https://www.greenleft.org.au/2026-10/event/global-day-gaza-3-years-genocide-and-resistance-gadigal-country" },
         { name: "APAN — Global Day for Gaza", url: "https://apan.org.au/event/global-day-for-gaza/" },
         { name: "CPA — Australian unions support Palestine", url: "https://cpa.org.au/australian-unions-support-palestine/" }
@@ -12875,7 +12875,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "Region Canberra — Union members reject ACT government's latest pay and conditions offer", url: "https://region.com.au/not-enough-union-members-reject-act-governments-latest-pay-and-conditions-offer/997827/" }
+        { name: "Region Canberra — Union members reject ACT government's latest pay and conditions offer", url: "https://region.com.au/not-enough-union-members-reject-act-governments-latest-pay-and-conditions-offer/997827/", archive: "https://web.archive.org/web/20260919002043/https://region.com.au/not-enough-union-members-reject-act-governments-latest-pay-and-conditions-offer/997827/" }
     ],
     tags: ["public-sector", "multi-union"]
 },
@@ -12897,7 +12897,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "AMA Victoria — EBA bargaining news", url: "https://tek.amavic.com.au/eba#group-section-Bargaining-news-6U0K4vkwZc" }
+        { name: "AMA Victoria — EBA bargaining news", url: "https://tek.amavic.com.au/eba#group-section-Bargaining-news-6U0K4vkwZc", archive: "https://web.archive.org/web/20260515233748/https://tek.amavic.com.au/eba" }
     ],
     tags: ["healthcare", "victoria", "mou"]
 },
@@ -12924,8 +12924,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "Australian Aviation — Qantas ground workers kick off another 24-hour strike", url: "https://australianaviation.com.au/2026/10/qantas-ground-workers-kick-off-another-24-hour-strike/" },
-        { name: "Qantas Freight — Industrial action notice", url: "https://freight.qantas.com" }
+        { name: "Australian Aviation — Qantas ground workers kick off another 24-hour strike", url: "https://australianaviation.com.au/2026/10/qantas-ground-workers-kick-off-another-24-hour-strike/", archive: "https://web.archive.org/web/20261028232712/https://australianaviation.com.au/2026/10/qantas-ground-workers-kick-off-another-24-hour-strike/" },
+        { name: "Qantas Freight — Industrial action notice", url: "https://freight.qantas.com", archive: "https://web.archive.org/web/20260406173254/https://freight.qantas.com/" }
     ],
     tags: ["aviation", "twu", "qantas"]
 },
@@ -12972,7 +12972,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
         { name: "The Lamp — Private hospital nurses and midwives kick start industrial action", url: "https://thelamp.com.au/specialities/privatesector/private-hospital-nurses-and-midwives-kick-start-industrial-action/" },
-        { name: "Newcastle Herald — 'Insulting offer': industrial action launched at two Hunter private hospitals", url: "https://www.newcastleherald.com.au" }
+        { name: "Newcastle Herald — 'Insulting offer': industrial action launched at two Hunter private hospitals", url: "https://www.newcastleherald.com.au", archive: "https://web.archive.org/web/20261211055400/https://www.newcastleherald.com.au/" }
     ],
     tags: ["healthcare", "private-hospitals", "nswnma", "new-south-wales"]
 },
@@ -13038,8 +13038,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "The DCN — Strike at Coode Island as dispute escalates", url: "https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates" },
-        { name: "ITF — Vessel owners warned to respect rights of Quantem workers", url: "https://www.itfglobal.org" }
+        { name: "The DCN — Strike at Coode Island as dispute escalates", url: "https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates", archive: "https://web.archive.org/web/20261213083529/https://www.thedcn.com.au/news/strike-at-coode-island-as-dispute-escalates" },
+        { name: "ITF — Vessel owners warned to respect rights of Quantem workers", url: "https://www.itfglobal.org", archive: "https://web.archive.org/web/20141007222649/http://www.itfglobal.org/" }
     ],
     tags: ["maritime", "mua", "victoria", "fuel"]
 },
@@ -13083,7 +13083,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "Australian Aviation - Virgin Australia airport workers launch industrial action", url: "https://australianaviation.com.au/2026/10/virgin-australia-airport-workers-launch-industrial-action/"},
+        { name: "Australian Aviation - Virgin Australia airport workers launch industrial action", url: "https://australianaviation.com.au/2026/10/virgin-australia-airport-workers-launch-industrial-action/", archive: "https://web.archive.org/web/20261029020619/https://australianaviation.com.au/2026/10/virgin-australia-airport-workers-launch-industrial-action/"},
         { name: "My flight back to Perth - 4 November 2026", url: "https://x.com/Schmilly2/status/2117794596977815824?a=aYVjXf2fq4SdLzMSDq0"
         }
     ],
@@ -13193,7 +13193,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "Disputes Report - 28 October 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-28-october" },
-        { name: "ANMF Vic — Bargaining updates: school nurses, Lumus Imaging, AHPRA and Lifeblood", url: "https://otr.anmfvic.asn.au" }
+        { name: "ANMF Vic — Bargaining updates: school nurses, Lumus Imaging, AHPRA and Lifeblood", url: "https://otr.anmfvic.asn.au", archive: "https://web.archive.org/web/20261011130702/https://otr.anmfvic.asn.au/" }
     ],
     tags: ["healthcare", "anmf", "victoria", "resolved"]
 },
@@ -13326,9 +13326,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport" },
     ],
     sources: [
-        { name: "ABC News – Union warns of passenger delays to Virgin Australia flights in strike action", url: "https://www.abc.net.au/news/2026-11-26/virgin-australia-workers-industrial-action/107428072" },
+        { name: "ABC News – Union warns of passenger delays to Virgin Australia flights in strike action", url: "https://www.abc.net.au/news/2026-11-26/virgin-australia-workers-industrial-action/107428072", archive: "https://web.archive.org/web/20261207144629/https://www.abc.net.au/news/2026-11-26/virgin-australia-workers-industrial-action/107428072" },
         { name: "HR Leader – Virgin Australia airport staff to strike again as negotiations stall", url: "https://www.hrleader.com.au/law/28966-virgin-australia-airport-staff-to-strike-again-as-negotiations-stall" },
-        { name: "7NEWS – Virgin Australia walk-out disrupts airport operations across Australia amid pay dispute", url: "https://7news.com.au/travel/virgin-australia-walk-out-disrupts-airport-operations-across-australia-amid-pay-dispute-c-23217225" },
+        { name: "7NEWS – Virgin Australia walk-out disrupts airport operations across Australia amid pay dispute", url: "https://7news.com.au/travel/virgin-australia-walk-out-disrupts-airport-operations-across-australia-amid-pay-dispute-c-23217225", archive: "https://web.archive.org/web/20261126104808/https://7news.com.au/travel/virgin-australia-walk-out-disrupts-airport-operations-across-australia-amid-pay-dispute-c-23217225" },
         { name: "ASU – Virgin Australia members win protected action ballot", url: "https://asu.imiscloud.com/ASU_National/Publications/Member_Updates/VA_members_win_PABO.aspx" }
     ],
     tags: ["labour union", "aviation", "ASU", "Virgin Australia", "stoppage", "Guest Services"]
@@ -13421,8 +13421,8 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "On Notice – Metcash workers strike as union warns of IGA shortages", url: "https://onnotice.com.au/news/metcash-workers-strike-as-union-warns-of-iga-shortages/" },
-        { name: "United Workers Union – Increasing shortages expected at IGA stores in lead up to Christmas", url: "https://unitedworkers.org.au" },
-        { name: "MyCity Logan – Crestmead workers strike over interstate pay gap", url: "https://mycitylogan.com.au" }
+        { name: "United Workers Union – Increasing shortages expected at IGA stores in lead up to Christmas", url: "https://unitedworkers.org.au", archive: "https://web.archive.org/web/20261208152301/https://unitedworkers.org.au/" },
+        { name: "MyCity Logan – Crestmead workers strike over interstate pay gap", url: "https://mycitylogan.com.au", archive: "https://web.archive.org/web/20261009131325/https://mycitylogan.com.au/" }
     ],
     tags: ["labour union", "logistics", "UWU", "strike", "Metcash", "IGA"]
 },
@@ -13601,9 +13601,9 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "On Notice – Theatre cleaners at Launceston General and Royal Hobart hospitals stop work over being paid the same as ward cleaners", url: "https://onnotice.com.au/news/launceston-and-hobart-theatre-cleaners-stop-work-over-pay/" },
-        { name: "The Examiner – Suspicious package found in bin outside LGH doesn't stop union protest (17 March 2026)", url: "https://www.examiner.com.au/story/9201032/suspicious-package-at-lgh-since-deemed-safe-relocates-strike/" },
-        { name: "The Examiner – 'Treating us like fools': LGH support staff strike over wage negotiations (9 December 2025)", url: "https://www.examiner.com.au/story/9129830/tasmanian-hospital-support-staff-strike-over-pay-dispute/" },
-        { name: "The Examiner – 'Come spend a day with us': LGH workers burning out as wage negotiations drag (29 January 2026)", url: "https://www.examiner.com.au/story/9157678/union-tensions-rise-with-tasmanian-negotiators-resignation/" }
+        { name: "The Examiner – Suspicious package found in bin outside LGH doesn't stop union protest (17 March 2026)", url: "https://www.examiner.com.au/story/9201032/suspicious-package-at-lgh-since-deemed-safe-relocates-strike/", archive: "https://web.archive.org/web/20260318060625/https://www.examiner.com.au/story/9201032/suspicious-package-at-lgh-since-deemed-safe-relocates-strike/" },
+        { name: "The Examiner – 'Treating us like fools': LGH support staff strike over wage negotiations (9 December 2025)", url: "https://www.examiner.com.au/story/9129830/tasmanian-hospital-support-staff-strike-over-pay-dispute/", archive: "https://web.archive.org/web/20260303100810/https://www.examiner.com.au/story/9129830/tasmanian-hospital-support-staff-strike-over-pay-dispute/" },
+        { name: "The Examiner – 'Come spend a day with us': LGH workers burning out as wage negotiations drag (29 January 2026)", url: "https://www.examiner.com.au/story/9157678/union-tensions-rise-with-tasmanian-negotiators-resignation/", archive: "https://web.archive.org/web/20260214220553/https://www.examiner.com.au/story/9157678/union-tensions-rise-with-tasmanian-negotiators-resignation/" }
     ],
     tags: ["labour union", "healthcare", "HACSU", "Tasmania", "theatre cleaners", "classification", "stoppage"]
 },
@@ -13692,7 +13692,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "Queensland Government – Statement from the Minister for Transport and Main Roads (18 Sept 2026)", url: "https://statements.qld.gov.au/statements/101234" },
         { name: "Queensland Rail – More trains coming as Queensland Rail reaches final in-principle agreements", url: "https://www.queenslandrail.com.au/aboutus/mediacentre/mediareleases/more-trains-coming-as-queensland-rail-reaches-final-in-principle-agreements" },
-        { name: "Queensland Government – Full rail timetable restored ahead of schedule (2 Nov 2026)", url: "https://statements.qld.gov.au/statements/101567" }
+        { name: "Queensland Government – Full rail timetable restored ahead of schedule (2 Nov 2026)", url: "https://statements.qld.gov.au/statements/101567", archive: "https://web.archive.org/web/20250723214803/https://statements.qld.gov.au/statements/101567" }
     ],
     tags: ["labour union", "transport", "rail", "Queensland Rail", "resolved", "enterprise agreement"]
 },
@@ -13875,7 +13875,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     sources: [
         { name: "Dandenong Star Community – Cranbourne line to resume after industrial action (3 Sept 2026)", url: "https://dandenong.starcommunity.com.au/news/2026-09-03/cranbourne-line-to-resume-after-industrial-action/" },
         { name: "SMH – Dozens of Metro Tunnel trains cancelled as industrial action threatens timetables (29 Aug 2026)", url: "https://www.smh.com.au/national/victoria/dozens-of-metro-tunnel-trains-cancelled-as-industrial-action-threatens-timetables-20260829-p5k4xr.html" },
-        { name: "ARTC – Statement on decision by Fair Work Commission to suspend industrial action (26 Nov 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" }
+        { name: "ARTC – Statement on decision by Fair Work Commission to suspend industrial action (26 Nov 2026)", url: "https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/", archive: "https://web.archive.org/web/20261213082636/https://www.artc.com.au/2026/11/26/artc-statement-on-protected-industrial-action/" }
     ],
     tags: ["labour union", "transport", "rail", "AMWU", "ETU", "Downer", "Pakenham", "ARTC", "FWC suspension"]
 },
@@ -13896,7 +13896,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Dandenong", state: "VIC", lat: SPECIFIC["Cleanaway Dandenong"].lat, lng: SPECIFIC["Cleanaway Dandenong"].lng, name: "Cleanaway Dandenong" }
     ],
     sources: [
-        { name: "TWU – Waste workers at deadly waste company Cleanaway vote in favour of industrial action (29 July 2026)", url: "https://www.twu.com.au/press/waste-workers-at-deadly-waste-company-cleanaway-vote-in-favour-of-industrial-action/" },
+        { name: "TWU – Waste workers at deadly waste company Cleanaway vote in favour of industrial action (29 July 2026)", url: "https://www.twu.com.au/press/waste-workers-at-deadly-waste-company-cleanaway-vote-in-favour-of-industrial-action/", archive: "https://web.archive.org/web/20260815193127/https://www.twu.com.au/press/waste-workers-at-deadly-waste-company-cleanaway-vote-in-favour-of-industrial-action/" },
         { name: "Fair Work Commission – Application by TWU (179V) [2026] FWC 3407 (8 Sept 2026)", url: "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwc3407.pdf" }
     ],
     tags: ["labour union", "waste", "TWU", "Cleanaway", "Dandenong", "ballot", "surveillance"]
@@ -14011,7 +14011,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
     ],
     sources: [
         { name: "VAHPA – Wages and salaries (16 June 2026 action)", url: "https://vahpa.asn.au/wages-and-salaries/" },
-        { name: "Cranbourne News – VAHPA members to 'escalate' industrial action (21 Aug 2026)", url: "https://cranbournenews.starcommunity.com.au/news/2026-08-21/vahpa-members-to-escalate-industrial-action/" }
+        { name: "Cranbourne News – VAHPA members to 'escalate' industrial action (21 Aug 2026)", url: "https://cranbournenews.starcommunity.com.au/news/2026-08-21/vahpa-members-to-escalate-industrial-action/", archive: "https://web.archive.org/web/20260916231728/https://cranbournenews.starcommunity.com.au/news/2026-08-21/vahpa-members-to-escalate-industrial-action/" }
     ],
     tags: ["labour union", "healthcare", "VAHPA", "allied health", "Victoria", "protected action"]
 },
@@ -14032,7 +14032,7 @@ tags: ["tenant union", "renters", "rent strike", "collective-bargaining", "victo
         { city: "Adelaide", state: "SA", lat: SA["City of Port Adelaide Enfield"][0], lng: SA["City of Port Adelaide Enfield"][1], name: "City of Port Adelaide Enfield" }
     ],
     sources: [
-        { name: "Disputes Report – Industrial disputes & news (3 June 2026)", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
+        { name: "Disputes Report – Industrial disputes & news (3 June 2026)", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june", archive: "https://web.archive.org/web/20261001222417/https://disputesreport.substack.com/p/industrial-disputes-and-news-3-june" }
     ],
     tags: ["labour union", "local government", "ASU", "Port Adelaide Enfield", "South Australia", "strike"]
 },
