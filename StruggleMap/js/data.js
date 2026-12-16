@@ -3,6 +3,614 @@
 
 const STRIKE_DATA = [
 {
+id: 9308,
+actionId: "nt-health-anmf",
+title: "NT Nurses and Midwives Walk Off and Rally at Six Hospitals",
+union: "ANMF NT",
+industry: "Healthcare",
+type: "strike",
+startDate: "2026-12-14",
+endDate: "",
+workers: null,
+state: "NT",
+adddate: "2026-12-16",
+description: "ANMF members began industrial action on Monday 14 December, walking off the job and rallying outside hospitals in Darwin, Palmerston, Gove, Katherine, Tennant Creek and Alice Springs. The NT's Office of the Commissioner for Public Employment has offered the standard 3% a year wage cap, which nurses and midwives have rejected. The union is seeking 6% a year and raising staff shortages, burnout, missed breaks and hospitals' reliance on overtime. Members are also wearing their bright yellow campaign t-shirts at work.",
+locations: [
+    { city: "Darwin", state: "NT", lat: HOSP["NT"]["Royal Darwin"][0], lng: HOSP["NT"]["Royal Darwin"][1], name: "Royal Darwin Hospital", event: "Walk-off and rally", date: "2026-12-14" },
+    { city: "Palmerston", state: "NT", lat: HOSP["NT"]["Palmerston Regional"][0], lng: HOSP["NT"]["Palmerston Regional"][1], name: "Palmerston Regional Hospital", event: "Walk-off and rally", date: "2026-12-14" },
+    { city: "Nhulunbuy", state: "NT", lat: HOSP["NT"]["Gove District"][0], lng: HOSP["NT"]["Gove District"][1], name: "Gove District Hospital", event: "Walk-off and rally", date: "2026-12-14" },
+    { city: "Katherine", state: "NT", lat: HOSP["NT"]["Katherine District"][0], lng: HOSP["NT"]["Katherine District"][1], name: "Katherine Hospital", event: "Walk-off and rally", date: "2026-12-14" },
+    { city: "Tennant Creek", state: "NT", lat: HOSP["NT"]["Tennant Creek"][0], lng: HOSP["NT"]["Tennant Creek"][1], name: "Tennant Creek Hospital", event: "Walk-off and rally", date: "2026-12-14" },
+    { city: "Alice Springs", state: "NT", lat: HOSP["NT"]["Alice Springs"][0], lng: HOSP["NT"]["Alice Springs"][1], name: "Alice Springs Hospital", event: "Walk-off and rally", date: "2026-12-14" }
+],
+sources: [
+    { name: "ANMF NT (Facebook) – Industrial action commences", url: "https://www.facebook.com/anmfnt/posts/pfbid06KeDL4EA4vA5BCrSqesGJtzTmzVLcwHzRyrscATupdkTBpCoY3BX7sPFvsb3rMPvl" },
+    { name: "ABC News – NT nurses and midwives rally over pay negotiations", url: "https://www.abc.net.au/news/2026-12-14/nurse-midwife-health-union-rally-nt-government-pay-negotiations/107498800" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "NT", "stoppage", "rally", "wages", "staffing"]
+},
+{
+id: 9309,
+actionId: "st-john-ambulance-nt-uwu",
+title: "NT St John Ambulance Paramedics Begin Industrial Action",
+union: "UWU NT",
+industry: "Healthcare",
+type: "action",
+startDate: "2026-12-07",
+endDate: "",
+workers: null,
+state: "NT",
+adddate: "2026-12-16",
+description: "UWU members at St John Ambulance NT began industrial action on 7 December. The NT has no public ambulance service: the Territory government contracts St John to run it. The last agreement expired in July 2025, so workers have gone 18 months without a pay rise. As well as a decent pay rise, paramedics are raising staff shortages, ambulance ramping, fatigue management and workloads, and are chalking messages calling for a fair deal on their ambulances.",
+locations: [
+    { city: "Darwin", state: "NT", lat: SPECIFIC["St John Ambulance NT"].lat, lng: SPECIFIC["St John Ambulance NT"].lng, name: "St John Ambulance NT, Casuarina" }
+],
+sources: [
+    { name: "United Workers Union (Facebook) – St John NT industrial action begins", url: "https://www.facebook.com/UnitedWorkersOz/posts/pfbid0KY5PEy7tKtfuzFzxKJHAyphQpgMMjNtT4UnSrxX7bN5QfSwXndKYKZzQPDLypTWEl" },
+    { name: "Centralian Today – Paramedics blare siren on pay dispute", url: "https://centraliantoday.com.au/news/2026/12/10/paramedics-blare-siren-on-pay-dispute/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "UWU", "paramedics", "ambulance", "NT", "St John", "wages", "ramping"]
+},
+{
+id: 9310,
+actionId: "hacsu-tas-child-safety-youth-justice",
+title: "Tasmanian Child Safety and Youth Justice Workers Walk Off for Two Hours",
+union: "HACSU",
+industry: "Public Sector",
+type: "stoppage",
+startDate: "2026-12-09",
+endDate: "2026-12-09",
+workers: null,
+state: "TAS",
+adddate: "2026-12-16",
+description: "HACSU members in Child Safety and Youth Justice in Tasmania walked off the job for 2 hours on 9 December. They want fair wages, safer working conditions and an occupational violence allowance. Negotiations with the state government have run for more than 8 months without the government meeting these demands, while workers face workplace lockdowns, chronic understaffing and excessive workloads.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: CITY_COORDS["Hobart"][0], lng: CITY_COORDS["Hobart"][1], name: "Child Safety and Youth Justice, Tasmania", event: "2-hour walk-off", date: "2026-12-09" }
+],
+sources: [
+    { name: "HACSU Tasmania (Facebook) – Child Safety and Youth Justice walk-off", url: "https://www.facebook.com/HACSUTasmania/posts/pfbid0f8JHNm2CveMz4jvqn7UtvgYXC9V4yeLLtj9hi4rbe92H9cHHRUxqmd826NCfezqel" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "public sector", "HACSU", "child safety", "youth justice", "Tasmania", "stoppage", "occupational violence"]
+},
+{
+id: 9311,
+actionId: "act-public-sector",
+title: "Canberra Prison Officers Strike as ACT Mowing Bans Are Extended",
+union: "CPSU",
+industry: "Public Sector",
+type: "strike",
+startDate: "2026-12-11",
+endDate: "2026-12-11",
+workers: 50,
+state: "ACT",
+adddate: "2026-12-16",
+description: "Around 50 CPSU correctional officers at the Alexander Maconochie Centre struck for 2 hours on 11 December after management ruled out a pay increase following a year of bargaining, putting the prison into lockdown. Across the ACT public sector, mowing maintenance bans that were due to finish in late November were extended to 15 December, with unmaintained ovals forcing cancellations and venue changes for some sports.",
+locations: [
+    { city: "Canberra", state: "ACT", lat: CANLoc["Alexander Maconochie Centre"].lat, lng: CANLoc["Alexander Maconochie Centre"].lng, name: "Alexander Maconochie Centre", event: "2-hour strike", date: "2026-12-11" }
+],
+sources: [
+    { name: "Canberra Daily – Canberra prison officers strike over pay dispute", url: "https://canberradaily.com.au/canberra-prison-officers-strike-over-pay-dispute/" },
+    { name: "Canberra Times – Canberra mowing strike extended as sports clubs raise concerns", url: "https://www.canberratimes.com.au/story/9401507/canberra-mowing-strike-extended-as-sports-clubs-raise-concerns/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "public sector", "CPSU", "corrections", "ACT", "strike", "work bans", "mowing"]
+},
+{
+id: 9312,
+actionId: "act-aeu-teachers",
+title: "ACT Teachers Vote Down Proposed Agreement by 87%",
+union: "AEU ACT",
+industry: "Education",
+type: "update",
+startDate: "2026-12-10",
+endDate: "",
+workers: null,
+state: "ACT",
+adddate: "2026-12-16",
+description: "ACT public school teachers rejected the territory government's proposed agreement, with 87% of those who took part in the ballot voting no. The parties now return to the bargaining table.",
+locations: [
+    { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "ACT public schools" }
+],
+sources: [
+    { name: "Region – Back to the negotiating table after resounding no vote", url: "https://region.com.au/back-to-the-negotiating-table-for-teachers-and-government-after-resounding-no-vote/1022998/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "education", "AEU", "teachers", "ACT", "agreement vote"]
+},
+{
+id: 9313,
+actionId: "act-nurses-anmf-2026",
+title: "ACT Public Sector Nurses and Midwives Move Toward Industrial Action",
+union: "ANMF ACT",
+industry: "Healthcare",
+type: "update",
+startDate: "2026-12-16",
+endDate: "",
+workers: null,
+state: "ACT",
+adddate: "2026-12-16",
+description: "The ANMF announced that ACT public sector nurses and midwives will move toward industrial action after the ACT Government failed to put forward a decent offer at the last bargaining meeting of the year.",
+locations: [
+    { city: "Canberra", state: "ACT", lat: HOSP["ACT"]["Canberra"][0], lng: HOSP["ACT"]["Canberra"][1], name: "Canberra Hospital (ACT public sector nurses and midwives)" }
+],
+sources: [
+    { name: "ANMF ACT (Facebook) – Moving toward industrial action", url: "https://www.facebook.com/anmfactbranch/posts/pfbid0UD6eSTRpQ1N8SxrueXAqPmbjuhQGKfvX1X9Bn9gU6fqBbohoVNRgep6coWvq2k62l" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "ACT"]
+},
+{
+id: 9314,
+actionId: "qantaslink-njs-pilots-2026",
+title: "QantasLink Pilots Begin Work Bans at National Jet Systems",
+union: "AIPA / AFAP / TWU",
+industry: "Aviation",
+type: "action",
+startDate: "2026-12-11",
+endDate: "",
+workers: null,
+state: "",
+adddate: "2026-12-16",
+description: "QantasLink pilots employed by Qantas subsidiary National Jet Systems began protected industrial action on Friday 11 December. There are no stoppages yet, but indefinite bans cover working on RDOs, guaranteed days off, duty-free days, annual leave or long service leave days, doing any work on iPads outside work hours, and accepting duty changes. Pilots and their unions have been negotiating with Qantas for 12 months. NJS pilots say they get lower pay, poorer work-life balance and less career progression than mainline Qantas pilots, after being threatened with redundancy if they did not accept a subpar agreement just after COVID.",
+locations: [
+    { city: "Perth", state: "WA", lat: SPECIFIC["Perth Airport"].lat, lng: SPECIFIC["Perth Airport"].lng, name: "Perth Airport (National Jet Systems)" },
+    { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Canberra (QantasLink services affected)" }
+],
+sources: [
+    { name: "Australian Aviation – Qantas A220 pilots to launch industrial action on Friday", url: "https://australianaviation.com.au/2026/12/qantas-a220-pilots-to-launch-industrial-action-on-friday/" },
+    { name: "Region – QantasLink pilots' protected industrial action may impact Canberra services", url: "https://region.com.au/qantaslink-pilots-protected-industrial-action-may-impact-canberra-services/1022615/" },
+    { name: "Mirage News – Qantas pilot unions unite to take action", url: "https://www.miragenews.com/qantas-pilot-unions-unite-to-take-action-over-1790058/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "aviation", "AIPA", "AFAP", "TWU", "pilots", "Qantas", "QantasLink", "work bans"]
+},
+{
+id: 9315,
+actionId: "tas-public-sector-nurses",
+title: "Tasmanian Nurses Reject Second Offer and Walk Off at Four Major Hospitals",
+union: "ANMF / HACSU",
+industry: "Healthcare",
+type: "stoppage",
+startDate: "2026-12-08",
+endDate: "2026-12-08",
+workers: null,
+state: "TAS",
+adddate: "2026-12-16",
+description: "Public sector nurses and midwives in Tasmania rejected the state government's second offer, 8.25% over three years, calling it unacceptable. Following the rejection, nurses and midwives at Tasmania's four major public hospitals walked off the job for an hour on 8 December. They are also fighting increased workloads and understaffing.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital", event: "1-hour walk-off", date: "2026-12-08" },
+    { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital", event: "1-hour walk-off", date: "2026-12-08" },
+    { city: "Burnie", state: "TAS", lat: HOSP["TAS"]["North West Regional"][0], lng: HOSP["TAS"]["North West Regional"][1], name: "North West Regional Hospital", event: "1-hour walk-off", date: "2026-12-08" },
+    { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital", event: "1-hour walk-off", date: "2026-12-08" }
+],
+sources: [
+    { name: "ABC News – Tasmanian nurses strike across the state over pay and conditions", url: "https://www.abc.net.au/news/2026-12-08/tas-nurses-strike-across-tasmania-over-pay-and-conditions/107474094" },
+    { name: "Facebook – Nurses walk off for an hour (reel)", url: "https://www.facebook.com/reel/2071491227140068" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "midwives", "Tasmania", "stoppage", "wages"]
+},
+{
+id: 9316,
+actionId: "tas-public-sector-nurses",
+title: "Tasmanian Nurses and Midwives Stop Work Again and Rally Outside Hospitals",
+union: "ANMF / HACSU",
+industry: "Healthcare",
+type: "stoppage",
+startDate: "2026-12-15",
+endDate: "2026-12-15",
+workers: null,
+state: "TAS",
+adddate: "2026-12-16",
+description: "Nurses and midwives across Tasmania stopped work for another hour on 15 December and rallied outside major hospitals, a week after rejecting the government's 8.25% over three years offer. A range of work bans remain in place.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital", event: "1-hour stoppage and rally", date: "2026-12-15" },
+    { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital", event: "1-hour stoppage and rally", date: "2026-12-15" },
+    { city: "Burnie", state: "TAS", lat: HOSP["TAS"]["North West Regional"][0], lng: HOSP["TAS"]["North West Regional"][1], name: "North West Regional Hospital", event: "1-hour stoppage and rally", date: "2026-12-15" },
+    { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital", event: "1-hour stoppage and rally", date: "2026-12-15" }
+],
+sources: [
+    { name: "ANMF Tasmania (Facebook) – Statewide 1-hour stoppage", url: "https://www.facebook.com/ANMFTasmania/posts/pfbid02k64uLWQb72hAdXyZykdB1hjcttvxvZDHrsWfsvGcQN2LSabwkamXPoSpM6bpTqYSl" },
+    { name: "Facebook – Work bans in place (reel)", url: "https://www.facebook.com/reel/2288562832097803" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "midwives", "Tasmania", "stoppage", "rally", "work bans"]
+},
+{
+id: 9317,
+actionId: "etu-qld-contractors-ballot",
+title: "ETU Members at Four Queensland Electrical Contractors Vote for Industrial Action",
+union: "ETU",
+industry: "Construction",
+type: "ballotpass",
+startDate: "2026-12-09",
+endDate: "2026-12-09",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "ETU members at Stowe, Fredon, Perigon and Klenner Murphy all voted in favour of industrial action as part of multi-employer bargaining.",
+locations: [
+    { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Stowe, Fredon, Perigon and Klenner Murphy (Queensland)" }
+],
+sources: [
+    { name: "ETU Queensland & NT (Facebook) – Members vote for industrial action", url: "https://www.facebook.com/etuqldnt/posts/pfbid02GP9b1WgKiTCH8U2cNK3PFymBp2uCn4iCxqhXbktSes5N81UmFJDnPXuciwaUYvsGl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "construction", "ETU", "electrical", "ballot", "multi-employer bargaining", "Stowe", "Fredon", "Perigon", "Klenner Murphy"]
+},
+{
+id: 9318,
+actionId: "etu-qld-contractors-ballot",
+title: "Electricians Begin Stoppages and Overtime Bans at Four Queensland Contractors",
+union: "ETU",
+industry: "Construction",
+type: "action",
+startDate: "2026-12-17",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "Eight 1-hour stoppages and overtime bans start on 17 December at four major Queensland electrical contractors: Stowe, Fredon, Perigon and Klenner Murphy. It is reported as the first strike under the multi-employer bargaining laws to hit hospitals. Major projects likely to be affected include Toowoomba Hospital, the Woodford Youth Detention Centre and Queensland Train Manufacturing Program sites.",
+locations: [
+    { city: "Toowoomba", state: "QLD", lat: HOSP["QLD"]["Toowoomba"][0], lng: HOSP["QLD"]["Toowoomba"][1], name: "New Toowoomba Hospital project", event: "Stoppages and overtime bans begin", date: "2026-12-17" },
+    { city: "Woodford", state: "QLD", lat: QLD["Woodford Youth Detention Centre"][0], lng: QLD["Woodford Youth Detention Centre"][1], name: "Woodford Youth Detention Centre project", event: "Stoppages and overtime bans begin", date: "2026-12-17" },
+    { city: "Torbanlea", state: "QLD", lat: QLD["QTMP Torbanlea"][0], lng: QLD["QTMP Torbanlea"][1], name: "Queensland Train Manufacturing Program, Torbanlea", event: "Stoppages and overtime bans begin", date: "2026-12-17" }
+],
+sources: [
+    { name: "AFR – First strike under pattern bargaining laws to hit hospitals", url: "https://www.afr.com/work-and-careers/workplace/first-strike-under-pattern-bargaining-laws-to-hit-hospitals-20261214-p61m81" },
+    { name: "ETU Queensland & NT (Facebook) – Members vote for industrial action", url: "https://www.facebook.com/etuqldnt/posts/pfbid02GP9b1WgKiTCH8U2cNK3PFymBp2uCn4iCxqhXbktSes5N81UmFJDnPXuciwaUYvsGl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "construction", "ETU", "electrical", "stoppage", "overtime bans", "multi-employer bargaining", "hospitals"]
+},
+{
+id: 9319,
+actionId: "lifeblood-msav-vahpa-2026",
+title: "Lifeblood Workers Take Industrial Action Against Pay-by-Performance",
+union: "MSAV / VAHPA",
+industry: "Healthcare",
+type: "action",
+startDate: "2026-12-16",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-16",
+description: "MSAV and VAHPA members at Lifeblood are taking industrial action against a pay-by-performance model that pits workers against each other.",
+locations: [
+    { city: "West Melbourne", state: "VIC", lat: MELB["Lifeblood West Melbourne"][0], lng: MELB["Lifeblood West Melbourne"][1], name: "Lifeblood, 100-154 Batman Street, West Melbourne" }
+],
+sources: [
+    { name: "MSAV (Facebook) – Lifeblood members taking industrial action", url: "https://www.facebook.com/medicalscientistsassociationvictoria/posts/pfbid026i8ziaoZssE1Z1ApXDgyXbww3EVrXhyXY2muSYfsQ3VPjzzfeUP1yoeugWP7oiHCl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "MSAV", "VAHPA", "Lifeblood", "pay by performance"]
+},
+{
+id: 9320,
+actionId: "lifeblood-msav-vahpa-2026",
+title: "Rally Outside Lifeblood in West Melbourne",
+union: "MSAV / VAHPA",
+industry: "Healthcare",
+type: "protest",
+startDate: "2026-12-17",
+endDate: "2026-12-17",
+workers: null,
+state: "VIC",
+adddate: "2026-12-16",
+description: "MSAV and VAHPA members will rally outside Lifeblood in West Melbourne (100-154 Batman Street) on 17 December from 12:30pm, as part of their fight against a pay-by-performance model. Supporters are encouraged to attend.",
+locations: [
+    { city: "West Melbourne", state: "VIC", lat: MELB["Lifeblood West Melbourne"][0], lng: MELB["Lifeblood West Melbourne"][1], name: "Lifeblood, 100-154 Batman Street, West Melbourne", event: "Rally", date: "2026-12-17", time: "12:30" }
+],
+sources: [
+    { name: "MSAV (Facebook) – Lifeblood members taking industrial action", url: "https://www.facebook.com/medicalscientistsassociationvictoria/posts/pfbid026i8ziaoZssE1Z1ApXDgyXbww3EVrXhyXY2muSYfsQ3VPjzzfeUP1yoeugWP7oiHCl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "MSAV", "VAHPA", "Lifeblood", "rally", "supporters wanted"]
+},
+{
+id: 9321,
+actionId: "healthe-care-nswnma",
+title: "Healthe Care Nurses Ban Roster Changes Over Christmas",
+union: "NSWNMA",
+industry: "Healthcare",
+type: "action",
+startDate: "2026-12-16",
+endDate: "2026-12-24",
+workers: null,
+state: "NSW",
+adddate: "2026-12-16",
+description: "A vote on Healthe Care's second proposed agreement was due to close on 14 December. The offer includes pay parity with the public sector in the first year and 3% increases in the second and third years, but no movement toward ratios, a key issue in the dispute, and the NSWNMA recommended a no vote. On 15 December the union announced a ban on agreeing to changes to published rosters from 16 to 24 December, which suggests the revised offer was not accepted.",
+locations: [
+    { city: "Newcastle", state: "NSW", lat: HOSP["NSW"]["Lingard"][0], lng: HOSP["NSW"]["Lingard"][1], name: "Lingard Private Hospital, Merewether" },
+    { city: "Maitland", state: "NSW", lat: NSW["Maitland Private Hospital"][0], lng: NSW["Maitland Private Hospital"][1], name: "Maitland Private Hospital" },
+    { city: "Gosford", state: "NSW", lat: NSW["Gosford Private Hospital"][0], lng: NSW["Gosford Private Hospital"][1], name: "Gosford Private Hospital" },
+    { city: "Hurstville", state: "NSW", lat: NSW["Hurstville Private Hospital"][0], lng: NSW["Hurstville Private Hospital"][1], name: "Hurstville Private Hospital" }
+],
+sources: [
+    { name: "Coast Community News – Nurses say no to new pay offer", url: "https://coastcommunitynews.com.au/central-coast/news/2026/12/nurses-say-no-to-new-pay-offer/" },
+    { name: "NSWNMA (Facebook reel) – Roster change ban 16–24 December", url: "https://www.facebook.com/reel/910866292088956" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "ratios", "work bans"]
+},
+{
+id: 9322,
+actionId: "cargill-kooragang-amwu",
+title: "Cargill Kooragang Island Workers Walk Off",
+union: "AMWU NSW",
+industry: "Manufacturing",
+type: "strike",
+startDate: "2026-12-07",
+endDate: "2026-12-08",
+workers: null,
+state: "NSW",
+adddate: "2026-12-16",
+description: "AMWU members at Cargill Australia's Kooragang Island site, who produce cooking oil and other food components, walked off the job on 7 and 8 December. They are demanding better pay and a higher night-shift loading.",
+locations: [
+    { city: "Kooragang Island", state: "NSW", lat: CITY_COORDS["Kooragang Island"][0], lng: CITY_COORDS["Kooragang Island"][1], name: "Cargill Australia, Kooragang Island" }
+],
+sources: [
+    { name: "AMWU NSW & ACT (Facebook) – Cargill walk-off", url: "https://www.facebook.com/AMWUNSWACT/posts/pfbid0z69rAbKNhF7SV7x6U73LswnByTFYJ7WJ5wwWxnyRfchjxhK3iCLo1H7ov5qNmNuRl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "manufacturing", "food", "AMWU", "Cargill", "strike", "shift loading"]
+},
+{
+id: 9323,
+actionId: "tas-corrections-uwu",
+title: "Hobart and Launceston Reception Prisons Locked Down as Officers Stop Work",
+union: "CPSU",
+industry: "Detention",
+type: "stoppage",
+startDate: "2026-12-14",
+endDate: "2026-12-14",
+workers: null,
+state: "TAS",
+adddate: "2026-12-16",
+description: "CPSU correctional officers at Tasmania's two reception prisons stopped work on 14 December: for two hours from 9am at Launceston Reception Prison, then one hour from 2pm at Hobart Reception Prison. Both prisons were locked down during the stoppages, halting prisoner movements to and from the courts. Members overwhelmingly rejected the government's pay offer, which the union says is well below inflation, and want safe staffing, with recruitment and retention problems causing excessive overtime, fatigue and burnout.",
+locations: [
+    { ...SPECIFIC["Launceston Reception Prison"], event: "2-hour stoppage", date: "2026-12-14", time: "09:00", endTime: "11:00" },
+    { ...SPECIFIC["Hobart Reception Prison"], event: "1-hour stoppage", date: "2026-12-14", time: "14:00", endTime: "15:00" }
+],
+sources: [
+    { name: "Pulse Tasmania – Hobart and Launceston reception prisons locked down as officers stop work", url: "https://pulsetasmania.com.au/news/hobart-and-launceston-reception-prisons-locked-down-as-officers-stop-work/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "detention", "corrections", "CPSU", "Tasmania", "stoppage", "staffing"]
+},
+{
+id: 9324,
+actionId: "apesma-kogan-creek-2026",
+title: "ETU Members Continue Action at Kogan Creek, Hold Union BBQ After Xmas BBQ Cancelled",
+union: "ETU",
+industry: "Energy",
+type: "action",
+startDate: "2026-12-16",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "ETU members at CS Energy's Kogan Creek Power Station are continuing industrial action. After management cancelled the workers' Christmas BBQ, the union stepped in with a BBQ breakfast instead.",
+locations: [
+    { city: "Brigalow", state: "QLD", lat: POWER["Kogan Creek"][0], lng: POWER["Kogan Creek"][1], name: "Kogan Creek Power Station" }
+],
+sources: [
+    { name: "ETU Queensland & NT (Facebook) – Kogan Creek BBQ breakfast", url: "https://www.facebook.com/etuqldnt/posts/pfbid02TeE7vQYzj3PkBd1QNBoBDtUe49aWXWXuF4rQxMN2RwZUdgKwbQNDMD4VUjMf5y2ol" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "energy", "ETU", "CS Energy", "power station", "industrial action"]
+},
+{
+id: 9325,
+actionId: "overnewton-college",
+title: "Overnewton Principal Resigns Amid Pay Dispute",
+union: "IEU Vic",
+industry: "Education",
+type: "update",
+startDate: "2026-12-16",
+endDate: "",
+workers: null,
+state: "VIC",
+adddate: "2026-12-16",
+description: "The principal of Overnewton Anglican Community College has resigned, citing personal and family reasons. Staff have been in dispute for most of the year, fighting for a 37% pay increase over three years, and have vowed to ramp up industrial action.",
+locations: [
+    { city: "Keilor", state: "VIC", lat: MELB["Overnewton College"][0], lng: MELB["Overnewton College"][1], name: "Overnewton Anglican Community College" }
+],
+sources: [
+    { name: "Herald Sun – Principal resigns amid bitter pay fight", url: "https://www.heraldsun.com.au/education/regions/victoria/principal-resigns-amid-bitter-pay-fight-as-elite-school-educators-vow-to-ramp-up-industrial-action/news-story/79151801a1dfc4887cb0aff9bf1be972" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "education", "IEU", "teachers", "wages"]
+},
+{
+id: 9326,
+actionId: "regis-qnmu-2026",
+title: "Regis Aged Care Nurses Begin 'Pink for a Payrise Friday'",
+union: "QNMU",
+industry: "Aged Care",
+type: "action",
+startDate: "2026-12-04",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "QNMU members at Regis Aged Care took industrial action on 4 December with their first \"Pink for a Payrise Friday\", wearing pink scrubs and union t-shirts to call for fair pay, protection of part-time rosters and fair sick leave requirements.",
+locations: [
+    { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Regis Aged Care homes, Queensland" }
+],
+sources: [
+    { name: "QNMU (Facebook) – Pink for a Payrise Friday", url: "https://www.facebook.com/qnmuofficial/posts/pfbid034kmuHaejm8aG91RirxusnSHpFi7YCQN99VDowkkKULthM1N6pb51SrnSy1y2JfxCl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "aged care", "QNMU", "nurses", "Regis", "wages", "rosters"]
+},
+{
+id: 9327,
+actionId: "border-express-twu-nsw",
+title: "Border Express NSW Workers Strike for 24 Hours",
+union: "TWU NSW",
+industry: "Transport",
+type: "strike",
+startDate: "2026-12-10",
+endDate: "2026-12-10",
+workers: null,
+state: "NSW",
+adddate: "2026-12-16",
+description: "TWU members at Border Express in NSW struck for 24 hours on 10 December.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: CITY_COORDS["Sydney"][0], lng: CITY_COORDS["Sydney"][1], name: "Border Express, NSW", event: "24-hour strike", date: "2026-12-10" }
+],
+sources: [
+    { name: "TWU (Facebook) – Border Express NSW 24-hour strike", url: "https://www.facebook.com/TWUAus/posts/pfbid02e2QixybtPq4gzibvJ7BF5mc8g5SLAaxL7NFUCc4F7d4UbfePSG2RS41KEneUqfLEl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "transport", "TWU", "Border Express", "strike"]
+},
+{
+id: 9328,
+actionId: "bridgestone-twu-wa-october-2026",
+title: "More Rolling Stoppages at Bridgestone WA",
+union: "TWU WA",
+industry: "Manufacturing",
+type: "stoppage",
+startDate: "2026-12-10",
+endDate: "",
+workers: null,
+state: "WA",
+adddate: "2026-12-16",
+description: "Another round of rolling stoppages by TWU members at Bridgestone in WA began on 10 December.",
+locations: [
+    { city: "Perth", state: "WA", lat: COMPANY["Bridgestone"]["Kewdale"][0], lng: COMPANY["Bridgestone"]["Kewdale"][1], name: "Bridgestone, Kewdale" }
+],
+sources: [
+    { name: "TWU (Facebook reel) – Bridgestone rolling stoppages", url: "https://www.facebook.com/reel/997421609755075" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "transport", "TWU", "Bridgestone", "stoppage"]
+},
+{
+id: 9329,
+actionId: "awiu-experience-co-2025",
+title: "Skydive Instructors Win Base Salary and Piece Rates After Arbitration",
+union: "AWU",
+industry: "Tourism",
+type: "resolved",
+startDate: "2026-12-16",
+endDate: "2026-12-16",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "After an intractable bargaining order and arbitration, AWU members at Experience Co (Skydive Australia) have won improved pay and conditions. Instructors will get a guaranteed base salary of about $58,000, just under the Award rate, plus an industry-first piece rate per jump. The AWU says workers get an 8% increase in the first year, then yearly increases in line with the FWC annual wage review plus allowances, and estimates skydivers will be $15,000 to $30,000 a year better off. Instructors took industrial action earlier in the year.",
+locations: [
+    { city: "Cairns", state: "QLD", lat: CITY_COORDS["Cairns"][0], lng: CITY_COORDS["Cairns"][1], name: "Experience Co" }
+],
+sources: [
+    { name: "Australian Workers' Union (Facebook) – Skydivers win", url: "https://www.facebook.com/AustralianWorkersUnion/posts/pfbid02GCtGmQHuoogxyyAVNKM4TFJdnTr9NnZyWKkiMPHSbsdfBz8zStkYjPy5D1buuWjjl" },
+    { name: "OnNotice – Experience Co skydive instructors get $58,000 base pay deal", url: "https://onnotice.com.au/news/experience-co-skydive-instructors-get-58-000-base-pay-deal/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "tourism", "AWU", "skydiving", "resolved", "win", "arbitration"]
+},
+{
+id: 9330,
+actionId: "phi-aviation-offshore-alliance",
+title: "Offshore Alliance Wins In-Principle Deal at PHI Aviation After Two Weeks of Action",
+union: "AWU / MUA (Offshore Alliance)",
+industry: "Aviation",
+type: "resolved",
+startDate: "2026-12-16",
+endDate: "2026-12-16",
+workers: null,
+state: "WA",
+adddate: "2026-12-16",
+description: "After two weeks of industrial action at Karratha and Gascoyne, the Offshore Alliance reached an in-principle agreement with PHI Aviation. Workers get a minimum 15.9% wage rise in the first 12 months, six months of backpay, higher allowances and other improvements.",
+locations: [
+    { city: "Karratha", state: "WA", lat: WA["Karratha Airport"][0], lng: WA["Karratha Airport"][1], name: "Karratha Airport (PHI Aviation)" },
+    { city: "Exmouth", state: "WA", lat: WA["Learmonth Airport"][0], lng: WA["Learmonth Airport"][1], name: "Learmonth Airport, Exmouth (PHI Gascoyne)" }
+],
+sources: [
+    { name: "Offshore Alliance (Facebook) – Two weeks of industrial action", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid02dUQnNMppYXw2bLEuBq8qQyZPngsgHk9yX8of5jDvBsWTTha2SxAnHmgTDvpH4mbEl&id=100063786371409" },
+    { name: "Offshore Alliance (Facebook) – In-principle agreement reached", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid09GzYx3QYgKCGLGrE5K9oGpkk26nEYxqQy9DhNEpfPE6hpS6UdSnooAVqfeUs8GKrl&id=100063786371409" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "aviation", "offshore-alliance", "AWU", "MUA", "PHI", "helicopters", "resolved", "win"]
+},
+{
+id: 9331,
+actionId: "qantas-twu-ground-strike",
+title: "Qantas Ground Services Workers Win In-Principle Agreement",
+union: "TWU",
+industry: "Aviation",
+type: "resolved",
+startDate: "2026-12-04",
+endDate: "2026-12-04",
+workers: null,
+state: "",
+adddate: "2026-12-16",
+description: "The TWU reached an in-principle agreement with Qantas covering Qantas Ground Services workers, after strikes across September, October and November including 24-hour stoppages. Workers win pay increases of 8% to 24% in the first year, then 6% in each of the second and third years. An extra 120 full-time positions will be created and part-time hours rise from 20 to at least 27.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: SYD["Airport"][0], lng: SYD["Airport"][1], name: "Sydney Airport" },
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Airport" },
+    { city: "Adelaide", state: "SA", lat: CITY_COORDS["Adelaide"][0], lng: CITY_COORDS["Adelaide"][1], name: "Adelaide Airport" },
+    { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport" },
+    { city: "Perth", state: "WA", lat: SPECIFIC["Perth Airport"].lat, lng: SPECIFIC["Perth Airport"].lng, name: "Perth Airport" }
+],
+sources: [
+    { name: "TWU Vic/Tas (Facebook) – In-principle agreement with Qantas", url: "https://www.facebook.com/TWUVicTas/posts/pfbid0PGe5LrkyHWkGF5n58GmF6nLxYjGd73J4WJY4x6jr9Dt5RW7UEaCfTMhtTvKm5Ec9l" },
+    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "aviation", "TWU", "Qantas", "ground handling", "resolved", "win"]
+},
+{
+id: 9332,
+actionId: "certis-twu",
+title: "Sydney Airport Security Deal Details: At Least 15% Over Three Years",
+union: "TWU / UWU",
+industry: "Aviation",
+type: "resolved",
+startDate: "2026-12-04",
+endDate: "2026-12-04",
+workers: null,
+state: "NSW",
+adddate: "2026-12-16",
+description: "Details of the in-principle agreement between the TWU and Certis for Sydney Airport security staff: a minimum 15% pay increase over three years, protected part-time hours and stronger job security protections, following months of industrial action.",
+locations: [
+    SPECIFIC["Sydney Airport"]
+],
+sources: [
+    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "aviation", "certis", "TWU", "security", "resolved", "win"]
+},
+{
+id: 9333,
+actionId: "pacific-national-rtbu",
+title: "Pacific National Intermodal Train Crew Vote Up New Agreement",
+union: "RTBU",
+industry: "Transport",
+type: "resolved",
+startDate: "2026-12-16",
+endDate: "2026-12-16",
+workers: null,
+state: "",
+adddate: "2026-12-16",
+description: "64% of RTBU members voted in favour of the new agreement with Pacific National for intermodal train crew. The in-principle deal reached in September includes a 13% wage increase over three years, up from Pacific National's original offer of 3.25% a year, with conditions protected and in some cases improved.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: COMPANY["Pacific National"]["NSW"][0], lng: COMPANY["Pacific National"]["NSW"][1], name: "Pacific National NSW" },
+    { city: "Melbourne", state: "VIC", lat: COMPANY["Pacific National"]["VIC"][0], lng: COMPANY["Pacific National"]["VIC"][1], name: "Pacific National VIC" }
+],
+sources: [
+    { name: "RTBU WA (Facebook) – Members vote in favour of new agreement", url: "https://www.facebook.com/ARTBIUWesternAustralia/posts/pfbid026W1snrPUzW7tbFpeppq75JH6tVWLHq6LDQcq2LwAKanVN5mCU8xSsvJYzma4EVZyl" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+],
+tags: ["labour union", "transport", "rail", "RTBU", "Pacific National", "enterprise agreement", "resolved", "win"]
+},
+{
 id: 9307,
 actionId: "bega-morwell-uwu",
 title: "Bega Morwell Workers Back on Strike, Backed by Gippsland Unions",
@@ -40,7 +648,8 @@ locations: [
     ...CENTURION_SITES.map(l => ({ ...l, event: "Nationwide strike", date: "2026-12-16", time: "00:00", endTime: "22:59" }))
 ],
 sources: [
-    { name: "TWU (Instagram reel) – Protected industrial action notified at Centurion, nationwide", url: "https://www.instagram.com/reel/Dgw5L1wxTZK/" }
+    { name: "TWU (Instagram reel) – Protected industrial action notified at Centurion, nationwide", url: "https://www.instagram.com/reel/Dgw5L1wxTZK/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "transport", "TWU", "Centurion", "trucking", "national strike"]
 },

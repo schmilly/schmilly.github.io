@@ -267,6 +267,8 @@ const MELB = {
     "Secure Journeys Melbourne": [-37.68409443780323, 144.94450175001506],
     // Moved here from data.js, 1 Dec 2026
     "DP World West Melbourne": [-37.8110, 144.9160],
+    // Added 16 Dec 2026 (Disputes Report, 16 December)
+    "Lifeblood West Melbourne": [-37.81102, 144.94892],             // Australian Red Cross Lifeblood, 100-154 Batman St
     "Brimbank Park": [-37.7500, 144.8500],
     "Nestle Campbellfield": [-37.680, 144.950],
     "Crown Equipment Mulgrave": [-37.920, 145.170],
@@ -349,6 +351,8 @@ const WA = {
     "Port of Broome": [-18.00372, 122.2107],
     // Moved here from data.js, 1 Dec 2026
     "Learmonth Airport": [-22.2356, 114.0886],
+    // Added 16 Dec 2026 (Disputes Report, 16 December)
+    "Karratha Airport": [-20.71181, 116.77411],
 }
 
 const QLD = {
@@ -363,6 +367,9 @@ const QLD = {
     // Added 2 Dec 2026 (Disputes Report, 2 December)
     "Gold Coast City Council": [-28.00961, 153.41223],        // Evandale, Bundall Rd, Bundall
     "BOC Rocklea": [-27.5598, 153.00346],                     // 1688 Ipswich Rd, Rocklea
+    // Added 16 Dec 2026 (Disputes Report, 16 December)
+    "Woodford Youth Detention Centre": [-26.94806, 152.75024],  // site beside Woodford Correctional Centre, Neurum Rd
+    "QTMP Torbanlea": [-25.34493, 152.59543],                   // Queensland Train Manufacturing Program, Torbanlea
 }
 
 const TAS = {
@@ -570,7 +577,7 @@ const HOSP = {
         "Townsville University": [-19.3250, 146.7550],
         "Cairns": [-16.9130, 145.7690],
         "Sunshine Coast University": [-26.7300, 153.1050],
-        "Toowoomba": [-27.5600, 151.9500],
+        "Toowoomba": [-27.56941, 151.94431], // Corrected 16 Dec 2026: Toowoomba Hospital, Pechey St (was city centre)
         "Rockhampton": [-23.3770, 150.5100],
         "Mackay Base": [-21.1412, 149.1864],
         "Bundaberg": [-24.8670, 152.3480],
@@ -692,6 +699,7 @@ const HOSP = {
         "Darwin Correctional Centre": [-12.4700, 130.9700],
         "Berrimah Correctional Centre": [-12.4500, 130.9300],
         "Alice Springs Correctional Centre": [-23.7200, 133.8700],
+        "Tennant Creek": [-19.64794, 134.18696], // Added 16 Dec 2026: Tennant Creek Hospital, Memorial Dr
     }
 };
 
@@ -877,6 +885,8 @@ const SPECIFIC = {
     "TasRail": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "TasRail" },
     "Tasmanian Parliament": { city: "Hobart", state: "TAS", lat: -42.8865, lng: 147.3301, name: "Tasmanian Parliament House" }, // Parliament House, Salamanca Place (was Hobart city centre)
     "Launceston Reception Prison": { city: "Launceston", state: "TAS", lat: -41.4332, lng: 147.1441, name: "Launceston Reception Prison" },
+    "Hobart Reception Prison": { city: "Hobart", state: "TAS", lat: -42.87960, lng: 147.32885, name: "Hobart Reception Prison" }, // Added 16 Dec 2026: Liverpool St police complex
+    "St John Ambulance NT": { city: "Darwin", state: "NT", lat: -12.37553, lng: 130.87698, name: "St John Ambulance NT, Casuarina" }, // Added 16 Dec 2026
     "TasWater": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "TasWater" },
     "Ambulance Tasmania": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "Ambulance Tasmania" },
     "Department of Premier and Cabinet": { city: "Hobart", state: "TAS", lat: -42.8821, lng: 147.3272, name: "Department of Premier and Cabinet" },
