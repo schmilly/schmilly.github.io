@@ -3,6 +3,49 @@
 
 const STRIKE_DATA = [
 {
+id: 9335,
+actionId: "ks-sct-twu-2026",
+title: "K&S ChemTrans Queensland Workers Walk Off for 48 Hours",
+union: "TWU QLD",
+industry: "Logistics",
+type: "strike",
+startDate: "2026-12-17",
+endDate: "2026-12-18",
+workers: null,
+state: "QLD",
+adddate: "2026-12-16",
+description: "TWU members at K&S ChemTrans in Queensland are walking off the job for 48 hours, stepping up their fight for a fair agreement after months of negotiations and several rounds of industrial action. The union says K&S management has refused to engage with its workforce. Workers say they won't back down on job security and a fair pay increase, and want K&S to deliver an agreement that closes the gap on pay and conditions.",
+locations: [
+    { city: "Brisbane", state: "QLD", lat: QLD["K&S ChemTrans Coopers Plains"][0], lng: QLD["K&S ChemTrans Coopers Plains"][1], name: "K&S ChemTrans Brisbane (Coopers Plains)", event: "48-hour strike", date: "2026-12-17" }
+],
+sources: [
+    { name: "TWU (Facebook) – Strike alert: K&S ChemTrans 48-hour walk-off", url: "https://www.facebook.com/share/1FUJuupJZ5/" }
+],
+tags: ["labour union", "logistics", "transport", "TWU", "K&S", "ChemTrans", "strike", "job security"]
+},
+{
+id: 9334,
+actionId: "burswood-point-cfmeu",
+title: "CFMEU Members Rally Against Phoenixing at Golden Sedayu's Burswood Point",
+union: "CFMEU WA",
+industry: "Construction",
+type: "protest",
+startDate: "2026-12-16",
+endDate: "2026-12-16",
+workers: null,
+state: "WA",
+adddate: "2026-12-16",
+description: "CFMEU members rallied on 16 December against phoenixing and other dodgy business practices on Golden Sedayu's Burswood Point redevelopment, which the union says are robbing West Australians of their rightful wages and entitlements. UnionsWA and the Multicultural Workers Collective joined the rally in support, saying companies that rob workers of their entitlements should not be allowed to operate in the state. Burswood Point is a multi-year, multi-billion dollar development on the Belmont Park racecourse peninsula, and the CFMEU has been raising concerns that companies with a history of phoenixing have been appointed to the project.",
+locations: [
+    { city: "Burswood", state: "WA", lat: PER["Burswood Point"][0], lng: PER["Burswood Point"][1], name: "Burswood Point redevelopment, Burswood", event: "Rally", date: "2026-12-16" }
+],
+sources: [
+    { name: "UnionsWA (Instagram) – Rally against phoenixing at Burswood Point", url: "https://www.instagram.com/p/DhAB6BypmpD/" },
+    { name: "CFMEU WA – What's The Point? Phoenix operators at Burswood Point", url: "https://wa.cfmeu.org/?p=260410" }
+],
+tags: ["labour union", "construction", "CFMEU", "UnionsWA", "Multicultural Workers Collective", "phoenixing", "wage theft", "Golden Sedayu", "rally"]
+},
+{
 id: 9308,
 actionId: "nt-health-anmf",
 title: "NT Nurses and Midwives Walk Off and Rally at Six Hospitals",

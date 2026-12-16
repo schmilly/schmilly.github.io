@@ -300,6 +300,8 @@ const PER = {
     "Parliament House": [-31.9510, 115.8456],
     // Added 2 Dec 2026
     "Wellington Square": [-31.9546913, 115.8717244],          // East Perth
+    // Added 16 Dec 2026
+    "Burswood Point": [-31.94583, 115.88656],                // Golden Sedayu redevelopment, Racecourse Blvd (Belmont Park peninsula)
 }
 
 const SYD = {
@@ -367,6 +369,7 @@ const QLD = {
     // Added 2 Dec 2026 (Disputes Report, 2 December)
     "Gold Coast City Council": [-28.00961, 153.41223],        // Evandale, Bundall Rd, Bundall
     "BOC Rocklea": [-27.5598, 153.00346],                     // 1688 Ipswich Rd, Rocklea
+    "K&S ChemTrans Coopers Plains": [-27.5700, 153.0300],    // Added 16 Dec 2026: approx., same point as the TWU sites list
     // Added 16 Dec 2026 (Disputes Report, 16 December)
     "Woodford Youth Detention Centre": [-26.94806, 152.75024],  // site beside Woodford Correctional Centre, Neurum Rd
     "QTMP Torbanlea": [-25.34493, 152.59543],                   // Queensland Train Manufacturing Program, Torbanlea
