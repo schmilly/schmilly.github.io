@@ -41,7 +41,7 @@ locations: [
 ],
 sources: [
     { name: "UnionsWA (Instagram) – Rally against phoenixing at Burswood Point", url: "https://www.instagram.com/p/DhAB6BypmpD/" },
-    { name: "CFMEU WA – What's The Point? Phoenix operators at Burswood Point", url: "https://wa.cfmeu.org/?p=260410" }
+    { name: "CFMEU WA – What's The Point? Phoenix operators at Burswood Point", url: "https://wa.cfmeu.org/?p=260410", archive: "https://web.archive.org/web/20261219211949/https://wa.cfmeu.org/burswoodpoint/" }
 ],
 tags: ["labour union", "construction", "CFMEU", "UnionsWA", "Multicultural Workers Collective", "phoenixing", "wage theft", "Golden Sedayu", "rally"]
 },
@@ -68,8 +68,8 @@ locations: [
 ],
 sources: [
     { name: "ANMF NT (Facebook) – Industrial action commences", url: "https://www.facebook.com/anmfnt/posts/pfbid06KeDL4EA4vA5BCrSqesGJtzTmzVLcwHzRyrscATupdkTBpCoY3BX7sPFvsb3rMPvl" },
-    { name: "ABC News – NT nurses and midwives rally over pay negotiations", url: "https://www.abc.net.au/news/2026-12-14/nurse-midwife-health-union-rally-nt-government-pay-negotiations/107498800" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "ABC News – NT nurses and midwives rally over pay negotiations", url: "https://www.abc.net.au/news/2026-12-14/nurse-midwife-health-union-rally-nt-government-pay-negotiations/107498800", archive: "https://web.archive.org/web/20261215172306/https://www.abc.net.au/news/2026-12-14/nurse-midwife-health-union-rally-nt-government-pay-negotiations/107498800" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "NT", "stoppage", "rally", "wages", "staffing"]
 },
@@ -91,8 +91,8 @@ locations: [
 ],
 sources: [
     { name: "United Workers Union (Facebook) – St John NT industrial action begins", url: "https://www.facebook.com/UnitedWorkersOz/posts/pfbid0KY5PEy7tKtfuzFzxKJHAyphQpgMMjNtT4UnSrxX7bN5QfSwXndKYKZzQPDLypTWEl" },
-    { name: "Centralian Today – Paramedics blare siren on pay dispute", url: "https://centraliantoday.com.au/news/2026/12/10/paramedics-blare-siren-on-pay-dispute/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Centralian Today – Paramedics blare siren on pay dispute", url: "https://centraliantoday.com.au/news/2026/12/10/paramedics-blare-siren-on-pay-dispute/", archive: "https://web.archive.org/web/20261219211952/https://centraliantoday.com.au/news/2026/12/10/paramedics-blare-siren-on-pay-dispute/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "UWU", "paramedics", "ambulance", "NT", "St John", "wages", "ramping"]
 },
@@ -114,7 +114,7 @@ locations: [
 ],
 sources: [
     { name: "HACSU Tasmania (Facebook) – Child Safety and Youth Justice walk-off", url: "https://www.facebook.com/HACSUTasmania/posts/pfbid0f8JHNm2CveMz4jvqn7UtvgYXC9V4yeLLtj9hi4rbe92H9cHHRUxqmd826NCfezqel" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "public sector", "HACSU", "child safety", "youth justice", "Tasmania", "stoppage", "occupational violence"]
 },
@@ -135,9 +135,9 @@ locations: [
     { city: "Canberra", state: "ACT", lat: CANLoc["Alexander Maconochie Centre"].lat, lng: CANLoc["Alexander Maconochie Centre"].lng, name: "Alexander Maconochie Centre", event: "2-hour strike", date: "2026-12-11" }
 ],
 sources: [
-    { name: "Canberra Daily – Canberra prison officers strike over pay dispute", url: "https://canberradaily.com.au/canberra-prison-officers-strike-over-pay-dispute/" },
-    { name: "Canberra Times – Canberra mowing strike extended as sports clubs raise concerns", url: "https://www.canberratimes.com.au/story/9401507/canberra-mowing-strike-extended-as-sports-clubs-raise-concerns/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Canberra Daily – Canberra prison officers strike over pay dispute", url: "https://canberradaily.com.au/canberra-prison-officers-strike-over-pay-dispute/", archive: "https://web.archive.org/web/20261219212015/https://canberradaily.com.au/canberra-prison-officers-strike-over-pay-dispute/" },
+    { name: "Canberra Times – Canberra mowing strike extended as sports clubs raise concerns", url: "https://www.canberratimes.com.au/story/9401507/canberra-mowing-strike-extended-as-sports-clubs-raise-concerns/", archive: "https://web.archive.org/web/20261208010620/https://www.canberratimes.com.au/story/9401507/canberra-mowing-strike-extended-as-sports-clubs-raise-concerns/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "public sector", "CPSU", "corrections", "ACT", "strike", "work bans", "mowing"]
 },
@@ -158,8 +158,8 @@ locations: [
     { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "ACT public schools" }
 ],
 sources: [
-    { name: "Region – Back to the negotiating table after resounding no vote", url: "https://region.com.au/back-to-the-negotiating-table-for-teachers-and-government-after-resounding-no-vote/1022998/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Region – Back to the negotiating table after resounding no vote", url: "https://region.com.au/back-to-the-negotiating-table-for-teachers-and-government-after-resounding-no-vote/1022998/", archive: "https://web.archive.org/web/20261211192648/https://region.com.au/back-to-the-negotiating-table-for-teachers-and-government-after-resounding-no-vote/1022998/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "education", "AEU", "teachers", "ACT", "agreement vote"]
 },
@@ -181,7 +181,7 @@ locations: [
 ],
 sources: [
     { name: "ANMF ACT (Facebook) – Moving toward industrial action", url: "https://www.facebook.com/anmfactbranch/posts/pfbid0UD6eSTRpQ1N8SxrueXAqPmbjuhQGKfvX1X9Bn9gU6fqBbohoVNRgep6coWvq2k62l" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "ANMF", "nurses", "midwives", "ACT"]
 },
@@ -203,10 +203,10 @@ locations: [
     { city: "Canberra", state: "ACT", lat: CITY_COORDS["Canberra"][0], lng: CITY_COORDS["Canberra"][1], name: "Canberra (QantasLink services affected)" }
 ],
 sources: [
-    { name: "Australian Aviation – Qantas A220 pilots to launch industrial action on Friday", url: "https://australianaviation.com.au/2026/12/qantas-a220-pilots-to-launch-industrial-action-on-friday/" },
-    { name: "Region – QantasLink pilots' protected industrial action may impact Canberra services", url: "https://region.com.au/qantaslink-pilots-protected-industrial-action-may-impact-canberra-services/1022615/" },
+    { name: "Australian Aviation – Qantas A220 pilots to launch industrial action on Friday", url: "https://australianaviation.com.au/2026/12/qantas-a220-pilots-to-launch-industrial-action-on-friday/", archive: "https://web.archive.org/web/20261216214103/https://australianaviation.com.au/2026/12/qantas-a220-pilots-to-launch-industrial-action-on-friday/" },
+    { name: "Region – QantasLink pilots' protected industrial action may impact Canberra services", url: "https://region.com.au/qantaslink-pilots-protected-industrial-action-may-impact-canberra-services/1022615/", archive: "https://web.archive.org/web/20261210090736/https://region.com.au/qantaslink-pilots-protected-industrial-action-may-impact-canberra-services/1022615/" },
     { name: "Mirage News – Qantas pilot unions unite to take action", url: "https://www.miragenews.com/qantas-pilot-unions-unite-to-take-action-over-1790058/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "aviation", "AIPA", "AFAP", "TWU", "pilots", "Qantas", "QantasLink", "work bans"]
 },
@@ -230,9 +230,9 @@ locations: [
     { city: "Latrobe", state: "TAS", lat: HOSP["TAS"]["Mersey Community"][0], lng: HOSP["TAS"]["Mersey Community"][1], name: "Mersey Community Hospital", event: "1-hour walk-off", date: "2026-12-08" }
 ],
 sources: [
-    { name: "ABC News – Tasmanian nurses strike across the state over pay and conditions", url: "https://www.abc.net.au/news/2026-12-08/tas-nurses-strike-across-tasmania-over-pay-and-conditions/107474094" },
+    { name: "ABC News – Tasmanian nurses strike across the state over pay and conditions", url: "https://www.abc.net.au/news/2026-12-08/tas-nurses-strike-across-tasmania-over-pay-and-conditions/107474094", archive: "https://web.archive.org/web/20261209031341/https://www.abc.net.au/news/2026-12-08/tas-nurses-strike-across-tasmania-over-pay-and-conditions/107474094" },
     { name: "Facebook – Nurses walk off for an hour (reel)", url: "https://www.facebook.com/reel/2071491227140068" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "midwives", "Tasmania", "stoppage", "wages"]
 },
@@ -258,7 +258,7 @@ locations: [
 sources: [
     { name: "ANMF Tasmania (Facebook) – Statewide 1-hour stoppage", url: "https://www.facebook.com/ANMFTasmania/posts/pfbid02k64uLWQb72hAdXyZykdB1hjcttvxvZDHrsWfsvGcQN2LSabwkamXPoSpM6bpTqYSl" },
     { name: "Facebook – Work bans in place (reel)", url: "https://www.facebook.com/reel/2288562832097803" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "ANMF", "HACSU", "nurses", "midwives", "Tasmania", "stoppage", "rally", "work bans"]
 },
@@ -280,7 +280,7 @@ locations: [
 ],
 sources: [
     { name: "ETU Queensland & NT (Facebook) – Members vote for industrial action", url: "https://www.facebook.com/etuqldnt/posts/pfbid02GP9b1WgKiTCH8U2cNK3PFymBp2uCn4iCxqhXbktSes5N81UmFJDnPXuciwaUYvsGl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "construction", "ETU", "electrical", "ballot", "multi-employer bargaining", "Stowe", "Fredon", "Perigon", "Klenner Murphy"]
 },
@@ -303,9 +303,9 @@ locations: [
     { city: "Torbanlea", state: "QLD", lat: QLD["QTMP Torbanlea"][0], lng: QLD["QTMP Torbanlea"][1], name: "Queensland Train Manufacturing Program, Torbanlea", event: "Stoppages and overtime bans begin", date: "2026-12-17" }
 ],
 sources: [
-    { name: "AFR – First strike under pattern bargaining laws to hit hospitals", url: "https://www.afr.com/work-and-careers/workplace/first-strike-under-pattern-bargaining-laws-to-hit-hospitals-20261214-p61m81" },
+    { name: "AFR – First strike under pattern bargaining laws to hit hospitals", url: "https://www.afr.com/work-and-careers/workplace/first-strike-under-pattern-bargaining-laws-to-hit-hospitals-20261214-p61m81", archive: "https://web.archive.org/web/20261216172918/https://www.afr.com/work-and-careers/workplace/first-strike-under-pattern-bargaining-laws-to-hit-hospitals-20261214-p61m81" },
     { name: "ETU Queensland & NT (Facebook) – Members vote for industrial action", url: "https://www.facebook.com/etuqldnt/posts/pfbid02GP9b1WgKiTCH8U2cNK3PFymBp2uCn4iCxqhXbktSes5N81UmFJDnPXuciwaUYvsGl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "construction", "ETU", "electrical", "stoppage", "overtime bans", "multi-employer bargaining", "hospitals"]
 },
@@ -327,7 +327,7 @@ locations: [
 ],
 sources: [
     { name: "MSAV (Facebook) – Lifeblood members taking industrial action", url: "https://www.facebook.com/medicalscientistsassociationvictoria/posts/pfbid026i8ziaoZssE1Z1ApXDgyXbww3EVrXhyXY2muSYfsQ3VPjzzfeUP1yoeugWP7oiHCl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "MSAV", "VAHPA", "Lifeblood", "pay by performance"]
 },
@@ -349,7 +349,7 @@ locations: [
 ],
 sources: [
     { name: "MSAV (Facebook) – Lifeblood members taking industrial action", url: "https://www.facebook.com/medicalscientistsassociationvictoria/posts/pfbid026i8ziaoZssE1Z1ApXDgyXbww3EVrXhyXY2muSYfsQ3VPjzzfeUP1yoeugWP7oiHCl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "MSAV", "VAHPA", "Lifeblood", "rally", "supporters wanted"]
 },
@@ -375,7 +375,7 @@ locations: [
 sources: [
     { name: "Coast Community News – Nurses say no to new pay offer", url: "https://coastcommunitynews.com.au/central-coast/news/2026/12/nurses-say-no-to-new-pay-offer/" },
     { name: "NSWNMA (Facebook reel) – Roster change ban 16–24 December", url: "https://www.facebook.com/reel/910866292088956" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "healthcare", "NSWNMA", "nurses", "Healthe Care", "ratios", "work bans"]
 },
@@ -397,7 +397,7 @@ locations: [
 ],
 sources: [
     { name: "AMWU NSW & ACT (Facebook) – Cargill walk-off", url: "https://www.facebook.com/AMWUNSWACT/posts/pfbid0z69rAbKNhF7SV7x6U73LswnByTFYJ7WJ5wwWxnyRfchjxhK3iCLo1H7ov5qNmNuRl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "manufacturing", "food", "AMWU", "Cargill", "strike", "shift loading"]
 },
@@ -419,8 +419,8 @@ locations: [
     { ...SPECIFIC["Hobart Reception Prison"], event: "1-hour stoppage", date: "2026-12-14", time: "14:00", endTime: "15:00" }
 ],
 sources: [
-    { name: "Pulse Tasmania – Hobart and Launceston reception prisons locked down as officers stop work", url: "https://pulsetasmania.com.au/news/hobart-and-launceston-reception-prisons-locked-down-as-officers-stop-work/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Pulse Tasmania – Hobart and Launceston reception prisons locked down as officers stop work", url: "https://pulsetasmania.com.au/news/hobart-and-launceston-reception-prisons-locked-down-as-officers-stop-work/", archive: "https://web.archive.org/web/20261219212143/https://pulsetasmania.com.au/news/hobart-and-launceston-reception-prisons-locked-down-as-officers-stop-work/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "detention", "corrections", "CPSU", "Tasmania", "stoppage", "staffing"]
 },
@@ -442,7 +442,7 @@ locations: [
 ],
 sources: [
     { name: "ETU Queensland & NT (Facebook) – Kogan Creek BBQ breakfast", url: "https://www.facebook.com/etuqldnt/posts/pfbid02TeE7vQYzj3PkBd1QNBoBDtUe49aWXWXuF4rQxMN2RwZUdgKwbQNDMD4VUjMf5y2ol" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "energy", "ETU", "CS Energy", "power station", "industrial action"]
 },
@@ -464,7 +464,7 @@ locations: [
 ],
 sources: [
     { name: "Herald Sun – Principal resigns amid bitter pay fight", url: "https://www.heraldsun.com.au/education/regions/victoria/principal-resigns-amid-bitter-pay-fight-as-elite-school-educators-vow-to-ramp-up-industrial-action/news-story/79151801a1dfc4887cb0aff9bf1be972" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "education", "IEU", "teachers", "wages"]
 },
@@ -486,7 +486,7 @@ locations: [
 ],
 sources: [
     { name: "QNMU (Facebook) – Pink for a Payrise Friday", url: "https://www.facebook.com/qnmuofficial/posts/pfbid034kmuHaejm8aG91RirxusnSHpFi7YCQN99VDowkkKULthM1N6pb51SrnSy1y2JfxCl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "aged care", "QNMU", "nurses", "Regis", "wages", "rosters"]
 },
@@ -508,7 +508,7 @@ locations: [
 ],
 sources: [
     { name: "TWU (Facebook) – Border Express NSW 24-hour strike", url: "https://www.facebook.com/TWUAus/posts/pfbid02e2QixybtPq4gzibvJ7BF5mc8g5SLAaxL7NFUCc4F7d4UbfePSG2RS41KEneUqfLEl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "transport", "TWU", "Border Express", "strike"]
 },
@@ -530,7 +530,7 @@ locations: [
 ],
 sources: [
     { name: "TWU (Facebook reel) – Bridgestone rolling stoppages", url: "https://www.facebook.com/reel/997421609755075" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "transport", "TWU", "Bridgestone", "stoppage"]
 },
@@ -552,8 +552,8 @@ locations: [
 ],
 sources: [
     { name: "Australian Workers' Union (Facebook) – Skydivers win", url: "https://www.facebook.com/AustralianWorkersUnion/posts/pfbid02GCtGmQHuoogxyyAVNKM4TFJdnTr9NnZyWKkiMPHSbsdfBz8zStkYjPy5D1buuWjjl" },
-    { name: "OnNotice – Experience Co skydive instructors get $58,000 base pay deal", url: "https://onnotice.com.au/news/experience-co-skydive-instructors-get-58-000-base-pay-deal/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "OnNotice – Experience Co skydive instructors get $58,000 base pay deal", url: "https://onnotice.com.au/news/experience-co-skydive-instructors-get-58-000-base-pay-deal/", archive: "https://web.archive.org/web/20261219212347/https://onnotice.com.au/news/experience-co-skydive-instructors-get-58-000-base-pay-deal/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "tourism", "AWU", "skydiving", "resolved", "win", "arbitration"]
 },
@@ -577,7 +577,7 @@ locations: [
 sources: [
     { name: "Offshore Alliance (Facebook) – Two weeks of industrial action", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid02dUQnNMppYXw2bLEuBq8qQyZPngsgHk9yX8of5jDvBsWTTha2SxAnHmgTDvpH4mbEl&id=100063786371409" },
     { name: "Offshore Alliance (Facebook) – In-principle agreement reached", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid09GzYx3QYgKCGLGrE5K9oGpkk26nEYxqQy9DhNEpfPE6hpS6UdSnooAVqfeUs8GKrl&id=100063786371409" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "aviation", "offshore-alliance", "AWU", "MUA", "PHI", "helicopters", "resolved", "win"]
 },
@@ -603,8 +603,8 @@ locations: [
 ],
 sources: [
     { name: "TWU Vic/Tas (Facebook) – In-principle agreement with Qantas", url: "https://www.facebook.com/TWUVicTas/posts/pfbid0PGe5LrkyHWkGF5n58GmF6nLxYjGd73J4WJY4x6jr9Dt5RW7UEaCfTMhtTvKm5Ec9l" },
-    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/", archive: "https://web.archive.org/web/20261208140622/https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "aviation", "TWU", "Qantas", "ground handling", "resolved", "win"]
 },
@@ -625,8 +625,8 @@ locations: [
     SPECIFIC["Sydney Airport"]
 ],
 sources: [
-    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Australian Aviation – Qantas and Certis workers win new agreements after strikes", url: "https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/", archive: "https://web.archive.org/web/20261208140622/https://australianaviation.com.au/2026/12/qantas-and-certis-workers-win-new-agreements-after-strikes/" },
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "aviation", "certis", "TWU", "security", "resolved", "win"]
 },
@@ -649,7 +649,7 @@ locations: [
 ],
 sources: [
     { name: "RTBU WA (Facebook) – Members vote in favour of new agreement", url: "https://www.facebook.com/ARTBIUWesternAustralia/posts/pfbid026W1snrPUzW7tbFpeppq75JH6tVWLHq6LDQcq2LwAKanVN5mCU8xSsvJYzma4EVZyl" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "transport", "rail", "RTBU", "Pacific National", "enterprise agreement", "resolved", "win"]
 },
@@ -692,7 +692,7 @@ locations: [
 ],
 sources: [
     { name: "TWU (Instagram reel) – Protected industrial action notified at Centurion, nationwide", url: "https://www.instagram.com/reel/Dgw5L1wxTZK/" },
-    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
+    { name: "Disputes Report – 16 December 2026", url: "https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december", archive: "https://web.archive.org/web/20261219211949/https://disputesreport.substack.com/p/industrial-disputes-and-news-16-december" }
 ],
 tags: ["labour union", "transport", "TWU", "Centurion", "trucking", "national strike"]
 },
