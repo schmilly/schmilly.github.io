@@ -222,6 +222,11 @@ function DefineSwing(Poll, BaseLine) {
   var poll = {};
   SwingGroups.forEach(function (g) { poll[g] = isNum(Poll[Location[g]]) ? Number(Poll[Location[g]]) : 0; });
   merged.forEach(function (g) { poll.Oth += poll[g]; poll[g] = 0; });
+  if (!isNum(Poll[Location.Oth])) {
+    // the poll only reported the major parties: everything left over is "Oth"
+    var reported = SwingGroups.reduce(function (s, g) { return s + poll[g]; }, 0) + (Number(Poll[Location.Undecide]) || 0);
+    poll.Oth += Math.max(0, 100 - reported);
+  }
   var total = SwingGroups.reduce(function (s, g) { return s + poll[g]; }, 0);
   var scaler = total > 0 ? total / 100 : 1;   // spread undecideds / rounding across everyone
   var base = ComputeBase(BaseLine, merged);

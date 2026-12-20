@@ -27,6 +27,40 @@ function flowTo(row, pid) {
   return Number(v) || 0;
 }
 
+// Share of Coalition preferences that go to One Nation (the rest mostly go to Labor). The 2022 flow tables
+// have almost no data on this, because One Nation hardly ever outlasted the Coalition then. 70% is an
+// estimate from 2025-26 results and polling; the slider on the page changes it. See DATA_README.md.
+var CoalitionToOneNationDefault = 70;
+var CoalitionToOneNation = CoalitionToOneNationDefault;
+
+function isCoalition(pid) {
+  return ["Lib", "LNP", "Nat", "CLP", "LaP"].indexOf(baseParty(pid)) >= 0;
+}
+
+// Only applies when a Coalition candidate is eliminated, One Nation is still in the count and no other
+// Coalition candidate is. The other parties share what's left according to the usual flow tables.
+function ApplyCoalitionToOneNation(FlowArray, IDs, data, Eliminated) {
+  var one = IDs.findIndex(function (id, k) { return k !== Eliminated && baseParty(id) === "One"; });
+  var partner = IDs.some(function (id, k) { return k !== Eliminated && isCoalition(id); });
+  if (!isCoalition(IDs[Eliminated]) || one < 0 || partner) { return FlowArray; }
+  var rest = FlowArray.map(function (v, k) { return k === one ? 0 : v; });
+  var total = rest.reduce(function (s, v) { return s + v; }, 0);
+  if (total <= 0) {
+    rest = data.map(function (v, k) { return k === one || k === Eliminated ? 0 : v; });
+    total = rest.reduce(function (s, v) { return s + v; }, 0) || 1;
+  }
+  return rest.map(function (v, k) {
+    return k === one ? CoalitionToOneNation : v / total * (100 - CoalitionToOneNation);
+  });
+}
+
+function SetCoalitionToOneNation(value) {
+  CoalitionToOneNation = Number(value);
+  document.getElementById("OneNationFlow").value = CoalitionToOneNation;
+  document.getElementById("OneNationFlowValue").innerText = CoalitionToOneNation + "%";
+  if (ParliamentRendered) { renderParliment(ElectorateList, DataYear); } else { UpdatePollBar(); }
+}
+
 // Eliminate the lowest candidate and distribute their votes until someone has 50%
 // (or two are left). `record` = write the step-by-step history panel.
 function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
@@ -41,6 +75,7 @@ function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
 
     var ElimRow = flowRowFor(PrefTable, DivisonID, InputArray.ID[MinLocation]);
     var FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : flowTo(ElimRow, InputArray.ID[k]); });
+    FlowArray = ApplyCoalitionToOneNation(FlowArray, InputArray.ID, data, MinLocation);
     var Total = FlowArray.reduce(function (s, v) { return s + v; }, 0);
     if (Total <= 0) {
       // no flow data for anyone left in the count: split in proportion to their current vote

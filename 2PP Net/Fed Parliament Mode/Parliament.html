@@ -46,7 +46,7 @@
         <small id="HolderNote" style="font-size:10px"></small>
       </div>
       <div>
-        <small>Preference flows: 2022 House of Reps flows by division (AEC), national flows as a fallback.</small><br>
+        <small>Preference flows: 2022 House of Reps flows by division (AEC), national flows as a fallback. Coalition to One Nation is an estimate you can change below.</small><br>
         <small id="PollSource" style="font-size:10px"></small>
       </div>
     </div>
@@ -105,7 +105,7 @@
                 <canvas height="60%" width="100%" style="padding-right: 1em;" id="PredictedSeatPrimaryVote">
                 </canvas>
               </div>
-          <kbd>Predicted Seat Winner based on Poll/Swing</kbd> <abbr data-tooltip="Uniform swing + 2022 preference flows - treat it as a rough guide">(Beta)</abbr>
+          <kbd>Predicted Seat Winner based on Poll/Swing</kbd> <abbr data-tooltip="Uniform swing + mostly 2022 flows - treat it as a rough guide">(Beta)</abbr>
           <div>
           <label for="checkbox-2">
             <input type="checkbox" id="checkbox-2" name="checkbox-2" value="0.00"
@@ -159,6 +159,24 @@
             </canvas>
           </div>
 <div>
+          <label for="OneNationFlow" style="margin:0.5em 0 0">
+            <b>Coalition preferences to One Nation:</b> <span id="OneNationFlowValue">70%</span>
+            <input type="range" id="OneNationFlow" min="50" max="85" step="1" value="70" autocomplete="off"
+              style="margin-bottom:0" oninput="SetCoalitionToOneNation(this.value)">
+          </label>
+          <button class="secondary outline" style="padding:2px 8px" onclick="SetCoalitionToOneNation(CoalitionToOneNationDefault)">Reset to 70%</button>
+          <details style="margin:0.5em 0">
+            <summary><small>Where does 70% come from?</small></summary>
+            <small>It's an estimate. The rest mostly goes to Labor. It's used when a Coalition candidate is knocked out and
+              One Nation is still in the count. Published figures:
+              <ul>
+                <li>83% of Nationals voters in Hunter, 2025 (<a href="https://antonygreen.com.au/statistics-on-preference-flows-between-the-coalition-and-one-nation/" target="_blank" rel="noopener">Antony Green</a>)</li>
+                <li>75.6% in the 2025 Senate count (<a href="https://theconversation.com/one-nation-surges-into-second-place-in-two-polls-but-labor-remains-well-ahead-after-preferences-274104" target="_blank" rel="noopener">Kevin Bonham, via The Conversation</a>)</li>
+                <li>About two thirds at the 2026 SA election (<a href="https://www.tallyroom.com.au/64676" target="_blank" rel="noopener">Tally Room</a>)</li>
+                <li>73-75% in two seats at the 2026 Victorian election (<a href="https://www.tallyroom.com.au/69399" target="_blank" rel="noopener">Tally Room</a>)</li>
+                <li>61% inner metro, 68% outer metro, 71% rural in DemosAU's 2026 polling (<a href="https://acestrategies.au/polling/federal/mrp-july-2026/" target="_blank" rel="noopener">ACE Strategies</a>)</li>
+              </ul></small>
+          </details>
           <div class="grid">
           <b> Swing from <span class="baseYear">2025</span> </b> 
           <label for="checkbox-3">

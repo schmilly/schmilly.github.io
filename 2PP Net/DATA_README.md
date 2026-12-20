@@ -8,6 +8,7 @@ Run it from this folder:
 | `python3 wikipull.py update` | Latest polls + current MPs (Wikipedia). Run this whenever you want fresh numbers. |
 | `python3 wikipull.py update --all` | Also rebuilds the archived 2022–25 polls and the 2025 seat-by-seat results (AEC). |
 | `python3 wikipull.py polls 2025` / `members 2025` / `seats 2025` | One piece at a time (`--json` prints instead of writing). |
+| `python3 wikipull.py maps` | Rebuilds the `.svg.js` copies of the maps. Run it after editing an `.svg`. |
 | `python3 wikipull.py table "<any Wikipedia page>" --list` | Lists every table on a page. |
 | `python3 wikipull.py table "<page>" --index 2 --csv out.csv` | Dumps one table (rowspans/colspans expanded, footnotes stripped). |
 
@@ -17,6 +18,13 @@ Files it writes:
 - `Fed Parliament Mode/Polls_<term>.js` – every national poll for a term (+ events like leadership changes and by-elections, shown as markers on the chart).
 - `Fed Parliament Mode/Members_2025.js` – sitting MP and party for each seat (map colours).
 - `Fed Parliament Mode/Seats_2025.js` – 2025 first-preference results by seat (AEC tally room download).
+
+## Coalition preferences to One Nation
+
+The 2022 flow tables have almost no Coalition to One Nation data, so the seat predictions use an estimate: 70%,
+set by `CoalitionToOneNationDefault` in `Fed Parliament Mode/PrefFlowProcess.js` and adjustable with the slider on
+the page. If you change the default, also update the "70%" text and slider value in `Parliament.html`. Replace it
+with real flows once a federal election gives enough Labor v One Nation counts.
 
 ## After the next federal election
 
@@ -28,7 +36,8 @@ Files it writes:
 
 ## Testing locally
 
-The pages load the SVG maps with `fetch`, so open them through a web server rather than as files:
+You can open the pages straight from disk. In that case the maps come from the `.svg.js` copies, so run
+`python3 wikipull.py maps` after editing an `.svg`. The bug list still needs a web server:
 `python3 -m http.server` in the repo root, then visit http://localhost:8000/2PP%20Net/Fed%20Parliament%20Mode/Parliament.html
 
 `Raw_Data.js` in `Fed Parliament Mode` is the old hand-made poll list and is no longer loaded.

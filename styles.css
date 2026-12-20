@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Union Gothic';
-    src: url('./StruggleMapfonts/union_gothic-variable.ttf') format('truetype');
+    src: url('./StruggleMap/fonts/union_gothic-variable.ttf') format('truetype');
     font-weight: 100 1000; 
     font-style: normal;
     font-display: swap;
@@ -119,6 +119,9 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
 .title-bar.blog       { background: linear-gradient(90deg, #A63A50 0%, #AB9B96 100%); }
 .title-bar.contact    { background: linear-gradient(90deg, #b8860b 0%, #DE9E36 100%); }
 .title-bar.transperth { background: linear-gradient(90deg, #006622 0%, #CBE2D4 100%); }
+
+.title-bar.contract   { background: linear-gradient(90deg, #4b0082 0%, #b0359c 100%); }
+.title-bar.magpie     { background: linear-gradient(90deg, #000000 0%, #d40000 100%); }
 
 .title-bar a {
   color: #fff;
@@ -339,10 +342,56 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   align-items: start;
 }
 
-/* Last item spans full width when the count is odd */
-.content-grid > article:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
 }
+.window-wide { grid-column: 1 / -1; }
+
+/* ─── WORK ROW (contract dev + Magpie.Red, equal heights) ─── */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.work-grid .window      { display: flex; flex-direction: column; min-width: 0; }
+.work-grid .window-body { flex: 1; display: flex; flex-direction: column; }
+.work-grid .btn-row     { margin-top: auto; padding-top: 10px; }
+.work-grid li           { margin-bottom: 3px; }
+
+.magpie-logo     { display: block; text-align: center; margin: 4px 0 8px; }
+.magpie-logo img { width: 220px; max-width: 100%; height: auto; }
+
+/* Win95 push buttons */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn95, .btn95:visited {
+  background: var(--face);
+  color: #000;
+  border: 2px solid;
+  border-color: var(--white) var(--darker) var(--darker) var(--white);
+  outline: 1px solid #000;
+  padding: 6px 12px;
+  font-family: var(--fontChrome);
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn95:hover         { background: var(--light); color: #000; }
+.btn95:focus-visible { outline: 2px dotted #000080; outline-offset: 2px; }
+.btn95:active        { border-color: var(--darker) var(--white) var(--white) var(--darker); }
+
+/* Solidarity banner */
+.solidarity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.solidarity img { width: 90px; height: auto; }
+.window-body.solidarity h1 { color: #d50032; font-size: 32px; margin: 0; }
 
 /* ─── CONTENT TYPOGRAPHY ─── */
 .window-body h1 {
@@ -373,7 +422,7 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
 }
 
 /* Blog list */
-.blog-list {
+.window-body .blog-list {
   list-style: none;
   padding-left: 0;
 }
@@ -514,12 +563,12 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
    RESPONSIVE
    ═══════════════════════════════════════════════════════ */
 @media (max-width: 760px) {
-  .content-grid { grid-template-columns: 1fr; }
+  .content-grid, .work-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 500px) {
   .page         { padding: 10px 5px 20px; }
-  .site-title   { font-size: 32px; text-shadow: 2px 2px 0 #ff00aa, 4px 4px 0 #000080; }
+  .site-header .site-title { order: 1; width: 100%; font-size: clamp(22px, 7.4vw, 32px); text-shadow: 2px 2px 0 #ff00aa, 4px 4px 0 #000080; }
   .site-subtitle{ font-size: 16px; }
   .spin-gif     { height: 40px; }
   .top-nav      { font-size: 12px; padding: 4px 6px; gap: 2px 8px; }
@@ -528,7 +577,12 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   .meta-bar .item { padding: 2px 5px; }
   .window-body  { padding: 8px 10px; font-size: 14px; }
   .window-body h1 { font-size: 17px; }
+  .window-body.solidarity h1 { font-size: 22px; }
     .title-flag {
     height: 35px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; }
 }

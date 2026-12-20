@@ -63,17 +63,35 @@ function UpdatePollBar() {
   SimulatePrefChart(selected);
 }
 
+// Get the text of an SVG file. Pages opened straight from disk (file://) aren't allowed to fetch it,
+// so those load the copy in <name>.svg.js instead (made by "python3 wikipull.py maps").
+function ReadSVG(FileName) {
+  if (window.location.protocol !== "file:") {
+    return fetch(FileName).then(function (r) {
+      if (!r.ok) { throw new Error(r.status + " " + FileName); }
+      return r.text();
+    });
+  }
+  return new Promise(function (resolve, reject) {
+    if (window.SvgFiles && window.SvgFiles[FileName]) { resolve(window.SvgFiles[FileName]); return; }
+    var tag = document.createElement("script");
+    tag.src = "./" + FileName + ".js";
+    tag.onload = function () {
+      if (window.SvgFiles && window.SvgFiles[FileName]) { resolve(window.SvgFiles[FileName]); }
+      else { reject(new Error(FileName + ".js is empty")); }
+    };
+    tag.onerror = function () { reject(new Error(FileName + ".js not found, run python3 wikipull.py maps")); };
+    document.head.appendChild(tag);
+  });
+}
+
 // Load an SVG file into a container. Each load gets a token so a slow, older request can't
 // overwrite a newer map.
 var svgLoadToken = 0;
 function InjectSVG(FileName, ContainerID, svgId, token) {
   var container = document.getElementById(ContainerID);
   container.innerHTML = "<small>Loading map...</small>";
-  return fetch(FileName)
-    .then(function (r) {
-      if (!r.ok) { throw new Error(r.status + " " + FileName); }
-      return r.text();
-    })
+  return ReadSVG(FileName)
     .then(function (text) {
       if (token !== svgLoadToken) { return; }
       var doc = new DOMParser().parseFromString(text, "image/svg+xml");
@@ -89,7 +107,7 @@ function InjectSVG(FileName, ContainerID, svgId, token) {
       SetupSVG(ElectorateList, svgId === "Map", DataYear);
     })
     .catch(function (e) {
-      container.innerHTML = "<small>Couldn't load " + FileName + " (if you opened the file directly, run a local web server - see README)</small>";
+      container.innerHTML = "<small>Couldn't load " + FileName + "</small>";
       logConsole("Couldn't load " + FileName + ": " + e.message, "error");
     });
 }
@@ -126,5 +144,5 @@ function SetMap(key) {
   ClickonSeat(selected);
   var url = new URL(window.location.href);
   url.searchParams.set("map", DataYear.slice(1));
-  window.history.replaceState(null, "", url);
+  try { window.history.replaceState(null, "", url); } catch (e) { /* some browsers refuse this on file:// */ }
 }

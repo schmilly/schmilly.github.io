@@ -20,8 +20,11 @@ function SeatCountTable(Counts, Compare, title) {
   document.getElementById("SeatCountTitle").innerText = title;
 }
 
+var ParliamentRendered = false;   // true while the map shows a prediction instead of the current members
+
 // Show the current make-up of the house for the chosen map
 function ShowCurrentComposition() {
+  ParliamentRendered = false;
   var Counts = {};
   (ElectorateList[DataYear] || []).forEach(function (s) {
     var p = countParty(Currentelectorateparty[s] || "Oth");
@@ -36,6 +39,7 @@ function renderParliment(List, Year) {
     logConsole("Pick a poll or set a custom swing before rendering the parliament", "error");
     return;
   }
+  ParliamentRendered = true;
   var Counts = {};
   var mapSvg = document.getElementById("Map"), parlSvg = document.getElementById("Parliament");
   SeatList.forEach(function (Seat) {

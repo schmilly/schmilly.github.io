@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Schmilly :3</title>
+  <meta name="description" content="Schmilly Systems: contract software developer and economist, working at Magpie.Red. Home of the Struggle Map.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
@@ -12,7 +13,7 @@
   <!-- ═══ TOP MARQUEE ═══ -->
   <div class="top-marquee">
     <marquee scrollamount="5" behavior="scroll" direction="left">
-      Welcome to my personal site - I ❤️ Open source - Microslop sucks!! - 
+      Welcome to my personal site - I ❤️ Open source - Microslop sucks!! - Now taking contract software work - Need IT help? Swoop over to <a href="https://magpie.red">magpie.red</a>! - 
     </marquee>
   </div>
 
@@ -21,11 +22,11 @@
     <!-- ═══ SITE HEADER (Welcome.gif) ═══ -->
     <header class="window site-header">
       <div class="title-bar">
-        <a href="#">Welcome.gif</a>
-        <div class="title-controls">
-          <button class="btn-min" title="Minimize"></button>
-          <button class="btn-exp" title="Maximize"></button>
-          <button class="btn-close" title="Close"></button>
+        <span>Welcome.gif</span>
+        <div class="title-controls" aria-hidden="true">
+          <button tabindex="-1" class="btn-min" title="Minimize"></button>
+          <button tabindex="-1" class="btn-exp" title="Maximize"></button>
+          <button tabindex="-1" class="btn-close" title="Close"></button>
         </div>
       </div>
       <div class="window-body">
@@ -46,6 +47,10 @@
 
     <!-- ═══ NAV BAR ═══ -->
     <nav class="top-nav">
+      <a href="#contract">hire me</a>
+      <span class="sep">|</span>
+      <a href="https://magpie.red">magpie.red</a>
+      <span class="sep">|</span>
       <a href="https://resume.schmilly.xyz">resume</a>
       <span class="sep">|</span>
       <a href="https://struggle-map.schmilly.xyz/">struggle map</a>
@@ -55,40 +60,81 @@
       <a href="https://media.schmilly.xyz">schmeflix</a>
     </nav>
 
-    <!-- ═══ MAIN CONTENT GRID ═══ -->
-    <main class="content-grid">
+    <main>
+    <!-- ═══ WORK: CONTRACT DEV + MAGPIE.RED ═══ -->
+    <section class="work-grid" aria-label="Work">
 
-      <!-- ── NAV / LINKS ── -->
-      <article class="window">
-        <div class="title-bar">
-          <a href="#">Nav</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
+      <!-- ── CONTRACT DEV ── -->
+      <article class="window" id="contract">
+        <div class="title-bar contract">
+          <span>Contract_Dev.exe</span>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
           </div>
         </div>
         <div class="meta-bar">
-          <span class="item">2024.03.01</span>
-          <a class="item" href="#">Links</a>
+          <span class="item">2026.12.20</span>
+          <a class="item" href="https://resume.schmilly.xyz">Resume</a>
+          <a class="item" href="https://github.com/schmilly">GitHub</a>
         </div>
         <div class="window-body">
-          <ul class="link-list">
-            <li><a href="https://www.redbubble.com/people/schmillyy/shop?asc=u">my Redbubble</a></li>
-            <li><a href="https://github.com/schmilly">my github</a></li>
-            <li><a href="https://twitter.com/Schmilly2">tweet me!</a></li>
+          <h1>💾 I write software on contract</h1>
+          <p>Got something that needs building, fixing or automating? I can help with:</p>
+          <ul>
+            <li><b>Apps:</b> React Native (Expo), Firebase, Cloud Functions and Twilio</li>
+            <li><b>Websites and web tools:</b> HTML/CSS, JavaScript and TypeScript, plus hosting</li>
+            <li><b>Scripts and automation:</b> Python, Bash and data migration</li>
+            <li><b>Business systems:</b> Dolibarr, ServiceM8 and Power Apps</li>
           </ul>
+          <p class="btn-row">
+            <a class="btn95" href="mailto:schmilly@proton.me?subject=Contract%20work">📬 Email me about a job</a>
+            <a class="btn95" href="https://resume.schmilly.xyz">📄 See my resume</a>
+          </p>
         </div>
       </article>
 
-      <!-- ── STRUGGLE MAP (spans full width if odd count) ── -->
+      <!-- ── MAGPIE.RED ── -->
+      <article class="window" id="magpie">
+        <div class="title-bar magpie">
+          <a href="https://magpie.red">Magpie.Red</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2026.12.20</span>
+          <a class="item" href="https://magpie.red/?page=services">Services</a>
+          <a class="item" href="https://magpie.red/?page=plan">Co-op plan</a>
+        </div>
+        <div class="window-body">
+          <a class="magpie-logo" href="https://magpie.red"><img src="MagpieRed/MagpieRed/full-text-logo.svg" alt="Magpie.Red"></a>
+          <p>My day job: IT support, computer repair, web and email hosting, and software development. Fremantle (Perth) Local!</p>
+          <p>The plan is to grow it into a registered <b>worker co-operative</b>, owned by the people who do the work.</p>
+          <p class="btn-row">
+            <a class="btn95" href="https://magpie.red">🐦 Visit magpie.red</a>
+            <a class="btn95" href="mailto:hello@magpie.red">🔧 Get IT help</a>
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ═══ MAIN CONTENT: two independent columns, so windows stack without gaps ═══ -->
+    <div class="content-grid">
+
+      <div class="column">
+        <!-- ── STRUGGLE MAP ── -->
       <article class="window">
         <div class="title-bar">
-          <a href="#">Struggle_Map.html</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
+          <a href="https://struggle-map.schmilly.xyz">Struggle_Map.html</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
           </div>
         </div>
         <div class="meta-bar">
@@ -97,67 +143,20 @@
         </div>
         <div class="window-body">
           <h1><a href="https://struggle-map.schmilly.xyz">🗺️ Struggle Map</a></h1>
-          <img src="StruggleMapThumb.png" class="thumb-img" alt="2PP Chart preview">
-          <p>Australia Net 2PP Chart – Simulator for upcoming federal election + historical net 2PP polling averages</p>
-          <p>An interactive map for exploring struggles and movements — check it out at
+          <img src="StruggleMapThumb.png" class="thumb-img" alt="Struggle Map: a list of disputes beside a map" width="1680" height="1080">
+          <p>An interactive map of strikes, lockouts, rallies and ballots across Australia. Check it out at
             <a href="https://struggle-map.schmilly.xyz">struggle-map.schmilly.xyz</a>.</p>
         </div>
       </article>
 
-      <!-- ── BEDSIDE TABLE ── -->
-      <article class="window">
-        <div class="title-bar">
-          <a href="#">BedSideTable.exe</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
-          </div>
-        </div>
-        <div class="meta-bar">
-          <span class="item">2025.08.07</span>
-          <a class="item" href="#">book</a>
-        </div>
-        <div class="window-body">
-          <p><b>📚 What is currently on schmillies bedside table?</b></p>
-          <p><strong>Currently Reading:</strong></p>
-          <ul class="Reading">
-            <li><b>The Dark Forest</b> – Cixin Liu</li>
-            <li><b>Reform or Revolution</b> – Rosa Luxemburg</li>
-            <li><b>The Spanish Anarchists: The Heroic Years 1868-1936</b> – Murray Bookchin</li>
-          </ul>
-          Add me on Story graph! <a href="https://app.thestorygraph.com/profile/schmilly">@schmilly</a>
-        </div>
-      </article>
-
-      <!-- ── CONTACT ── -->
-      <article class="window">
-        <div class="title-bar contact">
-          <a href="#">contact.card</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
-          </div>
-        </div>
-        <div class="meta-bar">
-          <span class="item">2024.03.01</span>
-          <a class="item" href="mailto:schmilly@proton.me">contact me</a>
-        </div>
-        <div class="window-body">
-          <h1><a href="mailto:schmilly@proton.me">📬 Please feel free to contact me!</a></h1>
-          <p>Click here to send email to <a href="mailto:schmilly@proton.me"><strong>schmilly@proton.me</strong></a></p>
-        </div>
-      </article>
-
-      <!-- ── BLOGS ── -->
+        <!-- ── BLOGS ── -->
       <article class="window">
         <div class="title-bar blog">
-          <a href="#">Blogs.md</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
+          <a href="https://wiki.schmilly.xyz/index.php/Category:Author_Schmilly">Blogs.md</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
           </div>
         </div>
         <div class="meta-bar">
@@ -183,19 +182,113 @@
         </div>
       </article>
 
-      <!-- ── UPSURGE ── -->
+        <!-- ── LINKS ── -->
       <article class="window">
         <div class="title-bar">
-          <a href="#">Upsurge.pdf</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
+          <span>Links.url</span>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2024.03.01</span>
+          <span class="item">Links</span>
+        </div>
+        <div class="window-body">
+          <ul class="link-list">
+            <li><a href="https://www.redbubble.com/people/schmillyy/shop?asc=u">my Redbubble</a></li>
+            <li><a href="https://github.com/schmilly">my github</a></li>
+            <li><a href="https://twitter.com/Schmilly2">tweet me!</a></li>
+          </ul>
+        </div>
+      </article>
+
+        <!-- ── CONTACT ── -->
+      <article class="window">
+        <div class="title-bar contact">
+          <a href="mailto:schmilly@proton.me">contact.card</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2024.03.01</span>
+          <a class="item" href="mailto:schmilly@proton.me">contact me</a>
+        </div>
+        <div class="window-body">
+          <h1><a href="mailto:schmilly@proton.me">📬 Please feel free to contact me!</a></h1>
+          <p>Click here to send email to <a href="mailto:schmilly@proton.me"><strong>schmilly@proton.me</strong></a></p>
+        </div>
+      </article>
+      </div>
+
+      <div class="column">
+        <!-- ── 2PP NET ── -->
+      <article class="window">
+        <div class="title-bar">
+          <a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025">Parliament.html</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2026.12.20</span>
+          <a class="item" href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025">Parliament Mode</a>
+          <a class="item" href="2PP%20Net/2PP.html">2PP Chart</a>
+        </div>
+        <div class="window-body">
+          <h1><a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025">📈 Schmilly's Political Tool</a></h1>
+          <a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025"><img src="2PPThumb.png" class="thumb-img" alt="Collage of the polling chart, seat map and Parliament seating plan" width="917" height="768"></a>
+          <p>Pick a federal poll and see what it could mean for Parliament, seat by seat.</p>
+          <p>There's also a <a href="2PP%20Net/2PP.html">net 2PP chart</a> comparing how every government since 2004 has polled.</p>
+        </div>
+      </article>
+
+        <!-- ── BEDSIDE TABLE ── -->
+      <article class="window">
+        <div class="title-bar">
+          <span>BedSideTable.exe</span>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2025.08.07</span>
+          <span class="item">book</span>
+        </div>
+        <div class="window-body">
+          <p><b>📚 What is currently on Schmilly's bedside table?</b></p>
+          <p><strong>Currently Reading:</strong></p>
+          <ul class="Reading">
+            <li><b>The Dark Forest</b> – Cixin Liu</li>
+            <li><b>Reform or Revolution</b> – Rosa Luxemburg</li>
+            <li><b>The Spanish Anarchists: The Heroic Years 1868-1936</b> – Murray Bookchin</li>
+          </ul>
+          Add me on Story graph! <a href="https://app.thestorygraph.com/profile/schmilly">@schmilly</a>
+        </div>
+      </article>
+
+        <!-- ── UPSURGE ── -->
+      <article class="window">
+        <div class="title-bar">
+          <a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link">Upsurge.pdf</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
           </div>
         </div>
         <div class="meta-bar">
           <span class="item">2024.02.20</span>
-          <a class="item" href="#">Book</a>
+          <span class="item">Book</span>
         </div>
         <div class="window-body">
           <h1><a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link">📄 Upsurge Scan</a></h1>
@@ -209,28 +302,25 @@
           </p>
         </div>
       </article>
+      </div>
 
-
-
-            <article class="window">
+      <!-- ── SOLIDARITY (full width) ── -->
+      <article class="window window-wide">
         <div class="title-bar">
-          <a href="#">Struggle_Map.html</a>
-          <div class="title-controls">
-            <button class="btn-min"></button>
-            <button class="btn-exp"></button>
-            <button class="btn-close"></button>
+          <span>Solidarity.gif</span>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
           </div>
         </div>
-        <div class="meta-bar">
-          <span class="item">2026.11.13</span>
-          <a class="item" href=""></a>
-        </div>
-        <div class="window-body">
-          <h1 style="color:red">Working People deserve the world!</h1>
-          <img style="width: 33%;" src="Fist.gif" class="thumb-img" alt="2PP Chart preview">
+        <div class="window-body solidarity">
+          <img src="Fist.gif" alt="Raised red fist" width="180" height="240">
+          <h1>Working People deserve the world!</h1>
         </div>
       </article>
 
+    </div>
     </main>
 
     <!-- ═══ FOOTER ═══ -->
@@ -249,7 +339,7 @@
           <span class="badge">HTML 3.2</span>
         </div>
         <hr>
-        <p class="copyright">© 2002–2026 Schmilly Systems ✦ Hosted on my laptop lol  ✦ Last updated 2026.11.13</p>
+        <p class="copyright">© 2002–2026 Schmilly Systems - Hosted on my laptop lol  - Last updated 2026.12.20</p>
       </div>
     </footer>
 

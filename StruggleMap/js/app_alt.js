@@ -12,6 +12,10 @@
     const MAP_CENTER = [-25.5, 134.0];
     const MAP_ZOOM = 4;
     const STALE_DAYS = 30;
+    // StruggleWiki: each dispute's page is Struggle:<actionId>, each entry reachable as EID-<id>
+    const WIKI_BASE = 'https://struggle-wiki.schmilly.xyz/index.php/';
+    const wikiDisputeUrl = actionId => WIKI_BASE + 'Struggle:' + encodeURIComponent(String(actionId)).replace(/%20/g, '_');
+    const wikiEntryUrl = id => WIKI_BASE + 'EID-' + encodeURIComponent(String(id));
     const MS_PER_DAY = 86400000;
     const TILE_LAYER_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
     const TILE_LAYER_ATTRIBUTION = 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community';
@@ -1825,6 +1829,7 @@ ${latest.tags ? latest.tags.map(t => {
                     ${desc ? `<div class="tl-desc${long ? ' is-clamped' : ''}">${desc}</div>` : ''}
                     ${long ? '<button type="button" class="tl-more" aria-expanded="false">Show more</button>' : ''}
                     ${sources ? `<div class="tl-sources">${sources}</div>` : ''}
+                    ${entry.id != null ? `<div class="tl-sources"><a href="${escapeHtml(wikiEntryUrl(entry.id))}" target="_blank" rel="noopener" class="tl-source" title="This entry on StruggleWiki">Wiki entry ${escapeHtml(String(entry.id))}</a></div>` : ''}
                 </div>
             </li>
             ${gap ? `<li class="tl-gap" aria-hidden="true"><span>${gap}</span></li>` : ''}`;
@@ -1903,7 +1908,7 @@ ${latest.tags ? latest.tags.map(t => {
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
         <div>${getEmojiHtml(latest.type, 24)}</div>
         <span style="font-size: 13px; font-weight: 700; color: ${typeInfo.color};">${getLabelText(latest.type)}</span>
-        <span style="margin-left: auto; font-size: 12px; color: var(--text-really-muted);">${formatDate(latest.startDate)}</span><button class="btn" id="detail-share" type="button" aria-expanded="false" aria-controls="share-panel" title="Share this entry" aria-label="Share this entry"><svg class="share-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button><button class="btn" id="detail-close">X</button>
+        <span style="margin-left: auto; font-size: 12px; color: var(--text-really-muted);">${formatDate(latest.startDate)}</span><a class="btn detail-wiki" href="${escapeHtml(wikiDisputeUrl(action.actionId))}" target="_blank" rel="noopener" title="Open this dispute on StruggleWiki" aria-label="Open this dispute on StruggleWiki" style="text-decoration:none">Wiki</a><button class="btn" id="detail-share" type="button" aria-expanded="false" aria-controls="share-panel" title="Share this entry" aria-label="Share this entry"><svg class="share-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button><button class="btn" id="detail-close">X</button>
         </div>
         <div class="share-panel" id="share-panel" hidden>
             <div class="share-row">
