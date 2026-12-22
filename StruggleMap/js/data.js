@@ -3,6 +3,29 @@
 
 const STRIKE_DATA = [
 {
+id: 9336,
+actionId: "qantaslink-njs-pilots-2026",
+title: "QantasLink Pilots Strike Over Christmas, More Than 30 Flights Cancelled",
+union: "AIPA / AFAP / TWU",
+industry: "Aviation",
+type: "strike",
+startDate: "2026-12-20",
+endDate: "2026-12-27",
+workers: 250,
+state: "",
+adddate: "2026-12-21",
+description: "About 250 pilots employed by National Jet Systems, a QantasLink subsidiary, escalated their industrial action on Sunday 20 December, with the strike expected to last until 27 December. At least 36 flights to and from Sydney, Melbourne and Brisbane were cancelled before 7am on Monday 21 December, mostly A220 services. Qantas said it would try to minimise disruption and keep as many A220 flights running as possible, but warned of delays, schedule changes and cancellations on the day.",
+locations: [
+    { ...SPECIFIC["Sydney Airport"], event: "Strike", date: "2026-12-20" },
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Airport", event: "Strike", date: "2026-12-20" },
+    { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport", event: "Strike", date: "2026-12-20" }
+],
+sources: [
+    { name: "ABC News – More than 30 flights cancelled as QantasLink pilots continue strike", url: "https://www.abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762" }
+],
+tags: ["labour union", "aviation", "AIPA", "AFAP", "TWU", "pilots", "Qantas", "QantasLink", "strike"]
+},
+{
 id: 9335,
 actionId: "ks-sct-twu-2026",
 title: "K&S ChemTrans Queensland Workers Walk Off for 48 Hours",
