@@ -67,11 +67,48 @@ body.tool {
   align-items: start;
 }
 .tool-grid .span-map { grid-column: span 1; }
+/* Wide screens: the map sits beside Parliament + Seat with the swing panel under them, and the polls
+   chart fills the space under the map, so no panel leaves a gap next to a taller one. */
 @media (min-width: 1101px) {
-  .tool-grid > .panel:nth-child(4) { grid-column: span 2; }   /* polls chart under map + chamber */
+  .tool-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "map   parl  seat"
+      "map   swing swing"
+      "polls swing swing"
+      "msgs  about about"
+      "bugs  about about";
+    align-items: stretch;
+  }
+  .tool-grid > .panel:nth-child(1) { grid-area: map; }
+  .tool-grid > .panel:nth-child(2) { grid-area: parl; }
+  .tool-grid > .panel:nth-child(3) { grid-area: seat; }
+  .tool-grid > .panel:nth-child(4) { grid-area: polls; }
+  .tool-grid > .panel:nth-child(5) { grid-area: swing; }
+  .tool-grid > .panel:nth-child(6) { grid-area: msgs; }
+  .tool-grid > .panel:nth-child(7) { grid-area: bugs; }
+  .tool-grid > .panel:nth-child(8) { grid-area: about; }
+
+  .tool-grid > .panel:nth-child(8) .panel-body { columns: 2 24em; column-gap: 22px; }
+  .tool-grid > .panel:nth-child(8) .panel-body > * { break-inside: avoid; }
+  }
+@media (min-width: 1600px) {
+  .tool-grid > .panel:nth-child(5) .panel-body { columns: 2 22em; column-gap: 18px; }
+  .tool-grid > .panel:nth-child(5) .panel-body > * { break-inside: avoid; }
+}
+@media (min-width: 1101px) {
+  /* the polls chart grows to the height of the swing panel beside it */
+  .tool-grid > .panel:nth-child(4) { display: flex; flex-direction: column; }
+  .tool-grid > .panel:nth-child(4) > .panel-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .tool-grid > .panel:nth-child(4) .poll-chart { flex: 1 1 auto; height: auto; min-height: 420px; }
+  .tool-grid > .panel:nth-child(6), .tool-grid > .panel:nth-child(7) { align-self: start; }
+  /* the map box takes up any height left beside Parliament + swing, but never more than 75% of the screen */
+  .tool-grid > .panel:nth-child(1) { display: flex; flex-direction: column; }
+  .tool-grid > .panel:nth-child(1) > .panel-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .tool-grid > .panel:nth-child(1) .map-box { flex: 1 1 auto; min-height: clamp(360px, 58vh, 600px); max-height: 75vh; height: auto; }
 }
 
-.map-box { height: max(460px, calc(100vh - 230px)); overflow: auto; border: 1px solid #c5d4ea; background: #f7fbff; }
+.map-box { height: clamp(360px, 58vh, 600px); overflow: auto; border: 1px solid #c5d4ea; background: #f7fbff; }
 .map-box > #container1 { display: block; height: 100%; }
 .map-box #Map[style*="width: 100%"] { height: 100% !important; }   /* not zoomed: fill the box */
 /* Chamber diagram with the seats-by-party list folded out beside it */

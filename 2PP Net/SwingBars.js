@@ -1,11 +1,24 @@
 // Draws the swing for each party as a bar (centre line = no swing) next to its % box, and lets you
 // drag a bar to set a custom swing. Greyed out unless Custom swing is ticked.
 (function () {
-  var RANGE = 15;   // percentage points at each end of the bar
+  // Percentage points at each end of the bar. It grows to fit the biggest swing (15, 20, 30 ... 100 points),
+  // but never while a bar is being dragged: drag to the end, let go, and the scale steps up so you can drag further.
+  var STEPS = [15, 20, 30, 40, 50, 60, 80, 100], RANGE = 15, dragging = false;
   function groups() { return Array.prototype.slice.call(document.querySelectorAll(".swing-track")); }
+  function fitRange(SwingList) {
+    if (dragging) { return; }
+    var big = 0;
+    Object.keys(SwingList).forEach(function (g) { big = Math.max(big, Math.abs(Number(SwingList[g]) || 0)); });
+    var r = STEPS[STEPS.length - 1];
+    for (var i = 0; i < STEPS.length; i++) { if (big < STEPS[i] * 0.95) { r = STEPS[i]; break; } }
+    RANGE = r;
+    var lo = document.getElementById("SwingScaleLo"), hi = document.getElementById("SwingScaleHi");
+    if (lo) { lo.textContent = "\u2212" + r; hi.textContent = "+" + r; }
+  }
 
   window.RenderSwingBars = function (SwingList) {
     SwingList = SwingList || window.Swing || {};
+    fitRange(SwingList);
     groups().forEach(function (track) {
       var g = track.dataset.group, v = Number(SwingList[g]) || 0;
       var bar = track.querySelector(".swing-bar");
@@ -129,9 +142,16 @@
     if (!track || !window.CustomSwing || isLocked(track.dataset.group)) { return; }
     e.preventDefault();
     track.setPointerCapture(e.pointerId);
+    dragging = true;
     setFromPointer(track, e);
     var move = function (ev) { setFromPointer(track, ev); };
-    var up = function () { track.removeEventListener("pointermove", move); track.removeEventListener("pointerup", up); };
+    var up = function () {
+      track.removeEventListener("pointermove", move); track.removeEventListener("pointerup", up);
+      track.removeEventListener("pointercancel", up);
+      dragging = false;
+      RenderSwingBars();   // let the scale grow if the bar was dragged to the end
+    };
+    track.addEventListener("pointercancel", up);
     track.addEventListener("pointermove", move);
     track.addEventListener("pointerup", up);
   });
