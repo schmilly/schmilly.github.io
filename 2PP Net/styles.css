@@ -80,3 +80,12 @@ input[read-only]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* Phones: stack the page's grids instead of squeezing them into narrow columns */
+@media (max-width: 700px) {
+  main .grid { grid-template-columns: 1fr !important; }
+  .headerBox h1 { font-size: 1.6rem; }
+  details.dropdown > ul { max-width: calc(100vw - 2rem); }
+  /* Pico's hover tooltips don't fit (or work) on a phone and widen the page */
+  [data-tooltip]::before, [data-tooltip]::after { display: none !important; }
+}

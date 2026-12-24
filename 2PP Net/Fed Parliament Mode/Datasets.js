@@ -79,6 +79,7 @@ function ApplyDataset(key) {
     ElectorateList[key] = Object.keys(FirstPref[key]).sort();
   }
   (ElectorateList[key] || []).forEach(function (s) {
+    if (seat && seat.names && seat.names[s]) { ElectorateIDNameArray[s] = seat.names[s]; }
     if (!ElectorateIDNameArray[s]) { ElectorateIDNameArray[s] = s.replace(/_/g, " "); }
   });
 

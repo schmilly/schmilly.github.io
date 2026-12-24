@@ -21,46 +21,40 @@ function InitalDataFirstPRef(){
 }
 
 function CreateHorConfig(){
+  var T = window.ChartTheme || function () { return { surface: "#fff" }; };
   return {
     type: 'bar',
     data: InitalDataFirstPRef(),
     options: {
-
       indexAxis: 'y',
       maintainAspectRatio: false,
-      // Elements options apply to all of the options unless overridden in a dataset
-      // In this case, we are setting the border of each horizontal bar to be 2px wide
+      animation: { duration: 250 },
+      layout: { padding: 0 },
+      datasets: { bar: { barPercentage: 1, categoryPercentage: 1, maxBarThickness: 34 } },
       elements: {
         bar: {
-          borderWidth: 2,
+          borderWidth: { left: 0, right: 2, top: 0, bottom: 0 },   // 2px gap between segments
+          borderColor: function () { return T().surface; },
+          borderSkipped: false,
+          borderRadius: 2
         }
       },
       plugins: {
-        legend: {
-          display: false,
-        },
-        title: {
-          display: false,
-          text: ''
+        legend: { display: false },
+        title: { display: false, text: '' },
+        segmentLabels: true,
+        tooltip: {
+          callbacks: {
+            title: function () { return ""; },
+            label: function (c) { return c.dataset.label + ": " + (Math.round(c.parsed.x * 10) / 10) + "%"; }
+          }
         }
       },
       scales: {
-        x: {
-          ticks: {
-            display: false
-          },
-          stacked: true,
-          max:100
-        },
-        y: {
-          ticks:{
-            display:false
-          },
-          stacked: true,
-          max:100,
-        },
-      },
-    },
+        x: { display: false, stacked: true, min: 0, max: 100 },
+        y: { display: false, stacked: true }
+      }
+    }
   };
 }
 

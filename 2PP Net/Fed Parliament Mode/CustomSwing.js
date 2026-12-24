@@ -9,6 +9,7 @@ function CustomSwingToggle(obj) {
         SwingMerged = [];
         NationalBase = ComputeBase(RawData[RawData.length - 1] || [], []);
     }
+    if (window.SetSwingPanelState) { SetSwingPanelState(); }
 }
 
 function ChangeCustomSwing(object) {

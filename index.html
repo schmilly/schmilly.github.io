@@ -7,20 +7,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menubar.css">
+  <link rel="stylesheet" href="icons.css">
 </head>
 <body>
 
+  <!-- ═══ APP CHROME: title bar, menu bar (menu.js) and toolbar ═══ -->
+  <header class="app-chrome">
+    <div class="app-titlebar">
+      <img src="favicon.png" alt="" class="app-icon" width="16" height="16">
+      <span class="app-title">Schmilly Systems - index.html</span>
+      <div class="title-controls" aria-hidden="true">
+        <button tabindex="-1" class="btn-min"></button>
+        <button tabindex="-1" class="btn-exp"></button>
+        <button tabindex="-1" class="btn-close"></button>
+      </div>
+    </div>
+    <nav class="menubar" aria-label="Site menu">
+      <span class="menubar-grip" aria-hidden="true"></span>
+      <ul class="menubar-list" role="menubar">
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="File"><u>F</u>ile</button>
+          <ul class="menu" role="menu" aria-label="File"><li role="none"><a class="menu-item" role="menuitem" href="https://resume.schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-doc"></span></span><span class="mi-label"><u>R</u>esume</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="mailto:schmilly@proton.me"><span class="mi-icon" aria-hidden="true"><span class="ico ico-mail"></span></span><span class="mi-label"><u>C</u>ontact me...</span><span class="mi-key" aria-hidden="true">Ctrl+M</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-save"></span></span><span class="mi-label"><u>S</u>ave</span><span class="mi-key" aria-hidden="true">Ctrl+S</span></button></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-folder"></span></span><span class="mi-label">Save <u>A</u>s...</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="print"><span class="mi-icon" aria-hidden="true"><span class="ico ico-print"></span></span><span class="mi-label"><u>P</u>rint...</span><span class="mi-key" aria-hidden="true">Ctrl+P</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="https://github.com/schmilly"><span class="mi-icon" aria-hidden="true"><span class="ico ico-door"></span></span><span class="mi-label">E<u>x</u>it</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Edit"><u>E</u>dit</button>
+          <ul class="menu" role="menu" aria-label="Edit"><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-undo"></span></span><span class="mi-label"><u>U</u>ndo</span><span class="mi-key" aria-hidden="true">Ctrl+Z</span></button></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-redo"></span></span><span class="mi-label"><u>R</u>edo</span><span class="mi-key" aria-hidden="true">Ctrl+Y</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-cut"></span></span><span class="mi-label">Cu<u>t</u></span><span class="mi-key" aria-hidden="true">Ctrl+X</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="copy-link"><span class="mi-icon" aria-hidden="true"><span class="ico ico-copy"></span></span><span class="mi-label"><u>C</u>opy page link</span><span class="mi-key" aria-hidden="true">Ctrl+C</span></button></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-paste"></span></span><span class="mi-label"><u>P</u>aste</span><span class="mi-key" aria-hidden="true">Ctrl+V</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="select-all"><span class="mi-icon" aria-hidden="true"><span class="ico ico-selectall"></span></span><span class="mi-label">Select A<u>l</u>l</span><span class="mi-key" aria-hidden="true">Ctrl+A</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="find"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomin"></span></span><span class="mi-label"><u>F</u>ind...</span><span class="mi-key" aria-hidden="true">Ctrl+F</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="View"><u>V</u>iew</button>
+          <ul class="menu" role="menu" aria-label="View"><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-toggle="toolbar"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>T</u>oolbar</span></button></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-action="pin"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>P</u>in toolbar to the top</span></button></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-toggle="marquee"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>M</u>arquee</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-in"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomin"></span></span><span class="mi-label">Zoom <u>i</u>n</span><span class="mi-key" aria-hidden="true">Ctrl++</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-out"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomout"></span></span><span class="mi-label">Zoom <u>o</u>ut</span><span class="mi-key" aria-hidden="true">Ctrl+-</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-reset"><span class="mi-icon" aria-hidden="true"><span class="ico ico-actualsize"></span></span><span class="mi-label"><u>A</u>ctual size</span><span class="mi-key" aria-hidden="true">Ctrl+0</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="fullscreen"><span class="mi-icon" aria-hidden="true"><span class="ico ico-monitor"></span></span><span class="mi-label"><u>F</u>ull screen</span><span class="mi-key" aria-hidden="true">F11</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Insert"><u>I</u>nsert</button>
+          <ul class="menu" role="menu" aria-label="Insert"><li role="none"><button class="menu-item" role="menuitem" data-action="insert-date"><span class="mi-icon" aria-hidden="true"><span class="ico ico-calendar"></span></span><span class="mi-label"><u>D</u>ate and Time...</span></button></li><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-picture"></span></span><span class="mi-label"><u>P</u>icture</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Picture"><li role="none"><button class="menu-item" role="menuitem" data-action="picture-cat"><span class="mi-icon" aria-hidden="true"><span class="ico ico-picture"></span></span><span class="mi-label"><u>C</u>at</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="picture-fist"><span class="mi-icon" aria-hidden="true"><span class="ico ico-picture"></span></span><span class="mi-label"><u>F</u>ist</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="picture-flag"><span class="mi-icon" aria-hidden="true"><span class="ico ico-picture"></span></span><span class="mi-label">Fl<u>a</u>g</span></button></li></ul></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="mailto:schmilly@proton.me?subject=Link%20to%20schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-link"></span></span><span class="mi-label">Hyperl<u>i</u>nk to me...</span><span class="mi-key" aria-hidden="true">Ctrl+K</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Format">F<u>o</u>rmat</button>
+          <ul class="menu" role="menu" aria-label="Format"><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-palette"></span></span><span class="mi-label"><u>B</u>ackground</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Background"><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="true" data-action="bg-stars"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label"><u>S</u>tarfield</span></button></li><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="false" data-action="bg-teal"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label"><u>T</u>eal desktop</span></button></li><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="false" data-action="bg-navy"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label"><u>N</u>avy</span></button></li></ul></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Tools"><u>T</u>ools</button>
+          <ul class="menu" role="menu" aria-label="Tools"><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-selectall"></span></span><span class="mi-label"><u>S</u>pelling...</span><span class="mi-key" aria-hidden="true">F7</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="word-count"><span class="mi-icon" aria-hidden="true"><span class="ico ico-wordcount"></span></span><span class="mi-label"><u>W</u>ord Count...</span></button></li><li class="menu-sep" role="separator"></li><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label"><u>P</u>olitical Tool</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Political Tool"><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025"><span class="mi-icon" aria-hidden="true"><span class="ico ico-parliament"></span></span><span class="mi-label"><u>F</u>ederal Parliament Mode</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/WA%20Parliament%20Mode/Parliament.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-swan"></span></span><span class="mi-label"><u>W</u>A Parliament Mode</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/2PP.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label">Net <u>2</u>PP chart</span></a></li></ul></li><li role="none"><a class="menu-item" role="menuitem" href="https://struggle-map.schmilly.xyz/"><span class="mi-icon" aria-hidden="true"><span class="ico ico-map"></span></span><span class="mi-label">Struggle <u>M</u>ap</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-gear"></span></span><span class="mi-label"><u>O</u>ptions...</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Projects"><u>P</u>rojects</button>
+          <ul class="menu" role="menu" aria-label="Projects"><li role="none"><a class="menu-item" role="menuitem" href="https://struggle-map.schmilly.xyz/"><span class="mi-icon" aria-hidden="true"><span class="ico ico-map"></span></span><span class="mi-label"><u>S</u>truggle Map</span></a></li><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label"><u>P</u>olitical Tool</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Political Tool"><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025"><span class="mi-icon" aria-hidden="true"><span class="ico ico-parliament"></span></span><span class="mi-label"><u>F</u>ederal Parliament Mode</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/WA%20Parliament%20Mode/Parliament.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-swan"></span></span><span class="mi-label"><u>W</u>A Parliament Mode</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="2PP%20Net/2PP.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label">Net <u>2</u>PP chart</span></a></li></ul></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-books"></span></span><span class="mi-label"><u>W</u>iki</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://media.schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-film"></span></span><span class="mi-label">Sch<u>m</u>eflix</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Work"><u>W</u>ork</button>
+          <ul class="menu" role="menu" aria-label="Work"><li role="none"><a class="menu-item" role="menuitem" href="#contract"><span class="mi-icon" aria-hidden="true"><span class="ico ico-save"></span></span><span class="mi-label"><u>H</u>ire me</span><span class="mi-key" aria-hidden="true">Ctrl+H</span></a></li><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bird"></span></span><span class="mi-label"><u>M</u>agpie.Red</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Magpie.Red"><li role="none"><a class="menu-item" role="menuitem" href="https://magpie.red"><span class="mi-icon" aria-hidden="true"><span class="ico ico-home"></span></span><span class="mi-label"><u>H</u>ome</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://magpie.red/?page=services"><span class="mi-icon" aria-hidden="true"><span class="ico ico-case"></span></span><span class="mi-label"><u>S</u>ervices</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://magpie.red/?page=plan"><span class="mi-icon" aria-hidden="true"><span class="ico ico-people"></span></span><span class="mi-label"><u>C</u>o-op plan</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="mailto:hello@magpie.red"><span class="mi-icon" aria-hidden="true"><span class="ico ico-wrench"></span></span><span class="mi-label">Get IT <u>h</u>elp...</span></a></li></ul></li><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-folder"></span></span><span class="mi-label"><u>C</u>lient work</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Client work"><li role="none"><a class="menu-item" role="menuitem" href="#hang"><span class="mi-icon" aria-hidden="true"><span class="ico ico-phone"></span></span><span class="mi-label"><u>H</u>ang app</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://hangwith.you"><span class="mi-icon" aria-hidden="true"><span class="ico ico-globe"></span></span><span class="mi-label">hang<u>w</u>ith.you</span></a></li></ul></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="https://resume.schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-doc"></span></span><span class="mi-label"><u>R</u>esume</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://github.com/schmilly"><span class="mi-icon" aria-hidden="true"><span class="ico ico-code"></span></span><span class="mi-label"><u>G</u>itHub</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Writing">W<u>r</u>iting</button>
+          <ul class="menu" role="menu" aria-label="Writing"><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz/index.php/Category:Author_Schmilly"><span class="mi-icon" aria-hidden="true"><span class="ico ico-pen"></span></span><span class="mi-label"><u>A</u>ll my writing</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz/index.php/Category:Blog"><span class="mi-icon" aria-hidden="true"><span class="ico ico-note"></span></span><span class="mi-label"><u>B</u>logs</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz/index.php/Category:Economics"><span class="mi-icon" aria-hidden="true"><span class="ico ico-coin"></span></span><span class="mi-label"><u>E</u>conomics</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz/index.php/Category:Speeches"><span class="mi-icon" aria-hidden="true"><span class="ico ico-mic"></span></span><span class="mi-label"><u>S</u>peeches</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="#upsurge"><span class="mi-icon" aria-hidden="true"><span class="ico ico-book"></span></span><span class="mi-label"><u>U</u>psurge scan</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Links"><u>L</u>inks</button>
+          <ul class="menu" role="menu" aria-label="Links"><li role="none"><a class="menu-item" role="menuitem" href="https://www.redbubble.com/people/schmillyy/shop?asc=u"><span class="mi-icon" aria-hidden="true"><span class="ico ico-palette"></span></span><span class="mi-label"><u>R</u>edbubble shop</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://github.com/schmilly"><span class="mi-icon" aria-hidden="true"><span class="ico ico-code"></span></span><span class="mi-label"><u>G</u>itHub</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://twitter.com/Schmilly2"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bird"></span></span><span class="mi-label"><u>T</u>witter</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="https://app.thestorygraph.com/profile/schmilly"><span class="mi-icon" aria-hidden="true"><span class="ico ico-books"></span></span><span class="mi-label"><u>S</u>toryGraph</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Window"><u>W</u>indow</button>
+          <ul class="menu" role="menu" aria-label="Window" data-window-list></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Help"><u>H</u>elp</button>
+          <ul class="menu" role="menu" aria-label="Help"><li role="none"><a class="menu-item" role="menuitem" href="mailto:schmilly@proton.me"><span class="mi-icon" aria-hidden="true"><span class="ico ico-mail"></span></span><span class="mi-label"><u>E</u>mail me...</span><span class="mi-key" aria-hidden="true">F1</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="mailto:schmilly@proton.me?subject=Site%20bug"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bug"></span></span><span class="mi-label"><u>R</u>eport a site bug...</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="about"><span class="mi-icon" aria-hidden="true"><span class="ico ico-info"></span></span><span class="mi-label"><u>A</u>bout Schmilly Systems</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Question mark menu">?</button>
+          <ul class="menu" role="menu" aria-label="Question mark menu"><li role="none"><button class="menu-item" role="menuitem" data-action="tip"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bulb"></span></span><span class="mi-label"><u>T</u>ip of the Day...</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="shortcuts"><span class="mi-icon" aria-hidden="true"><span class="ico ico-keyboard"></span></span><span class="mi-label"><u>K</u>eyboard shortcuts...</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="https://wiki.schmilly.xyz"><span class="mi-icon" aria-hidden="true"><span class="ico ico-books"></span></span><span class="mi-label">Search my <u>w</u>iki</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="about"><span class="mi-icon" aria-hidden="true"><span class="ico ico-info"></span></span><span class="mi-label"><u>A</u>bout Schmilly Systems...</span></button></li></ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Quick links">
+      <span class="menubar-grip" aria-hidden="true"></span>
+      <div class="tb-group">
+        <a class="tb-btn" href="https://resume.schmilly.xyz" title="Resume" aria-label="Resume"><span class="ico ico-doc" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="mailto:schmilly@proton.me" title="Email me" aria-label="Email me"><span class="ico ico-mail" aria-hidden="true"></span></a>
+        <button class="tb-btn" type="button" data-action="print" title="Print" aria-label="Print"><span class="ico ico-print" aria-hidden="true"></span></button>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <button class="tb-btn" type="button" data-action="copy-link" title="Copy page link" aria-label="Copy page link"><span class="ico ico-copy" aria-hidden="true"></span></button>
+        <button class="tb-btn" type="button" data-action="find" title="Find on this page" aria-label="Find on this page"><span class="ico ico-zoomin" aria-hidden="true"></span></button>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <a class="tb-btn" href="https://struggle-map.schmilly.xyz/" title="Struggle Map" aria-label="Struggle Map"><span class="ico ico-map" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025" title="Political Tool" aria-label="Political Tool"><span class="ico ico-chart" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="https://wiki.schmilly.xyz" title="Wiki" aria-label="Wiki"><span class="ico ico-books" aria-hidden="true"></span></a>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <a class="tb-btn" href="#contract" title="Hire me" aria-label="Hire me"><span class="ico ico-save" aria-hidden="true"></span><span class="tb-text">Hire me</span></a>
+        <a class="tb-btn" href="https://magpie.red" title="Magpie.Red" aria-label="Magpie.Red"><span class="ico ico-bird" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="#hang" title="Hang app" aria-label="Hang app"><span class="ico ico-phone" aria-hidden="true"></span></a>
+      </div>
+      <form class="tb-help" action="https://wiki.schmilly.xyz/index.php" method="get" role="search">
+        <label class="visually-hidden" for="helpbox">Search my wiki</label>
+        <input id="helpbox" name="search" type="search" placeholder="Type a question for help" autocomplete="off">
+        <button type="submit" aria-label="Search">▾</button>
+      </form>
+      <button class="tb-btn tb-pin" type="button" data-action="pin" aria-pressed="true" title="Unpin the toolbar" aria-label="Pin the toolbar to the top of the window"><span class="ico ico-pin" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
   <!-- ═══ TOP MARQUEE ═══ -->
-  <div class="top-marquee">
+  <div class="top-marquee" id="marquee">
     <marquee scrollamount="5" behavior="scroll" direction="left">
-      Welcome to my personal site - I ❤️ Open source - Microslop sucks!! - Now taking contract software work - Need IT help? Swoop over to <a href="https://magpie.red">magpie.red</a>! - 
+      Welcome to my personal site - I &hearts; Open source - Microslop sucks!! - Now taking contract software work - Need IT help? Swoop over to <a href="https://magpie.red">magpie.red</a>! - 
     </marquee>
   </div>
 
   <div class="page">
 
     <!-- ═══ SITE HEADER (Welcome.gif) ═══ -->
-    <header class="window site-header">
+    <header class="window site-header" id="top">
       <div class="title-bar">
         <span>Welcome.gif</span>
         <div class="title-controls" aria-hidden="true">
@@ -45,27 +148,12 @@
       </div>
     </header>
 
-    <!-- ═══ NAV BAR ═══ -->
-    <nav class="top-nav">
-      <a href="#contract">hire me</a>
-      <span class="sep">|</span>
-      <a href="https://magpie.red">magpie.red</a>
-      <span class="sep">|</span>
-      <a href="https://resume.schmilly.xyz">resume</a>
-      <span class="sep">|</span>
-      <a href="https://struggle-map.schmilly.xyz/">struggle map</a>
-      <span class="sep">|</span>
-      <a href="https://wiki.schmilly.xyz">wiki</a>
-      <span class="sep">|</span>
-      <a href="https://media.schmilly.xyz">schmeflix</a>
-    </nav>
-
     <main>
     <!-- ═══ WORK: CONTRACT DEV + MAGPIE.RED ═══ -->
     <section class="work-grid" aria-label="Work">
 
       <!-- ── CONTRACT DEV ── -->
-      <article class="window" id="contract">
+      <article data-page="https://resume.schmilly.xyz" class="window" id="contract">
         <div class="title-bar contract">
           <span>Contract_Dev.exe</span>
           <div class="title-controls" aria-hidden="true">
@@ -80,7 +168,7 @@
           <a class="item" href="https://github.com/schmilly">GitHub</a>
         </div>
         <div class="window-body">
-          <h1>💾 I write software on contract</h1>
+          <h1><span class="ico ico-save" aria-hidden="true"></span> I write software on contract</h1>
           <p>Got something that needs building, fixing or automating? I can help with:</p>
           <ul>
             <li><b>Apps:</b> React Native (Expo), Firebase, Cloud Functions and Twilio</li>
@@ -89,8 +177,8 @@
             <li><b>Business systems:</b> Dolibarr, ServiceM8 and Power Apps</li>
           </ul>
           <p class="btn-row">
-            <a class="btn95" href="mailto:schmilly@proton.me?subject=Contract%20work">📬 Email me about a job</a>
-            <a class="btn95" href="https://resume.schmilly.xyz">📄 See my resume</a>
+            <a class="btn95" href="mailto:schmilly@proton.me?subject=Contract%20work"><span class="ico ico-mail" aria-hidden="true"></span> Email me about a job</a>
+            <a class="btn95" href="https://resume.schmilly.xyz"><span class="ico ico-doc" aria-hidden="true"></span> See my resume</a>
           </p>
         </div>
       </article>
@@ -114,9 +202,10 @@
           <a class="magpie-logo" href="https://magpie.red"><img src="MagpieRed/MagpieRed/full-text-logo.svg" alt="Magpie.Red"></a>
           <p>My day job: IT support, computer repair, web and email hosting, and software development. Fremantle (Perth) Local!</p>
           <p>The plan is to grow it into a registered <b>worker co-operative</b>, owned by the people who do the work.</p>
+          <p>Recent work: the <a href="#hang">Hang app</a>.</p>
           <p class="btn-row">
-            <a class="btn95" href="https://magpie.red">🐦 Visit magpie.red</a>
-            <a class="btn95" href="mailto:hello@magpie.red">🔧 Get IT help</a>
+            <a class="btn95" href="https://magpie.red"><span class="ico ico-bird" aria-hidden="true"></span> Visit magpie.red</a>
+            <a class="btn95" href="mailto:hello@magpie.red"><span class="ico ico-wrench" aria-hidden="true"></span> Get IT help</a>
           </p>
         </div>
       </article>
@@ -127,6 +216,36 @@
     <div class="content-grid">
 
       <div class="column">
+        <!-- ── HANG (client work via Magpie.Red) ── -->
+      <article class="window" id="hang">
+        <div class="title-bar hang">
+          <a href="https://hangwith.you">Hang.app</a>
+          <div class="title-controls" aria-hidden="true">
+            <button tabindex="-1" class="btn-min"></button>
+            <button tabindex="-1" class="btn-exp"></button>
+            <button tabindex="-1" class="btn-close"></button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <span class="item">2026.12.24</span>
+          <span class="item">Client work</span>
+          <a class="item" href="https://magpie.red">via Magpie.Red</a>
+        </div>
+        <div class="window-body">
+          <h1><a href="https://hangwith.you"><span class="ico ico-phone" aria-hidden="true"></span> Hang: see who's free right now</a></h1>
+          <p>An app I develop for a client through <a href="https://magpie.red">Magpie.Red</a>. Drag a dial to say how long you're free, pick who can see it, and go live. Friends who are free at the same time can ask to hang, and that opens a chat.</p>
+          <ul>
+            <li>Live and scheduled hangs, with public, followers, circles and block settings</li>
+            <li>Hang requests and real-time chat, with photos and location sharing</li>
+            <li>Built with React Native (Expo), Firebase, Cloud Functions and Twilio</li>
+          </ul>
+          <p class="btn-row">
+            <a class="btn95" href="https://hangwith.you"><span class="ico ico-phone" aria-hidden="true"></span> Visit hangwith.you</a>
+            <a class="btn95" href="https://magpie.red"><span class="ico ico-bird" aria-hidden="true"></span> Want an app built?</a>
+          </p>
+        </div>
+      </article>
+
         <!-- ── STRUGGLE MAP ── -->
       <article class="window">
         <div class="title-bar">
@@ -142,7 +261,7 @@
           <a class="item" href="https://struggle-map.schmilly.xyz">Project</a>
         </div>
         <div class="window-body">
-          <h1><a href="https://struggle-map.schmilly.xyz">🗺️ Struggle Map</a></h1>
+          <h1><a href="https://struggle-map.schmilly.xyz"><span class="ico ico-map" aria-hidden="true"></span> Struggle Map</a></h1>
           <img src="StruggleMapThumb.png" class="thumb-img" alt="Struggle Map: a list of disputes beside a map" width="1680" height="1080">
           <p>An interactive map of strikes, lockouts, rallies and ballots across Australia. Check it out at
             <a href="https://struggle-map.schmilly.xyz">struggle-map.schmilly.xyz</a>.</p>
@@ -166,7 +285,7 @@
           <a class="item" href="https://wiki.schmilly.xyz/index.php/Category:Speeches">Speeches</a>
         </div>
         <div class="window-body">
-          <h1><a href="https://wiki.schmilly.xyz/index.php/Category:Author_Schmilly">✍️ Check Out my Writings:</a></h1>
+          <h1><a href="https://wiki.schmilly.xyz/index.php/Category:Author_Schmilly"><span class="ico ico-pen" aria-hidden="true"></span> Check Out my Writings:</a></h1>
           <p>(Mostly Economics, but some other stuff)</p>
           <ul class="blog-list">
             <li><a href="https://wiki.schmilly.xyz/index.php/Blog:_A_More_Federated_RAHU">Why "A more Federated RAHU"</a> – Blog post on why one should support my constitutional changes</li>
@@ -183,7 +302,7 @@
       </article>
 
         <!-- ── LINKS ── -->
-      <article class="window">
+      <article data-page="https://github.com/schmilly" class="window">
         <div class="title-bar">
           <span>Links.url</span>
           <div class="title-controls" aria-hidden="true">
@@ -220,7 +339,7 @@
           <a class="item" href="mailto:schmilly@proton.me">contact me</a>
         </div>
         <div class="window-body">
-          <h1><a href="mailto:schmilly@proton.me">📬 Please feel free to contact me!</a></h1>
+          <h1><a href="mailto:schmilly@proton.me"><span class="ico ico-mail" aria-hidden="true"></span> Please feel free to contact me!</a></h1>
           <p>Click here to send email to <a href="mailto:schmilly@proton.me"><strong>schmilly@proton.me</strong></a></p>
         </div>
       </article>
@@ -243,7 +362,7 @@
           <a class="item" href="2PP%20Net/2PP.html">2PP Chart</a>
         </div>
         <div class="window-body">
-          <h1><a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025">📈 Schmilly's Political Tool</a></h1>
+          <h1><a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025"><span class="ico ico-chart" aria-hidden="true"></span> Schmilly's Political Tool</a></h1>
           <a href="2PP%20Net/Fed%20Parliament%20Mode/Parliament.html?map=2025"><img src="2PPThumb.png" class="thumb-img" alt="Collage of the polling chart, seat map and Parliament seating plan" width="917" height="768"></a>
           <p>Pick a federal poll and see what it could mean for Parliament, seat by seat.</p>
           <p>There's also a <a href="2PP%20Net/2PP.html">net 2PP chart</a> comparing how every government since 2004 has polled.</p>
@@ -251,7 +370,7 @@
       </article>
 
         <!-- ── BEDSIDE TABLE ── -->
-      <article class="window">
+      <article data-page="https://app.thestorygraph.com/profile/schmilly" class="window">
         <div class="title-bar">
           <span>BedSideTable.exe</span>
           <div class="title-controls" aria-hidden="true">
@@ -265,7 +384,7 @@
           <span class="item">book</span>
         </div>
         <div class="window-body">
-          <p><b>📚 What is currently on Schmilly's bedside table?</b></p>
+          <p><b><span class="ico ico-books" aria-hidden="true"></span> What is currently on Schmilly's bedside table?</b></p>
           <p><strong>Currently Reading:</strong></p>
           <ul class="Reading">
             <li><b>The Dark Forest</b> – Cixin Liu</li>
@@ -277,7 +396,7 @@
       </article>
 
         <!-- ── UPSURGE ── -->
-      <article class="window">
+      <article class="window" id="upsurge">
         <div class="title-bar">
           <a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link">Upsurge.pdf</a>
           <div class="title-controls" aria-hidden="true">
@@ -291,14 +410,14 @@
           <span class="item">Book</span>
         </div>
         <div class="window-body">
-          <h1><a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link">📄 Upsurge Scan</a></h1>
+          <h1><a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link"><span class="ico ico-doc" aria-hidden="true"></span> Upsurge Scan</a></h1>
           <p>Scan of the book "Upsurge" by J. M. Harcourt. First novel banned by the Commonwealth Book Censorship Board.</p>
           <div class="Quote">
             "Upsurge is a novel by Australian writer J. M. Harcourt. Set in Perth, Western Australia, during the Great Depression, it was the first novel to be banned by the then Commonwealth Book Censorship Board and the first to be prosecuted by police in Australia."
           </div>
           <p>
-            <a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link">📥 Get PDF</a><br>
-            <a href="UpsurgeText.txt">📄 Get text file</a> <sub>(auto-converted → may not be accurate)</sub>
+            <a href="https://drive.google.com/file/d/1nx_DfEWrIXNN3pYUBBniGeuP_oKMIwyZ/view?usp=drive_link"><span class="ico ico-save" aria-hidden="true"></span> Get PDF</a><br>
+            <a href="UpsurgeText.txt"><span class="ico ico-doc" aria-hidden="true"></span> Get text file</a> <sub>(auto-converted → may not be accurate)</sub>
           </p>
         </div>
       </article>
@@ -345,5 +464,6 @@
 
   </div>
 
+  <script src="menu.js"></script>
 </body>
 </html>

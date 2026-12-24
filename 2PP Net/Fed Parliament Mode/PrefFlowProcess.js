@@ -13,6 +13,7 @@ function lookupCI(obj, key) {
 
 // Preference flows out of an eliminated candidate: division table first, then national, then "Oth"
 function flowRowFor(PrefTable, DivisonID, pid) {
+  if (window.CustomFlowRow) { var custom = CustomFlowRow(pid); if (custom) { return custom; } }   // Preference Flows window
   var b = baseParty(pid);
   var div = lookupCI(PrefTable, DivisonID);
   return lookupCI(div, b) || lookupCI(div, FlowAlias[b]) ||
@@ -21,6 +22,7 @@ function flowRowFor(PrefTable, DivisonID, pid) {
 }
 
 function flowTo(row, pid) {
+  if (row && row.__custom) { return Number(row.w[FlowGroup(pid)]) || 0; }
   var b = baseParty(pid);
   var v = lookupCI(row, b);
   if (v === undefined) { v = lookupCI(row, FlowAlias[b]); }
@@ -40,6 +42,7 @@ function isCoalition(pid) {
 // Only applies when a Coalition candidate is eliminated, One Nation is still in the count and no other
 // Coalition candidate is. The other parties share what's left according to the usual flow tables.
 function ApplyCoalitionToOneNation(FlowArray, IDs, data, Eliminated) {
+  if (window.CustomFlows && CustomFlows.Coal) { return FlowArray; }   // custom Coalition flows replace the slider
   var one = IDs.findIndex(function (id, k) { return k !== Eliminated && baseParty(id) === "One"; });
   var partner = IDs.some(function (id, k) { return k !== Eliminated && isCoalition(id); });
   if (!isCoalition(IDs[Eliminated]) || one < 0 || partner) { return FlowArray; }
@@ -66,6 +69,7 @@ function SetCoalitionToOneNation(value) {
 function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
   if (record !== false) { History.innerHTML = ""; }
   var Count = 0;
+  var Steps = [];   // one entry per count, for the graphical view (FlowEditor.js)
   while (InputArray.data.length > 2 && Count < 40) {
     var data = InputArray.data.map(Number);
     if (data.some(function (v) { return v >= 50; })) { break; }
@@ -82,6 +86,9 @@ function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
       FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : v; });
       Total = FlowArray.reduce(function (s, v) { return s + v; }, 0) || 1;
     }
+    Steps.push({ ids: InputArray.ID.slice(), labels: InputArray.label.slice(), colors: InputArray.color.slice(),
+      data: data.slice(), out: MinLocation,
+      gain: FlowArray.map(function (v) { return v / Total * MinValue; }) });
     var HoverText = "";
     for (x = 0; x < FlowArray.length; x++) {
       var share = FlowArray[x] / Total;
@@ -102,6 +109,9 @@ function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
         "</b> with <i>" + MinValue.toFixed(2) + "%</i> of votes <footer><small>" + HoverText + "</small></footer>";
     }
   }
+  Steps.push({ ids: InputArray.ID.slice(), labels: InputArray.label.slice(), colors: InputArray.color.slice(),
+    data: InputArray.data.map(Number), out: -1 });
+  InputArray.steps = Steps;
   return InputArray;
 }
 
@@ -135,6 +145,7 @@ function SimulatePrefChart(seat) {
   WinnerElement.style.backgroundColor = p.result.color[p.index];
   WinnerElement.style.color = "#000";
   FinalPredictPref.update();
+  if (window.DrawFlowSteps) { DrawFlowSteps(p.result.steps, p.result.label[p.index]); }
   return p.winner;
 }
 

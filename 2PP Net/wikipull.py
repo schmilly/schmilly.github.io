@@ -9,6 +9,7 @@ Usage (run from the "2PP Net" folder):
     python3 wikipull.py polls 2025          # just the polls for one term
     python3 wikipull.py members 2025        # current MPs + party for each seat (Wikipedia)
     python3 wikipull.py seats 2025          # per-seat first preferences from the AEC results download
+    python3 wikipull.py wa                  # Western Australia: polls + current MLAs (--all: results, flows, chamber)
     python3 wikipull.py maps                # rebuild the .svg.js map copies after editing an .svg
     python3 wikipull.py table "Opinion polling for the next Australian federal election" --list
     python3 wikipull.py table "<page>" --index 2 --csv out.csv       # dump any Wikipedia table to CSV
@@ -582,15 +583,267 @@ def write_seats(term_key, data, outdir=None):
 
 
 # --------------------------------------------------------------------------------------------
+# Western Australia (state) - Legislative Assembly. Written to "WA Parliament Mode/".
+#   python3 wikipull.py wa          polls + current MLAs
+#   python3 wikipull.py wa --all    also the 2025 seat results, preference flows and chamber diagram
+# --------------------------------------------------------------------------------------------
+WA = os.path.join(HERE, "WA Parliament Mode")
+WA_TERM = {
+    "election": "2025-03-08",
+    "government": "ALP",
+    "results_page": "Results_of_the_2025_Western_Australian_state_election_(Legislative_Assembly)",
+    "members_page": "Members_of_the_Western_Australian_Legislative_Assembly,_2025–2029",
+    "polls_page": "Next_Western_Australian_state_election",
+    "data_key": "W2025",
+}
+WA_PARTY = {
+    "labor": "ALP", "liberal": "Lib", "national": "Nat", "greens": "Grn", "one nation": "One",
+    "independent": "Ind", "christians": "AC", "legalise cannabis": "LCWA",
+    "shooters, fishers, farmers": "SFF", "animal justice": "AJP", "libertarian": "LDP",
+    "stop pedophiles": "SPP", "fusion": "FUS",
+}
+WA_PARTY_NAMES = {"AC": "Australian Christians", "LCWA": "Legalise Cannabis", "SFF": "Shooters, Fishers and Farmers",
+                  "SPP": "Stop Pedophiles", "FUS": "Fusion", "AJP": "Animal Justice", "LDP": "Libertarians"}
+WA_POLL_COL = {"alp": "ALP", "lib": "Lib", "nat": "Nat", "grn": "Grn", "onp": "One", "others": "Oth", "oth": "Oth"}
+
+
+def wa_party(name):
+    pid = WA_PARTY.get(name.strip().lower())
+    if pid is None:
+        log("  unknown WA party '%s' - using 'Oth'" % name)
+        pid = "Oth"
+    return pid
+
+
+def wa_results():
+    """First preferences and the final two-candidate count for every district."""
+    soup = wiki_html(WA_TERM["results_page"])
+    seats = {}
+    for t in soup.find_all("table"):
+        hs = headings_for(t)
+        if "results by electoral district" not in hs.get("h2", "").lower() or not hs.get("h3"):
+            continue
+        name = hs["h3"].strip()
+        g = table_grid(t)
+        k = next((i for i, r in enumerate(g) if r and r[0]["text"].lower().startswith("two-")), len(g))
+        def votes(r):
+            v = r[3]["text"].replace(",", "") if len(r) > 3 else ""
+            return int(v) if v.isdigit() else None
+        cands = [(wa_party(r[1]["text"]), r[2]["text"], votes(r)) for r in g[1:k]
+                 if votes(r) is not None and not r[1]["text"].lower().startswith(("total", "informal", "turnout"))]
+        final = [(wa_party(r[1]["text"]), votes(r)) for r in g[k + 1:] if votes(r) is not None][:2]
+        if name in seats:
+            continue
+        seats[name] = {"cands": cands, "final": final}
+    log("  %d districts" % len(seats))
+    return seats
+
+
+def wa_fit_flows(seats):
+    """Estimate how each party's preferences split, from the 2025 two-candidate counts.
+    For a seat that ended A v B: A's final = A's primary + sum(share_p x primary_p) over the others.
+    Solved by least squares, shares kept between 0 and 1. Returns {party: {finalist: share}}."""
+    import numpy as np
+    from scipy.optimize import lsq_linear
+    groups = ["Grn", "One", "Ind", "AC", "LCWA", "SFF", "Oth", "Lib", "Nat"]
+    def grp(p):
+        return p if p in groups else "Oth"
+    rows, y = [], []
+    for s in seats.values():
+        f = [p for p, _ in s["final"]]
+        if sorted(f) not in (["ALP", "Lib"], ["ALP", "Nat"]):
+            continue
+        tot = sum(v for _, _, v in s["cands"])
+        alp = sum(v for p, _, v in s["cands"] if p == "ALP") / tot
+        x = dict.fromkeys(groups, 0.0)
+        for p, _, v in s["cands"]:
+            if p in f:
+                continue
+            x[grp(p)] += v / tot
+        rows.append([x[g] for g in groups])
+        fin = dict(s["final"])
+        y.append(fin["ALP"] / (fin["ALP"] + [v for p, v in fin.items() if p != "ALP"][0]) - alp)
+    A, b = np.array(rows), np.array(y)
+    used = A.sum(axis=0) > 0.05
+    sol = lsq_linear(A[:, used], b, bounds=(0, 1))
+    share = dict(zip([g for g, u in zip(groups, used) if u], sol.x))
+    resid = A[:, used] @ sol.x - b
+    log("  flow fit over %d seats, RMS error %.2f points" % (len(b), 100 * float(np.sqrt((resid ** 2).mean()))))
+    for g in groups:
+        if g not in share:
+            share[g] = 0.5
+    return {g: round(float(v), 3) for g, v in share.items()}
+
+
+def write_wa_results(seats):
+    key = WA_TERM["data_key"]
+    first, names, elected, holder, mps = {}, {}, {}, {}, {}
+    counts = {}
+    for name, s in seats.items():
+        sid = seat_id(name)
+        tot = sum(v for _, _, v in s["cands"])
+        seat, cand = {}, {}
+        for p, cname, v in sorted(s["cands"], key=lambda c: -c[2]):
+            base, n, pid = p, 1, p
+            while pid in seat:
+                n += 1
+                pid = "%s%d" % (base, n)
+            seat[pid] = round(100.0 * v / tot, 2)
+            cand[pid] = cname
+        first[sid], names[sid] = seat, cand
+        if s["final"]:
+            w = max(s["final"], key=lambda c: c[1])[0]
+            elected[sid] = w
+            counts[w] = counts.get(w, 0) + 1
+    flows = wa_fit_flows(seats)
+    # Preference table in the same shape as PrefFlows2022House: share of each party's preferences
+    # going to each other party. Labor gets `share`, the Liberals and Nationals split the rest.
+    table = {}
+    for p, sh in flows.items():
+        row = {"ALP": round(100 * sh, 1)}
+        if p == "Lib":
+            row["Nat"] = round(100 * (1 - sh), 1)
+        elif p == "Nat":
+            row["Lib"] = round(100 * (1 - sh), 1)
+        else:
+            row["Lib"] = row["Nat"] = round(100 * (1 - sh), 1)
+        row["Grn"] = round(20 * sh, 1) if p != "Grn" else 0   # next choice when Labor and Lib/Nat are still both in
+        table[p] = row
+    table["ALP"] = {"Grn": 80.0, "Lib": 10.0, "Nat": 10.0, "Ind": 50.0, "One": 3.0}
+    table["Oth"] = table.get("Oth", {"ALP": 50, "Lib": 50, "Nat": 50})
+    for p in ("Ind", "LDP", "AJP", "SPP", "FUS"):
+        table.setdefault(p, table["Oth"])
+    p = os.path.join(WA, "Seats_W2025.js")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("// Generated by wikipull.py on %s from https://en.wikipedia.org/wiki/%s\n" % (
+            dt.date.today().isoformat(), WA_TERM["results_page"]))
+        f.write("// PrefFlowsWA2025 is estimated from the 2025 two-candidate counts (see wikipull.py wa_fit_flows):\n")
+        f.write("// %s\n" % json.dumps(flows))
+        f.write("var FirstPref = window.FirstPref || {};\nvar SeatData = window.SeatData || {};\n")
+        f.write("FirstPref[%s] = %s;\n" % (json.dumps(key), json.dumps(first, indent=1)))
+        f.write("SeatData[%s] = Object.assign(SeatData[%s] || {}, %s);\n" % (json.dumps(key), json.dumps(key), json.dumps(
+            {"candidates": names, "elected": elected, "electedCount": counts,
+             "state": {seat_id(n): "WA" for n in seats}, "names": {seat_id(n): n for n in seats},
+             "election": WA_TERM["election"]}, ensure_ascii=False, indent=1)))
+        f.write("var PrefFlowsWA2025 = %s;\n" % json.dumps(table, indent=1))
+        f.write("var ExtraPartyNames = Object.assign(window.ExtraPartyNames || {}, %s);\n" % json.dumps(WA_PARTY_NAMES))
+    log("wrote", p, "winners:", counts)
+    return counts
+
+
+def wa_members():
+    soup = wiki_html(WA_TERM["members_page"])
+    g = table_grid(soup.find_all("table")[0])
+    hdr = [c["text"] for c in g[0]]
+    i_d, i_p, i_n = hdr.index("District"), max(i for i, h in enumerate(hdr) if h == "Party"), hdr.index("Name")
+    holder, mps = {}, {}
+    for r in g[1:]:
+        if len(r) <= max(i_d, i_p, i_n) or not r[i_d]["text"]:
+            continue
+        sid = seat_id(r[i_d]["text"])
+        holder[sid] = wa_party(re.sub(r"\[.*?\]", "", r[i_p]["text"]))
+        mps[sid] = r[i_n]["text"]
+    log("  %d members" % len(holder))
+    key = WA_TERM["data_key"]
+    p = os.path.join(WA, "Members_W2025.js")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("// Generated by wikipull.py on %s from https://en.wikipedia.org/wiki/%s\n" % (
+            dt.date.today().isoformat(), WA_TERM["members_page"]))
+        f.write("var SeatData = window.SeatData || {};\n")
+        f.write("SeatData[%s] = Object.assign(SeatData[%s] || {}, %s);\n" % (json.dumps(key), json.dumps(key), json.dumps(
+            {"holder": holder, "mp": mps, "membersFetched": dt.date.today().isoformat()}, ensure_ascii=False, indent=1)))
+    log("wrote", p)
+
+
+def wa_polls():
+    soup = wiki_html(WA_TERM["polls_page"])
+    rows = []
+    for t in soup.find_all("table"):
+        hs = headings_for(t)
+        if "voting intention" not in (hs.get("h3", "") + hs.get("h2", "")).lower():
+            continue
+        g = table_grid(t)
+        hdr = [c for c in g if c and c[0]["th"] and c[0]["text"] == "Date"]
+        if len(hdr) < 2:
+            continue
+        group, label = [c["text"].lower() for c in hdr[0]], [c["text"].lower() for c in hdr[1]]
+        for r in g[len(hdr):]:
+            if len(r) < len(label) or r[0]["th"]:
+                continue
+            prim, tpp, firm, sample, date = {}, {}, "", None, r[0]["text"]
+            for i, c in enumerate(r):
+                lab = label[i].rstrip(". ")
+                if "firm" in lab:
+                    firm = c["text"]
+                elif "sample" in lab:
+                    sample = int(num(c["text"])) if num(c["text"]) else None
+                elif "primary" in group[i] and lab in WA_POLL_COL:
+                    prim[WA_POLL_COL[lab]] = num(c["text"])
+                elif "2pp" in group[i] and lab in ("alp", "lib"):
+                    tpp[lab] = num(c["text"])
+            election = "election" in firm.lower()
+            d = parse_end_date(re.sub(r"(?i)\s*election.*$", "", date), None)
+            if d is None:
+                log("  skipping WA poll with unreadable date:", date)
+                continue
+            lap = None if prim.get("Lib") is None else round(prim["Lib"] + (prim.get("Nat") or 0), 2)
+            rows.append([d.isoformat(), "Election" if election else re.sub(r"\s+", " ", firm).strip(), "", sample,
+                         lap, prim.get("ALP"), prim.get("Grn"), prim.get("One"), None, prim.get("Oth"), None,
+                         tpp.get("alp"), tpp.get("lib"), None, None, "", prim.get("Lib"), prim.get("Nat")])
+    rows.sort(key=lambda r: (r[0], r[1] != "Election"), reverse=True)
+    if not rows or rows[-1][1] != "Election":
+        raise SystemExit("ERROR: no 2025 election row at the bottom of the WA polling table")
+    for r in rows[:-1]:
+        tot = sum(v or 0 for v in (r[4], r[5], r[6], r[7], r[9]))
+        if not 95 <= tot <= 105:
+            raise SystemExit("ERROR: WA poll %s %s adds up to %s%% - table layout may have changed" % (r[0], r[1], tot))
+    key = WA_TERM["data_key"]
+    p = os.path.join(WA, "Polls_W2025.js")
+    meta = {"election": WA_TERM["election"], "government": "ALP", "fetched": dt.date.today().isoformat(),
+            "source": "https://en.wikipedia.org/wiki/" + WA_TERM["polls_page"], "events": []}
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("// Generated by wikipull.py on %s - same row layout as Polls_2025.js, LaP = Liberal + National,\n" % meta["fetched"])
+        f.write("// plus [16] Liberal and [17] National on their own.\n")
+        f.write("var PollTerms = window.PollTerms || {};\n")
+        f.write("PollTerms[%s] = %s\n" % (json.dumps(key), json.dumps(meta)[:-1] + ', "rows": ['))
+        f.write(",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows))
+        f.write("\n]};\n")
+    log("wrote", p, "(%d polls)" % (len(rows) - 1))
+
+
+def wa_chamber(holders):
+    """A simple semicircle seating plan, one circle per district (id = district), Labor on the left."""
+    import math
+    order = {"ALP": 0, "Grn": 1, "Ind": 2, "One": 3, "Nat": 4, "Lib": 5}
+    seats = sorted(holders, key=lambda s: (order.get(holders[s], 2), s))
+    rows, n = [12, 14, 16, 17], len(seats)
+    pos = []
+    for k, cnt in enumerate(rows):
+        r = 60 + k * 22
+        for j in range(cnt):
+            a = math.pi * (1 - j / (cnt - 1))
+            pos.append((a, 150 + r * math.cos(a), 150 - r * math.sin(a)))
+    pos.sort(key=lambda p: -p[0])
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">']
+    for sid, (_, x, y) in zip(seats, pos[:n]):
+        out.append('<circle id="%s" cx="%.1f" cy="%.1f" r="8.5" fill="#ccc" stroke="#333" stroke-width="0.6"><title>%s</title></circle>'
+                   % (sid, x, y, sid.replace("_", " ")))
+    out.append('<text x="150" y="174" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#888">59 seats, 30 for a majority</text></svg>')
+    p = os.path.join(WA, "WA2025_Chamber.svg")
+    open(p, "w", encoding="utf-8").write("\n".join(out))
+    log("wrote", p)
+
+
+# --------------------------------------------------------------------------------------------
 # Maps: browsers won't let a page opened straight from disk (file://) read an .svg, but they will
 # run a .js file, so keep a copy of each map wrapped in a script.
 # --------------------------------------------------------------------------------------------
 def write_maps():
-    for name in sorted(os.listdir(FED)):
-        if not name.endswith(".svg"):
+    for folder, name in [(d, n) for d in (FED, WA) for n in sorted(os.listdir(d))]:
+        if not name.endswith(".svg") or name.startswith("2021_") or name.startswith("Western_"):
             continue
-        text = open(os.path.join(FED, name), encoding="utf-8").read()
-        p = os.path.join(FED, name + ".js")
+        text = open(os.path.join(folder, name), encoding="utf-8").read()
+        p = os.path.join(folder, name + ".js")
         with open(p, "w", encoding="utf-8") as f:
             f.write("// Generated by wikipull.py maps from %s - edit the .svg and re-run instead.\n" % name)
             f.write("(window.SvgFiles = window.SvgFiles || {})[%s] = %s;\n" % (
@@ -611,6 +864,8 @@ def main(argv=None):
         s.add_argument("term", nargs="?", default=CURRENT_TERM, choices=sorted(TERMS))
         s.add_argument("--file", help="read a saved HTML/CSV file instead of downloading")
         s.add_argument("--json", action="store_true", help="print JSON to stdout instead of writing .js files")
+    wa = sub.add_parser("wa", help="Western Australia: polls + current MLAs (--all: 2025 results, flows, chamber)")
+    wa.add_argument("--all", action="store_true")
     sub.add_parser("maps", help="rebuild the .svg.js copies of the maps (run after editing an .svg)")
     t = sub.add_parser("table", help="list or dump any Wikipedia table")
     t.add_argument("page")
@@ -633,6 +888,15 @@ def main(argv=None):
             w.writerow([c["text"] for c in r])
         if a.csv:
             out.close(); log("wrote", a.csv)
+        return
+
+    if a.cmd == "wa":
+        log("== WA polls"); wa_polls()
+        log("== WA members"); wa_members()
+        if a.all:
+            log("== WA results"); write_wa_results(wa_results())
+            holders = re.search(r'"holder": (\{.*?\})', open(os.path.join(WA, "Members_W2025.js"), encoding="utf-8").read(), re.S)
+            wa_chamber(json.loads(holders.group(1)))
         return
 
     if a.cmd == "maps":

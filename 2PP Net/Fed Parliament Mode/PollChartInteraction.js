@@ -8,6 +8,7 @@ var SwingGroups = ["LaP", "ALP", "Grn", "One", "UAP", "Oth"];
 var SwingMerged = [];       // groups a poll didn't report separately (folded into "Oth")
 var NationalBase = {};      // national baseline share for each swing group
 var PercentageSwing = false;
+var SplitGroups = [];       // parties taken out of "Oth" to get their own swing (see SwingBars.js)
 var PollColumnLabel = { "LaP": "Liberal/National Coalition", "UAP": "UAP / Trumpet of Patriots", "Oth": "Others (incl. Independents)" };
 
 function isNum(v) {
@@ -35,22 +36,28 @@ function BuildPollChartData() {
     var ds = createDataSets(arr, label);
     ds.label = label;
     ds.backgroundColor = color;
-    ds.pointRadius = 3;
+    ds.pointRadius = 3.5;
+    ds.pointHoverRadius = 6;
+    ds.pointHitRadius = 8;
+    ds.pointBorderWidth = 1.5;
+    ds.pointBorderColor = function () { return window.ChartTheme ? ChartTheme().surface : "#fff"; };
     ds.data.forEach(function (p, k) { p.i = arr[k][2]; });
     return ds;
   }
   function mean(arr, label, color) {
     var ds = createMean(arr.map(function (a) { return [a[0], a[1]]; }), label, color);
     ds.label = label;
+    ds.borderWidth = 2.5;
+    ds.pointStyle = "line";
     return ds;
   }
   var sets = [
-    points(lnp, "Labor v Coalition 2PP", "#01aaff"),
-    mean(lnp, "Labor v Coalition (100 day avg)", "#01aaff")
+    points(lnp, "Labor lead over the Coalition (2PP)", "#01aaff"),
+    mean(lnp, "Labor lead over the Coalition, 100 day average", "#01aaff")
   ];
   if (onp.length) {
-    sets.push(points(onp, "Labor v One Nation 2PP", PartyColor.One));
-    sets.push(mean(onp, "Labor v One Nation (100 day avg)", PartyColor.One));
+    sets.push(points(onp, "Labor lead over One Nation (2PP)", PartyColor.One));
+    sets.push(mean(onp, "Labor lead over One Nation, 100 day average", PartyColor.One));
   }
   return sets;
 }
@@ -62,7 +69,7 @@ function BuildPollChart() {
   ChartData.options.plugins.tooltip.callbacks.label = function (context) {
     var raw = context.raw || {};
     var row = raw.i !== undefined ? RawData[raw.i] : null;
-    var txt = context.dataset.label + ": " + (context.parsed.y > 0 ? "+" : "") + context.parsed.y + "%";
+    var txt = context.dataset.label + ": " + (context.parsed.y > 0 ? "+" : "") + context.parsed.y + " pts";
     if (row) { txt = row[0] + " " + row[1] + " - " + txt; }
     return txt;
   };
@@ -76,7 +83,7 @@ function BuildPollChart() {
 // Event labels show when you hover over the line.
 function EventAnnotations() {
   var ann = {
-    zero: { type: "line", yMin: 0, yMax: 0, borderColor: "#C2C7D0", borderWidth: 1.25 }
+    zero: { type: "line", yMin: 0, yMax: 0, borderColor: function () { return window.ChartTheme ? ChartTheme().zero : "#C2C7D0"; }, borderWidth: 1.25 }
   };
   RawData.forEach(function (row, i) {
     if (row[1] !== "Election") { return; }
@@ -92,7 +99,7 @@ function EventAnnotations() {
     var isElection = /by-election|state election|federal election is called/i.test(e.text);
     ann["event" + i] = {
       type: "line", xMin: day, xMax: day,
-      borderColor: isElection ? "rgba(224,161,0,0.8)" : "rgba(150,150,150,0.6)",
+      borderColor: isElection ? "rgba(224,161,0,0.8)" : "rgba(150,160,180,0.45)",
       borderWidth: isElection ? 1.5 : 1, borderDash: [4, 4],
       label: { display: false, content: e.date + ": " + e.text, position: "end",
                backgroundColor: "rgba(30,30,30,0.85)", font: { size: 11 } },
@@ -148,10 +155,10 @@ function PollSelected(ClickonPoll) {
   document.getElementById("PllPollster").innerText = firm;
   var tpp = [];
   if (isNum(ClickonPoll[Location.ALP2PP]) && isNum(ClickonPoll[Location.Lib2PP])) {
-    tpp.push("v L/NP: " + signed(ClickonPoll[Location.ALP2PP] - ClickonPoll[Location.Lib2PP]) + "%");
+    tpp.push("v Coalition: " + signed(ClickonPoll[Location.ALP2PP] - ClickonPoll[Location.Lib2PP]) + " pts");
   }
   if (isNum(ClickonPoll[TPP_ONP_ALP]) && isNum(ClickonPoll[TPP_ONP])) {
-    tpp.push("v ONP: " + signed(ClickonPoll[TPP_ONP_ALP] - ClickonPoll[TPP_ONP]) + "%");
+    tpp.push("v One Nation: " + signed(ClickonPoll[TPP_ONP_ALP] - ClickonPoll[TPP_ONP]) + " pts");
   }
   document.getElementById("Pll2PP").innerText = tpp.length ? tpp.join(" / ") : "not reported";
 
@@ -184,6 +191,7 @@ function UpdateSwingTotal(SwingList) {
   var docSwingSum = document.getElementById("SwingSum");
   docSwingSum.innerText = SwingSum.toFixed(2);
   docSwingSum.className = Math.abs(SwingSum) >= 0.005 ? "invalid" : "valid";
+  if (window.RenderSwingBars) { RenderSwingBars(SwingList); }
 }
 
 function getPollPrimVote(RawDataEntry, Data) {
@@ -212,12 +220,27 @@ function ComputeBase(BaseLine, merged) {
   var base = {};
   SwingGroups.forEach(function (g) { base[g] = isNum(BaseLine[Location[g]]) ? Number(BaseLine[Location[g]]) : 0; });
   merged.forEach(function (g) { base.Oth += base[g]; base[g] = 0; });
+  SplitGroups.forEach(function (g) {
+    var b = Math.min(base.Oth, SplitBase(g));
+    base[g] = b; base.Oth -= b;
+  });
   return base;
+}
+
+// A split party's share at the baseline election: the average of its vote across every seat
+// (seats are close to equal in size, and a seat it didn't contest counts as 0)
+function SplitBase(g) {
+  var seats = FirstPref[DataYear] || {}, n = 0, sum = 0;
+  Object.keys(seats).forEach(function (seat) {
+    n++;
+    Object.entries(seats[seat]).forEach(function (e) { if (baseParty(e[0]) === g) { sum += Number(e[1]) || 0; } });
+  });
+  return n ? sum / n : 0;
 }
 
 function DefineSwing(Poll, BaseLine) {
   var merged = SwingGroups.filter(function (g) {
-    return g !== "Oth" && (!isNum(Poll[Location[g]]) || !isNum(BaseLine[Location[g]]));
+    return g !== "Oth" && SplitGroups.indexOf(g) < 0 && (!isNum(Poll[Location[g]]) || !isNum(BaseLine[Location[g]]));
   });
   var poll = {};
   SwingGroups.forEach(function (g) { poll[g] = isNum(Poll[Location[g]]) ? Number(Poll[Location[g]]) : 0; });
@@ -230,6 +253,12 @@ function DefineSwing(Poll, BaseLine) {
   var total = SwingGroups.reduce(function (s, g) { return s + poll[g]; }, 0);
   var scaler = total > 0 ? total / 100 : 1;   // spread undecideds / rounding across everyone
   var base = ComputeBase(BaseLine, merged);
+  // Polls don't report a split party: give it the same share of the poll's "Other" vote as it had of Other at the election
+  var othAll = SplitGroups.reduce(function (t, g) { return t + base[g]; }, base.Oth), pollOth = poll.Oth;
+  if (othAll > 0) {
+    SplitGroups.forEach(function (g) { poll[g] = pollOth * base[g] / othAll; });
+    poll.Oth = pollOth * base.Oth / othAll;
+  }
   var baseTotal = SwingGroups.reduce(function (s, g) { return s + base[g]; }, 0) / 100 || 1;
   SwingMerged = merged;
   NationalBase = base;
@@ -246,6 +275,7 @@ function CalculateSeatPrim(Poll, BaseLine, ElcID) {
 }
 
 function seatGroup(pid) {
+  if (SplitGroups.indexOf(baseParty(pid)) >= 0) { return baseParty(pid); }
   var g = PollIDConvert[baseParty(pid)] || "Oth";
   return SwingMerged.indexOf(g) >= 0 ? "Oth" : g;
 }

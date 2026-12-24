@@ -137,7 +137,7 @@ function SetMap(key) {
   if (dd) { dd.removeAttribute("open"); }
   InjectSVG(ds.layout, "container2", "Parliament", svgLoadToken);
   InjectSVG(ds.map, "container1", "Map", svgLoadToken);
-  if (!(FirstPref[DataYear] || {})[selected]) { selected = "Grayndler"; }
+  if (!(FirstPref[DataYear] || {})[selected]) { selected = ds.defaultSeat || "Grayndler"; }
   BuildPollChart();
   ShowCurrentComposition();
   SelectPoll(0);           // latest poll, so the seat predictions work straight away

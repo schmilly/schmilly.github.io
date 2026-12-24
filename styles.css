@@ -61,6 +61,10 @@ html, body {
   image-rendering: pixelated;
 }
 
+/* Format > Background */
+body.bg-teal { background: #008080; }
+body.bg-navy { background: #000033; }
+
 /* ─── LINKS ─── */
 a              { color: var(--link);        text-decoration: underline; }
 a:visited      { color: var(--linkVisited); }
@@ -121,6 +125,7 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
 .title-bar.transperth { background: linear-gradient(90deg, #006622 0%, #CBE2D4 100%); }
 
 .title-bar.contract   { background: linear-gradient(90deg, #4b0082 0%, #b0359c 100%); }
+.title-bar.hang       { background: linear-gradient(90deg, #0b6e4f 0%, #5fd39c 100%); }
 .title-bar.magpie     { background: linear-gradient(90deg, #000000 0%, #d40000 100%); }
 
 .title-bar a {
@@ -309,28 +314,7 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   image-rendering: pixelated;
 }
 
-/* ─── NAV BAR ─── */
-.top-nav {
-  background: var(--face);
-  border-top:    2px solid var(--white);
-  border-left:   2px solid var(--white);
-  border-right:  2px solid var(--darker);
-  border-bottom: 2px solid var(--darker);
-  box-shadow:
-    inset 1px 1px 0 var(--light),
-    inset -1px -1px 0 var(--dark),
-    3px 3px 0 rgba(0, 0, 0, 0.4);
-  padding: 6px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 4px 12px;
-  font-family: var(--fontChrome);
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-.top-nav .sep { color: #666; user-select: none; }
+
 
 /* ═══════════════════════════════════════════════════════
    CONTENT GRID
@@ -415,8 +399,18 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   font-family: "Garamond", "Times New Roman", serif;
   font-size: 16px;
 }
+.Reading li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22><rect x=%222%22 y=%223%22 width=%224%22 height=%221%22 fill=%22%23000000%22/><rect x=%229%22 y=%223%22 width=%224%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%222%22 y=%224%22 width=%224%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%226%22 y=%224%22 width=%223%22 height=%221%22 fill=%22%23000000%22/><rect x=%229%22 y=%224%22 width=%224%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%222%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%23808080%22/><rect x=%224%22 y=%225%22 width=%223%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2210%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%23808080%22/><rect x=%2212%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%226%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%226%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%222%22 y=%227%22 width=%224%22 height=%221%22 fill=%22%23808080%22/><rect x=%226%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%229%22 y=%227%22 width=%224%22 height=%221%22 fill=%22%23808080%22/><rect x=%2213%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%228%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%228%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%222%22 y=%229%22 width=%224%22 height=%221%22 fill=%22%23808080%22/><rect x=%226%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%229%22 y=%229%22 width=%224%22 height=%221%22 fill=%22%23808080%22/><rect x=%2213%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%2210%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%2210%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%2211%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%227%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%2211%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2214%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%221%22 y=%2212%22 width=%226%22 height=%221%22 fill=%22%233a6ee8%22/><rect x=%227%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%228%22 y=%2212%22 width=%226%22 height=%221%22 fill=%22%233a6ee8%22/><rect x=%2214%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%220%22 y=%2213%22 width=%2215%22 height=%221%22 fill=%22%23000000%22/></svg>") no-repeat;
+}
 .Reading li {
-  list-style-type: "📖 ";
+  list-style: none;
+  position: relative;
   padding-left: 4px;
   margin-bottom: 3px;
 }
@@ -434,7 +428,10 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   line-height: 1.35;
 }
 .blog-list li::before {
-  content: "📄";
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22><rect x=%223%22 y=%220%22 width=%228%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%221%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2210%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%222%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2210%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%2211%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2212%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%223%22 width=%226%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2210%22 y=%223%22 width=%224%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%224%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%225%22 y=%225%22 width=%226%22 height=%221%22 fill=%22%23808080%22/><rect x=%2211%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%226%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%225%22 y=%227%22 width=%226%22 height=%221%22 fill=%22%23808080%22/><rect x=%2211%22 y=%227%22 width=%222%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%228%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%225%22 y=%229%22 width=%226%22 height=%221%22 fill=%22%23808080%22/><rect x=%2211%22 y=%229%22 width=%222%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%2210%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%225%22 y=%2211%22 width=%225%22 height=%221%22 fill=%22%23808080%22/><rect x=%2210%22 y=%2211%22 width=%223%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%2212%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%224%22 y=%2213%22 width=%229%22 height=%221%22 fill=%22%23ffffff%22/><rect x=%2213%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23000000%22/><rect x=%223%22 y=%2214%22 width=%2211%22 height=%221%22 fill=%22%23000000%22/></svg>") no-repeat;
   position: absolute;
   left: 0;
   top: 0;
@@ -571,7 +568,6 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
   .site-header .site-title { order: 1; width: 100%; font-size: clamp(22px, 7.4vw, 32px); text-shadow: 2px 2px 0 #ff00aa, 4px 4px 0 #000080; }
   .site-subtitle{ font-size: 16px; }
   .spin-gif     { height: 40px; }
-  .top-nav      { font-size: 12px; padding: 4px 6px; gap: 2px 8px; }
   .title-bar    { font-size: 11px; }
   .meta-bar     { font-size: 10px; }
   .meta-bar .item { padding: 2px 5px; }
@@ -586,3 +582,13 @@ a:hover        { color: var(--linkHover);   text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .blink { animation: none; }
 }
+
+/* Window buttons on the cards (menu.js): minimise to the title bar, maximise in place */
+article.window.minimised > :not(.title-bar) { display: none; }
+article.window.maximised {
+  position: fixed;
+  inset: 8px;
+  z-index: 70;
+  overflow: auto;
+}
+.title-controls button:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }

@@ -19,6 +19,20 @@ Files it writes:
 - `Fed Parliament Mode/Members_2025.js` – sitting MP and party for each seat (map colours).
 - `Fed Parliament Mode/Seats_2025.js` – 2025 first-preference results by seat (AEC tally room download).
 
+## Western Australia (`WA Parliament Mode/`)
+
+`python3 wikipull.py wa` refreshes the WA polls and current MLAs; `python3 wikipull.py wa --all` also rebuilds the
+2025 seat results (`Seats_W2025.js`), the preference flows and the chamber diagram. It needs `numpy` and `scipy` for the flows.
+
+- The WA page runs the same code as the federal one (from `Fed Parliament Mode/`), with `WAConfig.js` pointing it at the WA files.
+- WA has no published seat-by-seat preference tables, so `PrefFlowsWA2025` is estimated from the 2025 two-candidate
+  counts: for each seat, the winner's final share minus their primary vote must come from the other parties' preferences.
+  Replaying the 2025 election gets 57 of 59 seats and the exact party totals.
+- `WA2025_Boundaries.svg` is "2025 Western Australian state election" by PoliticsMaps on Wikimedia Commons
+  (CC BY-SA 4.0), with the district names added as ids. Keep the credit if you change or reuse it.
+  The names were matched to the shapes once, using Landgate's boundaries for comparison; Landgate's data itself isn't published here.
+- The files from the old WA prototype (`FirstPref.js`, `Raw_Data.js`, `2021_*.svg` and so on) are no longer used.
+
 ## Coalition preferences to One Nation
 
 The 2022 flow tables have almost no Coalition to One Nation data, so the seat predictions use an estimate: 70%,

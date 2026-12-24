@@ -81,7 +81,7 @@ function ChartDataCreate(DataSets) {
                 label += tickDate.toLocaleDateString('en-AU');
               }
               if (context.parsed.y !== null){
-                label += ", Net 2PP: " + context.parsed.y + "%"
+                label += ", Net 2PP: " + (context.parsed.y > 0 ? "+" : "") + context.parsed.y + " pts"
               }
               return label;
             }
@@ -108,24 +108,29 @@ function ChartDataCreate(DataSets) {
       scales : {
         y: {
           grid:{
-            color:"#747474"
+            color: function (c) { var T = window.ChartTheme ? ChartTheme() : null; if (!T) { return "#747474"; } return c.tick && c.tick.value === 0 ? T.zero : T.grid; },
+            lineWidth: function (c) { return c.tick && c.tick.value === 0 ? 1.5 : 1; }
           },
+          border: { display: false },
           ticks:{
             callback: function(value, index) {
-              return Math.round(value) + "%";
+              return (value > 0 ? "+" : "") + Math.round(value);
             },
           }, 
           title: {
             display: true,
-            text: "Net 2 Party Preffered (% +/-)" 
+            text: "Net 2PP, Labor lead (percentage points)" 
           },
         },
         x: {
           min: 0,
           grid:{
-            color:"#747474"
+            color: function () { return window.ChartTheme ? ChartTheme().grid : "#747474"; }
           },
+          border: { display: false },
           ticks:{
+            maxRotation: 0,
+            autoSkipPadding: 18,
             callback: function(value, index, ticks) {
               tickDate = new Date(ElectionDateStr);
               tickDate.setDate(tickDate.getDate() + value)

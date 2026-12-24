@@ -2,216 +2,394 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("toolTheme") || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Parliament Mode</title>
-    <meta name="description" content="A Chart of Net 2PP rolling averages" />
+    <title>Schmilly's Political Tool: Western Australia</title>
+    <meta name="description" content="WA state polls and seat-by-seat predictions for the Legislative Assembly" />
     <link href="../styles.css" rel="stylesheet">
     <link rel="icon" href="../Icon.svg" type="image/svg+xml">
     <!-- Custom Pico.css -->
-    <link rel="stylesheet" href="../custom.pico.min.css"/> 
+    <link rel="stylesheet" href="../custom.pico.min.css"/>
+    <link rel="stylesheet" href="../../menubar.css">
+    <link rel="stylesheet" href="../../icons.css">
+    <link rel="stylesheet" href="../tool.css"> 
 
 
-    <!-- jQuery library -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
+    
   </head>
-  <body>
+  
+  <body class="tool">
+  <!-- ═══ APP CHROME: title bar, menu bar (../../menu.js) and toolbar ═══ -->
+  <header class="app-chrome">
+    <div class="app-titlebar">
+      <img src="../Icon.svg" alt="" class="app-icon" width="16" height="16">
+      <span class="app-title">Schmilly's Political Tool - Western Australia</span>
+      <div class="title-controls">
+        <button class="btn-min" data-action="app-min" title="Minimise" aria-label="Minimise (jump to the top)"></button>
+        <button class="btn-exp" data-action="fullscreen" title="Maximise" aria-label="Maximise (full screen)"></button>
+        <button class="btn-close" data-action="app-close" title="Close" aria-label="Close and go back to the front page"></button>
+      </div>
+    </div>
+    <nav class="menubar" aria-label="Site menu">
+      <span class="menubar-grip" aria-hidden="true"></span>
+      <ul class="menubar-list" role="menubar">
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="File"><u>F</u>ile</button>
+          <ul class="menu" role="menu" aria-label="File"><li role="none"><a class="menu-item" role="menuitem" href="../../index.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-home"></span></span><span class="mi-label"><u>H</u>ome page</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="../2PP.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label"><u>C</u>ompare polling across the years</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-save"></span></span><span class="mi-label"><u>S</u>ave</span><span class="mi-key" aria-hidden="true">Ctrl+S</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="print"><span class="mi-icon" aria-hidden="true"><span class="ico ico-print"></span></span><span class="mi-label"><u>P</u>rint...</span><span class="mi-key" aria-hidden="true">Ctrl+P</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="../../index.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-door"></span></span><span class="mi-label">E<u>x</u>it</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Edit"><u>E</u>dit</button>
+          <ul class="menu" role="menu" aria-label="Edit"><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-undo"></span></span><span class="mi-label"><u>U</u>ndo</span><span class="mi-key" aria-hidden="true">Ctrl+Z</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="copy-link"><span class="mi-icon" aria-hidden="true"><span class="ico ico-copy"></span></span><span class="mi-label"><u>C</u>opy page link</span><span class="mi-key" aria-hidden="true">Ctrl+C</span></button></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-paste"></span></span><span class="mi-label"><u>P</u>aste</span><span class="mi-key" aria-hidden="true">Ctrl+V</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="find"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomin"></span></span><span class="mi-label"><u>F</u>ind...</span><span class="mi-key" aria-hidden="true">Ctrl+F</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="View"><u>V</u>iew</button>
+          <ul class="menu" role="menu" aria-label="View"><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-toggle="toolbar"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>T</u>oolbar</span></button></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-action="pin"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>P</u>in toolbar to the top</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="true" data-action="theme-dark"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label"><u>D</u>ark mode</span></button></li><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="false" data-action="theme-light"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label">Li<u>g</u>ht mode</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-in"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomin"></span></span><span class="mi-label">Zoom <u>i</u>n</span><span class="mi-key" aria-hidden="true">Ctrl++</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-out"><span class="mi-icon" aria-hidden="true"><span class="ico ico-zoomout"></span></span><span class="mi-label">Zoom <u>o</u>ut</span><span class="mi-key" aria-hidden="true">Ctrl+-</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="zoom-reset"><span class="mi-icon" aria-hidden="true"><span class="ico ico-actualsize"></span></span><span class="mi-label"><u>A</u>ctual size</span><span class="mi-key" aria-hidden="true">Ctrl+0</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="false" data-action="check:checkbox-2"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label">Show preference <u>s</u>teps</span></button></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="true" data-action="check:checkbox-1"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>G</u>roup votes under 2%</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="fullscreen"><span class="mi-icon" aria-hidden="true"><span class="ico ico-monitor"></span></span><span class="mi-label"><u>F</u>ull screen</span><span class="mi-key" aria-hidden="true">F11</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Data"><u>D</u>ata</button>
+          <ul class="menu" role="menu" aria-label="Data"><li class="has-sub" role="none"><button class="menu-item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="mi-icon" aria-hidden="true"><span class="ico ico-map"></span></span><span class="mi-label"><u>M</u>ap and vote data</span><span class="mi-arrow" aria-hidden="true">▶</span></button><ul class="menu submenu" role="menu" aria-label="Map and vote data"><li role="none"><button class="menu-item" role="menuitemradio" aria-checked="true" data-action="map-W2025"><span class="mi-icon mi-radio" aria-hidden="true"></span><span class="mi-label"><u>2</u>025 WA Election (current term)</span></button></li></ul></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="latest-poll"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bars"></span></span><span class="mi-label">Use the <u>l</u>atest poll</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="election-poll"><span class="mi-icon" aria-hidden="true"><span class="ico ico-ballot"></span></span><span class="mi-label">Use the <u>e</u>lection result (no swing)</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" aria-disabled="true"><span class="mi-icon" aria-hidden="true"><span class="ico ico-refresh"></span></span><span class="mi-label"><u>R</u>efresh data (run wikipull.py)</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Tools"><u>T</u>ools</button>
+          <ul class="menu" role="menu" aria-label="Tools"><li role="none"><button class="menu-item" role="menuitem" data-action="render"><span class="mi-icon" aria-hidden="true"><span class="ico ico-parliament"></span></span><span class="mi-label"><u>P</u>redict every seat</span><span class="mi-key" aria-hidden="true">F5</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="reset-colours"><span class="mi-icon" aria-hidden="true"><span class="ico ico-palette"></span></span><span class="mi-label">Show <u>c</u>urrent members</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="false" data-action="check:checkbox-3"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label">Use a <u>c</u>ustom swing</span></button></li><li role="none"><button class="menu-item" role="menuitemcheckbox" aria-checked="false" data-action="check:terms"><span class="mi-icon mi-check" aria-hidden="true"></span><span class="mi-label"><u>P</u>roportional swing (scale each seat&#39;s vote)</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="flow-editor"><span class="mi-icon" aria-hidden="true"><span class="ico ico-people"></span></span><span class="mi-label">Preference <u>f</u>lows...</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="reset-flow"><span class="mi-icon" aria-hidden="true"><span class="ico ico-undo"></span></span><span class="mi-label">Reset preferences to One Nation to <u>7</u>0%</span></button></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Parliament"><u>P</u>arliament</button>
+          <ul class="menu" role="menu" aria-label="Parliament"><li role="none"><a class="menu-item" role="menuitem" href="../Fed%20Parliament%20Mode/Parliament.html?map=2025"><span class="mi-icon" aria-hidden="true"><span class="ico ico-parliament"></span></span><span class="mi-label"><u>F</u>ederal</span></a></li><li role="none"><a class="menu-item" role="menuitem" href="../WA%20Parliament%20Mode/Parliament.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-swan"></span></span><span class="mi-label"><u>W</u>estern Australia</span></a></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="../2PP.html"><span class="mi-icon" aria-hidden="true"><span class="ico ico-chart"></span></span><span class="mi-label">Net <u>2</u>PP chart</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Window"><u>W</u>indow</button>
+          <ul class="menu" role="menu" aria-label="Window" data-window-list></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Help"><u>H</u>elp</button>
+          <ul class="menu" role="menu" aria-label="Help"><li role="none"><button class="menu-item" role="menuitem" data-action="about-tool"><span class="mi-icon" aria-hidden="true"><span class="ico ico-info"></span></span><span class="mi-label"><u>A</u>bout this tool...</span><span class="mi-key" aria-hidden="true">F1</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="flow-sources"><span class="mi-icon" aria-hidden="true"><span class="ico ico-books"></span></span><span class="mi-label"><u>W</u>here does 70% come from?</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="bugs"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bug"></span></span><span class="mi-label"><u>K</u>nown bugs</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><a class="menu-item" role="menuitem" href="mailto:schmilly@proton.me?subject=Political%20Tool%20bug"><span class="mi-icon" aria-hidden="true"><span class="ico ico-mail"></span></span><span class="mi-label"><u>R</u>eport a bug...</span></a></li></ul>
+        </li>
+        <li class="menubar-entry" role="none">
+          <button class="menu-top" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="Question mark menu">?</button>
+          <ul class="menu" role="menu" aria-label="Question mark menu"><li role="none"><button class="menu-item" role="menuitem" data-action="tip"><span class="mi-icon" aria-hidden="true"><span class="ico ico-bulb"></span></span><span class="mi-label"><u>T</u>ip of the Day...</span></button></li><li role="none"><button class="menu-item" role="menuitem" data-action="shortcuts"><span class="mi-icon" aria-hidden="true"><span class="ico ico-keyboard"></span></span><span class="mi-label"><u>K</u>eyboard shortcuts...</span></button></li><li class="menu-sep" role="separator"></li><li role="none"><button class="menu-item" role="menuitem" data-action="about"><span class="mi-icon" aria-hidden="true"><span class="ico ico-info"></span></span><span class="mi-label"><u>A</u>bout Schmilly Systems...</span></button></li></ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Quick links">
+      <span class="menubar-grip" aria-hidden="true"></span>
+      <div class="tb-group">
+        <a class="tb-btn" href="../../index.html" title="Home page" aria-label="Home page"><span class="ico ico-home" aria-hidden="true"></span></a>
+        <button class="tb-btn" type="button" data-action="print" title="Print" aria-label="Print"><span class="ico ico-print" aria-hidden="true"></span></button>
+        <button class="tb-btn" type="button" data-action="copy-link" title="Copy page link" aria-label="Copy page link"><span class="ico ico-copy" aria-hidden="true"></span></button>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <button class="tb-btn" type="button" data-action="render" title="Predict every seat" aria-label="Predict every seat"><span class="ico ico-parliament" aria-hidden="true"></span><span class="tb-text">Predict every seat</span></button>
+        <button class="tb-btn" type="button" data-action="reset-colours" title="Show current members" aria-label="Show current members"><span class="ico ico-palette" aria-hidden="true"></span></button>
+        <button class="tb-btn" type="button" data-action="latest-poll" title="Use the latest poll" aria-label="Use the latest poll"><span class="ico ico-bars" aria-hidden="true"></span></button>
+        <button class="tb-btn" type="button" data-action="flow-editor" title="Preference flows" aria-label="Preference flows"><span class="ico ico-people" aria-hidden="true"></span></button>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <a class="tb-btn" href="../Fed%20Parliament%20Mode/Parliament.html?map=2025" title="Federal" aria-label="Federal"><span class="ico ico-parliament" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="../WA%20Parliament%20Mode/Parliament.html" title="Western Australia" aria-label="Western Australia"><span class="ico ico-swan" aria-hidden="true"></span></a>
+        <a class="tb-btn" href="../2PP.html" title="Net 2PP chart" aria-label="Net 2PP chart"><span class="ico ico-chart" aria-hidden="true"></span></a>
+      </div>
+      <button class="tb-btn" type="button" data-action="theme-toggle" title="Switch to light mode" aria-label="Switch between dark and light mode"><span class="ico ico-sun" aria-hidden="true"></span></button>
+  <button class="tb-btn tb-pin" type="button" data-action="pin" aria-pressed="true" title="Unpin the toolbar" aria-label="Pin the toolbar to the top of the window"><span class="ico ico-pin" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main class="tool-page">
     <!-- Header -->
-    
-    <header class="container" style="padding-left: 1em;padding-right: 1em;">
-      <hgroup>
-        <h1>Parliament Mode - Western Australia</h1>
-        <p style="line-height:100%">
-          This enables a more advance break down and lets you set custom preference flows for parties <br>
-        <small><i>Note: Uses 2022 election results for Primary vote; but colours map based on who currently holds seat (e.g: Aston shows as red but Primary vote is from 2022 election)</small></i> <br>
-        <small>Please send any bugs or issues to me on Twitter or via email to <a href="mailto:schmilly@proton.me">schmilly@proton.me</a></small><br>
-        <a href="../2PP.html">Polling Average Chart</a>
-        </p>
-      </hgroup>
-    </header>
-    <!-- ./ Header -->
-    <main class="container">
-      <div class="grid" >
-       <div> <small style="line-height:100%;font-size: 10px;">Map doesn't have any colours? Click <a href="./Parliament.html">here</a> or reload page</small> 
-        <div id=topcontainer style="overflow:auto;height:560px;border-width:5px;border-style:solid">
-          <object id=container1>
-          </object>
-          </div>
-        </div>
-        <div style="height:560px;">
-          <object id=container2>
-          </object>
-        </div>
-        <div>
-          <p style="margin-bottom: 0px;">
-            <b>Electorate:</b>  <text id=ElcName>None Selected</text> <br>
-            <b>State/Territory:</b> <text id=ElcState></text> <br>
-            <b>MP:</b>       <text id=ElcMoP></text> <br>
-            <b>Party:</b> <text id=ElcPrtyIcon>■</text>    <text id=ElcPrty></text> <br>
-            <text>
-              <b>Primary Vote last Election</b> (2022):
-          </p>
-          <div style="margin-right: 1em;">
-            <canvas height="50%" width="100%" style="padding-right: 1em;" id="PrimaryVote">
-            </canvas>
-          </div>
-          <b>Predicted Primary Vote with Selected Poll</b> <small>(uniform swing from 2022): </small>
-          <div style="margin-right: 1em;">
-            <canvas height="50%" width="100%" style="padding-right: 1em;" id="PredictedSeatPrimaryVote">
-            </canvas>
-          </div>
-          <b>Predicted Seat Winner based on Poll</b> <small>(based on vauge gesturing at statistics and Vote prefrences): </small><br> WIP
-        </div>
-      </div>
-      <div class="grid">
-        <div>
-          <div style="height:100%">
-            <canvas  id="SmoothCircle">
-            </canvas>
-          </div>
-        </div>
-        <div class="grid">
+    <section class="panel tool-header">
+      <div class="panel-body">
+        <div class="tool-header-grid">
           <div>
-          <h5>Poll</h5>
-          <text>Poll Date:
-            <b id=SelectPollDate></b>
-          </text>
-          <br>
-          <text>Polster:
-            <b id=PllPollster></b>
-          </text>
-          <br>
-          <text>Primary Vote: <br>
-          </text>
+            <h1>Schmilly's Political Tool: WA</h1>
+            <p class="hint">Click a seat on the map or in the chamber to see its numbers. <a href="../2PP.html">Compare polling across the years</a></p>
+          </div>
           <div>
-            <canvas height="50%" width="100%" style="padding-right: 1em;" id="PollGPrimaryVote">
-            </canvas>
+            <label class="field-label">Map and vote data</label>
+            <details id="MapDropDown" class="dropdown">
+              <summary role="button" class="secondary"><span id="CurrentMap">2025 WA Election</span></summary>
+              <ul>
+            <li><a href="#" onclick="SetMap('W2025');return false;">2025 WA Election (current term)</a></li>
+              </ul>
+            </details>
+            <small id="HolderNote"></small>
           </div>
-          <text> Primary Vote Swing from 2022:
-              <b>WIP</b>
-          </text>
-          <br>
-          <text>Net 2PP (Labor - Liberal):
-            <b id=Pll2PP></b> 
-          </text> 
-          <br>
-          <button onclick="RenderParliment()">Render Parliment with Poll</button>
-          <text id=disclaimertext></text>
-          </div>
-            <div>
-            <h5>Custom 2PP</h5>
-              <input id="enableadvance" type="checkbox" onclick="EnableCustom2pp()" unchecked><label for="enableadvance">Enable Custom 2PP</label>
-          
-            <div>
-                <table class="slidecontainer">
-                <td style="width:20%">Greens:</td>
-                <td><small>Labor %:<text id="greensflowlab"></text> <br>
-                  Liberal %:<text id="greensflowlib"></text></small> </td>
-                <td><div> <input type="range" min="0" max="100" value="50" class="slider" id="greens2pp"> </div></td>
-              </table>
-              <table class="slidecontainer">
-                <td style="width:20%">One Nation</td>
-                <td><small>Labor %:<text id="oneflowlab"></text> <br>
-                  Liberal %:<text id="oneflowlib"></text></small> </td>
-                <td><div> <input type="range" min="0" max="100" value="50" class="slider" id="one2pp"> </div></td>
-              </table>
-              <table class="slidecontainer">
-                <td style="width:20%">United Australia Party</td>
-                <td><small>Labor %:<text id="UAPflowlab"></text> <br>
-                  Liberal %:<text id="UAPflowlib"></text></small> </td>
-                <td><div> <input type="range" min="0" max="100" value="50" class="slider" id="UAP2pp"> </div></td>
-              </table>
-              <table class="slidecontainer">
-                <td style="width:20%">Other</td>
-                <td><small>Labor %:<text id="otherflowlab"></text> <br>
-                  Liberal %:<text id="otherflowlib"></text></small> </td>
-                <td><div> <input type="range" min="0" max="100" value="50" class="slider" id="other2pp"> </div></td>
-              </table>
-              </div>
+          <div class="tool-notes">
+            <small>Preference flows: estimated from the 2025 WA two-candidate counts. Liberal and National to One Nation is an estimate you can change.</small><br>
+            <small id="PollSource"></small>
           </div>
         </div>
       </div>
-      <article>
-        <h6> Explanation </h6>
-        <sub> Net 2 Party Preferred percentage is calculated by subtracting the opposition's 2 Party Preferred value from the current government's 2 Party Preferred value.<br>
-        </sub>
-        <footer><small>
-          For Example: <blockquote> <i>
-            Roy Mogran Poll 26 February – 3 March 2024 - ALP 53.5% vs L/NP 46.5% <br>
-            53.5% - 46.5% = 7% Therefore Albo has a net 2PP of + 7% in Latest Poll</i></blockquote>
-          Or..<blockquote> <i>
-            Newspoll Poll 17 - 20 August 2017 - ALP 54% vs LNP 46% <br>
-            46% (LNP goverment @ time) - 54% = -8% Therefore ScoMo had a net 2PP of -8% at the time </i> </blockquote>
-        </small></footer>
-        <sub> Chart also uses a 100 day rolling average </sub> <br>
-      </article>
+    </section>
+    <div class="tool-grid">
+      <section class="panel span-map">
+        <h2 class="panel-title"><span class="ico ico-map" aria-hidden="true"></span> Map</h2>
+        <div class="panel-body">
+          <div id="topcontainer" class="map-box">
+            <object id="container1"></object>
+          </div>
+          <div class="btn-row-xp">
+            <button class="xp-btn" onclick="MapZoom(1)" title="Zoom in"><span class="ico ico-zoomin" aria-hidden="true"></span> Zoom in</button>
+            <button class="xp-btn" onclick="MapZoom(0)" title="Zoom out"><span class="ico ico-zoomout" aria-hidden="true"></span> Zoom out</button>
+            <button class="xp-btn" onclick="MapZoom(-1)" title="Reset zoom"><span class="ico ico-actualsize" aria-hidden="true"></span> Reset</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-parliament" aria-hidden="true"></span> Parliament</h2>
+        <div class="panel-body">
+          <div class="btn-row-xp">
+            <button class="xp-btn xp-primary" onclick="renderParliment(ElectorateList,DataYear)"><span class="ico ico-parliament" aria-hidden="true"></span> Predict every seat</button>
+            <button class="xp-btn" onclick="SetupSVG(ElectorateList,true,DataYear);SetupSVG(ElectorateList,false,DataYear);ShowCurrentComposition()"><span class="ico ico-palette" aria-hidden="true"></span> Show current members</button>
+          </div>
+          <small id="SeatCountTitle"></small>
+          <div class="parl-split">
+            <object id="container2"></object>
+            <details class="seat-list" open>
+              <summary>Seats by party</summary>
+              <table id="SeatCount"></table>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-info" aria-hidden="true"></span> Seat</h2>
+        <div class="panel-body">
+          <table class="seat-facts">
+            <tr><td colspan="3"><b>Electorate:</b> <span id="ElcName">None Selected</span></td></tr>
+            <tr>
+              <td><b>State/Territory</b><br><span id="ElcState"></span></td>
+              <td><b>MP</b><br><span id="ElcMoP"></span></td>
+              <td><b>Party</b><br><span id="ElcPrtyIcon">&#9632;</span> <span id="ElcPrty"></span></td>
+            </tr>
+          </table>
+          <h3 class="sub-title">Primary vote, <span class="baseYear">2025</span> election</h3>
+          <div class="bar-box"><canvas height="60%" width="100%" id="PrimaryVote"></canvas></div>
+          <h3 class="sub-title">Predicted primary vote <small>(after the swing since <span class="baseYear">2025</span>)</small></h3>
+          <label class="check-label" for="checkbox-1"><input type="checkbox" id="checkbox-1" name="checkbox-1" checked onchange="UpdatePollBar()"> Group votes under 2%</label>
+          <div class="bar-box"><canvas height="60%" width="100%" id="PredictedSeatPrimaryVote"></canvas></div>
+          <h3 class="sub-title">Predicted result after preferences <abbr data-tooltip="Swing plus 2025 WA preference flows - a rough guide">(Beta)</abbr></h3>
+          <div id="FinalVoteBox">
+            <div class="final-box"><canvas height="100%" width="100%" id="PredictedWinner"></canvas></div>
+          </div>
+          <label class="check-label" for="checkbox-2"><input type="checkbox" id="checkbox-2" name="checkbox-2" onchange="ShowVote(this)"> Show the count, step by step</label>
+          <div id="FlowSteps" class="flow-steps" hidden>
+            <div class="flow-steps-head"><b>How preferences flow</b>
+              <button type="button" class="xp-btn" onclick="PlayFlowSteps()"><span class="ico ico-film" aria-hidden="true"></span> Play</button></div>
+            <div id="FlowStepsChart"></div>
+            <details class="flow-steps-text"><summary><small>As text</small></summary><div id="PrefHistory"></div></details>
+          </div>
+          <p class="winner-line">Predicted winner: <kbd id="Winner">_</kbd></p>
+        </div>
+      </section>
+      <section class="panel span-map">
+        <h2 class="panel-title"><span class="ico ico-chart" aria-hidden="true"></span> Polls</h2>
+        <div class="panel-body">
+          <div class="poll-chart"><canvas id="SmoothCircle"></canvas></div>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-bars" aria-hidden="true"></span> Poll and swing</h2>
+        <div class="panel-body">
+          <table class="poll-facts">
+            <tr><th>Poll date</th><th>Pollster</th><th>Net 2PP: Labor lead (points)</th></tr>
+            <tr><td><b id="SelectPollDate">-</b></td><td><b id="PllPollster">-</b></td><td><b id="Pll2PP">-</b></td></tr>
+          </table>
+          <label class="field-label" for="PollSelect">Pick a poll (or click a dot on the chart)</label>
+          <select id="PollSelect" onchange="SelectPoll(this.value)"></select>
+          <h3 class="sub-title">Poll primary vote</h3>
+          <div class="bar-box"><canvas height="50%" width="100%" id="PollGPrimaryVote"></canvas></div>
+
+          <div class="flow-box">
+            <label for="OneNationFlow"><b>Share of Liberal and National preferences going to One Nation:</b> <span id="OneNationFlowValue">70%</span></label>
+            <input type="range" id="OneNationFlow" min="50" max="85" step="1" value="70" autocomplete="off" oninput="SetCoalitionToOneNation(this.value)">
+            <div class="btn-row-xp">
+              <button class="xp-btn" onclick="SetCoalitionToOneNation(CoalitionToOneNationDefault)"><span class="ico ico-undo" aria-hidden="true"></span> Reset to 70%</button>
+              <button class="xp-btn xp-primary" onclick="OpenFlowEditor()"><span class="ico ico-people" aria-hidden="true"></span> Edit every party's flows...</button>
+            </div>
+            <small id="FlowsStatus">Using the default flows</small>
+            <details id="FlowSources">
+              <summary><small>Where does 70% come from?</small></summary>
+              <small>It's an estimate. The rest mostly goes to Labor. It's used when a Liberal and National candidate is knocked out and
+                One Nation is still in the count. Published figures:
+                <ul>
+                  <li>83% of Nationals voters in Hunter, 2025 (<a href="https://antonygreen.com.au/statistics-on-preference-flows-between-the-coalition-and-one-nation/" target="_blank" rel="noopener">Antony Green</a>)</li>
+                  <li>75.6% in the 2025 Senate count (<a href="https://theconversation.com/one-nation-surges-into-second-place-in-two-polls-but-labor-remains-well-ahead-after-preferences-274104" target="_blank" rel="noopener">Kevin Bonham, via The Conversation</a>)</li>
+                  <li>About two thirds at the 2026 SA election (<a href="https://www.tallyroom.com.au/64676" target="_blank" rel="noopener">Tally Room</a>)</li>
+                  <li>73-75% in two seats at the 2026 Victorian election (<a href="https://www.tallyroom.com.au/69399" target="_blank" rel="noopener">Tally Room</a>)</li>
+                  <li>61% inner metro, 68% outer metro, 71% rural in DemosAU's 2026 polling (<a href="https://acestrategies.au/polling/federal/mrp-july-2026/" target="_blank" rel="noopener">ACE Strategies</a>)</li>
+                </ul></small>
+            </details>
+          </div>
+
+          <fieldset id="SwingPanel" class="swing-panel">
+            <legend>Swing since the <span class="baseYear">2025</span> election, in percentage points</legend>
+            <label class="check-label" for="checkbox-3"><input type="checkbox" id="checkbox-3" name="checkbox-3" onchange="CustomSwingToggle(this)"> Use a custom swing</label> <small class="hint">Type a number or drag a bar. Until you tick this, the poll swing is shown greyed out.</small>
+            <div class="swing-row swing-scale-row" aria-hidden="true"><span></span><span></span><div class="swing-scale"><span>-15</span><span>0</span><span>+15</span></div></div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="LaPswinglabel"></span>
+            <span class="swing-name" id="LaPswingname">Coalition</span>
+            <div class="swing-track" data-group="LaP" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="LaPSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="Coalition swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="LaPSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="LaP" aria-pressed="false" title="Lock Coalition's swing" aria-label="Lock Coalition's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="ALPswinglabel"></span>
+            <span class="swing-name" id="ALPswingname">Labor</span>
+            <div class="swing-track" data-group="ALP" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="ALPSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="Labor swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="ALPSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="ALP" aria-pressed="false" title="Lock Labor's swing" aria-label="Lock Labor's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="Grnswinglabel"></span>
+            <span class="swing-name" id="Grnswingname">Greens</span>
+            <div class="swing-track" data-group="Grn" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="GrnSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="Greens swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="GrnSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="Grn" aria-pressed="false" title="Lock Greens's swing" aria-label="Lock Greens's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="Oneswinglabel"></span>
+            <span class="swing-name" id="Oneswingname">One Nation</span>
+            <div class="swing-track" data-group="One" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="OneSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="One Nation swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="OneSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="One" aria-pressed="false" title="Lock One Nation's swing" aria-label="Lock One Nation's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="UAPswinglabel"></span>
+            <span class="swing-name" id="UAPswingname">UAP / ToP</span>
+            <div class="swing-track" data-group="UAP" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="UAPSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="UAP / ToP swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="UAPSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="UAP" aria-pressed="false" title="Lock UAP / ToP's swing" aria-label="Lock UAP / ToP's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+          <div class="swing-row">
+            <span class="swing-swatch" id="Othswinglabel"></span>
+            <span class="swing-name" id="Othswingname">Other</span>
+            <div class="swing-track" data-group="Oth" title="Drag to set a custom swing"><span class="swing-zero"></span><span class="swing-bar"></span></div>
+            <span class="swing-input" id="OthSwing"><input autocomplete="off" onchange="ChangeCustomSwing(this)" type="number" value="0.00" step="0.10" readonly aria-label="Other swing in percentage points"></span>
+            <span class="swing-unit">pts</span>
+            <span class="swing-new" id="OthSwingNew"></span>
+            <button type="button" class="swing-lock" data-group="Oth" aria-pressed="false" title="Lock Other's swing" aria-label="Lock Other's swing"><span class="ico ico-unlock" aria-hidden="true"></span></button>
+          </div>
+            <div class="swing-split-pick">
+              <label for="SplitPick">Give its own swing:</label>
+              <select id="SplitPick" title="Parties normally counted in Other, with their vote at the election"></select>
+              <button id="SplitAdd" type="button" class="xp-btn" title="Take this party out of Other and set its swing separately"><span class="ico ico-people" aria-hidden="true"></span> Add</button>
+              <small class="hint">Takes a party normally counted in Other and gives it its own row. Other's swing is shared between them by vote, and the party then swings evenly across the country (so a strong local independent no longer takes most of Other's swing in their seat). Press &times; to put it back.</small>
+            </div>
+            <div class="swing-foot">
+              <label class="check-label" for="LiveSwing" title="As you drag or type, the other unlocked parties balance out and the predictions update straight away"><input type="checkbox" id="LiveSwing"> Live mode</label>
+              <span class="swing-total"><abbr data-tooltip="Gains and losses should cancel out">Total (should be 0)</abbr> <span id="SwingSum" class="valid">0.00</span></span>
+            </div>
+            <div class="btn-row-xp">
+              <button id="FixSwing" type="button" class="xp-btn" title="Make the total 0 by spreading the difference across the unlocked parties, in proportion to their vote"><span class="ico ico-wrench" aria-hidden="true"></span> Fix swing</button>
+              <button id="ResetSwing" type="button" class="xp-btn" title="Set every unlocked party back to 0"><span class="ico ico-undo" aria-hidden="true"></span> Clear swing</button>
+            </div>
+            <button id="ApplySwing" class="xp-btn xp-primary" onclick="UpdatePollBar()"><span class="ico ico-check" aria-hidden="true"></span> Update this seat</button>
+          </fieldset>
+          <label class="check-label switch-row" for="terms">
+            <abbr data-tooltip="Uniform swing: add the swing to every seat, e.g. 30% + 2 points = 32%">Uniform swing</abbr>
+            <input type="checkbox" role="switch" id="terms" name="terms" onchange="SwingModeChanged(this)">
+            <abbr data-tooltip="Proportional swing: scale each seat's vote by the party's national change, e.g. 30% to 33% nationally is 10% more, so a seat's 40% becomes 44%">Proportional swing</abbr>
+          </label>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-monitor" aria-hidden="true"></span> Messages</h2>
+        <div class="panel-body">
+          <code class="code" id="Console"></code>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-bug" aria-hidden="true"></span> Known bugs</h2>
+        <div class="panel-body">
+          <div id="BugReportText"></div>
+        </div>
+      </section>
+      <section class="panel ">
+        <h2 class="panel-title"><span class="ico ico-help" aria-hidden="true"></span> About</h2>
+        <div class="panel-body">
+          <p>Pick a poll or set your own swing, and see what it could mean seat by seat. Each seat's primary vote starts from the election
+            picked at the top, then moves by the swing and is counted with preferences. Map colours show who holds each seat. Data is refreshed with <code>python3 wikipull.py wa</code>.</p>
+          <p><b>Swings</b> are in percentage points: a party going from 30% to 32% is a 2 point swing. With a <b>uniform swing</b> every
+            seat moves by the same number of points; a <b>proportional swing</b> scales each seat's vote by the party's national change instead.</p>
+          <p><b>Net 2PP</b> is Labor's two-party-preferred vote minus its opponent's, in points. For example, Roy Morgan's
+            26 February to 3 March 2024 poll had Labor on 53.5% and the Coalition on 46.5%, a net 2PP of +7 points.
+            The poll chart also shows a 100 day rolling average.</p>
+          <p><b>Preference shares</b>, like the One Nation slider, are percentages: 70% means 70 out of every 100 of those preferences.</p>
+          <p>Please send bugs or ideas to <a href="mailto:schmilly@proton.me">schmilly@proton.me</a>.
+            <a href="../2PP.html">Polling average chart</a> &middot; <a href="../Fed%20Parliament%20Mode/Parliament.html?map=2025">Federal version</a></p>
+        </div>
+      </section>
+    </div>
     </main>
-  </body>
-</html>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/jszip.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.8.0/xlsx.js"></script>
-<script src=" https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js "></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-trendline"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js" integrity="sha512-Hn1w6YiiFw6p6S2lXv6yKeqTk0PLVzeCwWY9n32beuPjQ5HLcvz5l2QsP+KilEr1ws37rCTw3bZpvfvVIeTh0Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="../ChartStyle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
 <script>
-//Header <script>
 var TwoPPBool = false;
-
-var Filelist = [
-  "2022",
-];
-
-var Colors = []
-Colors[2022]="#d56f46"
-
-    var DataSets = [];
-
-    var loaded = false;
-
-    //First Pref Array Party Guide ALP,Liberal,Nationals,Liberal-National,Greens,One Nation,Independent,CUSTOM,other
-
-
-
+var CustomSwing = false;
+var DataYear = "W2025";
+var Filelist = ["2025"];
+var ConsoleLog = document.getElementById("Console");
+var Colors = [];
+var DataSets = [];
+var RawData = [];
+var mixedChart, ChartData, SelectedPoll, SelectedPollPos, PollTermInfo, BaselineCount;
 </script>
-<script src="./ParliamentData.js"></script>
-<script src="./ParliamentFunc.js"></script>
-<script src="./FirstPref.js"></script>
-<script src="./PrimaryVoteChart.js"></script>
-<script src="./PollChartInteraction.js"></script>
+<script src="../Fed Parliament Mode/ParliamentData.js"></script>
+<script src="./Seats_W2025.js"></script>
+<script src="./Members_W2025.js"></script>
+<script src="./Polls_W2025.js"></script>
+<script src="../Fed Parliament Mode/Datasets.js"></script>
+<script src="./WAConfig.js"></script>
 <script src="../2PPFunctions.js"></script>
-<script src="../2022.js"></script>
-<script src="../PageFunctions.js"></script>
 <script src="../AdvanceMode.js"></script>
-<script src="./Raw_Data.js"></script>
-
+<script src="../Fed Parliament Mode/ParliamentFunc.js"></script>
+<script src="../Fed Parliament Mode/SVGFunctions.js"></script>
+<script src="../Fed Parliament Mode/PollChartInteraction.js"></script>
+<script src="../Fed Parliament Mode/PrefFlowProcess.js"></script>
+<script src="../Fed Parliament Mode/renderParl.js"></script>
+<script src="../Fed Parliament Mode/CustomSwing.js"></script>
+<script src="../ReadBugList.js"></script>
 <script>
-    //Start
-    
-    //Polling Chart
-    Custom2PPgenerateChartData(DataSets, Filelist, false,[0.5,0.5,0.5,0.5]);
-    
-    ChartData = ChartDataCreate(DataSets);
+  document.getElementById("checkbox-2").checked = false;
+  document.getElementById("checkbox-3").checked = false;
+  document.getElementById("terms").checked = false;
 
-    ctx = document.getElementById("SmoothCircle");
-    mixedChart = new Chart(ctx, ChartData);
-    
-    ElcPrimVote = document.getElementById("PrimaryVote")
-    FirstPrefData = CreateHorConfig();
-    BarsFirstPref = new Chart(ElcPrimVote,FirstPrefData)
+  FirstPrefData = CreateHorConfig();
+  BarsFirstPref = new Chart(document.getElementById("PrimaryVote"), FirstPrefData);
+  PollPrefData = CreateHorConfig();
+  PollBarFirstPref = new Chart(document.getElementById("PollGPrimaryVote"), PollPrefData);
+  PredictedPrimData = CreateHorConfig();
+  BarPredictedPref = new Chart(document.getElementById("PredictedSeatPrimaryVote"), PredictedPrimData);
+  PredictFinal = CreateHorConfig();
+  FinalPredictPref = new Chart(document.getElementById("PredictedWinner"), PredictFinal);
 
-    PollGVote = document.getElementById("PollGPrimaryVote")    
-    PollPrefData = CreateHorConfig();
-    PollBarFirstPref = new Chart(PollGVote,PollPrefData)
+  for (const key of Object.keys(Swing)) {
+    document.getElementById(key + "swinglabel").style.backgroundColor = PartyColor[key];
+  }
 
-    var SelectedPoll
-    var SelectedPollPos
-
-    PredictedSPrimVote = document.getElementById("PredictedSeatPrimaryVote") 
-    PredictedPrimData = CreateHorConfig();
-    BarPredictedPref = new Chart(PredictedSPrimVote,PredictedPrimData)
+  var startMap = new URLSearchParams(window.location.search).get("map");
+  SetMap(startMap && MapDatasets["M" + startMap] ? "M" + startMap : DefaultDataset);
 </script>
-
+<script src="../SwingBars.js"></script>
+<script src="../ToolMenu.js"></script>
+<script src="../FlowEditor.js"></script>
+<script src="../../menu.js"></script>
+</body>
+</html>
