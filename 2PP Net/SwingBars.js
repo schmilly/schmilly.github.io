@@ -3,7 +3,7 @@
 (function () {
   // Percentage points at each end of the bar. It grows to fit the biggest swing (15, 20, 30 ... 100 points),
   // but never while a bar is being dragged: drag to the end, let go, and the scale steps up so you can drag further.
-  var STEPS = [15, 20, 30, 40, 50, 60, 80, 100], RANGE = 15, dragging = false;
+  var STEPS = [50, 60, 80, 100], RANGE = 50, dragging = false;
   function groups() { return Array.prototype.slice.call(document.querySelectorAll(".swing-track")); }
   function fitRange(SwingList) {
     if (dragging) { return; }
@@ -19,6 +19,7 @@
   window.RenderSwingBars = function (SwingList) {
     SwingList = SwingList || window.Swing || {};
     fitRange(SwingList);
+    var overs = [];
     groups().forEach(function (track) {
       var g = track.dataset.group, v = Number(SwingList[g]) || 0;
       var bar = track.querySelector(".swing-bar");
@@ -30,12 +31,24 @@
       var merged = !window.CustomSwing && (window.SwingMerged || []).indexOf(g) >= 0;
       row.classList.toggle("is-merged", merged);
       var out = document.getElementById(g + "SwingNew");
+      var base = (window.NationalBase || {})[g];
+      // a party can't lose more votes than it had: the rest of its swing does nothing
+      var over = !merged && base !== undefined && v < 0 && base + v < -0.05;
+      row.classList.toggle("is-over", over);
+      if (over) { overs.push((document.getElementById(g + "swingname") || {}).textContent + " (" + base.toFixed(1) + "% at the election)"); }
       if (out) {
-        var base = (window.NationalBase || {})[g];
         out.textContent = merged ? "in Other" :
           (base !== undefined && (base > 0 || v !== 0) ? "\u2192 " + Math.max(0, base + v).toFixed(1) + "% of vote" : "");
+        out.title = over ? "This party only had " + base.toFixed(1) + "% at the election, so it can't lose " + Math.abs(v).toFixed(1) +
+          " points: it drops to 0% and the rest of the swing does nothing" : "";
       }
     });
+    var warn = document.getElementById("SwingOverNote");
+    if (warn) {
+      warn.hidden = !overs.length;
+      warn.textContent = overs.length ? "\u26a0 More than a party had: " + overs.join(", ") +
+        ". It drops to 0% and the rest of its swing does nothing. A proportional swing can't go below 0 either, but shrinks small parties more gently." : "";
+    }
   };
 
   window.SetSwingPanelState = function () {

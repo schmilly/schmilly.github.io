@@ -19,6 +19,29 @@ Files it writes:
 - `Fed Parliament Mode/Members_2025.js` – sitting MP and party for each seat (map colours).
 - `Fed Parliament Mode/Seats_2025.js` – 2025 first-preference results by seat (AEC tally room download).
 
+## The other states and territories (`statepull.py`)
+
+`python3 statepull.py data <STATE>` (NSW, VIC, QLD, SA, TAS, ACT, NT, or `all`) writes into `<STATE> Parliament Mode/`:
+
+- `Seats_<key>.js`: first preferences by district (Wikipedia's "Results by electoral district" tables), the winner of each
+  seat (from the two-candidate count, or the "hold" / "gain" line), and `StatePrefFlows`, the preference table. Labor's share
+  of Greens, One Nation, independent and other preferences against the Coalition is fitted to the two-party counts by least
+  squares (like WA); the rest are defaults, and every row gets a share for each minor party running in that state.
+- `Members_<key>.js`: current members, from the "Members of the ... Legislative Assembly" page. Rows whose term has ended
+  (resigned, changed party) are skipped. For Hare-Clark electorates, the list of members.
+- `Polls_<key>.js`: voting intention polls since the election (council, leader, demographic and seat tables are skipped),
+  with the election result as the last row, worked out from the district results.
+- `<key>_Chamber.svg`: the seating plan (one circle per member; Hare-Clark circles have `data-seat` = electorate).
+- `StateConfig.js`: dataset, colours and names for new parties, the Coalition label, and `DefaultExhaust` for NSW.
+
+`python3 statepull.py maps <STATE>` draws `<key>_Boundaries.svg` from the boundaries (GeoJSON from an ArcGIS feature
+service), simplified to about a third of a pixel, with each path's id set to the district. Seats near the capital
+that are city-sized (under 700 km²) are drawn again, bigger, in an inset on the right, as `<use data-seat>` copies.
+Lord Howe Island is left off the NSW map.
+
+Checks after pulling: each state's seat totals are printed (they should match the election), and the members file warns
+about districts without a current member.
+
 ## Western Australia (`WA Parliament Mode/`)
 
 `python3 wikipull.py wa` refreshes the WA polls and current MLAs; `python3 wikipull.py wa --all` also rebuilds the
@@ -36,8 +59,8 @@ Files it writes:
 ## Coalition preferences to One Nation
 
 The 2022 flow tables have almost no Coalition to One Nation data, so the seat predictions use an estimate: 70%,
-set by `CoalitionToOneNationDefault` in `Fed Parliament Mode/PrefFlowProcess.js` and adjustable with the slider on
-the page. If you change the default, also update the "70%" text and slider value in `Parliament.html`. Replace it
+set by `CoalitionToOneNationDefault` in `Fed Parliament Mode/PrefFlowProcess.js` and adjustable in
+the Preference Flows window (Tools > Preference flows). If you change the default, also update the "70%" text in `build_pages.py`. Replace it
 with real flows once a federal election gives enough Labor v One Nation counts.
 
 ## After the next federal election

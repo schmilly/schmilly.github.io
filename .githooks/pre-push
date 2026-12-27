@@ -1,0 +1,51 @@
+#!/bin/sh
+# pre-push: after `git push` to origin's main, also push the folders listed in .githooks/split-repos
+# (the Political Tool and the Struggle Map) to their own repositories, with their full history.
+#
+# Installed by Scripts/install-hooks.sh (git config core.hooksPath .githooks).
+# Skip it for one push:   SKIP_SPLIT_PUSH=1 git push
+# Push the folders now, without pushing the site:   .githooks/pre-push origin --now
+#
+# A failed folder push only prints a warning: it never stops the main push.
+
+remote="$1"
+[ -n "$SPLIT_PUSH_RUNNING" ] && exit 0          # the pushes below would run this hook again
+[ -n "$SKIP_SPLIT_PUSH" ] && { cat >/dev/null; exit 0; }
+[ "$remote" = "origin" ] || { cat >/dev/null; exit 0; }
+
+top=$(git rev-parse --show-toplevel) || exit 0
+list="$top/.githooks/split-repos"
+[ -f "$list" ] || { cat >/dev/null; exit 0; }
+zero=0000000000000000000000000000000000000000
+
+if [ "$2" = "--now" ]; then
+    updates="refs/heads/main $(git rev-parse main) refs/heads/main $zero"
+else
+    updates=$(cat)
+fi
+
+echo "$updates" | while read -r local_ref local_sha remote_ref remote_sha; do
+    [ "$remote_ref" = "refs/heads/main" ] || continue
+    [ -n "$local_sha" ] && [ "$local_sha" != "$zero" ] || continue    # deleting the branch
+    grep -v '^#' "$list" | while IFS='	' read -r folder url; do
+        [ -n "$folder" ] && [ -n "$url" ] || continue
+        # nothing to do if the folder didn't change and its repo already has a main branch
+        if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha" 2>/dev/null &&
+           git diff --quiet "$remote_sha" "$local_sha" -- "$folder" &&
+           [ -n "$(git ls-remote --heads "$url" main 2>/dev/null)" ]; then
+            continue
+        fi
+        echo "pre-push: splitting '$folder' -> $url"
+        split=$(SPLIT_PUSH_RUNNING=1 git subtree split --prefix="$folder" "$local_sha" 2>/dev/null)
+        if [ -z "$split" ]; then
+            echo "pre-push: WARNING couldn't split '$folder' (is git subtree installed?) - skipped" >&2
+            continue
+        fi
+        if SPLIT_PUSH_RUNNING=1 git push "$url" "$split:refs/heads/main"; then
+            echo "pre-push: '$folder' is up to date in $url"
+        else
+            echo "pre-push: WARNING pushing '$folder' to $url failed - the site push carries on" >&2
+        fi
+    done
+done
+exit 0

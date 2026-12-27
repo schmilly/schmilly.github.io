@@ -53,64 +53,59 @@ body.tool {
 .tool-header { margin-bottom: 10px; }
 .tool-header-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
+.tool-header h1 { margin: 0 0 4px; font-size: 1.35em; }
+.tool-data small { display: block; margin-top: 3px; }
 .field-label { display: block; margin: 6px 0 2px; font-size: 11px; font-weight: bold; color: #333; }
 .tool-notes { color: #333; }
 
+/* Parliament switcher in the header */
+.parl-tabs { display: flex; flex-wrap: wrap; gap: 3px; align-content: flex-start; padding-top: 4px; }
+.parl-tab {
+  padding: 3px 9px; border: 1px solid #a8b8d0; border-radius: 3px 3px 0 0; border-bottom-width: 2px;
+  background: linear-gradient(180deg, #fff, #e8eef8); color: #0a246a; font: 12px Tahoma, "Segoe UI", sans-serif; text-decoration: none;
+}
+.parl-tab:hover { background: #fff3c7; }
+.parl-tab[aria-current="page"] { background: #fff; border-bottom-color: #e8a200; font-weight: bold; }
+
+/* Layout: geography and the selected seat on the left, the whole house and the scenario on the right,
+   then the polls over time and the information tabs across the full width */
 .tool-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.15fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas:
+    "map   parl"
+    "seat  swing"
+    "polls polls"
+    "info  info";
   gap: 10px;
-  align-items: start;
+  align-items: stretch;
 }
-.tool-grid .span-map { grid-column: span 1; }
-/* Wide screens: the map sits beside Parliament + Seat with the swing panel under them, and the polls
-   chart fills the space under the map, so no panel leaves a gap next to a taller one. */
-@media (min-width: 1101px) {
+.tool-grid > [data-area="map"] { grid-area: map; }
+.tool-grid > [data-area="parl"] { grid-area: parl; }
+.tool-grid > [data-area="seat"] { grid-area: seat; }
+.tool-grid > [data-area="swing"] { grid-area: swing; }
+.tool-grid > [data-area="polls"] { grid-area: polls; }
+.tool-grid > [data-area="info"] { grid-area: info; }
+@media (max-width: 1100px) {
   .tool-grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "map   parl  seat"
-      "map   swing swing"
-      "polls swing swing"
-      "msgs  about about"
-      "bugs  about about";
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "map map" "parl parl" "seat swing" "polls polls" "info info";
   }
-  .tool-grid > .panel:nth-child(1) { grid-area: map; }
-  .tool-grid > .panel:nth-child(2) { grid-area: parl; }
-  .tool-grid > .panel:nth-child(3) { grid-area: seat; }
-  .tool-grid > .panel:nth-child(4) { grid-area: polls; }
-  .tool-grid > .panel:nth-child(5) { grid-area: swing; }
-  .tool-grid > .panel:nth-child(6) { grid-area: msgs; }
-  .tool-grid > .panel:nth-child(7) { grid-area: bugs; }
-  .tool-grid > .panel:nth-child(8) { grid-area: about; }
-
-  .tool-grid > .panel:nth-child(8) .panel-body { columns: 2 24em; column-gap: 22px; }
-  .tool-grid > .panel:nth-child(8) .panel-body > * { break-inside: avoid; }
-  }
-@media (min-width: 1600px) {
-  .tool-grid > .panel:nth-child(5) .panel-body { columns: 2 22em; column-gap: 18px; }
-  .tool-grid > .panel:nth-child(5) .panel-body > * { break-inside: avoid; }
+  .tool-header-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tool-header-grid .tool-data { grid-column: 1 / -1; }
 }
-@media (min-width: 1101px) {
-  /* the polls chart grows to the height of the swing panel beside it */
-  .tool-grid > .panel:nth-child(4) { display: flex; flex-direction: column; }
-  .tool-grid > .panel:nth-child(4) > .panel-body { flex: 1 1 auto; display: flex; flex-direction: column; }
-  .tool-grid > .panel:nth-child(4) .poll-chart { flex: 1 1 auto; height: auto; min-height: 420px; }
-  .tool-grid > .panel:nth-child(6), .tool-grid > .panel:nth-child(7) { align-self: start; }
-  /* the map box takes up any height left beside Parliament + swing, but never more than 75% of the screen */
-  .tool-grid > .panel:nth-child(1) { display: flex; flex-direction: column; }
-  .tool-grid > .panel:nth-child(1) > .panel-body { flex: 1 1 auto; display: flex; flex-direction: column; }
-  .tool-grid > .panel:nth-child(1) .map-box { flex: 1 1 auto; min-height: clamp(360px, 58vh, 600px); max-height: 75vh; height: auto; }
+@media (max-width: 700px) {
+  .tool-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "parl" "seat" "swing" "polls" "info"; }
+  .tool-header-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-.map-box { height: clamp(360px, 58vh, 600px); overflow: auto; border: 1px solid #c5d4ea; background: #f7fbff; }
+.map-box { height: auto; min-height: 240px; max-height: min(72vh, 660px); overflow: auto; border: 1px solid #c5d4ea; background: #f7fbff; }
 .map-box > #container1 { display: block; height: 100%; }
-.map-box #Map[style*="width: 100%"] { height: 100% !important; }   /* not zoomed: fill the box */
+.map-box #Map { max-height: none; }   /* zoomed in, the box scrolls */
+.map-box #Map[style*="width: 100%"] { max-height: min(72vh, 660px); }   /* not zoomed: the whole map fits, tall states too */
 /* Chamber diagram with the seats-by-party list folded out beside it */
 .parl-split { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; }
 .parl-split > object, .parl-split > #container2 { flex: 1 1 60%; min-width: 0; }
@@ -125,7 +120,7 @@ body.tool {
 .seat-list .down { color: #c00000; }
 .seat-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
 .seat-share { position: absolute; left: 4px; bottom: 1px; height: 2px; border-radius: 1px; opacity: 0.8; }
-.poll-chart { height: 460px; }
+.poll-chart { height: 420px; }
 .bar-box { height: 40px; margin: 2px 0 4px; }
 .final-box { height: 40px; margin: 2px 0 6px; }
 .sub-title { margin: 10px 0 3px; font: bold 12px Tahoma, sans-serif; color: #0a246a; }
@@ -242,15 +237,8 @@ body.tool {
 /* Seat-by-seat preference steps overlay */
 .containerslide { position: relative; }
 
-@media (max-width: 1100px) {
-  .tool-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .tool-grid > .panel:first-child { grid-column: 1 / -1; }
-  .tool-grid > .panel:nth-child(4) { grid-column: 1 / -1; }
-}
 @media (max-width: 700px) {
-  .tool-header-grid, .tool-grid { grid-template-columns: minmax(0, 1fr); }
-  .tool-grid > .panel { grid-column: auto !important; }
-  .map-box { height: 330px; }
+  .map-box { max-height: 360px; }
   .poll-chart { height: 300px; }
   .swing-row { grid-template-columns: 10px 6.2em minmax(50px, 1fr) 4.2em 1.7em 22px; }
   .swing-lock { grid-column: 6; grid-row: 1; }
@@ -368,7 +356,7 @@ dialog.flows-dialog[style*="left"] { transform: none; }
 @media (max-width: 700px) {
   .parl-split { flex-direction: column; }
   .seat-list { flex: none; width: 100%; }
-  .map-box { height: 360px; }
+  .map-box { max-height: 360px; }
   .count-note { margin-left: 0; }
 }
 
@@ -411,3 +399,94 @@ dialog.flows-dialog[style*="left"] { transform: none; }
   .twopp-header { grid-template-columns: 1fr; }
   .twopp-chart { height: 420px; }
 }
+
+/* Information panel tabs (About / Known bugs / Messages) */
+.tab-strip { display: flex; gap: 2px; border-bottom: 1px solid #7f9db9; margin-bottom: 8px; }
+.tab-strip [role=tab] {
+  display: inline-flex; align-items: center; gap: 5px; width: auto; margin: 0 0 -1px; padding: 3px 10px;
+  border: 1px solid #7f9db9; border-bottom: none; border-radius: 3px 3px 0 0; background: #e8eef8; color: #000;
+  font: 12px Tahoma, "Segoe UI", sans-serif;
+}
+.tab-strip [role=tab][aria-selected="true"] { background: #fff; font-weight: bold; padding-bottom: 4px; border-top: 2px solid #e8a200; }
+.tab-page { max-height: 360px; overflow: auto; }
+.info-panel #Console { display: block; min-height: 120px; }
+@media (min-width: 1101px) { #InfoAbout { columns: 2 26em; column-gap: 24px; } #InfoAbout > p { break-inside: avoid; } }
+
+/* Swing panel extras */
+.swing-row.is-over .swing-new { color: #c00000; font-weight: bold; }
+.swing-row.is-over .swing-bar { outline: 2px dashed #c00000; outline-offset: 1px; }
+.swing-warn { margin: 4px 0; padding: 4px 6px; border-left: 4px solid #e8a200; background: #fff7e0; color: #5a3d00; font-size: 12px; }
+.swing-note { margin: 2px 0 6px; font-size: 11px; color: #555; }
+.flow-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; padding: 6px 8px; border: 1px solid #c5d4ea; border-radius: 3px; }
+
+/* Preference Flows window: settings */
+.flow-settings { margin: 0 0 8px; padding: 6px 10px 2px; border: 1px solid #c5d4ea; border-radius: 3px; }
+.flow-settings legend { font-weight: bold; font-size: 12px; padding: 0 4px; }
+.flow-settings label { display: block; margin: 4px 0; font-size: 12px; color: #000; }
+.flow-models label { display: inline-block; margin-right: 14px; }
+.flow-slider input[type=range] { display: block; width: 100%; margin: 2px 0 0; }
+.flow-slider small, .flow-settings small { color: #555; }
+.flows-table.is-off { opacity: 0.45; }
+.flow-sources { margin: 0 0 8px; font-size: 12px; }
+.count-seg.won { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #000; }
+
+[data-theme="dark"] .parl-tab { background: linear-gradient(180deg, #23345a, #1a2742); border-color: #33476d; color: #cfe0ff; }
+[data-theme="dark"] .parl-tab[aria-current="page"] { background: #2d4677; color: #fff; }
+[data-theme="dark"] .parl-tab:hover { background: #3b4f7a; }
+[data-theme="dark"] .tab-strip { border-color: #4a6290; }
+[data-theme="dark"] .tab-strip [role=tab] { background: #1d2b47; border-color: #4a6290; color: #dbe4f3; }
+[data-theme="dark"] .tab-strip [role=tab][aria-selected="true"] { background: #2a3d63; color: #fff; }
+[data-theme="dark"] .swing-warn { background: #3a2c08; color: #ffd98a; }
+[data-theme="dark"] .swing-note { color: #a9b6cc; }
+[data-theme="dark"] .swing-row.is-over .swing-new { color: #ff8a8a; }
+[data-theme="dark"] .flow-line, [data-theme="dark"] .flow-settings { border-color: #33476d; }
+
+/* Home screen: map of Australia + list of parliaments */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-areas: "map list" "about about"; gap: 10px; }
+.home-map-panel { grid-area: map; }
+.home-list-panel { grid-area: list; }
+.home-about { grid-area: about; }
+.home-map svg { display: block; width: 100%; height: auto; max-height: 72vh; }
+.home-map .state { fill: #c9d8ef; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; transition: fill 0.15s; cursor: pointer; }
+.home-map .state-link:hover .state, .home-map .state-link.is-hover .state, .home-map .state-link:focus .state { fill: #e8a200; }
+.home-map .state-link:focus { outline: none; }
+.home-map .state-link:focus .state { stroke: #0a246a; stroke-width: 3; }
+.home-map .state-label { font: bold 22px Tahoma, "Segoe UI", sans-serif; fill: #0a246a; text-anchor: middle; dominant-baseline: middle; }
+.home-map .state-label[data-for="ACT"] { font-size: 13px; }
+.home-map-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.home-map-foot .xp-btn { text-decoration: none; }
+.parl-cards { display: grid; gap: 6px; }
+.parl-card {
+  display: grid; grid-template-columns: 22px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 6px 8px; border: 1px solid #c5d4ea; border-radius: 3px; background: #fff; color: #000; text-decoration: none;
+}
+.parl-card:hover, .parl-card.is-hover, .parl-card:focus { background: #fff3c7; border-color: #e8a200; }
+.parl-card-icon { grid-row: 1 / 3; }
+.parl-card-name { font-weight: bold; color: #0a246a; }
+.parl-card-meta { font-size: 11px; color: #555; }
+[data-theme="dark"] .home-map .state { fill: #2a4170; stroke: #101a2c; }
+[data-theme="dark"] .home-map .state-label { fill: #e4ecfa; }
+[data-theme="dark"] .home-map .state-link:hover .state, [data-theme="dark"] .home-map .state-link.is-hover .state { fill: #c98a00; }
+[data-theme="dark"] .parl-card { background: #172238; border-color: #33476d; color: #dbe4f3; }
+[data-theme="dark"] .parl-card-name { color: #9cc1ff; }
+[data-theme="dark"] .parl-card-meta { color: #a9b6cc; }
+[data-theme="dark"] .parl-card:hover, [data-theme="dark"] .parl-card.is-hover { background: #2a3d63; border-color: #c98a00; }
+@media (max-width: 800px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "list" "about"; }
+  .home-map .state-label { font-size: 30px; }
+}
+.flows-dialog .flow-settings legend { color: #0a246a; }
+.flows-dialog .flow-models { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.flows-dialog .flow-models label { display: inline-flex; align-items: baseline; gap: 5px; margin: 2px 0; }
+.flows-dialog .flow-models label small { display: inline; }
+.flows-dialog .flow-models input { flex: none; margin: 0; }
+.flows-dialog .flow-sources summary, .flows-dialog .sub-title { color: #0a246a; font-weight: bold; }
+.flows-dialog .flow-sources small, .flows-dialog .flow-sources li { color: #222; }
+.flows-dialog .flow-slider small { display: block; }
+.flows-dialog .flow-models { display: block; }
+.flows-dialog .flow-models label { display: block; margin: 3px 0; }
+.flows-dialog .flow-models input { margin: 0 6px 0 0 !important; vertical-align: -2px; }
+.flows-dialog input[type=range] { height: 18px; margin: 6px 0 4px !important; padding: 0; }
+.flows-dialog .flow-slider { margin: 8px 0; }
+.poll-empty { margin: 8px 0; padding: 14px; border: 1px dashed #7f9db9; border-radius: 3px; text-align: center; color: #555; }
+[data-theme="dark"] .poll-empty { color: #a9b6cc; border-color: #4a6290; }

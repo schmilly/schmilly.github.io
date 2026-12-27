@@ -1,0 +1,5 @@
+# Folders of this repo that are also published as their own repository.
+# The pre-push hook pushes each folder's history (git subtree split) to its repo's main branch
+# whenever main is pushed to origin. Format: <folder><TAB><repository URL>
+2PP Net	https://github.com/schmilly/Schmilly-Political-Tool.git
+StruggleMap	https://github.com/schmilly/Struggle-Map.git

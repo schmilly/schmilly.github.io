@@ -59,9 +59,54 @@ function ApplyCoalitionToOneNation(FlowArray, IDs, data, Eliminated) {
 
 function SetCoalitionToOneNation(value) {
   CoalitionToOneNation = Number(value);
-  document.getElementById("OneNationFlow").value = CoalitionToOneNation;
-  document.getElementById("OneNationFlowValue").innerText = CoalitionToOneNation + "%";
+  var el = document.getElementById("OneNationFlow"), lab = document.getElementById("OneNationFlowValue");
+  if (el) { el.value = CoalitionToOneNation; }
+  if (lab) { lab.innerText = CoalitionToOneNation + "%"; }
   if (ParliamentRendered) { renderParliment(ElectorateList, DataYear); } else { UpdatePollBar(); }
+}
+
+// Settings from the Preference Flows window (FlowEditor.js)
+//   model:     "tables" = each party's usual split (flow tables, custom rows), "vote" = in proportion to the
+//              vote of the parties still in the count, "even" = an equal share each
+//   exhaust:   % of the votes that stop at each count (ballots with no more preferences marked). NSW has
+//              optional preferential voting, so its pages start at DefaultExhaust (StateConfig.js)
+//   partner:   % of a Coalition party's preferences that go to its Coalition partner when both are in the
+//              count (null = use the flow tables)
+//   seatFlows: use each division's own flow table when the page has them (federal 2022 data)
+var FlowSettings = { model: "tables", exhaust: window.DefaultExhaust || 0, partner: null, seatFlows: true };
+var FlowSettingsDefault = JSON.parse(JSON.stringify(FlowSettings));
+
+function ApplyCoalitionPartner(FlowArray, IDs, Eliminated) {
+  if (FlowSettings.partner === null || FlowSettings.partner === undefined || !isCoalition(IDs[Eliminated])) { return FlowArray; }
+  var me = baseParty(IDs[Eliminated]);
+  var mate = IDs.findIndex(function (id, k) { return k !== Eliminated && isCoalition(id) && baseParty(id) !== me; });
+  if (mate < 0) { return FlowArray; }
+  var rest = FlowArray.map(function (v, k) { return k === mate ? 0 : v; });
+  var total = rest.reduce(function (s, v) { return s + v; }, 0) || 1;
+  return rest.map(function (v, k) { return k === mate ? FlowSettings.partner : v / total * (100 - FlowSettings.partner); });
+}
+
+// Where the votes of candidate `from` go: a share (0-1) for each candidate in `ids`, adding up to
+// 1 minus the exhausted share. Used by the single-member count below and the Hare-Clark one.
+function TransferShares(ids, data, from, seat) {
+  var w;
+  if (FlowSettings.model === "even") {
+    w = ids.map(function (id, k) { return k === from ? 0 : 1; });
+  } else if (FlowSettings.model === "vote") {
+    w = data.map(function (v, k) { return k === from ? 0 : Math.max(0, Number(v)); });
+  } else {
+    var row = flowRowFor(FlowSettings.seatFlows ? DivisonPrefrences2022House : {}, seat, ids[from]);
+    w = data.map(function (v, k) { return k === from ? 0 : flowTo(row, ids[k]); });
+    w = ApplyCoalitionToOneNation(w, ids, data, from);
+    w = ApplyCoalitionPartner(w, ids, from);
+  }
+  var tot = w.reduce(function (s, v) { return s + v; }, 0);
+  if (tot <= 0) {   // no flow data for anyone left in the count: split in proportion to their vote
+    w = data.map(function (v, k) { return k === from ? 0 : Math.max(0, Number(v)); });
+    tot = w.reduce(function (s, v) { return s + v; }, 0) || 1;
+  }
+  var keep = 1 - Math.min(95, Math.max(0, Number(FlowSettings.exhaust) || 0)) / 100;
+  return w.map(function (v) { return v / tot * keep; });
 }
 
 // Eliminate the lowest candidate and distribute their votes until someone has 50%
@@ -72,26 +117,20 @@ function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
   var Steps = [];   // one entry per count, for the graphical view (FlowEditor.js)
   while (InputArray.data.length > 2 && Count < 40) {
     var data = InputArray.data.map(Number);
-    if (data.some(function (v) { return v >= 50; })) { break; }
+    var live = data.reduce(function (s, v) { return s + v; }, 0);   // under 100 once ballots exhaust
+    if (data.some(function (v) { return v >= live / 2; })) { break; }
     var MinLocation = 0;
     for (var x = 1; x < data.length; x++) { if (data[x] < data[MinLocation]) { MinLocation = x; } }
     var MinValue = data[MinLocation];
 
-    var ElimRow = flowRowFor(PrefTable, DivisonID, InputArray.ID[MinLocation]);
-    var FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : flowTo(ElimRow, InputArray.ID[k]); });
-    FlowArray = ApplyCoalitionToOneNation(FlowArray, InputArray.ID, data, MinLocation);
-    var Total = FlowArray.reduce(function (s, v) { return s + v; }, 0);
-    if (Total <= 0) {
-      // no flow data for anyone left in the count: split in proportion to their current vote
-      FlowArray = data.map(function (v, k) { return k === MinLocation ? 0 : v; });
-      Total = FlowArray.reduce(function (s, v) { return s + v; }, 0) || 1;
-    }
+    var Shares = TransferShares(InputArray.ID, data, MinLocation, DivisonID);
+    var exhausted = MinValue * (1 - Shares.reduce(function (s, v) { return s + v; }, 0));
     Steps.push({ ids: InputArray.ID.slice(), labels: InputArray.label.slice(), colors: InputArray.color.slice(),
-      data: data.slice(), out: MinLocation,
-      gain: FlowArray.map(function (v) { return v / Total * MinValue; }) });
+      data: data.slice(), out: MinLocation, exhausted: exhausted,
+      gain: Shares.map(function (v) { return v * MinValue; }) });
     var HoverText = "";
-    for (x = 0; x < FlowArray.length; x++) {
-      var share = FlowArray[x] / Total;
+    for (x = 0; x < Shares.length; x++) {
+      var share = Shares[x];
       var VoteGone = share * MinValue;
       InputArray.data[x] = data[x] + VoteGone;
       if (VoteGone > 0.005 && record !== false) {
@@ -106,7 +145,8 @@ function PrefrenceFlows(InputArray, PrefTable, DivisonID, record) {
     Count = Count + 1;
     if (record !== false && MinValue > 0) {
       History.innerHTML += Count + ") <b>Eliminated:</b> <b style='color:" + ColorElim + "'>" + NameElim +
-        "</b> with <i>" + MinValue.toFixed(2) + "%</i> of votes <footer><small>" + HoverText + "</small></footer>";
+        "</b> with <i>" + MinValue.toFixed(2) + "%</i> of votes <footer><small>" + HoverText +
+        (exhausted > 0.005 ? exhausted.toFixed(2) + " exhaust (no further preferences)<br>" : "") + "</small></footer>";
     }
   }
   Steps.push({ ids: InputArray.ID.slice(), labels: InputArray.label.slice(), colors: InputArray.color.slice(),

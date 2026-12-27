@@ -1,0 +1,23 @@
+#!/bin/sh
+# pre-commit: runs before each commit. Installed by Scripts/install-hooks.sh.
+# Skip in an emergency with: git commit --no-verify
+
+# 1. Struggle Map: the same checks as GitHub
+if [ -f StruggleMap/scripts/validate.js ] && git diff --cached --name-only | grep -q '^StruggleMap/'; then
+    node StruggleMap/scripts/validate.js || exit 1
+    node StruggleMap/scripts/check-site.js || exit 1
+    # Keep the /d/<actionId>/ dispute pages in step with the data
+    node StruggleMap/scripts/build-dispute-pages.js && git add -A StruggleMap/d
+fi
+
+# 2. Political Tool: keep its copies of the site's window chrome (menu bar, icons) in step, so the
+#    "2PP Net" folder also works on its own (as the Schmilly-Political-Tool repo)
+for f in menu.js menubar.css icons.css; do
+    if [ -f "$f" ] && ! cmp -s "$f" "2PP Net/shared/$f"; then
+        mkdir -p "2PP Net/shared"
+        cp "$f" "2PP Net/shared/$f"
+        git add "2PP Net/shared/$f"
+        echo "pre-commit: copied $f into 2PP Net/shared/"
+    fi
+done
+exit 0

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 182">
+<circle id="Dandenong" cx="90.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Dandenong</title></circle>
+<circle id="Laverton" cx="70.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Laverton</title></circle>
+<circle id="St_Albans" cx="50.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>St Albans</title></circle>
+<circle id="Broadmeadows" cx="30.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Broadmeadows</title></circle>
+<circle id="Brunswick" cx="10.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Brunswick</title></circle>
+<circle id="Footscray" cx="11.3" cy="135.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Footscray</title></circle>
+<circle id="Melbourne" cx="31.5" cy="136.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Melbourne</title></circle>
+<circle id="Northcote" cx="51.7" cy="136.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Northcote</title></circle>
+<circle id="Pascoe_Vale" cx="72.3" cy="135.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Pascoe Vale</title></circle>
+<circle id="Preston" cx="15.2" cy="117.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Preston</title></circle>
+<circle id="Richmond" cx="92.9" cy="136.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Richmond</title></circle>
+<circle id="Williamstown" cx="35.9" cy="117.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Williamstown</title></circle>
+<circle id="Eureka" cx="56.8" cy="118.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Eureka</title></circle>
+<circle id="Lara" cx="21.6" cy="99.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Lara</title></circle>
+<circle id="Bendigo_East" cx="43.1" cy="100.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bendigo East</title></circle>
+<circle id="Bendigo_West" cx="79.2" cy="117.8" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bendigo West</title></circle>
+<circle id="Euroa" cx="30.4" cy="82.3" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Euroa</title></circle>
+<circle id="Gippsland_East" cx="65.0" cy="102.4" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Gippsland East</title></circle>
+<circle id="Gippsland_South" cx="101.5" cy="119.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Gippsland South</title></circle>
+<circle id="Lowan" cx="52.9" cy="84.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Lowan</title></circle>
+<circle id="Mildura" cx="41.4" cy="66.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Mildura</title></circle>
+<circle id="Morwell" cx="90.1" cy="102.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Morwell</title></circle>
+<circle id="Murray_Plains" cx="76.1" cy="87.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Murray Plains</title></circle>
+<circle id="Ovens_Valley" cx="65.1" cy="70.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Ovens Valley</title></circle>
+<circle id="Shepparton" cx="54.4" cy="52.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Shepparton</title></circle>
+<circle id="Albert_Park" cx="89.7" cy="75.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Albert Park</title></circle>
+<circle id="Ashwood" cx="114.7" cy="106.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Ashwood</title></circle>
+<circle id="Bass" cx="79.5" cy="57.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bass</title></circle>
+<circle id="Bayswater" cx="69.3" cy="40.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bayswater</title></circle>
+<circle id="Bellarine" cx="104.6" cy="89.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bellarine</title></circle>
+<circle id="Benambra" cx="85.6" cy="30.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Benambra</title></circle>
+<circle id="Bentleigh" cx="95.5" cy="48.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bentleigh</title></circle>
+<circle id="Berwick" cx="105.4" cy="65.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Berwick</title></circle>
+<circle id="Box_Hill" cx="121.6" cy="80.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Box Hill</title></circle>
+<circle id="Brighton" cx="103.1" cy="23.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Brighton</title></circle>
+<circle id="Bulleen" cx="131.5" cy="97.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bulleen</title></circle>
+<circle id="Bundoora" cx="112.9" cy="40.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Bundoora</title></circle>
+<circle id="Carrum" cx="122.6" cy="58.8" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Carrum</title></circle>
+<circle id="Caulfield" cx="121.5" cy="17.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Caulfield</title></circle>
+<circle id="Clarinda" cx="131.2" cy="36.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Clarinda</title></circle>
+<circle id="Cranbourne" cx="140.4" cy="75.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Cranbourne</title></circle>
+<circle id="Croydon" cx="140.8" cy="55.4" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Croydon</title></circle>
+<circle id="Eildon" cx="140.4" cy="15.3" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Eildon</title></circle>
+<circle id="Eltham" cx="150.0" cy="95.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Eltham</title></circle>
+<circle id="Essendon" cx="150.0" cy="35.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Essendon</title></circle>
+<circle id="Evelyn" cx="159.6" cy="15.3" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Evelyn</title></circle>
+<circle id="Frankston" cx="159.2" cy="55.4" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Frankston</title></circle>
+<circle id="Geelong" cx="159.6" cy="75.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Geelong</title></circle>
+<circle id="Glen_Waverley" cx="168.8" cy="36.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Glen Waverley</title></circle>
+<circle id="Greenvale" cx="178.5" cy="17.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Greenvale</title></circle>
+<circle id="Hastings" cx="177.4" cy="58.8" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Hastings</title></circle>
+<circle id="Hawthorn" cx="168.5" cy="97.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Hawthorn</title></circle>
+<circle id="Ivanhoe" cx="187.1" cy="40.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Ivanhoe</title></circle>
+<circle id="Kalkallo" cx="196.9" cy="23.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Kalkallo</title></circle>
+<circle id="Kew" cx="178.4" cy="80.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Kew</title></circle>
+<circle id="Kororoit" cx="194.6" cy="65.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Kororoit</title></circle>
+<circle id="Macedon" cx="204.5" cy="48.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Macedon</title></circle>
+<circle id="Malvern" cx="214.4" cy="30.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Malvern</title></circle>
+<circle id="Melton" cx="195.4" cy="89.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Melton</title></circle>
+<circle id="Mill_Park" cx="230.7" cy="40.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Mill Park</title></circle>
+<circle id="Monbulk" cx="185.3" cy="106.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Monbulk</title></circle>
+<circle id="Mordialloc" cx="220.5" cy="57.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Mordialloc</title></circle>
+<circle id="Mornington" cx="210.3" cy="75.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Mornington</title></circle>
+<circle id="Mulgrave" cx="245.6" cy="52.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Mulgrave</title></circle>
+<circle id="Narracan" cx="234.9" cy="70.1" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Narracan</title></circle>
+<circle id="Narre_Warren_North" cx="223.9" cy="87.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Narre Warren North</title></circle>
+<circle id="Narre_Warren_South" cx="209.9" cy="102.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Narre Warren South</title></circle>
+<circle id="Nepean" cx="258.6" cy="66.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Nepean</title></circle>
+<circle id="Niddrie" cx="198.5" cy="119.7" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Niddrie</title></circle>
+<circle id="Oakleigh" cx="247.1" cy="84.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Oakleigh</title></circle>
+<circle id="Pakenham" cx="235.0" cy="102.4" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Pakenham</title></circle>
+<circle id="Point_Cook" cx="269.6" cy="82.3" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Point Cook</title></circle>
+<circle id="Polwarth" cx="220.8" cy="117.8" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Polwarth</title></circle>
+<circle id="Prahran" cx="256.9" cy="100.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Prahran</title></circle>
+<circle id="Ringwood" cx="278.4" cy="99.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Ringwood</title></circle>
+<circle id="Ripon" cx="243.2" cy="118.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Ripon</title></circle>
+<circle id="Rowville" cx="207.1" cy="136.5" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Rowville</title></circle>
+<circle id="Sandringham" cx="264.1" cy="117.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Sandringham</title></circle>
+<circle id="SouthWest_Coast" cx="284.8" cy="117.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>SouthWest Coast</title></circle>
+<circle id="South_Barwon" cx="227.7" cy="135.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>South Barwon</title></circle>
+<circle id="Sunbury" cx="248.3" cy="136.6" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Sunbury</title></circle>
+<circle id="Sydenham" cx="268.5" cy="136.2" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Sydenham</title></circle>
+<circle id="Tarneit" cx="288.7" cy="135.9" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Tarneit</title></circle>
+<circle id="Thomastown" cx="210.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Thomastown</title></circle>
+<circle id="Warrandyte" cx="230.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Warrandyte</title></circle>
+<circle id="Wendouree" cx="250.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Wendouree</title></circle>
+<circle id="Werribee" cx="270.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Werribee</title></circle>
+<circle id="Yan_Yean" cx="290.0" cy="155.0" r="7.9" fill="#ccc" stroke="#333" stroke-width="0.6"><title>Yan Yean</title></circle>
+<text x="150" y="176" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#888">88 seats, 45 for a majority</text></svg>

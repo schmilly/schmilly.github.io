@@ -8,6 +8,18 @@ var SwingGroups = ["LaP", "ALP", "Grn", "One", "UAP", "Oth"];
 var SwingMerged = [];       // groups a poll didn't report separately (folded into "Oth")
 var NationalBase = {};      // national baseline share for each swing group
 var PercentageSwing = false;
+// Swing from 0: a party gaining votes also gets them in seats it didn't contest last time (a new candidate
+// with the swing as their vote). Off: a party's swing only moves seats where it ran.
+var SwingFromZero = true;
+function SetSwingFromZero(on) {
+  SwingFromZero = !!on;
+  if (window.ParliamentRendered) { renderParliment(ElectorateList, DataYear); } else if (typeof UpdatePollBar === "function") { UpdatePollBar(); }
+}
+// The party a new candidate stands for, for each swing group
+function NewCandidateParty(g) {
+  if (g === "LaP") { return window.CoalitionNewCandidate || "Lib"; }
+  return g;
+}
 var SplitGroups = [];       // parties taken out of "Oth" to get their own swing (see SwingBars.js)
 var PollColumnLabel = { "LaP": "Liberal/National Coalition", "UAP": "UAP / Trumpet of Patriots", "Oth": "Others (incl. Independents)" };
 
@@ -63,7 +75,25 @@ function BuildPollChartData() {
 }
 
 function BuildPollChart() {
-  if (typeof mixedChart !== "undefined" && mixedChart) { mixedChart.destroy(); }
+  if (typeof mixedChart !== "undefined" && mixedChart) { mixedChart.destroy(); mixedChart = null; }
+  // nothing to draw until a poll since the election reports a two-party figure
+  var canvas = document.getElementById("SmoothCircle"), box = canvas.parentNode;
+  var with2pp = RawData.slice(0, -1).filter(function (r) { return isNum(r[Location.ALP2PP]) || isNum(r[TPP_ONP_ALP]); }).length;
+  var note = document.getElementById("PollChartEmpty");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "PollChartEmpty"; note.className = "poll-empty";
+    box.parentNode.insertBefore(note, box);
+  }
+  note.hidden = with2pp > 0;
+  box.hidden = with2pp === 0;
+  if (!with2pp) {
+    var n = Math.max(0, RawData.length - 1);
+    note.textContent = n ? "None of the " + n + " poll" + (n === 1 ? "" : "s") + " since the election report a two-party figure, so there's no 2PP to chart. " +
+      "Pick one from the list to use its primary votes." : "No polls since the election yet. Set your own swing to try a scenario.";
+    FillPollSelect();
+    return;
+  }
   DataSets = BuildPollChartData();
   ChartData = ChartDataCreate(DataSets);
   ChartData.options.plugins.tooltip.callbacks.label = function (context) {
@@ -191,6 +221,12 @@ function UpdateSwingTotal(SwingList) {
   var docSwingSum = document.getElementById("SwingSum");
   docSwingSum.innerText = SwingSum.toFixed(2);
   docSwingSum.className = Math.abs(SwingSum) >= 0.005 ? "invalid" : "valid";
+  var note = document.getElementById("SwingSumNote");
+  if (note) {
+    note.hidden = Math.abs(SwingSum) < 0.05;
+    note.textContent = SwingSum > 0 ? "Adds up to more than 0: every seat is scaled back to 100%, so all parties lose a little in proportion to their vote."
+      : "Adds up to less than 0: every seat is scaled back to 100%, so all parties gain a little in proportion to their vote.";
+  }
   if (window.RenderSwingBars) { RenderSwingBars(SwingList); }
 }
 
@@ -320,6 +356,22 @@ function CalcSeatSwing(SwingIn, ElcID) {
     OutputArray.ID.push(pid);
     Total += newVote;
   });
+  // parties gaining votes where they didn't run last time
+  if (SwingFromZero) {
+    Object.keys(SwingIn).forEach(function (g) {
+      var sw = Number(SwingIn[g]) || 0;
+      if (sw <= 0 || g === "Oth" || groupTotal[g] > 0 || /^Ind/.test(g)) { return; }
+      if (SwingMerged.indexOf(g) >= 0) { return; }
+      var pid = NewCandidateParty(g);
+      OutputArray.label.push("New " + partyName(pid) + " candidate");
+      OutputArray.data.push(sw);
+      OutputArray.color.push(partyColor(pid));
+      OutputArray.ID.push(pid + "9");
+      Total += sw;
+    });
+  }
+  // Votes in each seat add back up to 100%. If the swings don't net to 0, this scales everyone else
+  // up or down in proportion (and a party can't drop below 0%).
   if (Total > 0) {
     OutputArray.data = OutputArray.data.map(function (v) { return v * 100 / Total; });
   }

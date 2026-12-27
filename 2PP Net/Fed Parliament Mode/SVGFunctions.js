@@ -1,16 +1,28 @@
 var selected = "Grayndler";
 
 //-- SVG Functions --
+// A seat's shapes in an SVG: the element with its id, plus copies that point at it with data-seat
+// (the zoomed-in city inset on the state maps, one circle per member in a Hare-Clark chamber)
+function seatShapes(svg, id) {
+  var out = [], el = svg.getElementById(id);
+  if (el) { out.push(el); }
+  svg.querySelectorAll('[data-seat="' + id + '"]').forEach(function (x) { out.push(x); });
+  return out;
+}
+
 function ColourSeats(svg, seats) {
   seats.forEach(function (i) {
-    var Seat = svg.getElementById(i);
-    if (!Seat) {
+    var shapes = seatShapes(svg, i);
+    if (!shapes.length) {
       logConsole(i + " not found in " + (svg.id || "svg"), "error");
       return;
     }
-    Seat.style.fill = partyColor(Currentelectorateparty[i] || "Oth");
-    Seat.classList.add("seat");
-    Seat.onclick = function () { ClickonSeat(i); };
+    shapes.forEach(function (Seat) {
+      // an inset <use> copy takes its colour from the original
+      if (Seat.tagName.toLowerCase() !== "use") { Seat.style.fill = partyColor(Currentelectorateparty[i] || "Oth"); }
+      Seat.classList.add("seat");
+      Seat.onclick = function () { ClickonSeat(i); };
+    });
   });
 }
 
@@ -18,7 +30,7 @@ function SetupSVG(Parliament, MapMode, Year) {
   var svg = document.getElementById(MapMode ? "Map" : "Parliament");
   if (!svg) { return; }
   ColourSeats(svg, Parliament[Year] || []);
-  if (selected && svg.getElementById(selected)) { svg.getElementById(selected).style.opacity = 0.5; }
+  if (selected) { seatShapes(svg, selected).forEach(function (el) { el.style.opacity = 0.5; }); }
 }
 
 function ClickonSeat(i) {
@@ -36,10 +48,8 @@ function ClickonSeat(i) {
 
   [mapSvg, parlSvg].forEach(function (svg) {
     if (!svg) { return; }
-    var old = svg.getElementById(selected);
-    if (old) { old.style.opacity = 1; }
-    var now = svg.getElementById(i);
-    if (now) { now.style.opacity = 0.5; }
+    seatShapes(svg, selected).forEach(function (el) { el.style.opacity = 1; });
+    seatShapes(svg, i).forEach(function (el) { el.style.opacity = 0.5; });
   });
   selected = i;
 

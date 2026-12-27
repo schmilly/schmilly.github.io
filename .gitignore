@@ -3,3 +3,7 @@ StruggleMap/js/data.js.bak
 
 # Claude working files
 StruggleMap/Claude outputs/
+
+# Python
+__pycache__/
+*.pyc

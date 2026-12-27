@@ -8,10 +8,11 @@ window.MenuActions = Object.assign(window.MenuActions || {}, {
   "election-poll": function () { SelectPoll(RawData.length - 1); },
   "reset-flow": function () { SetCoalitionToOneNation(CoalitionToOneNationDefault); },
   "flow-sources": function () {
+    if (window.OpenFlowSources) { OpenFlowSources(); return; }
     var d = document.getElementById("FlowSources");
     if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); }
   },
-  "bugs": function () { document.getElementById("BugReportText").scrollIntoView({ behavior: "smooth", block: "center" }); },
+  "bugs": function () { ShowInfoTab("InfoBugs"); },
   "about-tool": function () {
     showDialog95("About Schmilly's Political Tool",
       "<p>Pick a poll, or set your own swing, and see what it could mean seat by seat.</p>" +
@@ -58,3 +59,28 @@ window.MenuActions = Object.assign(window.MenuActions || {}, {
   MenuActions["theme-toggle"] = function () { apply(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); };
   apply(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
 })();
+
+
+// Tabs in the Information panel (About / Known bugs / Messages)
+function ShowInfoTab(id) {
+  document.querySelectorAll(".tab-strip [role=tab]").forEach(function (t) {
+    var on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    var page = document.getElementById(t.getAttribute("aria-controls"));
+    if (page) { page.hidden = !on; }
+  });
+  var page = document.getElementById(id);
+  if (page) { page.closest(".panel").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+}
+document.addEventListener("click", function (e) {
+  var t = e.target.closest(".tab-strip [role=tab]");
+  if (t) { ShowInfoTab(t.getAttribute("aria-controls")); }
+});
+document.addEventListener("keydown", function (e) {
+  var t = e.target.closest && e.target.closest(".tab-strip [role=tab]");
+  if (!t || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) { return; }
+  var tabs = Array.prototype.slice.call(t.parentNode.querySelectorAll("[role=tab]"));
+  var n = tabs[(tabs.indexOf(t) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+  n.focus(); ShowInfoTab(n.getAttribute("aria-controls"));
+});

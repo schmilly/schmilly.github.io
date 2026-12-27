@@ -99,3 +99,14 @@ function ApplyDataset(key) {
   }
   return ds;
 }
+
+// The dataset a page opens with: ?map=2025 picks the dataset whose key ends in 2025 (M2025, W2025, N2023...)
+function StartDataset() {
+  var want = new URLSearchParams(window.location.search).get("map");
+  if (want) {
+    if (MapDatasets[want]) { return want; }
+    var k = Object.keys(MapDatasets).find(function (key) { return key.slice(1) === want; });
+    if (k) { return k; }
+  }
+  return DefaultDataset;
+}

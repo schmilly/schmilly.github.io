@@ -1,76 +1,65 @@
-# Schmilly's personal website
+# Schmilly Systems: schmilly.github.io
 
-PLEASE SEND ANY ISSUES, OR CONTACT QUERIES to: schmilly@proton.me
+My personal website, plus the projects that live under it. Questions, bugs or work enquiries: **schmilly@proton.me**
 
-My personal web page, couple different projects under this. 
+The front page (`index.html`) is a 2000s-style desktop: an Office 2003 / Windows XP menu bar and toolbar (pin it to
+the top or let it scroll away), and "windows" for each project that can be minimised, maximised (opens the project)
+or closed (comes back on reload). It works on phones too. Dark blue pixel icons, a visitor counter, and a raised fist.
 
-See below for explanations of Each of them
+## What's here
 
-## Struggle Map
+| Folder / file | What it is |
+|---|---|
+| `index.html`, `styles.css` | The front page. |
+| `menu.js`, `menubar.css`, `icons.css` | The window chrome shared by the front page and the Political Tool: menus, toolbar, pin/unpin, dialogs, retro window animations, pixel icons. |
+| [`2PP Net/`](2PP%20Net/) | **Schmilly's Political Tool**: polls, swings and seat-by-seat predictions for every Australian parliament. Also published as its own repo, [Schmilly-Political-Tool](https://github.com/schmilly/Schmilly-Political-Tool). See [its README](2PP%20Net/README.md). |
+| [`StruggleMap/`](StruggleMap/) | **Struggle Map**: strikes, lockouts, rallies and ballots across Australia, at [struggle-map.schmilly.xyz](https://struggle-map.schmilly.xyz). Also its own repo, [Struggle-Map](https://github.com/schmilly/Struggle-Map). See [its README](StruggleMap/README.md). |
+| `MagpieRed/` | The [Magpie.Red](https://magpie.red) site: IT support, computer repair, web hosting and software development in Fremantle, run as a future worker co-op. |
+| `HireMe/` | My resume. |
+| `Blogs/` | Saved copies of blog posts (the rest are on my [wiki](https://wiki.schmilly.xyz/index.php/Category:Author_Schmilly)). |
+| `CoalitonCalculator/`, `Groupchat BS/` | Coalition Builder: an older calculator for adding up seats and votes into coalitions. |
+| `Top Level domain to words.html` | TLD Word Maker: every word you can spell with a domain ending. |
+| `Hardhat/`, `MCA/`, `Dispute Map/`, `LiberalTwtScape/`, `Misc/` | Older experiments, templates and archives. |
+| `Scripts/` | `install-hooks.sh` (see below) and an old poll-pulling script. |
+| `.githooks/` | The repo's git hooks (see below). |
+| `.github/workflows/` | Struggle Map checks and jobs on GitHub. |
 
-[Struggle Map](https://schmilly.github.io/StruggleMap/) maps strikes, lockouts, rallies, ballots and other union actions across Australia, from 2025 onwards. Mostly sourced from the [Disputes Report](https://disputesreport.substack.com/), union news and FWC ballots.
+Elsewhere on the front page: [Hang](https://hangwith.you) (an app I build for a client through Magpie.Red),
+the [Struggle Wiki](https://struggle-wiki.schmilly.xyz/index.php/Main_Page), [Monchhichipedia](https://monchhichipedia.schmilly.xyz)
+(a Monchhichi wiki I host for my girlfriend), and my [wiki](https://wiki.schmilly.xyz).
 
-- **Map** (`index.html`): every dispute on a flat map or a 3D globe, with a themed or satellite base map. Filters (union, state, industry, type, tags, dates) are kept in the URL, and each dispute has its own link.
-- **Disputes**: each dispute shows a timeline of its entries, the date and time of rallies and protests, and links that open each location in your maps app. Selecting one shows all of its locations, with earlier ones greyed out.
-- **Stats** (`stats.html`): breakdowns by union, state, industry, type and workers, as bars or pie charts. Clicking a bar opens that view on the map.
-- **Road map** (`roadmap.html`): what's done and what's planned.
+## Running it locally
 
-### Data
+It's plain HTML, CSS and JavaScript with no build step: open `index.html` in a browser. The Political Tool loads
+its maps from `.svg.js` copies when opened straight from disk, so that works too. For the bits that need a server
+(the Political Tool's bug list, for one), run `python3 -m http.server` in the repo root and open http://localhost:8000.
 
-Entries live in `StruggleMap/js/data.js`, and places in `StruggleMap/js/locations.js`; new locations are added there and referenced from data.js rather than written as raw coordinates. A rally or protest can give its time on the location:
+## Git hooks: pushing the Political Tool and the Struggle Map to their own repos
 
-```js
-{ city: "Northcote", state: "VIC", lat: MELB["Book Grocer Northcote"][0], lng: MELB["Book Grocer Northcote"][1],
-  name: "The Book Grocer Northcote, 263 High St", event: "Rally", date: "2026-12-05", time: "14:00" }
+Set up once, from the repo root:
+
+```sh
+sh Scripts/install-hooks.sh
+.githooks/pre-push origin --now     # first push of the two folders (only needed once)
 ```
 
-### Scripts and checks
+After that, a normal `git add --all`, `git commit` and `git push` does everything:
 
-Run from the repo root (Node 18+, no installs needed):
+- **pre-push** (`.githooks/pre-push`): when `main` is pushed to `origin`, it also pushes `2PP Net/` to
+  [Schmilly-Political-Tool](https://github.com/schmilly/Schmilly-Political-Tool) and `StruggleMap/` to
+  [Struggle-Map](https://github.com/schmilly/Struggle-Map), using `git subtree split`. Each folder becomes the root of its own
+  repo with its full history, and only folders that changed are pushed. The folders and repos are listed in `.githooks/split-repos`.
+  A failed folder push only prints a warning; the site push still goes through. Skip it with `SKIP_SPLIT_PUSH=1 git push`.
+- **pre-commit** (`.githooks/pre-commit`): runs the Struggle Map checks when its files change, and copies `menu.js`,
+  `menubar.css` and `icons.css` into `2PP Net/shared/` so the Political Tool also works on its own. Skip with `git commit --no-verify`.
 
-- `node StruggleMap/scripts/validate.js`: checks data.js and locations.js (duplicate IDs, unknown fields or types, bad dates and times, missing locations). `--verbose` lists every warning.
-- `node StruggleMap/scripts/check-site.js`: checks every script parses and every local link on the pages exists.
-- `node StruggleMap/scripts/build-dispute-pages.js`: writes `StruggleMap/d/<actionId>/index.html` for every dispute, so links like `/d/twu-centurion-2026/` work and show the dispute's title in link previews. Old `/#<actionId>` links are redirected to these.
-- `node StruggleMap/scripts/archive-sources.js`: saves source links to the Wayback Machine and records them as `archive:` on each source. Safe to re-run.
-- Optional pre-commit hook: `cp StruggleMap/scripts/pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit`
+Make changes to the Political Tool and the Struggle Map here, not in their own repos: those get overwritten by each push from here.
+Commits that GitHub makes in this repo (the Struggle Map's weekly archive job) reach the Struggle-Map repo on your next push.
 
-GitHub rebuilds the dispute pages whenever data.js changes (`struggle-map-pages.yml`), and runs the first two checks on every push (`.github/workflows/struggle-map-checks.yml`). A weekly job archives new sources and commits them back (`struggle-map-archive.yml`), so `git pull` before committing after it runs.
+## Credits
 
-## Australia Net 2PP Chart
-
-Started out as a chart to show net 2PP in polls and their changes over times
-Currently a work in progress with a lot of feature creep.
-
-[Parliament Mode:](https://schmilly.github.io/2PP%20Net/Parliament%20Mode/Parliament.html)
-Work in progress, currently shows seat by seat level Primary vote; Along with also allowing setting custom pref flows for polling data from 2022 and see resulting 2PP trends. Plans to implement ability to simulate flows and changes calculated from 2022 -> Poll in invidual seats as well to render flows and changes in Parliament map.
-
-##### Known Bugs/Issues:
-[comment]: <> (StartParlBug)
-- [X] *Many* Spelling mistakes - thanks to @hindsight_apple on Twitter for pointing out the issues (https://twitter.com/hindsight_apple/status/1792376323551408563)
-- [ ] Sometimes when calculating seat vote based certain polls can lead to negative values for other vote
-      - Example Canberra Electorate with 25/08/2022 Roy Morgan Poll leas to a negative other count and breaks chart
-- [ ] Can't Reset 2PP Chart Zoom
-- [ ] Unchecking consolidation doesn't actually stop it from consolidating other vote
-- [ ] If Other swing is too high causes program to freeze and crash
-
-##### Planned features and further support:
-- [X] Re-implement ability to view 2PP from multiple different terms (On Seperate page) 
-  - [ ] Show just rolling averages or remove year with one click instead of two in both basic and advance mode.
-  - [ ] Ability to filter out pollsters in Advance Mode - i.e. show only Roy Morgan or News Polls polls
-- [ ] Add Parliamentary map and seats based calculation, with changes in primary vote reflected in Parliament
-  - [X] Implementation of Seat level swings based on Poll
-  - [X] Added Geographic and Seating based map
-  - [X] Add abilitiy to calculate winner of Seat Based on Prefrences flows
-      - [ ] Fix bugs with this
-  - [X] Implementation of Parliament wide swings and rendering of such based on Poll
-      - [X] Provide Seat Count of Parliament based on such swings.
-      - [ ] Show Coaliton Results (i.e: As one Count) properly
-- [X] Add abillity to Auto Pull Polling Data from Wikipedia on load or via script and convert to JS format as required.
-      - [ ] Setup a server to auto pull and pload such data
-- [ ] Improvements to calculation
-      - [ ] Add abillity to use Senate instead of House Prefrence Flows
-
-      
-[comment]: <> (EndParlBug)
-
-
+- Political Tool data: Wikipedia (CC BY-SA 4.0), the AEC, and each state electoral commission via Wikipedia. State maps from the
+  Digital Atlas of Australia (Administrative Boundaries © Geoscape Australia, CC BY 4.0) and the Queensland Government (CC BY 4.0);
+  WA map by PoliticsMaps, Wikimedia Commons (CC BY-SA 4.0). Details in [`2PP Net/README.md`](2PP%20Net/README.md).
+- Struggle Map sources are listed on each dispute; see [`StruggleMap/README.md`](StruggleMap/README.md).
+- Pico.css (MIT) and Chart.js (MIT) on the Political Tool pages.

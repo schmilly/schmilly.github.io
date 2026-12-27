@@ -10,7 +10,8 @@ Usage (run from the "2PP Net" folder):
     python3 wikipull.py members 2025        # current MPs + party for each seat (Wikipedia)
     python3 wikipull.py seats 2025          # per-seat first preferences from the AEC results download
     python3 wikipull.py wa                  # Western Australia: polls + current MLAs (--all: results, flows, chamber)
-    python3 wikipull.py maps                # rebuild the .svg.js map copies after editing an .svg
+    python3 wikipull.py maps                # rebuild the .svg.js map copies after editing an .svg (every Parliament Mode)
+    python3 wikipull.py state data NSW      # the other states and territories (same as statepull.py, see its help)
     python3 wikipull.py table "Opinion polling for the next Australian federal election" --list
     python3 wikipull.py table "<page>" --index 2 --csv out.csv       # dump any Wikipedia table to CSV
 
@@ -838,8 +839,10 @@ def wa_chamber(holders):
 # Maps: browsers won't let a page opened straight from disk (file://) read an .svg, but they will
 # run a .js file, so keep a copy of each map wrapped in a script.
 # --------------------------------------------------------------------------------------------
-def write_maps():
-    for folder, name in [(d, n) for d in (FED, WA) for n in sorted(os.listdir(d))]:
+def write_maps(folders=None):
+    if folders is None:   # every "<X> Parliament Mode" folder
+        folders = [os.path.join(HERE, d) for d in sorted(os.listdir(HERE)) if d.endswith(" Parliament Mode") and os.path.isdir(os.path.join(HERE, d))]
+    for folder, name in [(d, n) for d in folders for n in sorted(os.listdir(d))]:
         if not name.endswith(".svg") or name.startswith("2021_") or name.startswith("Western_"):
             continue
         text = open(os.path.join(folder, name), encoding="utf-8").read()
@@ -867,6 +870,8 @@ def main(argv=None):
     wa = sub.add_parser("wa", help="Western Australia: polls + current MLAs (--all: 2025 results, flows, chamber)")
     wa.add_argument("--all", action="store_true")
     sub.add_parser("maps", help="rebuild the .svg.js copies of the maps (run after editing an .svg)")
+    stp = sub.add_parser("state", help="the other states and territories: same as statepull.py (try: state list)")
+    stp.add_argument("args", nargs=argparse.REMAINDER)
     t = sub.add_parser("table", help="list or dump any Wikipedia table")
     t.add_argument("page")
     t.add_argument("--list", action="store_true")
@@ -901,6 +906,11 @@ def main(argv=None):
 
     if a.cmd == "maps":
         write_maps()
+        return
+
+    if a.cmd == "state":
+        import statepull
+        statepull.main(a.args or ["list"])
         return
 
     if a.cmd == "update":
