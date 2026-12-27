@@ -42,7 +42,7 @@ locations: [
     { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport", event: "Strike", date: "2026-12-20" }
 ],
 sources: [
-    { name: "ABC News – More than 30 flights cancelled as QantasLink pilots continue strike", url: "https://www.abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762" }
+    { name: "ABC News – More than 30 flights cancelled as QantasLink pilots continue strike", url: "https://www.abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762", archive: "https://web.archive.org/web/20261224081934/https://www.abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762" }
 ],
 tags: ["labour union", "aviation", "AIPA", "AFAP", "TWU", "pilots", "Qantas", "QantasLink", "strike"]
 },
