@@ -3,6 +3,27 @@
 
 const STRIKE_DATA = [
 {
+id: 9337,
+actionId: "covalent-lithium-etu",
+title: "ETU Members Win New Agreement at Covalent Lithium's Kwinana Refinery",
+union: "ETU WA",
+industry: "Mining",
+type: "resolved",
+startDate: "2026-12-26",
+endDate: "2026-12-26",
+workers: null,
+state: "WA",
+adddate: "2026-12-27",
+description: "ETU members at Covalent Lithium's Kwinana Refinery have secured a new enterprise agreement. Highlights include base salaries from $134,500 to $160,000, guaranteed 4% annual wage increases from 2027 to 2030, shift allowances of 14% or 21.5%, clear classifications and salary progression, significant annual responsibility allowances, and overtime calculated on base salary plus shift allowance. The union credited its delegates and members, and said the deal shows good wages, good conditions and a profitable business can go together despite the downturn in the lithium industry.",
+locations: [
+    { city: "Kwinana", state: "WA", lat: WA["Covalent Lithium Kwinana"][0], lng: WA["Covalent Lithium Kwinana"][1], name: "Covalent Lithium Hydroxide Refinery, Kwinana" }
+],
+sources: [
+    { name: "ETU WA (Instagram) – ETU members secure a cracking deal at Covalent Lithium", url: "https://www.instagram.com/p/DhRRQGfiW_H/" }
+],
+tags: ["labour union", "mining", "ETU", "lithium", "Covalent Lithium", "Kwinana", "enterprise agreement", "resolved", "win"]
+},
+{
 id: 9336,
 actionId: "qantaslink-njs-pilots-2026",
 title: "QantasLink Pilots Strike Over Christmas, More Than 30 Flights Cancelled",

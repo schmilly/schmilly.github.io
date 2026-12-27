@@ -353,6 +353,7 @@ const WA = {
     "Port of Broome": [-18.00372, 122.2107],
     // Moved here from data.js, 1 Dec 2026
     "Learmonth Airport": [-22.2356, 114.0886],
+    "Covalent Lithium Kwinana": [-32.2220, 115.7700],   // Added 27 Dec 2026: Covalent Lithium Hydroxide Refinery, 15 Mason Rd, Kwinana Beach (approx.)
     // Added 16 Dec 2026 (Disputes Report, 16 December)
     "Karratha Airport": [-20.71181, 116.77411],
 }
