@@ -3,6 +3,34 @@
 
 const STRIKE_DATA = [
 {
+id: 9338,
+actionId: "cuba-solidarity-2026",
+title: "Rallies for Cuba",
+union: "MUA / NTEU",
+industry: "N/A",
+type: "protest",
+startDate: "2026-12-29",
+endDate: "2026-12-29",
+workers: null,
+state: "",
+adddate: "2026-12-29",
+description: "The Australia-Cuba Friendship Society held rallies for Cuba on 29 December in Adelaide, Brisbane, Canberra, Hobart, Melbourne, Perth and Sydney. The protest is in response to recent US action in Cuba, and calls on the Australian government to come out against US actions in Cuba, and send aid to Cuba (amoung other things). Union endorsers of the campaign statement include the MUA and its Sydney Branch, the NTEU and Bendigo Trades Hall Council, alongside TUFA. A upcoming global day of action is planned for 3 January 2027, with protests at 5pm at town halls and city squares on the day of any US attack.",
+locations: [
+    { city: "Adelaide", state: "SA", lat: ADL["Office of Penny Wong"][0], lng: ADL["Office of Penny Wong"][1], name: "Outside Senator Penny Wong's office, Gouger St, Kaurna Yerta/Adelaide", event: "Rally for Cuba", date: "2026-12-29", time: "10:00" },
+    { city: "Brisbane", state: "QLD", lat: BRIS["Reddacliff Place"][0], lng: BRIS["Reddacliff Place"][1], name: "Reddacliff Place, Meanjin/Brisbane", event: "Rally for Cuba", date: "2026-12-29", time: "09:00" },
+    { city: "Canberra", state: "ACT", lat: CAN["US Embassy"][0], lng: CAN["US Embassy"][1], name: "Outside the US Embassy, Yarralumla, Ngunnawal/Ngambri Country/Canberra", event: "Rally for Cuba", date: "2026-12-29", time: "17:00" },
+    { city: "Hobart", state: "TAS", lat: TAS["Franklin Square"][0], lng: TAS["Franklin Square"][1], name: "Franklin Square, nipaluna/Hobart", event: "Rally for Cuba", date: "2026-12-29", time: "17:00" },
+    { city: "Melbourne", state: "VIC", lat: MELB["Flinders Street Station"][0], lng: MELB["Flinders Street Station"][1], name: "Flinders Street Station, Naarm/Melbourne", event: "Rally for Cuba", date: "2026-12-29", time: "18:00" },
+    { city: "Perth", state: "WA", lat: PER["US Consulate"][0], lng: PER["US Consulate"][1], name: "Outside the US Consulate, St Georges Tce, Boorloo/Perth", event: "Rally for Cuba", date: "2026-12-29", time: "11:00" },
+    { city: "Sydney", state: "NSW", lat: SYD["Town Hall"][0], lng: SYD["Town Hall"][1], name: "Sydney Town Hall, Gadi Country/Sydney", event: "Rally for Cuba", date: "2026-12-29", time: "17:00" }
+],
+sources: [
+    { name: "Australia Cuba Friendship Society (Instagram) – Rally for Cuba today, 29 December", url: "https://www.instagram.com/p/Dhg0W1KPsvG/" },
+    { name: "Stand with Cuba. No to the US war on Cuba! – endorsement form and endorser list", url: "https://docs.google.com/forms/d/e/1FAIpQLSfUXwSE-J7mhYLbiaOMmBBO1RHFC7Bkq_HIZRpvrLshArCS7A/viewform" }
+],
+tags: ["supporters wanted","protest", "international solidarity", "Cuba", "anti-war", "MUA", "NTEU", "Bendigo Trades Hall", "Australia-Cuba Friendship Society"]
+},
+{
 id: 9337,
 actionId: "covalent-lithium-etu",
 title: "ETU Members Win New Agreement at Covalent Lithium's Kwinana Refinery",

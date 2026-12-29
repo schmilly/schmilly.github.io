@@ -249,12 +249,14 @@ const COMPANY = {
 }
 
 const ADL = {
+    "Office of Penny Wong": [-34.93047, 138.59855],          // Added 29 Dec 2026: Level 4, 19 Gouger St
     "Port": [-34.9672, 138.5333],
     "Parliament":[-34.92126285587476, 138.5989213569433],
 }
 
 
 const MELB = {
+    "Flinders Street Station": [-37.81802, 144.96707],      // Added 29 Dec 2026: main entrance, Flinders & Swanston
     "Port": [-37.84192, 144.9234],
     "Quantem": [-37.8174, 144.9077],
     "Arts Centre": [-37.821456413674404, 144.96882381429486],
@@ -280,6 +282,7 @@ const MELB = {
 }
 
 const BRIS = {
+    "Reddacliff Place": [-27.47116, 153.02294],             // Added 29 Dec 2026
     "Mater Hospital Brisbane": [-27.486102725716407, 153.02784104315765],
     "Secure Journeys Brisbane": [-27.422621424649737, 153.1022575959132],
     "River": [-27.48038317578606, 153.03099475353326],
@@ -288,6 +291,7 @@ const BRIS = {
 }
 
 const PER = {
+    "US Consulate": [-31.95684, 115.86442],                 // Added 29 Dec 2026: 16 St Georges Tce
     "Ocean": [-32.06461197040717, 115.68461785309951],
     "Airport": [-31.939091610821503, 115.96655132495701],
     "DBCA": [-31.9963, 115.8833], //Department of Biodiversity, Conservation and Attractions
@@ -305,6 +309,7 @@ const PER = {
 }
 
 const SYD = {
+    "Town Hall": [-33.87320, 151.20618],                    // Added 29 Dec 2026: Sydney Town Hall, George St
     PalmBeach: [-33.600210104204514, 151.32373590361448],
     "Quay": [-33.86047772953971, 151.2110670199961],
     "Uni": [-33.88810449082193, 151.1871032773295],
@@ -336,6 +341,7 @@ const REF = { //refinerys
 }
 
 const CAN = {
+    "US Embassy": [-35.30638, 149.11671],                   // Added 29 Dec 2026: 21 Moonah Pl, Yarralumla
     "ACT Government Analytical Laboratory": [-35.33153716457696, 149.04976620656367],
     "ATO": [-35.34296155147976, 149.08567122290285]
 }
@@ -377,6 +383,7 @@ const QLD = {
 }
 
 const TAS = {
+    "Franklin Square": [-42.88338, 147.33030],              // Added 29 Dec 2026
     "Royal Hobart Hospital": [-42.8798, 147.3292],
     // Moved here from data.js, 1 Dec 2026
     "Corumbene aged care": [-42.7820, 147.0600],
