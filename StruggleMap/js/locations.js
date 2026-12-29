@@ -334,6 +334,10 @@ const MINE = {
     "Premier Coal Collie": [-33.391728, 116.286509],
     "Mangoola": [-32.2, 150.9],
     "Ravensworth": [-32.4, 151.0],
+    // Added 29 Dec 2026 (BHP Coal, Bowen Basin)
+    "Goonyella Riverside": [-21.80615, 147.95792],
+    "Peak Downs": [-22.20064, 148.16317],
+    "Saraji": [-22.41627, 148.27642],
 }
 
 const REF = { //refinerys
@@ -347,6 +351,9 @@ const CAN = {
 }
 
 const SA = {
+    // Added 29 Dec 2026 (SeaLink Kangaroo Island ferry)
+    "SeaLink Penneshaw Terminal": [-35.71710, 137.94211],
+    "SeaLink Cape Jervis Terminal": [-35.60633, 138.09429],
     "Service Stream SA": [-34.860410821670975, 138.5680181935495],
     "City of Port Adelaide Enfield": [-34.84380947005328, 138.50440372486509],
     "SA Pathology": [-34.9197, 138.6080], //Main lab
@@ -365,6 +372,9 @@ const WA = {
 }
 
 const QLD = {
+    // Added 29 Dec 2026
+    "Phosphate Hill": [-21.88583, 139.96741],                  // Incitec Pivot / Ryowa fertiliser plant, south of Mount Isa
+    "City of Moreton Bay": [-27.30999, 152.99053],             // Strathpine (council area, Cleanaway kerbside contract)
     "Bethany Christian Care": {
         "The Plains": [-27.5926, 153.1005],
         "Janoah Gardens": [-27.4681, 153.1709],
@@ -393,6 +403,8 @@ const TAS = {
 }
 
 const VIC = {
+    // Added 29 Dec 2026
+    "Toyota Australia HQ": [-37.82687, 144.93437],             // 155 Bertie St, Port Melbourne
     "Port of Portland": [-38.3531, 141.6176],
     "DOT": [-37.8150, 144.9743], //Vic Department of transport,
     "Parks Vic": [-37.81046, 144.96036],
@@ -413,6 +425,8 @@ const VIC = {
 }
 
 const NSW = {
+    // Added 29 Dec 2026
+    "Bisalloy Steels Unanderra": [-34.45689, 150.85352],       // Resolution Dr, Unanderra (approx.)
     // Added 10 Dec 2026
     "Office of Prue Car MP": [-33.7620, 150.7742],
     "Office of Janelle Saffin MP": [-28.8090, 153.2770],

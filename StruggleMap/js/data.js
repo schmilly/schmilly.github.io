@@ -3,6 +3,329 @@
 
 const STRIKE_DATA = [
 {
+id: 9349,
+actionId: "ryowa-phosphate-hill-amwu",
+title: "Ryowa Phosphate Hill Workers to Vote on Action Including Emergency Response Bans",
+union: "AMWU",
+industry: "Manufacturing",
+type: "ballot",
+startDate: "2026-12-16",
+endDate: "2027-01-04",
+workers: null,
+state: "QLD",
+adddate: "2026-12-29",
+description: "The Fair Work Commission ordered a protected action ballot of certain Ryowa II GPS employees at the Phosphate Hill fertiliser plant on the AMWU's application, with voting to close on 4 January 2027 ([2026] FWC 4772, Deputy President Hampton, 16 December). The proposed action includes bans on turning out as an emergency response team responder to emergencies from the plant's fertiliser production. The parties agreed on five working days' notice for some action and three for the rest. The AMWU undertook that members will still work in a health or safety emergency where no one else is available, with the emergency response ban carved out. Ryowa did not object to the amended application.",
+locations: [
+    { city: "Phosphate Hill", state: "QLD", lat: QLD["Phosphate Hill"][0], lng: QLD["Phosphate Hill"][1], name: "Phosphate Hill fertiliser plant" }
+],
+sources: [
+    { name: "On Notice – Ryowa employees to vote by 4 January on action including Phosphate Hill emergency response bans", url: "https://onnotice.com.au/news/ryowa-employees-to-vote-on-phosphate-hill-emergency-bans/" }
+],
+tags: ["labour union", "manufacturing", "fertiliser", "AMWU", "Ryowa", "Phosphate Hill", "ballot", "FWC"]
+},
+{
+id: 9350,
+actionId: "toyota-australia-apesma-amwu",
+title: "Toyota Australia Employees to Vote on Industrial Action by 14 January",
+union: "Professionals Australia (APESMA) / AMWU",
+industry: "Manufacturing",
+type: "ballot",
+startDate: "2026-12-16",
+endDate: "2027-01-14",
+workers: null,
+state: "VIC",
+adddate: "2026-12-29",
+description: "The Fair Work Commission ordered a protected action ballot of certain Toyota Australia employees covered by a proposed enterprise agreement on APESMA's application, with voting to close on 14 January 2027 ([2026] FWC 4743, Deputy President Hampton, 16 December). The AMWU has made a separate ballot application for the same agreement. Toyota argued the ballot wasn't needed and some questions lacked precision, but didn't formally oppose it, reserving its right to respond to any later action. A compulsory conciliation conference will follow. The decision doesn't name the sites.",
+locations: [
+    { city: "Port Melbourne", state: "VIC", lat: VIC["Toyota Australia HQ"][0], lng: VIC["Toyota Australia HQ"][1], name: "Toyota Australia, Port Melbourne (sites not named in FWC decision)" }
+],
+sources: [
+    { name: "On Notice – Toyota Australia employees to vote on industrial action by 14 January as two unions seek ballots", url: "https://onnotice.com.au/news/toyota-australia-employees-to-vote-on-industrial-action/" }
+],
+tags: ["labour union", "manufacturing", "automotive", "Professionals Australia", "APESMA", "AMWU", "Toyota", "ballot", "FWC"]
+},
+{
+id: 9351,
+actionId: "tas-corrections-uwu",
+title: "Improved Pay Offer Put to Tasmanian Correctional Officers",
+union: "UWU / CPSU",
+industry: "Detention",
+type: "update",
+startDate: "2026-12-27",
+endDate: "",
+workers: null,
+state: "TAS",
+adddate: "2026-12-29",
+description: "After further negotiations, the Tasmanian government put an updated offer to correctional officers with higher allowances and wider access to critical incident leave. The pay rises are unchanged from the rejected offer: 3% in year one, 2.75% in year two and 2.5% in year three. The offer is open until close of business on Thursday 7 January 2027. Officers rejected the previous offer and stopped work earlier in December at Launceston Reception Prison, Hobart Reception Prison and the Risdon Prison Complex, locking the prisons down. The CPSU says understaffing is making the job more dangerous, and the UWU says officers are tired of substandard infrastructure.",
+locations: [
+    SPECIFIC["Launceston Reception Prison"],
+    SPECIFIC["Hobart Reception Prison"],
+    { city: "Risdon Vale", state: "TAS", lat: TAS["Risdon Prison Complex"][0], lng: TAS["Risdon Prison Complex"][1], name: "Risdon Prison Complex" }
+],
+sources: [
+    { name: "Pulse Tasmania – Improved pay offer put to Tasmanian correctional officers", url: "https://pulsetasmania.com.au/news/improved-pay-offer-put-to-tasmanian-correctional-officers/" }
+],
+tags: ["labour union", "detention", "corrections", "UWU", "CPSU", "Tasmania", "offer"]
+},
+{
+id: 9352,
+actionId: "cleanaway-moreton-bay-twu",
+title: "Cleanaway Moreton Bay Waste Workers to Strike for 24 Hours",
+union: "TWU",
+industry: "Waste",
+type: "strike",
+startDate: "2026-12-30",
+endDate: "2026-12-30",
+workers: null,
+state: "QLD",
+adddate: "2026-12-29",
+description: "The TWU has notified the City of Moreton Bay of a 24-hour strike on Wednesday 30 December by waste collection workers employed by the council's contractor, Cleanaway, as part of an ongoing dispute. Up to 40,000 properties could have kerbside bin collections disrupted. The council's CEO said he was disappointed by the timing; residents were told to put bins out as usual and leave them out if missed, including over the weekend, while Cleanaway crews catch up.",
+locations: [
+    { city: "Moreton Bay", state: "QLD", lat: QLD["City of Moreton Bay"][0], lng: QLD["City of Moreton Bay"][1], name: "City of Moreton Bay (Cleanaway kerbside collection)", event: "24-hour strike", date: "2026-12-30" }
+],
+sources: [
+    { name: "Echo News – Planned strike could disrupt bin collections", url: "https://echo-news.com.au/planned-strike-could-disrupt-bin-collections/" }
+],
+tags: ["labour union", "waste", "TWU", "Cleanaway", "council", "strike"]
+},
+{
+id: 9353,
+actionId: "bisalloy-palestine-picket",
+title: "Protesters Shut Down Bisalloy Steels for 48 Hours",
+union: "N/A",
+industry: "N/A",
+type: "protest",
+startDate: "2026-11-15",
+endDate: "2026-11-16",
+workers: null,
+state: "NSW",
+adddate: "2026-12-29",
+description: "Hundreds of protesters picketed Bisalloy Steels in Unanderra, Wollongong, from Sunday 15 November, the eleventh picket of the company by Wollongong Friends of Palestine. Palestine Action Bega Valley, NSW Socialists and the Illawarra Greens also took part, and dozens camped overnight to stop workers entering early. The company couldn't operate for 48 hours, and organisers say it didn't try to bring workers in. Protesters say Bisalloy makes armour plate used by the Israeli military and West Bank settlers, and that it will benefit from AUKUS. Police presence was minor, unlike the June picket, when the company tried to bus workers through the line and one person was arrested.",
+locations: [
+    { city: "Unanderra", state: "NSW", lat: NSW["Bisalloy Steels Unanderra"][0], lng: NSW["Bisalloy Steels Unanderra"][1], name: "Bisalloy Steels, Unanderra", event: "Picket and blockade", date: "2026-11-15" }
+],
+sources: [
+    { name: "Red Flag – Protesters shut down Bisalloy Steels again", url: "https://redflag.org.au/article/protesters-shut-down-bisalloy-steels-again/" }
+],
+tags: ["protest", "Palestine", "anti-war", "picket", "blockade", "Bisalloy", "Wollongong Friends of Palestine", "AUKUS"]
+},
+{
+id: 9339,
+actionId: "bhp-coal-meu",
+title: "AMWU Stoppages at Three BHP Coal Mines Go Ahead After BHP Fails to Stop Them",
+union: "AMWU",
+industry: "Mining",
+type: "stoppage",
+startDate: "2026-12-27",
+endDate: "2026-12-27",
+workers: null,
+state: "QLD",
+adddate: "2026-12-29",
+description: "AMWU members at BHP Coal's Goonyella Riverside, Peak Downs and Saraji mines were set to stop work for the whole rostered day shift on 27 December. The union gave notice on 21 December, and BHP applied to the Fair Work Commission the next day to stop the action, arguing the notice was too short because Christmas Eve is a part-day public holiday in Queensland. On 23 December Deputy President Saunders dismissed the application ([2026] FWC 4856), finding that Christmas Eve counted as a working day for the notice period, so the AMWU had given the required three working days' notice.",
+locations: [
+    { city: "Moranbah", state: "QLD", lat: MINE["Goonyella Riverside"][0], lng: MINE["Goonyella Riverside"][1], name: "Goonyella Riverside Mine", event: "Day-shift stoppage", date: "2026-12-27" },
+    { city: "Moranbah", state: "QLD", lat: MINE["Peak Downs"][0], lng: MINE["Peak Downs"][1], name: "Peak Downs Mine", event: "Day-shift stoppage", date: "2026-12-27" },
+    { city: "Dysart", state: "QLD", lat: MINE["Saraji"][0], lng: MINE["Saraji"][1], name: "Saraji Mine", event: "Day-shift stoppage", date: "2026-12-27" }
+],
+sources: [
+    { name: "On Notice – Christmas Eve a working day as BHP fails to stop AMWU action", url: "https://onnotice.com.au/news/christmas-eve-a-working-day-as-bhp-fails-to-stop-amwu-action/" }
+],
+tags: ["labour union", "mining", "coal", "AMWU", "BHP", "BMA", "stoppage", "FWC"]
+},
+{
+id: 9340,
+actionId: "bhp-coal-meu",
+title: "MEU Bans and Shift Stoppages at Goonyella Riverside as BHP Loses Bargaining Order Bid",
+union: "MEU",
+industry: "Mining",
+type: "action",
+startDate: "2026-12-23",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-29",
+description: "MEU members at BHP Coal's Goonyella Riverside mine have indefinite bans on non-rostered overtime (in place since early December), step-up supervisor duties, and training and assessing duties for workers outside the BMA Enterprise Agreement. The lodge also gave notice of whole-shift stoppages: day and night shift from 23 December, day shift from 24 December and night shift from 26 December. BHP sought a bargaining order, claiming the lodge secretary's email telling members that working on Christmas Day or Boxing Day would be 'in breach of our PIA' was misleading. On 23 December Deputy President Saunders dismissed the application ([2026] FWC 4857), finding a mineworker would read the email as persuasion, not an obligation, and that the union's follow-up email had cleared up any doubt.",
+locations: [
+    { city: "Moranbah", state: "QLD", lat: MINE["Goonyella Riverside"][0], lng: MINE["Goonyella Riverside"][1], name: "Goonyella Riverside Mine", event: "Whole-shift stoppages begin", date: "2026-12-23" }
+],
+sources: [
+    { name: "On Notice – BHP loses bid over MEU email on Christmas Day work", url: "https://onnotice.com.au/news/bhp-loses-bid-over-meu-email-on-christmas-day-work/" }
+],
+tags: ["labour union", "mining", "coal", "MEU", "BHP", "BMA", "work bans", "overtime bans", "stoppage", "FWC"]
+},
+{
+id: 9341,
+actionId: "sealink-kangaroo-island-mua",
+title: "SeaLink Kangaroo Island Ferry Crews to Take Industrial Action After Christmas",
+union: "MUA",
+industry: "Maritime",
+type: "action",
+startDate: "2026-12-29",
+endDate: "",
+workers: null,
+state: "SA",
+adddate: "2026-12-29",
+description: "The MUA announced on 21 December that SeaLink crews on the Kangaroo Island ferry will take protected industrial action on or after 29 December, after about a year of bargaining without an agreement. The unions committed not to disrupt services over Christmas. The MUA says the new vessels Ruwi and Wanggami, in service from 10 December, came with changed schedules and crewing that could cut crew earnings by up to 40%. SeaLink, owned by Kelsian Group, has offered Masters and Chief Engineers 2% plus a $1,500 lump sum twice a year; the union is seeking 15% for Masters and Chief Engineers, tapering to 2% for other classifications. The MUA points to Kelsian's profit rising 26.6% to $78 million and its CEO's $2.164 million pay. MUA is one of three maritime unions bargaining with the company.",
+locations: [
+    { city: "Penneshaw", state: "SA", lat: SA["SeaLink Penneshaw Terminal"][0], lng: SA["SeaLink Penneshaw Terminal"][1], name: "SeaLink Penneshaw Terminal, Kangaroo Island" },
+    { city: "Cape Jervis", state: "SA", lat: SA["SeaLink Cape Jervis Terminal"][0], lng: SA["SeaLink Cape Jervis Terminal"][1], name: "SeaLink Cape Jervis Terminal" }
+],
+sources: [
+    { name: "On Notice – SeaLink crews to take industrial action after Christmas", url: "https://onnotice.com.au/news/sealink-crews-to-take-industrial-action-after-christmas/" }
+],
+tags: ["labour union", "maritime", "MUA", "ferries", "SeaLink", "Kelsian", "Kangaroo Island", "wages"]
+},
+{
+id: 9342,
+actionId: "qantaslink-njs-pilots-2026",
+title: "FWC Refuses to Stop QantasLink Pilots' Christmas Bans",
+union: "AIPA / AFAP",
+industry: "Aviation",
+type: "update",
+startDate: "2026-12-19",
+endDate: "",
+workers: 250,
+state: "",
+adddate: "2026-12-29",
+description: "National Jet Systems asked the Fair Work Commission to stop its pilots' Christmas industrial action. At a hearing on 19 December, Deputy President Easton declined to make orders ([2026] FWC 4872), finding both unions' notices met the Fair Work Act. The AFAP ban is a refusal to fly any rostered sector between Melbourne, Sydney and Brisbane; the AIPA ban is a refusal to depart the pilot's home base on a flight with a logged MEL, CDL or DWL defect. The action was notified for 19 to 27 December, with the unions later agreeing to start 24 hours late. National Jet has 250 A220 pilots (121 in Brisbane, 96 in Melbourne, 33 in Sydney); 113 of the 176 rostered over the period had at least one sector covered by the AFAP ban. The company issued notices that pilots applying a ban would not be paid for those days.",
+locations: [
+    { ...SPECIFIC["Sydney Airport"], name: "Sydney Airport (33 pilots based)" },
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Melbourne Airport (96 pilots based)" },
+    { city: "Brisbane", state: "QLD", lat: CITY_COORDS["Brisbane"][0], lng: CITY_COORDS["Brisbane"][1], name: "Brisbane Airport (121 pilots based)" }
+],
+sources: [
+    { name: "On Notice – National Jet Systems fails to stop pilots' Christmas bans", url: "https://onnotice.com.au/news/national-jet-systems-fails-to-stop-pilots-christmas-bans/" }
+],
+tags: ["labour union", "aviation", "AIPA", "AFAP", "pilots", "Qantas", "QantasLink", "work bans", "FWC"]
+},
+{
+id: 9343,
+actionId: "alstom-amwu-2026",
+title: "Alstom Transport Workers to Vote on Industrial Action by 12 January",
+union: "AMWU",
+industry: "Manufacturing",
+type: "ballot",
+startDate: "2026-12-24",
+endDate: "2027-01-12",
+workers: null,
+state: "",
+adddate: "2026-12-29",
+description: "The Fair Work Commission ordered a protected action ballot of certain Alstom Transport Australia employees on the AMWU's application, with voting to close on 12 January 2027 ([2026] FWC 4867, Deputy President Wright). Alstom effectively did not oppose. The ballot is run electronically by FairVote, and a compulsory conciliation conference will follow. The decision doesn't name the sites or roles covered.",
+locations: [
+    { city: "Sydney", state: "NSW", lat: CITY_COORDS["Sydney"][0], lng: CITY_COORDS["Sydney"][1], name: "Alstom Transport Australia (sites not named in FWC decision)" }
+],
+sources: [
+    { name: "On Notice – Alstom Transport employees to vote on action by 12 January", url: "https://onnotice.com.au/news/alstom-transport-employees-to-vote-on-action-by-12-january/" }
+],
+tags: ["labour union", "manufacturing", "rail", "AMWU", "Alstom", "ballot", "FWC"]
+},
+{
+id: 9344,
+actionId: "cleanaway-asu-2026",
+title: "Cleanaway Workers Get 30 More Days to Start ASU Protected Action",
+union: "ASU",
+industry: "Waste",
+type: "ballotpass",
+startDate: "2026-11-30",
+endDate: "",
+workers: null,
+state: "",
+adddate: "2026-12-29",
+description: "An ASU protected action ballot of Cleanaway Operations employees was declared on 30 November, authorising industrial action. On 24 December Deputy President Hampton extended the 30-day window to start the action by a further 30 days, from 30 December ([2026] FWC 4864). Cleanaway did not object. The decision doesn't name the sites or number of workers.",
+locations: [
+    { city: "Melbourne", state: "VIC", lat: CITY_COORDS["Melbourne"][0], lng: CITY_COORDS["Melbourne"][1], name: "Cleanaway Operations (sites not named in FWC decision)" }
+],
+sources: [
+    { name: "On Notice – Cleanaway workers get 30 more days for protected action", url: "https://onnotice.com.au/news/cleanaway-workers-get-30-more-days-for-protected-action/" }
+],
+tags: ["labour union", "waste", "ASU", "Cleanaway", "ballot", "FWC"]
+},
+{
+id: 9345,
+actionId: "hacsu-theatre-cleaners-tas",
+title: "Launceston General Hospital Theatre Cleaners Stop Work for Two Hours",
+union: "HACSU",
+industry: "Healthcare",
+type: "stoppage",
+startDate: "2026-12-22",
+endDate: "2026-12-22",
+workers: null,
+state: "TAS",
+adddate: "2026-12-29",
+description: "Operating theatre cleaners at Launceston General Hospital held a two-hour stoppage on 22 December, escalating their industrial action. HACSU wants them, and theatre cleaners in Hobart, paid the specialist duties allowance that theatre cleaners at the North West Regional and Mersey Community hospitals already get, with the same arrangement statewide. The union says the government already acknowledges theatre cleaning warrants higher pay, and members will keep taking action until the disparity is fixed.",
+locations: [
+    { city: "Launceston", state: "TAS", lat: HOSP["TAS"]["Launceston General"][0], lng: HOSP["TAS"]["Launceston General"][1], name: "Launceston General Hospital", event: "2-hour stoppage", date: "2026-12-22" }
+],
+sources: [
+    { name: "On Notice – Launceston General Hospital theatre cleaners stop work", url: "https://onnotice.com.au/news/launceston-general-hospital-theatre-cleaners-stop-work/" }
+],
+tags: ["labour union", "healthcare", "HACSU", "cleaners", "Tasmania", "stoppage", "allowance"]
+},
+{
+id: 9346,
+actionId: "veolia-bcc-twu",
+title: "Veolia Brisbane Workers Get 30 More Days to Start Protected Action",
+union: "TWU",
+industry: "Waste",
+type: "ballotpass",
+startDate: "2026-11-30",
+endDate: "",
+workers: null,
+state: "QLD",
+adddate: "2026-12-29",
+description: "The TWU protected action ballot of Veolia Recycling & Recovery employees was declared on 30 November, authorising industrial action. On 23 December Deputy President Hampton extended the 30-day window to start the action by a further 30 days, from 30 December ([2026] FWC 4848). Veolia did not oppose. This is the only extension allowed for this ballot.",
+locations: [
+    { city: "Archerfield", state: "QLD", lat: BRIS["Veolia Archerfield"][0], lng: BRIS["Veolia Archerfield"][1], name: "Veolia Archerfield, Brisbane (sites not named in FWC decision)" }
+],
+sources: [
+    { name: "On Notice – TWU gets 30 more days for protected action at Veolia", url: "https://onnotice.com.au/news/twu-gets-30-more-days-for-protected-action-at-veolia/" }
+],
+tags: ["labour union", "waste", "TWU", "Veolia", "ballot", "FWC"]
+},
+{
+id: 9347,
+actionId: "rhh-pharmacy-hacsu",
+title: "Royal Hobart Hospital Pharmacy Staff Stop Work Over $5 Allowance",
+union: "HACSU",
+industry: "Healthcare",
+type: "stoppage",
+startDate: "2026-12-18",
+endDate: "2026-12-18",
+workers: 6,
+state: "TAS",
+adddate: "2026-12-29",
+description: "Six Cancer and Compounding Services pharmacy technicians, joined in solidarity by staff from across the Royal Hobart Hospital Pharmacy Department, were due to stop work for an hour from 12:30pm on 18 December. HACSU says the government agreed to a $5 an hour allowance for the technicians in the recent public sector wage deal but hasn't paid it to anyone, and now wants to limit it to a few workers. The technicians prepare chemotherapy and other specialised treatments, including drugs for stem cell transplants that must be made locally. The union says paying all six roles would cost $59,280 a year, against about $1.05 million to send patients interstate if technicians leave.",
+locations: [
+    { city: "Hobart", state: "TAS", lat: HOSP["TAS"]["Royal Hobart"][0], lng: HOSP["TAS"]["Royal Hobart"][1], name: "Royal Hobart Hospital Pharmacy Department", event: "1-hour stop-work", date: "2026-12-18", time: "12:30", endTime: "13:30" }
+],
+sources: [
+    { name: "On Notice – Royal Hobart Hospital pharmacy strike over $5 allowance", url: "https://onnotice.com.au/news/royal-hobart-hospital-pharmacy-strike-over-5-allowance/" }
+],
+tags: ["labour union", "healthcare", "HACSU", "pharmacy", "Tasmania", "stoppage", "allowance", "cancer care"]
+},
+{
+id: 9348,
+actionId: "amwu-gadaleta-2026",
+title: "Gadaleta Steel Workers Get 30 More Days to Start Protected Action",
+union: "AMWU",
+industry: "Manufacturing",
+type: "update",
+startDate: "2026-12-21",
+endDate: "",
+workers: null,
+state: "SA",
+adddate: "2026-12-29",
+description: "On the AMWU's application, Deputy President Hampton extended the window for Gadaleta Steel Fabrication workers to start protected industrial action by a further 30 days, from 9 December ([2026] FWC 4692). The ballot result was declared on 9 November, and Gadaleta did not oppose the extension. It is the only extension allowed for this ballot.",
+locations: [
+    SPECIFIC["Gadaleta Steel Fabrication Whyalla"],
+    SPECIFIC["Gadaleta Steel Fabrication Port Pirie"]
+],
+sources: [
+    { name: "On Notice – AMWU steel fabricator ballot gets 30 more days for action", url: "https://onnotice.com.au/news/amwu-steel-fabricator-ballot-gets-30-more-days-for-action/" }
+],
+tags: ["labour union", "manufacturing", "steel", "AMWU", "Gadaleta", "ballot", "FWC"]
+},
+{
 id: 9338,
 actionId: "cuba-solidarity-2026",
 title: "Rallies for Cuba",
