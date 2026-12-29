@@ -1266,7 +1266,7 @@ function syncSidebarToggle() {
             if (!includeOngoingEntries) params.set('ongoing', '0');
         }
         if (activeUpcomingFilter) params.set('upcoming', '1');
-        if (window.StruggleGlobe && window.StruggleGlobe.isActive()) params.set('view', 'globe');
+        if (window.StruggleGlobe && !window.StruggleGlobe.isActive()) params.set('view', 'map'); // the globe is the default
         if (window.StruggleBasemap && window.StruggleBasemap.get() === 'satellite') params.set('base', 'satellite');
 
         const query = params.toString();

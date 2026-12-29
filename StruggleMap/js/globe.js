@@ -6,7 +6,9 @@
  * filters change through window.StruggleGlobe.update(actions), and the globe
  * opens disputes through window.openDetailFromPopup(actionId).
  *
- * Toggle: the globe button on the map, or ?view=globe in the URL.
+ * The globe is the default view. The flat map is opened with the toggle button
+ * or ?view=map in the URL; ?view=globe forces the globe. The last choice made
+ * with the button is remembered in localStorage ('sm-view').
  */
 (function () {
     'use strict';
@@ -458,7 +460,9 @@
             } catch (e) {
                 console.error(e);
                 container.classList.remove('is-loading');
-                container.innerHTML = '<div class="globe-error">The globe couldn\'t load. Check your connection and try again.</div>';
+                // Fall back to the flat map so the page still works without WebGL / the CDN.
+                hide();
+                if (button) button.title = 'The globe couldn\'t load. Showing the flat map.';
                 return;
             }
             container.classList.remove('is-loading');
@@ -541,6 +545,15 @@
         hide,
     };
 
+    const VIEW_KEY = 'sm-view';
+    // ?view= in the URL wins, then the last choice made with the button, then the globe.
+    function startView() {
+        const fromUrl = new URLSearchParams(window.location.search).get('view');
+        if (fromUrl === 'map' || fromUrl === 'globe') return fromUrl;
+        try { if (localStorage.getItem(VIEW_KEY) === 'map') return 'map'; } catch (e) { /* private mode */ }
+        return 'globe';
+    }
+
     function init() {
         const host = document.getElementById('map-container');
         if (!host) return;
@@ -559,12 +572,15 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
             </svg>
             <span class="globe-toggle-label">Globe</span>`;
-        button.addEventListener('click', () => (active ? hide() : show()));
+        button.addEventListener('click', () => {
+            if (active) hide(); else show();
+            try { localStorage.setItem(VIEW_KEY, active ? 'globe' : 'map'); } catch (e) { /* private mode */ }
+        });
         const controls = window.StruggleBasemap ? window.StruggleBasemap.getControls() : null;
         (controls || host).appendChild(button);
         setButton();
 
-        if (new URLSearchParams(window.location.search).get('view') === 'globe') show();
+        if (startView() === 'globe') show();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
